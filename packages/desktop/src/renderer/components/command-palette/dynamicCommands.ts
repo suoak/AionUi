@@ -5,6 +5,8 @@
  */
 
 import { ipcBridge } from '@/common';
+import type { TaskBoardItem } from '@/common/types/agent/taskSession';
+import { laneForItem, needsYouReasonForItem } from '@/renderer/pages/tasks/laneModel';
 import type { NeedsYouReason } from '@/renderer/hooks/system/needsYou/needsYouModel';
 import { getNeedsYouState, refreshNeedsYou } from '@/renderer/hooks/system/needsYou/needsYouStore';
 import { NEEDS_YOU_LIMIT, type PaletteCommand } from './commandRegistry';
@@ -19,6 +21,11 @@ import { NEEDS_YOU_LIMIT, type PaletteCommand } from './commandRegistry';
  * Loaders fail soft: a rejected or malformed response yields `[]` so the
  * static commands stay usable.
  */
+
+const taskSubtitleKey = (item: TaskBoardItem): string => {
+  const reason = needsYouReasonForItem(item);
+  return reason ? `conversation.taskBoard.needsYou.${reason}` : `conversation.taskBoard.lanes.${laneForItem(item)}`;
+};
 
 /** How many rows each source keeps in memory (display caps are smaller). */
 export const DYNAMIC_SOURCE_CAP = 50;
@@ -73,7 +80,9 @@ export async function loadWorkItemCommands(): Promise<PaletteCommand[]> {
           title: clean(item.title),
           group: 'workItems',
           path: `/tasks?task=${encodeURIComponent(item.id)}`,
-          subtitleKey: `conversation.taskBoard.columns.${column.board_status}`,
+          // Same words as the task card: the reason when it needs you, else its lane
+          // (a failed run sits in an in-progress column but is not "in progress").
+          subtitleKey: taskSubtitleKey({ ...item, board_status: item.board_status ?? column.board_status }),
           keywords: [...(Array.isArray(item.labels) ? item.labels : []), 'task', 'board', 'work item'],
           recency: item.updated_at,
         });
