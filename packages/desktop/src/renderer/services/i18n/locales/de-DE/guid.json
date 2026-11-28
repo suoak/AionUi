@@ -70,5 +70,48 @@
         "prompt": "Zeichne ein Mermaid-Diagramm, das Folgendes erklärt: "
       }
     }
+  },
+  "firstRun": {
+    "step": "Schritt {{current}} von {{total}}",
+    "skip": "Einrichtung überspringen",
+    "back": "Zurück",
+    "next": "Weiter",
+    "start": "Loslegen",
+    "welcome": {
+      "title": "Willkommen bei CSBU WorkMate",
+      "desc": "Wähle Sprache und Aussehen. Beides lässt sich später in den Einstellungen ändern.",
+      "theme": "Design"
+    },
+    "agents": {
+      "title": "Agents prüfen",
+      "desc": "Die Arbeit erledigen die Agents auf diesem Computer. Mindestens einer sollte bereit sein.",
+      "checking": "Agents werden geprüft …",
+      "none": "Dieser Core kann Agents nicht prüfen. Du kannst fortfahren und sie unter Agents einrichten.",
+      "recheck": "Erneut prüfen",
+      "later": "Später einrichten"
+    },
+    "folder": {
+      "title": "Wo möchtest du arbeiten?",
+      "desc": "Wähle einen Projektordner, damit Agents seine Dateien lesen und ändern können – oder chatte einfach los.",
+      "pick": "Projektordner wählen",
+      "change": "Projektordner · ändern",
+      "chat": "Erst einmal nur chatten",
+      "remote": "Remote-Host verbinden"
+    }
+  },
+  "whatsNew": {
+    "title": "Neu in 3.0",
+    "skip": "Überspringen",
+    "done": "Fertig",
+    "tasks": {
+      "title": "Aufgaben",
+      "body": "Gib Arbeit als Aufgabe an einen Agent. Er erledigt sie selbstständig; du prüfst das Ergebnis und übernimmst es oder schickst es zurück.",
+      "open": "Aufgaben öffnen"
+    },
+    "agents": {
+      "title": "Agents an einem Ort",
+      "body": "Assistenten und die Agent-Laufzeiten dahinter sind jetzt gemeinsam unter Agents – jeweils mit Bereitschaftsprüfung und Reparieren-Knopf.",
+      "open": "Agents öffnen"
+    }
   }
 }

@@ -70,5 +70,48 @@
         "prompt": "Şunu açıklayan bir Mermaid diyagramı çiz: "
       }
     }
+  },
+  "firstRun": {
+    "step": "Adım {{current}}/{{total}}",
+    "skip": "Kurulumu atla",
+    "back": "Geri",
+    "next": "Devam",
+    "start": "Başla",
+    "welcome": {
+      "title": "CSBU WorkMate’e hoş geldiniz",
+      "desc": "Bir dil ve görünüm seçin. İkisi de sonra Ayarlar’dan değiştirilebilir.",
+      "theme": "Tema"
+    },
+    "agents": {
+      "title": "Ajanlarınızı kontrol edin",
+      "desc": "İşi bu bilgisayardaki ajanlar yapar. En az birinin hazır olması gerekir.",
+      "checking": "Ajanlar kontrol ediliyor…",
+      "none": "Bu çekirdek ajan kontrolü yapamıyor. Devam edip Ajanlar’dan kurabilirsiniz.",
+      "recheck": "Yeniden kontrol et",
+      "later": "Sonra kur"
+    },
+    "folder": {
+      "title": "Nerede çalışmak istersiniz?",
+      "desc": "Ajanların dosyalarını okuyup değiştirebilmesi için bir proje klasörü seçin ya da doğrudan sohbete başlayın.",
+      "pick": "Proje klasörü seç",
+      "change": "Proje klasörü · değiştir",
+      "chat": "Şimdilik sadece sohbet",
+      "remote": "Uzak Host bağla"
+    }
+  },
+  "whatsNew": {
+    "title": "3.0’daki yenilikler",
+    "skip": "Atla",
+    "done": "Tamam",
+    "tasks": {
+      "title": "Görevler",
+      "body": "İşi bir ajana görev olarak verin. Kendi başına ilerler; sonucu inceleyip kabul eder ya da geri gönderirsiniz.",
+      "open": "Görevleri aç"
+    },
+    "agents": {
+      "title": "Ajanlar tek yerde",
+      "body": "Asistanlar ve arkalarındaki ajan çalışma ortamları artık Ajanlar altında; her birinde hazırlık kontrolü ve düzelt düğmesi var.",
+      "open": "Ajanları aç"
+    }
   }
 }

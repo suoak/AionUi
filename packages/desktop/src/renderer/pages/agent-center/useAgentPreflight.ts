@@ -12,8 +12,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
  * 3.0 U4: readiness of every runtime agent, keyed by agent id. Empty on
  * cores without C5, so badges simply do not show.
  */
-export const useAgentPreflight = (): { byAgentId: Map<string, AgentPreflight>; reload: () => void } => {
+export const useAgentPreflight = (): {
+  byAgentId: Map<string, AgentPreflight>;
+  reload: () => void;
+  /** At least one check round finished (or the core has no C5 at all). */
+  loaded: boolean;
+} => {
   const [byAgentId, setByAgentId] = useState<Map<string, AgentPreflight>>(() => new Map());
+  const [loaded, setLoaded] = useState(() => !ipcBridge.agentPreflight?.list);
   const seq = useRef(0);
   const reload = useCallback(() => {
     const api = ipcBridge.agentPreflight?.list;
@@ -24,9 +30,12 @@ export const useAgentPreflight = (): { byAgentId: Map<string, AgentPreflight>; r
       .then((list) => {
         if (mine !== seq.current) return;
         setByAgentId(new Map((Array.isArray(list) ? list : []).map((row) => [row.id, row])));
+        setLoaded(true);
       })
       .catch(() => {
-        if (mine === seq.current) setByAgentId(new Map());
+        if (mine !== seq.current) return;
+        setByAgentId(new Map());
+        setLoaded(true);
       });
   }, []);
   useEffect(() => {
@@ -35,7 +44,7 @@ export const useAgentPreflight = (): { byAgentId: Map<string, AgentPreflight>; r
       seq.current += 1;
     };
   }, [reload]);
-  return { byAgentId, reload };
+  return { byAgentId, reload, loaded };
 };
 
 /** The checks worth showing: everything that is not a pass, worst first. */

@@ -70,5 +70,48 @@
         "prompt": "Dibuja un diagrama Mermaid que explique "
       }
     }
+  },
+  "firstRun": {
+    "step": "Paso {{current}} de {{total}}",
+    "skip": "Omitir configuración",
+    "back": "Atrás",
+    "next": "Continuar",
+    "start": "Empezar",
+    "welcome": {
+      "title": "Te damos la bienvenida a CSBU WorkMate",
+      "desc": "Elige idioma y aspecto. Puedes cambiarlos luego en Ajustes.",
+      "theme": "Tema"
+    },
+    "agents": {
+      "title": "Comprueba tus agentes",
+      "desc": "El trabajo lo hacen los agentes de este equipo. Al menos uno debe estar listo.",
+      "checking": "Comprobando agentes…",
+      "none": "Este núcleo no puede comprobar agentes. Continúa y configúralos en Agentes.",
+      "recheck": "Volver a comprobar",
+      "later": "Configurar más tarde"
+    },
+    "folder": {
+      "title": "¿Dónde quieres trabajar?",
+      "desc": "Elige una carpeta de proyecto para que los agentes lean y cambien sus archivos, o empieza a chatear.",
+      "pick": "Elegir carpeta de proyecto",
+      "change": "Carpeta de proyecto · cambiar",
+      "chat": "Por ahora, solo chatear",
+      "remote": "Conectar un host remoto"
+    }
+  },
+  "whatsNew": {
+    "title": "Novedades de la 3.0",
+    "skip": "Omitir",
+    "done": "Listo",
+    "tasks": {
+      "title": "Tareas",
+      "body": "Pasa trabajo a un agente como tarea. Avanza por su cuenta; revisas el resultado y lo adoptas o lo devuelves.",
+      "open": "Abrir tareas"
+    },
+    "agents": {
+      "title": "Agentes en un solo lugar",
+      "body": "Los asistentes y los entornos de agente que los ejecutan están ahora juntos en Agentes, cada uno con comprobación y botón para arreglar.",
+      "open": "Abrir agentes"
+    }
   }
 }

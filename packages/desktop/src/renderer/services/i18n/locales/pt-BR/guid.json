@@ -70,5 +70,48 @@
         "prompt": "Desenhe um diagrama Mermaid que explique "
       }
     }
+  },
+  "firstRun": {
+    "step": "Etapa {{current}} de {{total}}",
+    "skip": "Pular configuração",
+    "back": "Voltar",
+    "next": "Continuar",
+    "start": "Começar",
+    "welcome": {
+      "title": "Boas-vindas ao CSBU WorkMate",
+      "desc": "Escolha idioma e aparência. Dá para mudar depois nas Configurações.",
+      "theme": "Tema"
+    },
+    "agents": {
+      "title": "Verifique seus agentes",
+      "desc": "O trabalho é feito pelos agentes deste computador. Pelo menos um precisa estar pronto.",
+      "checking": "Verificando agentes…",
+      "none": "Este núcleo não verifica agentes. Continue e configure-os em Agentes.",
+      "recheck": "Verificar de novo",
+      "later": "Configurar depois"
+    },
+    "folder": {
+      "title": "Onde você quer trabalhar?",
+      "desc": "Escolha uma pasta de projeto para os agentes lerem e alterarem seus arquivos, ou comece a conversar.",
+      "pick": "Escolher pasta do projeto",
+      "change": "Pasta do projeto · trocar",
+      "chat": "Por enquanto, só conversar",
+      "remote": "Conectar um host remoto"
+    }
+  },
+  "whatsNew": {
+    "title": "Novidades da 3.0",
+    "skip": "Pular",
+    "done": "Concluir",
+    "tasks": {
+      "title": "Tarefas",
+      "body": "Entregue trabalho a um agente como tarefa. Ele segue sozinho; você revisa o resultado e adota ou devolve.",
+      "open": "Abrir tarefas"
+    },
+    "agents": {
+      "title": "Agentes em um só lugar",
+      "body": "Assistentes e os ambientes de agente por trás deles agora ficam juntos em Agentes, cada um com verificação e botão de correção.",
+      "open": "Abrir agentes"
+    }
   }
 }

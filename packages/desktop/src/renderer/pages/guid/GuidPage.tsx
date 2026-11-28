@@ -22,6 +22,9 @@ import GuidModelSelector from './components/GuidModelSelector';
 import GuidStarters from './components/GuidStarters';
 import { withStarterSkill } from './starters';
 import { useAgentPreflight } from '@/renderer/pages/agent-center/useAgentPreflight';
+import FirstRunGuide from './firstRun/FirstRunGuide';
+import { useFirstRun } from './firstRun/useFirstRun';
+import WhatsNewDialog from './firstRun/WhatsNewDialog';
 import { addRecentWorkspace } from '@/renderer/components/workspace';
 import { useConversationHistoryContextSafe } from '@/renderer/hooks/context/ConversationHistoryContext';
 import { useGuidAssistantSelection } from './hooks/useGuidAssistantSelection';
@@ -406,6 +409,7 @@ const GuidPage: React.FC = () => {
   );
 
   // --- 3.0 V6 home: agent pill + starters ---
+  const firstRun = useFirstRun();
   const { byAgentId: preflightByAgent } = useAgentPreflight();
   const historyContext = useConversationHistoryContextSafe();
   const recentConversation = useMemo(() => {
@@ -929,6 +933,14 @@ const GuidPage: React.FC = () => {
           />
         </div>
       </div>
+      <FirstRunGuide
+        visible={firstRun.mode === 'onboarding'}
+        folder={guidInput.dir || undefined}
+        onPickFolder={handlePickStarterFolder}
+        onClearFolder={() => guidInput.setDir('')}
+        onFinish={firstRun.finish}
+      />
+      <WhatsNewDialog visible={firstRun.mode === 'whatsNew'} onFinish={firstRun.finish} />
     </ConfigProvider>
   );
 };
