@@ -10,7 +10,9 @@
 
 import { ipcBridge } from '@/common';
 import type { SkillVersion, SkillVersionDiff } from '@/common/types/skills/skillSources';
-import { Button, Empty, Message, Modal, Select, Tag } from '@arco-design/web-react';
+import { Button, Message, Modal, Select, Tag } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { Branch } from '@icon-park/react';
 import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { mutate } from 'swr';
@@ -79,7 +81,7 @@ export const SkillVersionCompare: React.FC<{ skillId: string; versions: SkillVer
       </div>
       {result &&
         (result.files.length === 0 ? (
-          <Empty description={t('settings.skillsHub.sourceSection.noDifferences')} />
+          <EmptyState icon={Branch} size='compact' title={t('settings.skillsHub.sourceSection.noDifferences')} />
         ) : (
           <div className='flex flex-col gap-8px' data-testid='skill-version-diff'>
             {result.files.map((f) => (

@@ -1245,7 +1245,8 @@
       "downloads": "Downloads",
       "files": "Arquivos",
       "fileName": "Arquivo",
-      "fileSize": "Tamanho"
+      "fileSize": "Tamanho",
+      "noFiles": "Esta skill não tem arquivos."
     },
     "importHistoryEmpty": "No import records yet.",
     "batchDeletePartial": "{{successCount}} habilidade(s) excluída(s), {{failedCount}} falharam",

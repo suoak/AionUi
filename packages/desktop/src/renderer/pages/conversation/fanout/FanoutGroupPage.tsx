@@ -8,7 +8,9 @@ import { ipcBridge } from '@/common';
 import { isBackendHttpError } from '@/common/adapter/httpBridge';
 import type { Assistant } from '@/common/types/agent/assistantTypes';
 import type { FanoutGroup, FanoutSlot } from '@/common/types/fanout';
-import { Button, Empty, Message, Modal, Spin, Tag } from '@arco-design/web-react';
+import { Button, Message, Modal, Spin, Tag } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { BranchOne } from '@icon-park/react';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -117,7 +119,7 @@ const FanoutGroupPage: React.FC = () => {
   );
 
   if (isLoading && !group) return <Spin className='m-24px' />;
-  if (!group) return <Empty className='mt-48px' description={t('conversation.fanout.notFound')} />;
+  if (!group) return <EmptyState icon={BranchOne} className='mt-48px' title={t('conversation.fanout.notFound')} />;
 
   const result = group.adopt_result;
 

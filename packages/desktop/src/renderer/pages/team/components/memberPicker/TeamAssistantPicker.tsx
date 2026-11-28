@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { Button, Empty, Spin, Tooltip } from '@arco-design/web-react';
-import { Plus } from '@icon-park/react';
+import { Button, Spin, Tooltip } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { Plus, Search } from '@icon-park/react';
 import { useTranslation } from 'react-i18next';
 import { WorkMateSearchInput, WorkMateInlineSearchInput } from '@renderer/components/base';
 import { AssistantOptionLabel, assistantKey, type TeamAssistantOption } from '../assistantSelectUtils';
@@ -77,7 +78,11 @@ const TeamAssistantPicker: React.FC<Props> = ({
         }
       >
         {filteredAssistants.length === 0 ? (
-          <Empty description={t('team.create.noSearchResults', { defaultValue: 'No results found' })} />
+          <EmptyState
+            icon={Search}
+            size='compact'
+            title={t('team.create.noSearchResults', { defaultValue: 'No results found' })}
+          />
         ) : (
           <div className={isModalDensity ? 'flex flex-col gap-6px' : 'flex flex-col gap-6px'}>
             {filteredAssistants.map((assistant, index) => {

@@ -4,7 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Button, Empty, Popover, Tabs } from '@arco-design/web-react';
+import { Button, Popover, Tabs } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { Picture } from '@icon-park/react';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -590,7 +592,11 @@ const EmojiPicker: React.FC<EmojiPickerProps> = ({
           })}
         </div>
       ) : (
-        <Empty description={t('settings.assistantAvatarNoBuiltinImages', { defaultValue: 'No built-in images' })} />
+        <EmptyState
+          icon={Picture}
+          size='compact'
+          title={t('settings.assistantAvatarNoBuiltinImages', { defaultValue: 'No built-in images' })}
+        />
       )}
     </div>
   );

@@ -6,8 +6,9 @@
 
 import { ipcBridge } from '@/common';
 import { AnnotatableDiff } from '@/renderer/pages/conversation/Preview/components/annotate';
-import { Button, Empty, Spin } from '@arco-design/web-react';
-import { Close } from '@icon-park/react';
+import { Button, Spin } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { Close, FileCode } from '@icon-park/react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
@@ -36,9 +37,12 @@ const FanoutFileDiff: React.FC<FanoutFileDiffProps> = ({ worktreeId, slot, path,
 
   let body: React.ReactNode;
   if (isLoading && !data) body = <Spin className='m-16px' />;
-  else if (error || !data) body = <Empty description={t('conversation.fanout.diffUnavailable')} />;
-  else if (data.binary) body = <Empty description={t('conversation.fanout.diffBinary')} />;
-  else if (!data.patch.trim()) body = <Empty description={t('conversation.fanout.diffEmpty')} />;
+  else if (error || !data)
+    body = <EmptyState icon={FileCode} size='compact' title={t('conversation.fanout.diffUnavailable')} />;
+  else if (data.binary)
+    body = <EmptyState icon={FileCode} size='compact' title={t('conversation.fanout.diffBinary')} />;
+  else if (!data.patch.trim())
+    body = <EmptyState icon={FileCode} size='compact' title={t('conversation.fanout.diffEmpty')} />;
   else body = <AnnotatableDiff patch={data.patch} readOnly />;
 
   return (

@@ -4,7 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Empty, Input, Spin } from '@arco-design/web-react';
+import { Input, Spin } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { Comment, Search } from '@icon-park/react';
 import { IconSearch } from '@arco-design/web-react/icon';
 import classNames from 'classnames';
 import React, { useMemo } from 'react';
@@ -131,7 +133,7 @@ const ConversationTitleMinimap: React.FC<ConversationTitleMinimapProps> = ({
         <div className='conversation-minimap-panel' style={frameStyle}>
           {titleNode}
           <div className='flex-center p-12px box-border' style={{ height: `calc(100% - ${HEADER_HEIGHT}px)` }}>
-            <Empty description={t('conversation.minimap.empty')} />
+            <EmptyState icon={Comment} size='compact' title={t('conversation.minimap.empty')} />
           </div>
         </div>
       );
@@ -142,7 +144,7 @@ const ConversationTitleMinimap: React.FC<ConversationTitleMinimapProps> = ({
         <div className='conversation-minimap-panel' style={frameStyle}>
           {titleNode}
           <div className='flex-center p-12px box-border' style={{ height: `calc(100% - ${HEADER_HEIGHT}px)` }}>
-            <Empty description={t('conversation.minimap.noMatch')} />
+            <EmptyState icon={Search} size='compact' title={t('conversation.minimap.noMatch')} />
           </div>
         </div>
       );

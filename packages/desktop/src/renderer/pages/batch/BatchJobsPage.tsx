@@ -8,7 +8,9 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import classNames from 'classnames';
-import { Button, Empty, Spin } from '@arco-design/web-react';
+import { Button, Spin } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { ListCheckbox } from '@icon-park/react';
 import { ipcBridge } from '@/common';
 import type { BatchJob } from '@/common/types/agent/batch';
 import { useLayoutContext } from '@renderer/hooks/context/LayoutContext';
@@ -115,7 +117,13 @@ const BatchJobsPage: React.FC = () => {
                 </Button>
               </div>
             ) : jobs.length === 0 ? (
-              <Empty className='py-24px' description={t('conversation.batchJobs.empty')} />
+              <EmptyState
+                icon={ListCheckbox}
+                size='compact'
+                className='py-24px'
+                title={t('conversation.batchJobs.empty')}
+                action={{ label: t('conversation.batchJobs.newJob'), onClick: () => setCreating(true) }}
+              />
             ) : (
               jobs.map((job) => (
                 <button
@@ -156,7 +164,12 @@ const BatchJobsPage: React.FC = () => {
             {selectedId ? (
               <BatchJobDetail key={selectedId} jobId={selectedId} onJobChanged={upsert} />
             ) : (
-              <Empty className='py-40px' description={t('conversation.batchJobs.selectHint')} />
+              <EmptyState
+                icon={ListCheckbox}
+                size='compact'
+                className='py-40px'
+                title={t('conversation.batchJobs.selectHint')}
+              />
             )}
           </main>
         )}

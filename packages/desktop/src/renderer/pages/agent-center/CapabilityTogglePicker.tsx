@@ -1,4 +1,6 @@
-import { Checkbox, Empty, Typography } from '@arco-design/web-react';
+import { Checkbox, Typography } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { Search } from '@icon-park/react';
 import { WorkMateInlineSearchInput } from '@renderer/components/base';
 import { DROPDOWN_SEARCH_THRESHOLD } from '@renderer/components/agent/runtimeSelectorOptions';
 import React, { useMemo, useState } from 'react';
@@ -88,7 +90,7 @@ const CapabilityTogglePicker: React.FC<CapabilityTogglePickerProps> = ({
       <div className='max-h-220px overflow-auto rounded-8px border border-[var(--color-border-2)] bg-[var(--color-bg-1)]'>
         {filtered.length === 0 ? (
           <div className='py-16px'>
-            <Empty description={emptyText} />
+            <EmptyState icon={Search} size='compact' title={emptyText} />
           </div>
         ) : (
           <ul className='m-0 p-0 list-none'>

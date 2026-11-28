@@ -8,7 +8,8 @@ import classNames from 'classnames';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import { Empty, Message, Spin, Switch, Tooltip } from '@arco-design/web-react';
+import { Message, Spin, Switch, Tooltip } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
 import { useLayoutContext } from '@renderer/hooks/context/LayoutContext';
 import { useAllCronJobs } from '@renderer/pages/cron/useCronJobs';
 import { formatSchedule, formatNextRun } from '@renderer/pages/cron/cronUtils';
@@ -24,7 +25,7 @@ import TalkToButlerButton from '@/renderer/components/base/TalkToButlerButton';
 import { WorkMateSearchInput } from '@/renderer/components/base';
 import SettingsPageHeader from '@/renderer/pages/settings/components/SettingsPageHeader';
 import { useAutomationsTabs } from '@/renderer/pages/cron/useAutomationsTabs';
-import { Attention, Robot } from '@icon-park/react';
+import { Attention, Robot, AlarmClock, Search } from '@icon-park/react';
 
 const ScheduledTasksPage: React.FC = () => {
   const layout = useLayoutContext();
@@ -195,11 +196,19 @@ const ScheduledTasksPage: React.FC = () => {
             </div>
           ) : jobs.length === 0 ? (
             <div className='flex min-h-220px items-center justify-center rounded-14px border border-dashed border-border-2 bg-fill-1'>
-              <Empty description={t('cron.noTasks')} />
+              <EmptyState
+                icon={AlarmClock}
+                title={t('cron.noTasks')}
+                action={{ label: t('cron.page.newTask'), onClick: handleCreateManually }}
+              />
             </div>
           ) : filteredJobs.length === 0 ? (
             <div className='flex min-h-220px items-center justify-center rounded-14px border border-dashed border-border-2 bg-fill-1'>
-              <Empty description={t('cron.page.noSearchResults', { defaultValue: 'No matching scheduled tasks.' })} />
+              <EmptyState
+                icon={Search}
+                size='compact'
+                title={t('cron.page.noSearchResults', { defaultValue: 'No matching scheduled tasks.' })}
+              />
             </div>
           ) : (
             <div className='w-full'>

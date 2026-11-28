@@ -1245,7 +1245,8 @@
       "downloads": "Downloads",
       "files": "Files",
       "fileName": "File",
-      "fileSize": "Size"
+      "fileSize": "Size",
+      "noFiles": "این مهارت هیچ فایلی ندارد."
     },
     "importHistoryEmpty": "هنوز سابقه وارد کردن وجود ندارد.",
     "batchDeletePartial": "{{successCount}} مهارت حذف شد، {{failedCount}} مورد ناموفق",

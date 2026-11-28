@@ -1245,7 +1245,8 @@
       "downloads": "Downloads",
       "files": "Dateien",
       "fileName": "Datei",
-      "fileSize": "Größe"
+      "fileSize": "Größe",
+      "noFiles": "Dieser Skill enthält keine Dateien."
     },
     "importHistoryEmpty": "No import records yet.",
     "batchDeletePartial": "{{successCount}} Skill(s) gelöscht, {{failedCount}} fehlgeschlagen",

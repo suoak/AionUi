@@ -6,18 +6,9 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  Alert,
-  Button,
-  DatePicker,
-  Empty,
-  Input,
-  Message,
-  Select,
-  Spin,
-  Tag,
-  Typography,
-} from '@arco-design/web-react';
+import { Alert, Button, DatePicker, Input, Message, Select, Spin, Tag, Typography } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { Audit } from '@icon-park/react';
 import { ipcBridge } from '@/common';
 import type { IAuditChainVerification, IAuditEvent } from '@/common/types/governance';
 import { formatDateTime } from '@/renderer/services/i18n/format';
@@ -190,7 +181,7 @@ const AuditPanel: React.FC<AuditPanelProps> = ({ canViewAll, now }) => {
       {events === null ? (
         <Spin className='self-center' />
       ) : events.length === 0 ? (
-        <Empty description={t('settings.governance.audit.empty')} />
+        <EmptyState icon={Audit} size='compact' title={t('settings.governance.audit.empty')} />
       ) : (
         <div className='flex flex-col gap-6px' data-testid='audit-list'>
           {events.map((event) => {

@@ -1,6 +1,8 @@
 import { ipcBridge } from '@/common';
 import type { TrajectoryRecord } from '@/common/types/journalTranscript';
-import { Button, Descriptions, Empty, Message, Typography } from '@arco-design/web-react';
+import { Button, Descriptions, Message, Typography } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { DocDetail } from '@icon-park/react';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -43,7 +45,8 @@ const TrajectoryInspector: React.FC<Props> = ({ conversationId, record }) => {
     }
   }, [conversationId, loadingRetainedOutput, record?.retained_output_reference, t]);
 
-  if (!record) return <Empty description={t('conversation.trajectory.inspector.empty')} />;
+  if (!record)
+    return <EmptyState icon={DocDetail} size='compact' title={t('conversation.trajectory.inspector.empty')} />;
   const timing = [record.started_at_ms, record.completed_at_ms, record.duration_ms].map(value).join(' / ');
   const tokens = [record.tokens.input, record.tokens.output, record.tokens.cached, record.tokens.thinking]
     .map(value)

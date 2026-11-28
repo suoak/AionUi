@@ -4,7 +4,6 @@ import {
   Alert,
   Button,
   Descriptions,
-  Empty,
   List,
   Message,
   Modal,
@@ -15,6 +14,8 @@ import {
   Tag,
   Typography,
 } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { BranchOne, FileCode, Plan } from '@icon-park/react';
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
@@ -220,7 +221,9 @@ const TaskReviewPanel: React.FC<Props> = ({ visible, taskId, conversationId, onC
           <Alert type='error' content={t('conversation.taskSession.review.loadFailed')} />
         ) : null}
         {!runs && !runsError ? <Spin className='self-center' /> : null}
-        {runs?.length === 0 ? <Empty description={t('conversation.taskSession.review.noRuns')} /> : null}
+        {runs?.length === 0 ? (
+          <EmptyState icon={Plan} size='compact' title={t('conversation.taskSession.review.noRuns')} />
+        ) : null}
         {review ? (
           <Tabs defaultActiveTab='overview'>
             <Tabs.TabPane key='overview' title={t('conversation.taskSession.review.overview')}>
@@ -267,7 +270,7 @@ const TaskReviewPanel: React.FC<Props> = ({ visible, taskId, conversationId, onC
                   )}
                 />
               ) : (
-                <Empty description={t('conversation.taskSession.review.noChanges')} />
+                <EmptyState icon={FileCode} size='compact' title={t('conversation.taskSession.review.noChanges')} />
               )}
             </Tabs.TabPane>
             <Tabs.TabPane key='delivery' title={t('conversation.explorer.scm.delivery.tab')}>
@@ -312,7 +315,11 @@ const TaskReviewPanel: React.FC<Props> = ({ visible, taskId, conversationId, onC
                     )}
                   />
                 ) : (
-                  <Empty description={t('conversation.explorer.scm.delivery.noPullRequests')} />
+                  <EmptyState
+                    icon={BranchOne}
+                    size='compact'
+                    title={t('conversation.explorer.scm.delivery.noPullRequests')}
+                  />
                 )}
               </Space>
             </Tabs.TabPane>
