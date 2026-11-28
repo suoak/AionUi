@@ -12,6 +12,7 @@ import type {
 } from '@/common/types/agent/taskSession';
 
 const mocks = vi.hoisted(() => ({
+  squadsList: vi.fn(),
   boardGet: vi.fn(),
   boardUpdate: vi.fn(),
   boardStart: vi.fn(),
@@ -51,6 +52,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 vi.mock('@/common', () => ({
   ipcBridge: {
     assistants: { list: { invoke: () => Promise.resolve([]) } },
+    squads: { list: { invoke: mocks.squadsList } },
     taskSession: {
       list: { invoke: mocks.list },
       get: { invoke: mocks.get },
@@ -248,8 +250,11 @@ describe('TasksBoardPage', () => {
     expect(mocks.boardGet).toHaveBeenCalledWith({});
     expect(mocks.list).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByRole('switch'));
-    expect(within(column('cancelled')).getByTestId('task-board-card-x')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('tasks-board-more'));
+    fireEvent.click(await screen.findByText('conversation.taskBoard.showCancelled'));
+    expect(
+      within(await screen.findByTestId('tasks-board-lane-cancelled')).getByTestId('task-board-card-x')
+    ).toBeTruthy();
   });
 
   it('falls back to the read-only task-session list on cores without the board API', async () => {
@@ -428,24 +433,27 @@ describe('TasksBoardPage', () => {
     await waitFor(() => expect(mocks.review).toHaveBeenCalledWith({ id: 'v', decision: 'approve' }));
   });
 
-  it('assigns and unassigns', async () => {
-    mocks.boardGet.mockResolvedValue(board(item('t', 'todo', { assignee: { kind: 'user', id: 'u1' } })));
-    mocks.boardUpdate.mockResolvedValue(item('t', 'todo', { assignee: { kind: 'user', id: 'u2' }, updated_at: 2 }));
+  it('hands a task to a Squad under Advanced (3.0 U8)', async () => {
+    mocks.squadsList.mockResolvedValue([{ id: 'sq1', name: 'Release Squad' }]);
+    mocks.boardGet.mockResolvedValue(board(item('t', 'todo')));
+    mocks.boardUpdate.mockResolvedValue(item('t', 'todo', { updated_at: 2 }));
     render(<TasksBoardPage />);
 
     fireEvent.click(await screen.findByTestId('task-board-card-t'));
-    await screen.findByTestId('task-board-assignee');
-    fireEvent.change(screen.getByTestId('task-board-assignee-id'), { target: { value: 'u2' } });
+    // No free-form assignee editor any more; the Squad hand-off sits under Advanced.
+    expect(screen.queryByTestId('task-board-assignee-id')).toBeNull();
+    expect(screen.queryByTestId('task-squad-picker')).toBeNull();
+    fireEvent.click(await screen.findByTestId('task-detail-advanced-toggle'));
+    const select = await screen.findByTestId('task-board-assignee-squad');
+    fireEvent.click(select.querySelector('.arco-select-view') ?? select);
+    const options = await screen.findAllByText('Release Squad');
+    fireEvent.click(options.find((n) => n.closest('.arco-select-option')) ?? options[options.length - 1]);
     fireEvent.click(screen.getByTestId('task-board-assignee-save'));
     await waitFor(() =>
       expect(mocks.boardUpdate).toHaveBeenCalledWith({
         id: 't',
-        updates: { assignee: { kind: 'user', id: 'u2' }, expected_updated_at: 1 },
+        updates: { assignee: { kind: 'squad', id: 'sq1' }, expected_updated_at: 1 },
       })
-    );
-    fireEvent.click(screen.getByTestId('task-board-assignee-clear'));
-    await waitFor(() =>
-      expect(mocks.boardUpdate).toHaveBeenCalledWith({ id: 't', updates: { assignee: null, expected_updated_at: 2 } })
     );
   });
 
@@ -535,9 +543,11 @@ describe('TasksBoardPage', () => {
     render(<TasksBoardPage />);
     await screen.findByTestId('task-board-card-s1');
 
-    const button = screen.getByTestId('tasks-board-open-scheduled');
-    expect(button.textContent).toBe('conversation.taskBoard.openScheduled');
-    fireEvent.click(button);
+    // 3.0 V12: Scheduled sits in the New task ▾ menu next to GitHub import.
+    const [, menuTrigger] = within(screen.getByTestId('tasks-board-new-task')).getAllByRole('button');
+    fireEvent.mouseEnter(menuTrigger);
+    fireEvent.click(menuTrigger);
+    fireEvent.click(await screen.findByText('conversation.taskBoard.openScheduled'));
     expect(mocks.navigate).toHaveBeenCalledWith('/scheduled');
   });
 
@@ -653,7 +663,7 @@ describe('3.0 new task entry', () => {
     mocks.searchParams = new URLSearchParams();
     mocks.boardGet.mockResolvedValue(board(item('a', 'todo')));
     const { unmount } = render(<TasksBoardPage />);
-    fireEvent.click(await screen.findByTestId('tasks-board-new-task'));
+    fireEvent.click(within(await screen.findByTestId('tasks-board-new-task')).getAllByRole('button')[0]);
     expect(await screen.findByTestId('new-task-form')).toBeTruthy();
     unmount();
 
@@ -703,5 +713,30 @@ describe('3.0 task detail page (U3)', () => {
     expect(page.querySelector('.arco-tabs-header-title-active')?.textContent).toBe(
       'conversation.taskBoard.detail3.tabs.overview'
     );
+  });
+});
+
+describe('3.0 V12 tasks header', () => {
+  it('shows one primary action and no manual Refresh button', async () => {
+    mocks.searchParams = new URLSearchParams();
+    mocks.boardGet.mockResolvedValue(board(item('h', 'todo')));
+    render(<TasksBoardPage />);
+    await screen.findByTestId('task-board-card-h');
+    expect(screen.queryByText('conversation.taskBoard.refresh')).toBeNull();
+    const primaries = [...screen.getByTestId('tasks-board-page').querySelectorAll('.arco-btn-primary')];
+    // The split button (New task + its ▾) is the only primary control.
+    expect(primaries.length).toBeGreaterThan(0);
+    expect(primaries.every((el) => screen.getByTestId('tasks-board-new-task').contains(el))).toBe(true);
+  });
+
+  it('refetches quietly when the window becomes visible again', async () => {
+    mocks.searchParams = new URLSearchParams();
+    mocks.boardGet.mockResolvedValue(board(item('v', 'todo')));
+    render(<TasksBoardPage />);
+    await screen.findByTestId('task-board-card-v');
+    const calls = mocks.boardGet.mock.calls.length;
+    document.dispatchEvent(new Event('visibilitychange'));
+    await waitFor(() => expect(mocks.boardGet.mock.calls.length).toBe(calls + 1));
+    expect(screen.getByTestId('task-board-card-v')).toBeTruthy();
   });
 });
