@@ -1654,3 +1654,245 @@
       "unassign": "Забрать",
       "noSquads": "Шаблонов Squad пока нет. Создайте его в разделе Агенты › Дополнительно › Squads."
     }
+  },
+  "squadRouteOnly": {
+    "title": "Squad Leader может только распределять работу",
+    "body": "Этот Squad Leader работает в режиме только распределения, поэтому инструмент {{tool}} заблокирован.",
+    "bodyUnknownTool": "Этот Squad Leader работает в режиме только распределения, поэтому этот инструмент заблокирован.",
+    "allowed": "Доступные инструменты:",
+    "hint": "Leader должен передать эту работу участнику команды через team_send_message или задачу."
+  },
+  "batchJobs": {
+    "title": "Пакетные задания",
+    "description": "Запустите одну задачу на множестве репозиториев: сначала протестируйте несколько, затем масштабируйте",
+    "newJob": "Новый пакет",
+    "empty": "Пакетных заданий пока нет",
+    "selectHint": "Выберите пакетное задание, чтобы увидеть его элементы",
+    "loadFailed": "Не удалось загрузить пакетные задания",
+    "reload": "Обновить",
+    "back": "К списку",
+    "listSummary": "Успешно {{passed}}/{{total}} · с ошибкой {{failed}}",
+    "created": "Пакет создан как черновик. Теперь запустите пробный прогон.",
+    "exported": "CSV экспортирован",
+    "createTitle": "Новое пакетное задание",
+    "meta": "Параллельность {{concurrency}} · тайм-аут {{minutes}} мин на элемент · пробных {{trial}}",
+    "cancelConfirm": "Отменить этот пакет? Ожидающие элементы не запустятся, выполняющиеся будут остановлены.",
+    "progressTrial": "Ход пробного прогона",
+    "progressAll": "Общий прогресс",
+    "trialBadge": "Проба",
+    "attempt": "Попытка {{count}}",
+    "openSession": "Открыть сеанс",
+    "diskDetail": "Нужно около {{need}} МиБ, свободно только {{free}} МиБ. Освободите место или уменьшите параллельность и повторите.",
+    "status": {
+      "draft": "Черновик",
+      "trial": "Пробный прогон",
+      "running": "Выполняется",
+      "paused": "Приостановлено",
+      "completed": "Завершено",
+      "failed": "Ошибка",
+      "cancelled": "Отменено",
+      "pending": "Ожидает",
+      "passed": "Успешно",
+      "timeout": "Тайм-аут",
+      "skipped": "Пропущено"
+    },
+    "actions": {
+      "trial": "Пробный прогон",
+      "scale": "Масштабировать на все {{count}}",
+      "resume": "Продолжить",
+      "retryFailed": "Повторить неудачные",
+      "retryItem": "Повторить",
+      "cancel": "Отменить пакет",
+      "cancelConfirmOk": "Отменить пакет",
+      "keepRunning": "Оставить",
+      "export": "Экспорт CSV"
+    },
+    "hints": {
+      "trialFirst": "Сначала выполните пробный прогон — масштабировать можно, только когда все пробные элементы успешны",
+      "trialRunning": "Дождитесь окончания пробного прогона",
+      "trialNotPassed": "Перед масштабированием все пробные элементы должны быть успешны; повторите неудачные"
+    },
+    "phase": {
+      "draft": {
+        "title": "Черновик — пробный прогон не выполнялся",
+        "desc": "Прогоните первые {{trial}} элемент(а) и проверьте результаты, прежде чем масштабировать на все {{total}}."
+      },
+      "trialRunning": {
+        "title": "Идёт пробный прогон",
+        "desc": "Выполняются первые {{trial}} элемент(а). Результаты появятся здесь по мере готовности."
+      },
+      "trialPassed": {
+        "title": "Пробный прогон успешен",
+        "desc": "Все пробные элементы прошли проверки. Просмотрите их и масштабируйте на все {{total}} элементов."
+      },
+      "trialFailed": {
+        "title": "Пробный прогон не пройден",
+        "desc": "Некоторые пробные элементы завершились ошибкой. Посмотрите ошибки, при необходимости исправьте и повторите; масштабирование станет доступно, когда все будут успешны."
+      },
+      "running": {
+        "title": "Выполняется",
+        "desc": "Элементы выполняются параллельно до предела параллельности. Прогресс обновляется в реальном времени."
+      },
+      "pausedAfterRestart": {
+        "title": "Приостановлено после перезапуска приложения",
+        "desc": "Элементы, выполнявшиеся во время перезапуска приложения, помечены как неудачные, а пакет приостановлен. Продолжите, чтобы запустить ожидающие элементы, или повторите неудачные."
+      },
+      "paused": {
+        "title": "Приостановлено",
+        "desc": "Продолжите, чтобы запустить ожидающие элементы."
+      },
+      "completed": {
+        "title": "Завершено",
+        "desc": "Все элементы прошли проверки. Экспортируйте CSV для полного отчёта."
+      },
+      "failed": {
+        "title": "Завершено с ошибками",
+        "desc": "Некоторые элементы завершились ошибкой или по тайм-ауту. Повторите их или экспортируйте CSV."
+      },
+      "cancelled": {
+        "title": "Отменено",
+        "desc": "Этот пакет отменён. Готовые результаты сохранены."
+      },
+      "unknown": {
+        "title": "Неизвестное состояние",
+        "desc": "Core сообщил состояние, которое эта версия не распознаёт."
+      }
+    },
+    "columns": {
+      "target": "Цель",
+      "status": "Статус",
+      "checks": "Проверки",
+      "error": "Ошибка"
+    },
+    "checkKinds": {
+      "file_exists": "Файл существует",
+      "glob": "Совпадение glob",
+      "json_schema": "JSON-схема"
+    },
+    "errors": {
+      "generic": "Запрос не выполнен, попробуйте ещё раз",
+      "badRequest": "Запрос отклонён",
+      "agentDenied": "Агенты не могут управлять пакетными заданиями",
+      "notFound": "Это пакетное задание больше не существует",
+      "notTrialed": "Пробный прогон не выполнялся — запустите его перед масштабированием",
+      "trialRunning": "Пробный прогон ещё идёт; дождитесь окончания",
+      "trialNotPassed": "Перед масштабированием все пробные элементы должны быть успешны; сначала повторите неудачные",
+      "retryTrialOnly": "До масштабирования можно повторять только пробные элементы",
+      "noRetryable": "Нет неудачных элементов для повтора",
+      "concurrent": "Состояние пакета тем временем изменилось; данные обновлены, попробуйте снова",
+      "invalidState": "Это действие недоступно в текущем состоянии пакета",
+      "unavailable": "Зависимость недоступна (ассистент, worktree или сеанс)",
+      "insufficientDisk": "Недостаточно места на диске для запуска пакета"
+    },
+    "form": {
+      "intro": "Создание пакета ничего не запускает. Первые элементы выполняются как пробный прогон; масштабируйте на остальные только после его успеха.",
+      "title": "Название",
+      "titlePlaceholder": "например, Аудит зависимостей",
+      "assistant": "Ассистент",
+      "assistantPlaceholder": "Выберите ассистента",
+      "assistantHint": "Каждый элемент выполняется в отдельном сеансе агента с этим ассистентом.",
+      "prompt": "Шаблон задачи",
+      "promptPlaceholder": "Опишите задачу для одной цели",
+      "promptHint": "Переменные: {{field}} (поле цели), {{target}} (вся цель в JSON), {{seq}} (номер элемента).",
+      "targets": "Цели",
+      "pathKindRepo": "Репозитории",
+      "pathKindWorkspace": "Рабочие области",
+      "targetsPlaceholder": "/path/to/repo-a\n/path/to/repo-b\n\nили JSON-массив / JSON Lines / CSV со столбцом repo или workspace",
+      "targetsHint": "Один абсолютный путь на строку или объекты JSON / CSV с repo или workspace и полями шаблона. До 500.",
+      "targetCount": "Целей: {{count}}",
+      "moreIssues": "…и ещё {{count}}",
+      "checks": "Проверки результата",
+      "checksHint": "Элементы оцениваются только по артефактам. Пути указываются относительно рабочей области элемента.",
+      "checkPattern": "Glob, например reports/*.json",
+      "checkPath": "Относительный путь, например report.json",
+      "removeCheck": "Удалить",
+      "checkMin": "Мин.",
+      "checkMax": "Макс.",
+      "checkSchema": "JSON-схема, например {\"type\":\"object\"}",
+      "addCheck": "Добавить проверку",
+      "concurrency": "Параллельность",
+      "timeoutMinutes": "Тайм-аут (мин)",
+      "trialSize": "Пробных элементов",
+      "trialHint": "По умолчанию: параллельность 4, 30 мин на элемент, 1 пробный элемент.",
+      "cancel": "Отмена",
+      "submit": "Создать черновик",
+      "targetIssues": {
+        "notObject": "Цель {{index}} не является объектом",
+        "needsLocation": "Для цели {{index}} нужен путь repo или workspace",
+        "bothLocations": "У цели {{index}} заданы и repo, и workspace",
+        "notAbsolute": "Цель {{index}}: {{path}} — не абсолютный путь",
+        "duplicate": "Цель {{index}}: рабочая область {{path}} используется повторно",
+        "missingField": "У цели {{index}} нет поля {{field}}, используемого в шаблоне"
+      },
+      "targetErrors": {
+        "empty": "Нет целей",
+        "invalidJson": "Некорректный JSON",
+        "invalidCsv": "Некорректная строка CSV",
+        "tooMany": "Слишком много целей (макс. 500)"
+      },
+      "checkIssues": {
+        "pathRequired": "Укажите путь",
+        "pathNotRelative": "Используйте относительный путь внутри рабочей области",
+        "patternRequired": "Укажите шаблон",
+        "countInvalid": "Мин. / макс. должны быть целыми числами",
+        "maxBelowMin": "Макс. меньше мин.",
+        "schemaInvalid": "Схема должна быть JSON-объектом или логическим значением"
+      },
+      "issues": {
+        "titleRequired": "Введите название",
+        "assistantRequired": "Выберите ассистента",
+        "promptRequired": "Введите шаблон задачи",
+        "targetsInvalid": "Исправьте цели",
+        "checksRequired": "Добавьте хотя бы одну проверку",
+        "tooManyChecks": "Не более 20 проверок",
+        "checkInvalid": "Исправьте проверки",
+        "trialTooLarge": "Пробных элементов больше, чем целей"
+      }
+    },
+    "presets": {
+      "label": "Начать с шаблона (необязательно)",
+      "placeholder": "Выберите шаблон или заполните форму сами",
+      "hint": "Шаблон заполняет название, промпт, тип цели и проверки результатов. Ваши цели и ассистент не меняются.",
+      "weeklyReportDecks": {
+        "name": "Еженедельные презентации (.pptx)",
+        "description": "Папка на команду с заметками и данными за неделю → weekly-report.pptx в каждой папке.",
+        "title": "Еженедельные отчётные презентации",
+        "prompt": "Read this week's notes, metrics, and documents in {{target}}. Using the bundled `officecli` command, create a 6–10 slide PowerPoint deck saved as {{output}} in that folder: title slide, highlights, key metrics (chart or table), progress against plan, risks and blockers, decisions needed, and next week's priorities. One idea per slide with an action title, at most 5 short bullets, and only facts from the folder. Re-open the deck to check that no slide is empty or overflowing."
+      },
+      "departmentWorkbooks": {
+        "name": "Книги по отделам (.xlsx)",
+        "description": "Папка на отдел с исходными данными → department-summary.xlsx с формулами в каждой папке.",
+        "title": "Сводные книги по отделам",
+        "prompt": "Collect the data files (CSV, Excel, exports) in {{target}}. Using the bundled `officecli` command, build an Excel workbook saved as {{output}} in that folder with: a Summary sheet (key totals, trends, and short commentary), one cleaned data sheet per source with typed columns, and a Notes sheet listing sources and assumptions. Use live formulas for every total and ratio, apply number and date formats, and freeze header rows. Do not invent data; flag gaps. Re-open the workbook and confirm no formula shows an error."
+      },
+      "clientBriefs": {
+        "name": "Справки по клиентам (.docx)",
+        "description": "Папка на клиента с заметками и материалами → client-brief.docx в каждой папке.",
+        "title": "Справки по клиентам",
+        "prompt": "Review the notes, emails, and materials in {{target}}. Using the bundled `officecli` command, write a 1–2 page Word brief saved as {{output}} in that folder: client overview, current situation, goals, open issues and risks, recommended next steps with owners and dates, and key contacts. Use heading styles, short paragraphs, and a table where it helps. Only use facts from the folder and mark anything unconfirmed. Re-open the document to check its structure."
+      },
+      "repoReview": {
+        "name": "Ревью репозиториев",
+        "description": "Один репозиторий на строку → REVIEW.md и машиночитаемый review-findings.json в каждом репозитории.",
+        "title": "Ревью репозиториев",
+        "prompt": "Review the repository at {{target}} for correctness, security, maintainability, and missing tests. Do not change source files. Write the human-readable report to {{output}} (summary, then findings ordered by severity with file and line references and a concrete fix) and the same findings to {{findings}} as JSON: {\"summary\": string, \"findings\": [{\"severity\": \"blocker\" | \"major\" | \"minor\" | \"info\", \"title\": string, \"file\"?: string, \"line\"?: integer, \"recommendation\"?: string}]}. Report only real, verifiable issues."
+      }
+    }
+  },
+  "worktreeTerminal": {
+    "title": "Terminal",
+    "start": "Start",
+    "stop": "Stop",
+    "show": "Show",
+    "hide": "Hide",
+    "attach": "Attach agent",
+    "detach": "Detach agent",
+    "openWorkspaceWarning": "Open a project workspace to start the worktree terminal",
+    "ptyUnavailable": "PTY unavailable",
+    "attachedHint": "Agent can read this terminal output while attached",
+    "detachedHint": "Agent attach removed — agent cannot read this terminal",
+    "desktopOnly": "Worktree terminal is desktop-only in this version. Open CSBU WorkMate desktop to use an embedded terminal for the current project worktree.",
+    "attachHelp": "Agent cannot read this terminal unless you click Attach agent. Uses the system shell via node-pty (MIT) + xterm.",
+    "selectWorkspace": "Select a workspace to choose the PTY working directory."
+  }
+}

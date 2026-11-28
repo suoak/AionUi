@@ -1634,3 +1634,245 @@
       "unassign": "Retomar",
       "noSquads": "Ainda não há modelos de Squad. Crie um em Agentes › Avançado › Squads."
     }
+  },
+  "squadRouteOnly": {
+    "title": "O Squad Leader só pode distribuir trabalho",
+    "body": "Este Squad Leader está no modo somente distribuição, então a ferramenta {{tool}} foi bloqueada.",
+    "bodyUnknownTool": "Este Squad Leader está no modo somente distribuição, então esta ferramenta foi bloqueada.",
+    "allowed": "Ferramentas permitidas:",
+    "hint": "O Leader deve atribuir este trabalho a um membro da equipe com team_send_message ou uma tarefa."
+  },
+  "batchJobs": {
+    "title": "Tarefas em lote",
+    "description": "Execute uma tarefa em vários repositórios: teste alguns primeiro e depois escale",
+    "newJob": "Novo lote",
+    "empty": "Nenhuma tarefa em lote ainda",
+    "selectHint": "Selecione uma tarefa em lote para ver os itens",
+    "loadFailed": "Falha ao carregar as tarefas em lote",
+    "reload": "Recarregar",
+    "back": "Voltar à lista",
+    "listSummary": "{{passed}}/{{total}} aprovados · {{failed}} com falha",
+    "created": "Lote criado como rascunho. Agora execute o teste.",
+    "exported": "CSV exportado",
+    "createTitle": "Nova tarefa em lote",
+    "meta": "Concorrência {{concurrency}} · tempo limite {{minutes}} min por item · teste {{trial}}",
+    "cancelConfirm": "Cancelar este lote? Itens pendentes não serão executados e os em execução serão interrompidos.",
+    "progressTrial": "Progresso do teste",
+    "progressAll": "Progresso geral",
+    "trialBadge": "Teste",
+    "attempt": "Tentativa {{count}}",
+    "openSession": "Abrir sessão",
+    "diskDetail": "Precisa de cerca de {{need}} MiB, mas só há {{free}} MiB livres. Libere espaço ou reduza a concorrência e tente novamente.",
+    "status": {
+      "draft": "Rascunho",
+      "trial": "Teste",
+      "running": "Em execução",
+      "paused": "Pausado",
+      "completed": "Concluído",
+      "failed": "Falhou",
+      "cancelled": "Cancelado",
+      "pending": "Pendente",
+      "passed": "Aprovado",
+      "timeout": "Tempo esgotado",
+      "skipped": "Ignorado"
+    },
+    "actions": {
+      "trial": "Executar teste",
+      "scale": "Escalar para todos os {{count}}",
+      "resume": "Retomar",
+      "retryFailed": "Repetir falhas",
+      "retryItem": "Repetir",
+      "cancel": "Cancelar lote",
+      "cancelConfirmOk": "Cancelar lote",
+      "keepRunning": "Manter",
+      "export": "Exportar CSV"
+    },
+    "hints": {
+      "trialFirst": "Execute o teste primeiro: só é possível escalar depois que todos os itens de teste forem aprovados",
+      "trialRunning": "Aguarde o teste terminar",
+      "trialNotPassed": "Todos os itens de teste precisam ser aprovados antes de escalar; repita os que falharam"
+    },
+    "phase": {
+      "draft": {
+        "title": "Rascunho — ainda não testado",
+        "desc": "Teste os primeiros {{trial}} item(ns) e confira os resultados antes de escalar para todos os {{total}}."
+      },
+      "trialRunning": {
+        "title": "Teste em execução",
+        "desc": "Os primeiros {{trial}} item(ns) estão em execução. Os resultados aparecem aqui ao terminar."
+      },
+      "trialPassed": {
+        "title": "Teste aprovado",
+        "desc": "Todos os itens de teste passaram nas verificações. Revise-os e escale para todos os {{total}} itens."
+      },
+      "trialFailed": {
+        "title": "Teste não aprovado",
+        "desc": "Alguns itens de teste falharam. Veja os erros, ajuste se necessário e repita-os; escalar é liberado quando todos forem aprovados."
+      },
+      "running": {
+        "title": "Em execução",
+        "desc": "Os itens rodam em paralelo até o limite de concorrência. O progresso é atualizado ao vivo."
+      },
+      "pausedAfterRestart": {
+        "title": "Pausado após reinício do app",
+        "desc": "Itens em execução quando o app reiniciou foram marcados como falha e o lote foi pausado. Retome para continuar os pendentes ou repita os que falharam."
+      },
+      "paused": {
+        "title": "Pausado",
+        "desc": "Retome para continuar os itens pendentes."
+      },
+      "completed": {
+        "title": "Concluído",
+        "desc": "Todos os itens passaram nas verificações. Exporte o CSV para o relatório completo."
+      },
+      "failed": {
+        "title": "Concluído com falhas",
+        "desc": "Alguns itens falharam ou esgotaram o tempo. Repita-os ou exporte o CSV."
+      },
+      "cancelled": {
+        "title": "Cancelado",
+        "desc": "Este lote foi cancelado. Os resultados concluídos são mantidos."
+      },
+      "unknown": {
+        "title": "Estado desconhecido",
+        "desc": "O core informou um estado que esta versão não reconhece."
+      }
+    },
+    "columns": {
+      "target": "Alvo",
+      "status": "Status",
+      "checks": "Verificações",
+      "error": "Erro"
+    },
+    "checkKinds": {
+      "file_exists": "Arquivo existe",
+      "glob": "Correspondência glob",
+      "json_schema": "Esquema JSON"
+    },
+    "errors": {
+      "generic": "A solicitação falhou, tente novamente",
+      "badRequest": "A solicitação foi rejeitada",
+      "agentDenied": "Agentes não podem gerenciar tarefas em lote",
+      "notFound": "Esta tarefa em lote não existe mais",
+      "notTrialed": "Ainda não testado — execute o teste antes de escalar",
+      "trialRunning": "O teste ainda está em execução; aguarde terminar",
+      "trialNotPassed": "Todos os itens de teste precisam ser aprovados antes de escalar; repita primeiro os que falharam",
+      "retryTrialOnly": "Antes de escalar, só itens de teste podem ser repetidos",
+      "noRetryable": "Nenhum item com falha para repetir",
+      "concurrent": "O lote mudou de estado nesse meio-tempo; atualizado, tente novamente",
+      "invalidState": "Esta ação não é permitida no estado atual do lote",
+      "unavailable": "Uma dependência está indisponível (assistente, worktree ou sessão)",
+      "insufficientDisk": "Espaço em disco insuficiente para executar este lote"
+    },
+    "form": {
+      "intro": "Criar um lote não executa nada. Os primeiros itens rodam como teste; escale para o restante só depois que o teste for aprovado.",
+      "title": "Nome",
+      "titlePlaceholder": "ex.: Auditoria de dependências",
+      "assistant": "Assistente",
+      "assistantPlaceholder": "Escolha um assistente",
+      "assistantHint": "Cada item roda em sua própria sessão de agente com este assistente.",
+      "prompt": "Modelo da tarefa",
+      "promptPlaceholder": "Descreva a tarefa para um alvo",
+      "promptHint": "Variáveis: {{field}} (um campo do alvo), {{target}} (o alvo inteiro em JSON), {{seq}} (número do item).",
+      "targets": "Alvos",
+      "pathKindRepo": "Repositórios",
+      "pathKindWorkspace": "Workspaces",
+      "targetsPlaceholder": "/path/to/repo-a\n/path/to/repo-b\n\nou um array JSON / JSON Lines / CSV com coluna repo ou workspace",
+      "targetsHint": "Um caminho absoluto por linha, ou objetos JSON / CSV com repo ou workspace e campos do modelo. Até 500.",
+      "targetCount": "{{count}} alvo(s)",
+      "moreIssues": "…e mais {{count}}",
+      "checks": "Verificações de saída",
+      "checksHint": "Os itens são avaliados apenas pelos artefatos. Os caminhos são relativos ao workspace do item.",
+      "checkPattern": "Glob, ex.: reports/*.json",
+      "checkPath": "Caminho relativo, ex.: report.json",
+      "removeCheck": "Remover",
+      "checkMin": "Mín.",
+      "checkMax": "Máx.",
+      "checkSchema": "Esquema JSON, ex.: {\"type\":\"object\"}",
+      "addCheck": "Adicionar verificação",
+      "concurrency": "Concorrência",
+      "timeoutMinutes": "Tempo limite (min)",
+      "trialSize": "Itens de teste",
+      "trialHint": "Padrões: concorrência 4, 30 min por item, 1 item de teste.",
+      "cancel": "Cancelar",
+      "submit": "Criar rascunho",
+      "targetIssues": {
+        "notObject": "O alvo {{index}} não é um objeto",
+        "needsLocation": "O alvo {{index}} precisa de um caminho repo ou workspace",
+        "bothLocations": "O alvo {{index}} define repo e workspace ao mesmo tempo",
+        "notAbsolute": "Alvo {{index}}: {{path}} não é um caminho absoluto",
+        "duplicate": "Alvo {{index}}: o workspace {{path}} é usado mais de uma vez",
+        "missingField": "Falta no alvo {{index}} o campo {{field}} usado pelo modelo"
+      },
+      "targetErrors": {
+        "empty": "Nenhum alvo",
+        "invalidJson": "JSON inválido",
+        "invalidCsv": "Linha CSV inválida",
+        "tooMany": "Alvos demais (máx. 500)"
+      },
+      "checkIssues": {
+        "pathRequired": "O caminho é obrigatório",
+        "pathNotRelative": "Use um caminho relativo dentro do workspace",
+        "patternRequired": "O padrão é obrigatório",
+        "countInvalid": "Mín. / máx. devem ser números inteiros",
+        "maxBelowMin": "O máx. é menor que o mín.",
+        "schemaInvalid": "O esquema deve ser um objeto JSON ou booleano"
+      },
+      "issues": {
+        "titleRequired": "Informe um nome",
+        "assistantRequired": "Escolha um assistente",
+        "promptRequired": "Informe o modelo da tarefa",
+        "targetsInvalid": "Corrija os alvos",
+        "checksRequired": "Adicione ao menos uma verificação",
+        "tooManyChecks": "No máximo 20 verificações",
+        "checkInvalid": "Corrija as verificações",
+        "trialTooLarge": "Há mais itens de teste do que alvos"
+      }
+    },
+    "presets": {
+      "label": "Começar por um modelo (opcional)",
+      "placeholder": "Escolha um modelo ou preencha o formulário você mesmo",
+      "hint": "Os modelos preenchem título, prompt, tipo de destino e verificações de artefatos. Seus destinos e o assistente não mudam.",
+      "weeklyReportDecks": {
+        "name": "Apresentações de relatório semanal (.pptx)",
+        "description": "Uma pasta por equipe com notas e dados da semana → um weekly-report.pptx em cada pasta.",
+        "title": "Apresentações de relatório semanal",
+        "prompt": "Read this week's notes, metrics, and documents in {{target}}. Using the bundled `officecli` command, create a 6–10 slide PowerPoint deck saved as {{output}} in that folder: title slide, highlights, key metrics (chart or table), progress against plan, risks and blockers, decisions needed, and next week's priorities. One idea per slide with an action title, at most 5 short bullets, and only facts from the folder. Re-open the deck to check that no slide is empty or overflowing."
+      },
+      "departmentWorkbooks": {
+        "name": "Pastas de trabalho por departamento (.xlsx)",
+        "description": "Uma pasta por departamento com dados brutos → um department-summary.xlsx com fórmulas em cada pasta.",
+        "title": "Resumos por departamento",
+        "prompt": "Collect the data files (CSV, Excel, exports) in {{target}}. Using the bundled `officecli` command, build an Excel workbook saved as {{output}} in that folder with: a Summary sheet (key totals, trends, and short commentary), one cleaned data sheet per source with typed columns, and a Notes sheet listing sources and assumptions. Use live formulas for every total and ratio, apply number and date formats, and freeze header rows. Do not invent data; flag gaps. Re-open the workbook and confirm no formula shows an error."
+      },
+      "clientBriefs": {
+        "name": "Resumos de cliente (.docx)",
+        "description": "Uma pasta por cliente com notas e materiais → um client-brief.docx em cada pasta.",
+        "title": "Resumos de cliente",
+        "prompt": "Review the notes, emails, and materials in {{target}}. Using the bundled `officecli` command, write a 1–2 page Word brief saved as {{output}} in that folder: client overview, current situation, goals, open issues and risks, recommended next steps with owners and dates, and key contacts. Use heading styles, short paragraphs, and a table where it helps. Only use facts from the folder and mark anything unconfirmed. Re-open the document to check its structure."
+      },
+      "repoReview": {
+        "name": "Revisão de repositórios",
+        "description": "Um repositório por linha → um REVIEW.md e um review-findings.json legível por máquina em cada repositório.",
+        "title": "Revisão de repositórios",
+        "prompt": "Review the repository at {{target}} for correctness, security, maintainability, and missing tests. Do not change source files. Write the human-readable report to {{output}} (summary, then findings ordered by severity with file and line references and a concrete fix) and the same findings to {{findings}} as JSON: {\"summary\": string, \"findings\": [{\"severity\": \"blocker\" | \"major\" | \"minor\" | \"info\", \"title\": string, \"file\"?: string, \"line\"?: integer, \"recommendation\"?: string}]}. Report only real, verifiable issues."
+      }
+    }
+  },
+  "worktreeTerminal": {
+    "title": "Terminal",
+    "start": "Start",
+    "stop": "Stop",
+    "show": "Show",
+    "hide": "Hide",
+    "attach": "Attach agent",
+    "detach": "Detach agent",
+    "openWorkspaceWarning": "Open a project workspace to start the worktree terminal",
+    "ptyUnavailable": "PTY unavailable",
+    "attachedHint": "Agent can read this terminal output while attached",
+    "detachedHint": "Agent attach removed — agent cannot read this terminal",
+    "desktopOnly": "Worktree terminal is desktop-only in this version. Open CSBU WorkMate desktop to use an embedded terminal for the current project worktree.",
+    "attachHelp": "Agent cannot read this terminal unless you click Attach agent. Uses the system shell via node-pty (MIT) + xterm.",
+    "selectWorkspace": "Select a workspace to choose the PTY working directory."
+  }
+}
