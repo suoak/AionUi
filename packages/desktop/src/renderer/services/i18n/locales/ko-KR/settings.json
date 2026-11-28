@@ -2057,5 +2057,7 @@
   "chatWidth": "채팅 너비",
   "chatWidthStandard": "표준",
   "chatWidthWide": "넓게",
-  "chatWidthFull": "전체"
+  "chatWidthFull": "전체",
+  "appBadgeEnabled": "앱 아이콘에 확인이 필요한 항목 수 표시",
+  "appBadgeEnabledDesc": "Dock 또는 런처 아이콘에 승인 대기, 막힌 작업, 확인을 기다리는 대화 수를 표시합니다."
 }

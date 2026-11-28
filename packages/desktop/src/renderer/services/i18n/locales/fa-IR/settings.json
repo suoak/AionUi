@@ -2055,5 +2055,7 @@
   "chatWidth": "عرض گفتگو",
   "chatWidthStandard": "استاندارد",
   "chatWidthWide": "عریض",
-  "chatWidthFull": "تمام‌عرض"
+  "chatWidthFull": "تمام‌عرض",
+  "appBadgeEnabled": "نمایش موارد منتظر شما روی نماد برنامه",
+  "appBadgeEnabledDesc": "عددی روی نماد Dock یا اجراکننده: تأییدها، کارهای مسدود و گفتگوهای منتظر شما."
 }

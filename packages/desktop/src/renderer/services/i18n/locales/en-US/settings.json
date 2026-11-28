@@ -2055,5 +2055,7 @@
   "chatWidth": "Chat width",
   "chatWidthStandard": "Standard",
   "chatWidthWide": "Wide",
-  "chatWidthFull": "Full"
+  "chatWidthFull": "Full",
+  "appBadgeEnabled": "Show what needs you on the app icon",
+  "appBadgeEnabledDesc": "A count on the Dock or launcher icon: approvals, blocked tasks and conversations waiting for you."
 }

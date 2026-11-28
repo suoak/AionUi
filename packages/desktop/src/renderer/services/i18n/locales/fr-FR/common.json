@@ -290,7 +290,8 @@
     "phoneApproved": "Approuvé sur le téléphone",
     "phoneRejected": "Refusé sur le téléphone",
     "imApproved": "Approuvé par messagerie",
-    "imRejected": "Refusé par messagerie"
+    "imRejected": "Refusé par messagerie",
+    "tooltipNeedsYou": "Boîte de réception · {{count}} à traiter"
   },
   "extensionPanels": {
     "groupTitle": "Panneaux d’extensions",
@@ -422,7 +423,7 @@
     "hostTooltip": "Paramètres de connexion à l’hôte",
     "working": "{{count}} en cours",
     "needsYou": "{{count}} vous attendent",
-    "needsYouTooltip": "Ouvrir la conversation qui vous attend",
+    "needsYouTooltip": "Ouvrir ce qui est à traiter",
     "usageToday": "Aujourd’hui {{tokens}}",
     "usageTooltip": "Voir l’utilisation",
     "updateReady": "Mise à jour prête {{version}}",

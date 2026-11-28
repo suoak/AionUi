@@ -301,6 +301,10 @@ const subscribeConversationListSync = (listener: () => void) => {
 
 const getConversationListSyncSnapshot = (): ConversationListSyncSnapshot => snapshotState;
 
+/** Change feed for shared "needs you" counting (waiting conversations live here). */
+export const subscribeConversationListChanges = (listener: () => void): (() => void) =>
+  subscribeConversationListSync(listener);
+
 /** Conversations currently waiting on the user (approval, question), for Cmd+K "Needs you". */
 export const getWaitingConfirmationConversationIds = (): string[] => [
   ...snapshotState.waitingConfirmationConversationIds,

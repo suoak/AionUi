@@ -10,7 +10,7 @@ import { Tooltip } from '@arco-design/web-react';
 import { ViewGridCard } from '@icon-park/react';
 import classNames from 'classnames';
 import type { SiderTooltipProps } from '@renderer/utils/ui/siderTooltip';
-import { useNeedsYouCount } from '@/renderer/pages/tasks/useNeedsYouCount';
+import { useNeedsYou } from '@/renderer/hooks/system/needsYou/needsYouStore';
 
 interface SiderTasksBoardEntryProps {
   isMobile: boolean;
@@ -28,7 +28,7 @@ const SiderTasksBoardEntry: React.FC<SiderTasksBoardEntryProps> = ({
   onClick,
 }) => {
   const { t } = useTranslation();
-  const needsYou = useNeedsYouCount();
+  const needsYou = useNeedsYou().count;
   const tooltip =
     needsYou > 0
       ? `${t('common.primaryNav.tasks')} · ${t('conversation.taskBoard.flow.needsYouCount', { count: needsYou })}`

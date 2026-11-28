@@ -19,6 +19,7 @@ vi.mock('@/common', () => ({
 vi.mock('@/renderer/pages/conversation/GroupedHistory/hooks/useConversationListSync', () => ({
   getWaitingConfirmationConversationIds: () => mocks.waiting(),
   getSnapshotConversationName: (id: string) => mocks.name(id),
+  subscribeConversationListChanges: () => () => {},
 }));
 
 import {
@@ -29,6 +30,7 @@ import {
 } from '@/renderer/components/command-palette/commandRegistry';
 import { loadNeedsYouCommands } from '@/renderer/components/command-palette/dynamicCommands';
 import { runPaletteCommand } from '@/renderer/components/command-palette/runPaletteCommand';
+import { resetNeedsYouStoreForTests } from '@/renderer/hooks/system/needsYou/needsYouStore';
 
 const item = (id: string, kind: string, more: Record<string, unknown> = {}) => ({
   id,
@@ -44,12 +46,13 @@ const t = (key: string, opts?: Record<string, unknown>) => `${key}:${String(opts
 
 describe('Cmd+K "Needs you" (3.0 V9)', () => {
   beforeEach(() => {
+    resetNeedsYouStoreForTests();
     mocks.inbox.mockReset();
     mocks.waiting.mockReset().mockReturnValue([]);
     mocks.name.mockReset().mockReturnValue(undefined);
   });
 
-  it('keeps unresolved approvals and blocked items, newest first, one row per place', async () => {
+  it('lists open approvals and blocked items newest first, one row per place', async () => {
     mocks.inbox.mockResolvedValue({
       unread_count: 0,
       items: [
@@ -63,9 +66,9 @@ describe('Cmd+K "Needs you" (3.0 V9)', () => {
       ],
     });
     const rows = await loadNeedsYouCommands();
-    expect(rows.map((r) => r.path)).toEqual(['/conversation/c1', '/tasks?task=t2']);
+    expect(rows.map((r) => r.path)).toEqual(['/tasks?task=t2', '/conversation/c1']);
     expect(rows.every((r) => r.group === 'needsYou')).toBe(true);
-    expect(rows[1].subtitleKey).toBe('common.commandPalette.needsYou.blocked');
+    expect(rows[0].subtitleKey).toBe('common.commandPalette.needsYou.blocked');
   });
 
   it('adds conversations waiting on a confirmation and caps at six', async () => {
@@ -74,16 +77,14 @@ describe('Cmd+K "Needs you" (3.0 V9)', () => {
     mocks.name.mockImplementation((id) => `Chat ${id}`);
     const rows = await loadNeedsYouCommands();
     expect(rows).toHaveLength(NEEDS_YOU_LIMIT);
-    // c1 is both an inbox item and waiting: one row only.
     expect(rows.filter((r) => r.path === '/conversation/c1').length).toBeLessThanOrEqual(1);
-    expect(rows.map((r) => r.path)).toContain('/conversation/w1');
-    expect(rows.find((r) => r.id === 'needsYou.conversation.w1')?.title).toBe('Chat w1');
+    expect(rows.find((r) => r.id === 'needsYou.conversation:w1')?.title).toBe('Chat w1');
   });
 
   it('still lists waiting conversations when the inbox is unavailable', async () => {
     mocks.inbox.mockRejectedValue(new Error('404'));
     mocks.waiting.mockReturnValue(['w1']);
-    expect((await loadNeedsYouCommands()).map((r) => r.id)).toEqual(['needsYou.conversation.w1']);
+    expect((await loadNeedsYouCommands()).map((r) => r.id)).toEqual(['needsYou.conversation:w1']);
   });
 });
 

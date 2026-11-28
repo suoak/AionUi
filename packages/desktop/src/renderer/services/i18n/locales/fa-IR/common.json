@@ -290,7 +290,8 @@
     "phoneApproved": "روی تلفن تأیید شد",
     "phoneRejected": "روی تلفن رد شد",
     "imApproved": "در پیام‌رسان تأیید شد",
-    "imRejected": "در پیام‌رسان رد شد"
+    "imRejected": "در پیام‌رسان رد شد",
+    "tooltipNeedsYou": "صندوق ورودی · {{count}} مورد منتظر شما"
   },
   "extensionPanels": {
     "groupTitle": "پنل‌های افزونه",
@@ -422,7 +423,7 @@
     "hostTooltip": "تنظیمات اتصال میزبان",
     "working": "{{count}} در حال اجرا",
     "needsYou": "{{count}} منتظر شما",
-    "needsYouTooltip": "باز کردن گفت‌وگویی که منتظر شماست",
+    "needsYouTooltip": "باز کردن موارد منتظر شما",
     "usageToday": "امروز {{tokens}}",
     "usageTooltip": "مشاهده مصرف",
     "updateReady": "به‌روزرسانی آماده است {{version}}",

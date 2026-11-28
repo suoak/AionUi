@@ -22,10 +22,20 @@ const NotificationSettingsSection: React.FC = () => {
   const isDesktop = isElectronDesktop();
   const [notificationEnabled, setNotificationEnabled] = useState(true);
   const [cronNotificationEnabled, setCronNotificationEnabled] = useState(false);
+  const [appBadgeEnabled, setAppBadgeEnabled] = useState(true);
 
   useEffect(() => {
     setNotificationEnabled(configService.get('system.notificationEnabled') ?? true);
     setCronNotificationEnabled(configService.get('system.cronNotificationEnabled') ?? false);
+    setAppBadgeEnabled(configService.get('system.appBadgeEnabled') !== false);
+  }, []);
+
+  const handleAppBadgeEnabledChange = useCallback((checked: boolean) => {
+    setAppBadgeEnabled(checked);
+    configService.set('system.appBadgeEnabled', checked).catch(() => {
+      setAppBadgeEnabled(!checked);
+      configService.setLocal('system.appBadgeEnabled', !checked);
+    });
   }, []);
 
   const handleNotificationEnabledChange = useCallback((checked: boolean) => {
@@ -45,51 +55,61 @@ const NotificationSettingsSection: React.FC = () => {
   }, []);
 
   return (
-    <Collapse
-      bordered={false}
-      activeKey={notificationEnabled ? ['notification'] : []}
-      onChange={(_, keys) => {
-        const shouldExpand = (keys as string[]).includes('notification');
-        if (shouldExpand && !notificationEnabled) {
-          handleNotificationEnabledChange(true);
-        } else if (!shouldExpand && notificationEnabled) {
-          handleNotificationEnabledChange(false);
-        }
-      }}
-      className='[&_.arco-collapse-item]:!border-none [&_.arco-collapse-item-header]:!px-0 [&_.arco-collapse-item-header-title]:!flex-1 [&_.arco-collapse-item-content-box]:!px-0 [&_.arco-collapse-item-content-box]:!pb-0'
-      data-testid='notification-settings-section'
-    >
-      <Collapse.Item
-        name='notification'
-        showExpandIcon={false}
-        header={
-          <div className='flex flex-1 items-center justify-between w-full'>
-            <span className='text-14px text-2 ms-12px'>{t('settings.notification')}</span>
-            <Switch
-              checked={notificationEnabled}
-              onClick={(e) => e.stopPropagation()}
-              onChange={handleNotificationEnabledChange}
-              data-testid='notification-enabled-switch'
-            />
-          </div>
-        }
+    <div className='flex flex-col gap-4px'>
+      <Collapse
+        bordered={false}
+        activeKey={notificationEnabled ? ['notification'] : []}
+        onChange={(_, keys) => {
+          const shouldExpand = (keys as string[]).includes('notification');
+          if (shouldExpand && !notificationEnabled) {
+            handleNotificationEnabledChange(true);
+          } else if (!shouldExpand && notificationEnabled) {
+            handleNotificationEnabledChange(false);
+          }
+        }}
+        className='[&_.arco-collapse-item]:!border-none [&_.arco-collapse-item-header]:!px-0 [&_.arco-collapse-item-header-title]:!flex-1 [&_.arco-collapse-item-content-box]:!px-0 [&_.arco-collapse-item-content-box]:!pb-0'
+        data-testid='notification-settings-section'
       >
-        {isDesktop ? (
-          <div className='ps-12px'>
-            <PreferenceRow label={t('settings.cronNotificationEnabled')}>
+        <Collapse.Item
+          name='notification'
+          showExpandIcon={false}
+          header={
+            <div className='flex flex-1 items-center justify-between w-full'>
+              <span className='text-14px text-2 ms-12px'>{t('settings.notification')}</span>
               <Switch
-                checked={cronNotificationEnabled}
-                disabled={!notificationEnabled}
-                onChange={handleCronNotificationEnabledChange}
-                data-testid='cron-notification-switch'
+                checked={notificationEnabled}
+                onClick={(e) => e.stopPropagation()}
+                onChange={handleNotificationEnabledChange}
+                data-testid='notification-enabled-switch'
               />
-            </PreferenceRow>
-          </div>
-        ) : (
-          <BrowserNotificationGrant />
-        )}
-      </Collapse.Item>
-    </Collapse>
+            </div>
+          }
+        >
+          {isDesktop ? (
+            <div className='ps-12px'>
+              <PreferenceRow label={t('settings.cronNotificationEnabled')}>
+                <Switch
+                  checked={cronNotificationEnabled}
+                  disabled={!notificationEnabled}
+                  onChange={handleCronNotificationEnabledChange}
+                  data-testid='cron-notification-switch'
+                />
+              </PreferenceRow>
+            </div>
+          ) : (
+            <BrowserNotificationGrant />
+          )}
+        </Collapse.Item>
+      </Collapse>
+      {isDesktop ? (
+        // Independent of system notifications: the badge only counts, it never pops up.
+        <div className='ps-12px'>
+          <PreferenceRow label={t('settings.appBadgeEnabled')} description={t('settings.appBadgeEnabledDesc')}>
+            <Switch checked={appBadgeEnabled} onChange={handleAppBadgeEnabledChange} data-testid='app-badge-switch' />
+          </PreferenceRow>
+        </div>
+      ) : null}
+    </div>
   );
 };
 

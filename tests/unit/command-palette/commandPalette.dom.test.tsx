@@ -367,9 +367,9 @@ describe('CommandPalette 2.0 (3.0 V9)', () => {
     });
     const onClose = vi.fn();
     render(<CommandPalette open onClose={onClose} />);
-    await screen.findByTestId('command-palette-item-needsYou.inbox.i1');
+    await screen.findByTestId('command-palette-item-needsYou.task:t9');
     expect(groups()[0]).toBe('needsYou');
-    expect(screen.queryByTestId('command-palette-item-needsYou.inbox.i2')).toBeNull();
+    expect(screen.queryByTestId('command-palette-item-needsYou.task:t8')).toBeNull();
     key('1');
     await waitFor(() => expect(mocks.navigate).toHaveBeenCalledWith('/tasks?task=t9'));
   });

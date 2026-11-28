@@ -2055,5 +2055,7 @@
   "chatWidth": "Sohbet genişliği",
   "chatWidthStandard": "Standart",
   "chatWidthWide": "Geniş",
-  "chatWidthFull": "Tam"
+  "chatWidthFull": "Tam",
+  "appBadgeEnabled": "Sizi bekleyenleri uygulama simgesinde göster",
+  "appBadgeEnabledDesc": "Dock veya başlatıcı simgesinde bir sayı: onaylar, engellenen görevler ve sizi bekleyen sohbetler."
 }

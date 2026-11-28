@@ -290,7 +290,8 @@
     "phoneApproved": "Telefonda onaylandı",
     "phoneRejected": "Telefonda reddedildi",
     "imApproved": "Mesajlaşmada onaylandı",
-    "imRejected": "Mesajlaşmada reddedildi"
+    "imRejected": "Mesajlaşmada reddedildi",
+    "tooltipNeedsYou": "Gelen kutusu · {{count}} öğe sizi bekliyor"
   },
   "extensionPanels": {
     "groupTitle": "Eklenti panelleri",
@@ -422,7 +423,7 @@
     "hostTooltip": "Host bağlantı ayarları",
     "working": "{{count}} çalışıyor",
     "needsYou": "{{count}} sizi bekliyor",
-    "needsYouTooltip": "Sizi bekleyen sohbeti aç",
+    "needsYouTooltip": "Sizi bekleyeni aç",
     "usageToday": "Bugün {{tokens}}",
     "usageTooltip": "Kullanımı görüntüle",
     "updateReady": "Güncelleme hazır {{version}}",

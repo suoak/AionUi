@@ -35,6 +35,8 @@ export type ConfigKeyMap = {
   'system.closeToTray': boolean | undefined;
   'system.notificationEnabled': boolean | undefined;
   'system.cronNotificationEnabled': boolean | undefined;
+  /** 3.0 V9: Dock / launcher badge = what needs you. Desktop only; default on. */
+  'system.appBadgeEnabled': boolean | undefined;
   'system.keepAwake': boolean | undefined;
   'skillsMarket.enabled': boolean | undefined;
   'pet.enabled': boolean | undefined;

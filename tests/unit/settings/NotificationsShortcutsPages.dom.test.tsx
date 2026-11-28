@@ -77,6 +77,23 @@ describe('Notifications page (3.0 V7)', () => {
   });
 });
 
+describe('App icon badge switch (3.0 V9)', () => {
+  it('defaults on, stays usable with notifications off, and writes system.appBadgeEnabled', () => {
+    config.values.set('system.notificationEnabled', false);
+    render(<NotificationsSettingsContent />);
+    const badge = screen.getByTestId('app-badge-switch');
+    expect(badge.getAttribute('aria-checked')).toBe('true');
+    fireEvent.click(badge);
+    expect(config.set).toHaveBeenCalledWith('system.appBadgeEnabled', false);
+  });
+
+  it('is desktop only', () => {
+    desktop.current = false;
+    render(<NotificationsSettingsContent />);
+    expect(screen.queryByTestId('app-badge-switch')).toBeNull();
+  });
+});
+
 describe('Keyboard shortcuts page (3.0 V7)', () => {
   it('lists every shortcut with platform key hints', () => {
     render(<ShortcutsSettingsContent />);

@@ -290,7 +290,8 @@
     "phoneApproved": "スマートフォンで承認済み",
     "phoneRejected": "スマートフォンで却下済み",
     "imApproved": "IM で承認済み",
-    "imRejected": "IM で却下"
+    "imRejected": "IM で却下",
+    "tooltipNeedsYou": "受信トレイ · 対応待ち {{count}} 件"
   },
   "primaryNav": {
     "sessions": "セッション",
@@ -422,7 +423,7 @@
     "hostTooltip": "Host 接続設定",
     "working": "{{count}} 件実行中",
     "needsYou": "{{count}} 件対応待ち",
-    "needsYouTooltip": "対応が必要な会話を開く",
+    "needsYouTooltip": "対応待ちを開く",
     "usageToday": "今日 {{tokens}}",
     "usageTooltip": "使用量を表示",
     "updateReady": "アップデート可能 {{version}}",

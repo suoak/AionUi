@@ -290,7 +290,8 @@
     "phoneApproved": "휴대폰에서 승인됨",
     "phoneRejected": "휴대폰에서 거부됨",
     "imApproved": "메신저에서 승인됨",
-    "imRejected": "메신저에서 거절됨"
+    "imRejected": "메신저에서 거절됨",
+    "tooltipNeedsYou": "받은 편지함 · 확인 필요 {{count}}건"
   },
   "primaryNav": {
     "sessions": "세션",
@@ -422,7 +423,7 @@
     "hostTooltip": "Host 연결 설정",
     "working": "{{count}}개 실행 중",
     "needsYou": "{{count}}개 확인 필요",
-    "needsYouTooltip": "확인이 필요한 대화 열기",
+    "needsYouTooltip": "확인이 필요한 항목 열기",
     "usageToday": "오늘 {{tokens}}",
     "usageTooltip": "사용량 보기",
     "updateReady": "업데이트 준비됨 {{version}}",

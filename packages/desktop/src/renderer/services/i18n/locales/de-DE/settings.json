@@ -2055,5 +2055,7 @@
   "chatWidth": "Chatbreite",
   "chatWidthStandard": "Standard",
   "chatWidthWide": "Breit",
-  "chatWidthFull": "Volle Breite"
+  "chatWidthFull": "Volle Breite",
+  "appBadgeEnabled": "Offene Punkte am App-Symbol anzeigen",
+  "appBadgeEnabledDesc": "Eine Zahl am Dock- oder Starter-Symbol: Freigaben, blockierte Aufgaben und wartende Unterhaltungen."
 }

@@ -22,6 +22,8 @@ export interface ElectronBridgeAPI {
   // Forward feedback diagnostics logs to the main process console / 转发反馈诊断日志到主进程控制台
   logFeedbackEvent?: (payload: { details?: unknown; level: 'info' | 'warn' | 'error'; message: string }) => void;
   recoverCorruptedDatabase?: () => Promise<void>;
+  /** Dock (macOS) / launcher (Linux) badge; 0 clears it. No-op where the OS has none. */
+  setAppBadgeCount?: (count: number) => void;
 }
 
 export type BackendStartupFailureReason =

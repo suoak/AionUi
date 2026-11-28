@@ -2055,5 +2055,7 @@
   "chatWidth": "Ancho del chat",
   "chatWidthStandard": "Estándar",
   "chatWidthWide": "Ancho",
-  "chatWidthFull": "Completo"
+  "chatWidthFull": "Completo",
+  "appBadgeEnabled": "Mostrar en el icono de la app lo que te necesita",
+  "appBadgeEnabledDesc": "Un número en el icono del Dock o lanzador: aprobaciones, tareas bloqueadas y chats que esperan tu respuesta."
 }

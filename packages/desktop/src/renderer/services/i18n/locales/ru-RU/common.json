@@ -292,7 +292,8 @@
     "phoneApproved": "Одобрено на телефоне",
     "phoneRejected": "Отклонено на телефоне",
     "imApproved": "Одобрено в мессенджере",
-    "imRejected": "Отклонено в мессенджере"
+    "imRejected": "Отклонено в мессенджере",
+    "tooltipNeedsYou": "Входящие · ждут вас: {{count}}"
   },
   "extensionPanels": {
     "groupTitle": "Панели плагинов",
@@ -424,7 +425,7 @@
     "hostTooltip": "Настройки подключения к хосту",
     "working": "Выполняется: {{count}}",
     "needsYou": "Ждут вас: {{count}}",
-    "needsYouTooltip": "Открыть беседу, которая ждёт вас",
+    "needsYouTooltip": "Открыть то, что ждёт вас",
     "usageToday": "Сегодня {{tokens}}",
     "usageTooltip": "Открыть использование",
     "updateReady": "Обновление готово {{version}}",

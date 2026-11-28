@@ -27,8 +27,12 @@ vi.mock('react-i18next', () => ({
 }));
 
 import SiderTasksBoardEntry from '@/renderer/components/layout/Sider/SiderNav/SiderTasksBoardEntry';
+import { resetNeedsYouStoreForTests } from '@/renderer/hooks/system/needsYou/needsYouStore';
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  resetNeedsYouStoreForTests();
+});
 
 const props = { isMobile: false, isActive: false, collapsed: false, siderTooltipProps: {}, onClick: vi.fn() };
 
