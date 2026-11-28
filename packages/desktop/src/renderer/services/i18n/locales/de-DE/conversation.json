@@ -1319,7 +1319,7 @@
     "ambientMcpTip": "Dieses Backend kann auf diesem Rechner konfigurierte MCP-Server laden; was tatsächlich geladen wurde, ist unbekannt."
   },
   "taskBoard": {
-    "title": "Arbeitsboard",
+    "title": "Aufgaben",
     "description": "Aufgabensitzungen nach Workflow-Phase",
     "refresh": "Aktualisieren",
     "loadFailed": "Aufgaben konnten nicht geladen werden",
@@ -1624,6 +1624,7 @@
       },
       "commit": "Commit {{ref}}"
     },
+    "moreActions": "Weitere Aktionen",
     "advanced": {
       "title": "Erweitert",
       "squad": "An eine Squad übergeben",

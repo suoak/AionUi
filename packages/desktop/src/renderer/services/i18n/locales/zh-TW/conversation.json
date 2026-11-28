@@ -1319,7 +1319,7 @@
     "ambientMcpTip": "此後端可能載入本機設定的 MCP 伺服器，實際載入情況未知。"
   },
   "taskBoard": {
-    "title": "工作項看板",
+    "title": "任務",
     "description": "依流程狀態檢視任務工作階段",
     "refresh": "重新整理",
     "loadFailed": "任務清單載入失敗",
@@ -1624,6 +1624,7 @@
       },
       "commit": "提交 {{ref}}"
     },
+    "moreActions": "更多操作",
     "advanced": {
       "title": "進階",
       "squad": "交給 Squad",

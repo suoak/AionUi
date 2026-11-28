@@ -1319,7 +1319,7 @@
     "ambientMcpTip": "Bu arka uç bu makinede yapılandırılmış MCP sunucularını yükleyebilir; gerçekte neyin yüklendiği bilinmiyor."
   },
   "taskBoard": {
-    "title": "İş panosu",
+    "title": "Görevler",
     "description": "Görev oturumları iş akışı aşamasına göre",
     "refresh": "Yenile",
     "loadFailed": "Görevler yüklenemedi",
@@ -1624,6 +1624,7 @@
       },
       "commit": "Commit {{ref}}"
     },
+    "moreActions": "Diğer işlemler",
     "advanced": {
       "title": "Gelişmiş",
       "squad": "Bir Squad’a devret",
