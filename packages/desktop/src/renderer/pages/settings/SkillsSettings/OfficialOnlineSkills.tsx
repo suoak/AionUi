@@ -1,8 +1,9 @@
 import { ipcBridge } from '@/common';
 import type { OfficialSkillSummary } from '@/common/adapter/ipcBridge';
 import { WorkMateSearchInput } from '@/renderer/components/base';
-import { Alert, Button, Empty, Message, Modal, Pagination, Select, Spin, Tag } from '@arco-design/web-react';
-import { Download, Refresh } from '@icon-park/react';
+import { Alert, Button, Message, Modal, Pagination, Select, Spin, Tag } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { Download, Refresh, Box } from '@icon-park/react';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -171,7 +172,7 @@ const OfficialOnlineSkills: React.FC<OfficialOnlineSkillsProps> = ({ onInstalled
           <Spin />
         </div>
       ) : items.length === 0 ? (
-        <Empty description={t('settings.skillsHub.officialOnline.empty')} />
+        <EmptyState icon={Box} size='compact' title={t('settings.skillsHub.officialOnline.empty')} />
       ) : (
         <>
           <div className='grid grid-cols-1 gap-12px lg:grid-cols-2'>

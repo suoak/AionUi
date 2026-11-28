@@ -1245,7 +1245,8 @@
       "downloads": "下载量",
       "files": "文件列表",
       "fileName": "文件",
-      "fileSize": "大小"
+      "fileSize": "大小",
+      "noFiles": "这个技能没有文件。"
     },
     "importHistoryEmpty": "暂无导入记录。",
     "batchDeletePartial": "已删除 {{successCount}} 个技能，{{failedCount}} 个失败",

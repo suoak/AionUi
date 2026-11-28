@@ -7,8 +7,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
-import { Button, Message, Switch, Popconfirm, Spin, Empty, Tooltip, Checkbox, Modal } from '@arco-design/web-react';
-import { Left, Delete, Write, Attention, Robot } from '@icon-park/react';
+import { Button, Message, Switch, Popconfirm, Spin, Tooltip, Checkbox, Modal } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { Left, Delete, Write, Attention, Robot, AlarmClock } from '@icon-park/react';
 import { ipcBridge } from '@/common';
 import type { ICronJob } from '@/common/adapter/ipcBridge';
 import type { TChatConversation } from '@/common/config/storage';
@@ -312,7 +313,7 @@ const TaskDetailPage: React.FC = () => {
             {t('cron.detail.backToAll')}
           </Button>
           <div className='flex min-h-320px items-center justify-center'>
-            <Empty description={t('cron.detail.notFound')} />
+            <EmptyState icon={AlarmClock} title={t('cron.detail.notFound')} />
           </div>
         </div>
       </div>

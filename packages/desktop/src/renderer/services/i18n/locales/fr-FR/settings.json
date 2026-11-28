@@ -1245,7 +1245,8 @@
       "downloads": "Téléchargements",
       "files": "Fichiers",
       "fileName": "Fichier",
-      "fileSize": "Taille"
+      "fileSize": "Taille",
+      "noFiles": "Cette compétence ne contient aucun fichier."
     },
     "importHistoryEmpty": "Aucun enregistrement d'importation pour l'instant.",
     "batchDeletePartial": "{{successCount}} compétence(s) supprimée(s), {{failedCount}} échec(s)",

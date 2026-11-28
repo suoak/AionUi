@@ -1247,7 +1247,8 @@
       "downloads": "ダウンロード",
       "files": "ファイル",
       "fileName": "ファイル",
-      "fileSize": "サイズ"
+      "fileSize": "サイズ",
+      "noFiles": "このスキルにはファイルがありません。"
     },
     "importHistoryEmpty": "No import records yet.",
     "batchDeletePartial": "{{successCount}} 件のスキルを削除、{{failedCount}} 件失敗",

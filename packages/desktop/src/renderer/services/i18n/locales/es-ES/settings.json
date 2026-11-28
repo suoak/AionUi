@@ -1245,7 +1245,8 @@
       "downloads": "Descargas",
       "files": "Archivos",
       "fileName": "Archivo",
-      "fileSize": "Tamaño"
+      "fileSize": "Tamaño",
+      "noFiles": "Esta habilidad no tiene archivos."
     },
     "importHistoryEmpty": "No import records yet.",
     "batchDeletePartial": "{{successCount}} habilidad(es) eliminada(s), {{failedCount}} fallaron",

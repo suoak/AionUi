@@ -24,8 +24,9 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { Button, Empty, Switch, Tag } from '@arco-design/web-react';
-import { Drag } from '@icon-park/react';
+import { Button, Switch, Tag } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { Drag, Robot } from '@icon-park/react';
 import React, { useCallback, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { selectableAssistants } from '@/renderer/utils/model/assistantSelection';
@@ -188,8 +189,10 @@ const EnabledAssistantsList: React.FC<EnabledAssistantsListProps> = ({
 
       {enabledAssistants.length === 0 ? (
         <div className='rounded-12px border border-dashed border-border-2 bg-base py-28px'>
-          <Empty
-            description={t('settings.myAssistantsEmpty', {
+          <EmptyState
+            icon={Robot}
+            size='compact'
+            title={t('settings.myAssistantsEmpty', {
               defaultValue: 'No assistants here yet. Enable an official assistant, or connect a local CLI tool.',
             })}
           />

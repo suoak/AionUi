@@ -15,7 +15,8 @@ import ThemedLogo from '@/renderer/components/agent/ThemedLogo';
 import { resolveConversationLeadingMark } from '@/renderer/pages/conversation/utils/conversationAssistantIdentity';
 import { blockMobileInputFocus, blurActiveElement } from '@/renderer/utils/ui/focus';
 import { isPrimaryApplicationShortcut } from '@/renderer/utils/ui/keyboardShortcuts';
-import { Empty, Spin, Typography } from '@arco-design/web-react';
+import { Spin, Typography } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
 import { Close, MessageOne, Robot, Search } from '@icon-park/react';
 import classNames from 'classnames';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
@@ -365,7 +366,7 @@ const ConversationSearchPopover: React.FC<ConversationSearchPopoverProps> = ({
     if (items.length === 0) {
       return (
         <div className='conversation-search-modal__state'>
-          <Empty className='py-2px' description={t('conversation.historySearch.empty')} />
+          <EmptyState icon={Search} size='compact' className='py-2px' title={t('conversation.historySearch.empty')} />
         </div>
       );
     }

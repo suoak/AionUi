@@ -10,7 +10,9 @@
 
 import { ipcBridge } from '@/common';
 import type { SkillGovernance, SkillReviewDecision, SkillVersion } from '@/common/types/skills/skillSources';
-import { Alert, Button, Empty, Message, Modal, Spin, Tag } from '@arco-design/web-react';
+import { Alert, Button, Message, Modal, Spin, Tag } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { Audit } from '@icon-park/react';
 import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
@@ -178,7 +180,7 @@ const SkillReviewQueue: React.FC = () => {
         onImported={() => void mutate()}
       />
       {items.length === 0 ? (
-        <Empty description={t('settings.skillsHub.review.empty')} />
+        <EmptyState icon={Audit} size='compact' title={t('settings.skillsHub.review.empty')} />
       ) : (
         items.map((skill) => (
           <div

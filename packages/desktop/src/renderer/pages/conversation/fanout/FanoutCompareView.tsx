@@ -6,7 +6,9 @@
 
 import { ipcBridge } from '@/common';
 import type { FanoutGroup } from '@/common/types/fanout';
-import { Empty, Spin, Tag, Typography } from '@arco-design/web-react';
+import { Spin, Tag, Typography } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { FileCode } from '@icon-park/react';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
@@ -39,7 +41,8 @@ const FanoutCompareView: React.FC<FanoutCompareViewProps> = ({ group, assistantN
   );
 
   if (isLoading && !data) return <Spin className='m-16px' />;
-  if (error || !data) return <Empty description={t('conversation.fanout.compareUnavailable')} />;
+  if (error || !data)
+    return <EmptyState icon={FileCode} size='compact' title={t('conversation.fanout.compareUnavailable')} />;
 
   const totals = compareTotals(data);
   const labels = data.slots.map((slot) => slot.slot);
@@ -75,7 +78,7 @@ const FanoutCompareView: React.FC<FanoutCompareViewProps> = ({ group, assistantN
       </div>
 
       {data.files.length === 0 ? (
-        <Empty description={t('conversation.fanout.noChanges')} />
+        <EmptyState icon={FileCode} size='compact' title={t('conversation.fanout.noChanges')} />
       ) : (
         <div className='overflow-auto'>
           <table className='w-full border-collapse text-12px' data-testid='fanout-file-matrix'>

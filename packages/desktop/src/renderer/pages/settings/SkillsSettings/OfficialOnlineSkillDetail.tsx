@@ -1,7 +1,8 @@
 import { ipcBridge } from '@/common';
 import type { OfficialSkillDetail, OfficialSkillFile } from '@/common/adapter/ipcBridge';
-import { Alert, Button, Descriptions, Empty, Message, Modal, Spin, Table, Tag } from '@arco-design/web-react';
-import { ArrowLeft, Download } from '@icon-park/react';
+import { Alert, Button, Descriptions, Message, Modal, Spin, Table, Tag } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { ArrowLeft, Download, FileCode } from '@icon-park/react';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -181,7 +182,7 @@ const OfficialOnlineSkillDetail: React.FC = () => {
                 {t('settings.skillsHub.officialOnline.files')}
               </h2>
               {files.length === 0 ? (
-                <Empty />
+                <EmptyState icon={FileCode} size='compact' title={t('settings.skillsHub.officialOnline.noFiles')} />
               ) : (
                 <Table
                   pagination={false}

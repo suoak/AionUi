@@ -8,7 +8,9 @@ import { ipcBridge } from '@/common';
 import type { SkillFileNode } from '@/common/adapter/ipcBridge';
 import CodeEditor from '@/renderer/pages/conversation/Preview/components/editors/CodeEditor';
 import MarkdownViewer from '@/renderer/pages/conversation/Preview/components/viewers/MarkdownViewer';
-import { Empty, Spin, Tree } from '@arco-design/web-react';
+import { Spin, Tree } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { FileCode } from '@icon-park/react';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -152,7 +154,7 @@ const SkillFileBrowser: React.FC<SkillFileBrowserProps> = ({ skill }) => {
               {t('settings.skillsHub.detailFilesError', { defaultValue: "Could not load this skill's files." })}
             </div>
           ) : !selectedPath ? (
-            <Empty />
+            <EmptyState icon={FileCode} size='compact' title={t('fileSelection.pleaseSelectFile')} />
           ) : isMarkdown ? (
             <MarkdownViewer content={content} viewMode='preview' file_path={absoluteFilePath} workspace={skillRoot} />
           ) : (

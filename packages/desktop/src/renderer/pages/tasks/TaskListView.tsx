@@ -7,7 +7,9 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import classNames from 'classnames';
-import { Button, Empty } from '@arco-design/web-react';
+import { Button } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { ListCheckbox } from '@icon-park/react';
 import type { TaskBoardItem, TaskLane } from '@/common/types/agent/taskSession';
 import type { WorktreeInfo } from '@/common/types/worktree';
 import { formatRelativeTime } from '@/renderer/utils/chat/relativeTime';
@@ -45,7 +47,12 @@ const TaskListView: React.FC<TaskListViewProps> = ({
       data-testid='tasks-list-view'
     >
       {total === 0 ? (
-        <Empty className='py-32px' description={t('conversation.taskBoard.emptyColumnHint')} />
+        <EmptyState
+          icon={ListCheckbox}
+          size='compact'
+          className='py-32px'
+          title={t('conversation.taskBoard.emptyColumnHint')}
+        />
       ) : (
         visibleLanes.map((lane) =>
           lanes[lane].length === 0 ? null : (

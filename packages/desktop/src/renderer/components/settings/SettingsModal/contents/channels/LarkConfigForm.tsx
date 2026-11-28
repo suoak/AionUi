@@ -12,8 +12,9 @@ import { openExternalUrl } from '@/renderer/utils/platform';
 import { resolveAssistantName } from '@/renderer/utils/model/assistantDisplay';
 import GoogleModelSelector from '@/renderer/pages/conversation/platforms/gemini/GoogleModelSelector';
 import type { GoogleModelSelection } from '@/renderer/pages/conversation/platforms/gemini/useGoogleModelSelection';
-import { Button, Dropdown, Empty, Input, Menu, Message, Spin, Tooltip } from '@arco-design/web-react';
-import { CheckOne, CloseOne, Copy, Delete, Down, Refresh } from '@icon-park/react';
+import { Button, Dropdown, Input, Menu, Message, Spin, Tooltip } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { CheckOne, CloseOne, Copy, Delete, Down, Refresh, Link, People } from '@icon-park/react';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatDateTime } from '@/renderer/services/i18n/format';
@@ -733,7 +734,11 @@ const LarkConfigForm: React.FC<LarkConfigFormProps> = ({ pluginStatus, modelSele
               <Spin />
             </div>
           ) : pendingPairings.length === 0 ? (
-            <Empty description={t('settings.assistant.noPendingPairings', 'No pending pairing requests')} />
+            <EmptyState
+              icon={Link}
+              size='compact'
+              title={t('settings.assistant.noPendingPairings', 'No pending pairing requests')}
+            />
           ) : (
             <div className='flex flex-col gap-12px'>
               {pendingPairings.map((pairing) => (
@@ -808,7 +813,11 @@ const LarkConfigForm: React.FC<LarkConfigFormProps> = ({ pluginStatus, modelSele
               <Spin />
             </div>
           ) : authorizedUsers.length === 0 ? (
-            <Empty description={t('settings.assistant.noAuthorizedUsers', 'No authorized users yet')} />
+            <EmptyState
+              icon={People}
+              size='compact'
+              title={t('settings.assistant.noAuthorizedUsers', 'No authorized users yet')}
+            />
           ) : (
             <div className='flex flex-col gap-12px'>
               {authorizedUsers.map((user) => (

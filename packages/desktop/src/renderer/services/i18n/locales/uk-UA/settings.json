@@ -1247,7 +1247,8 @@
       "downloads": "Downloads",
       "files": "Files",
       "fileName": "File",
-      "fileSize": "Size"
+      "fileSize": "Size",
+      "noFiles": "У цій навичці немає файлів."
     },
     "importHistoryEmpty": "No import records yet.",
     "batchDeletePartial": "Видалено: {{successCount}}, не вдалося: {{failedCount}}",
