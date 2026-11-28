@@ -25,9 +25,14 @@ describe('BrandMark', () => {
     expect(screen.getByAltText('CSBU WorkMate')).toBeTruthy();
   });
 
-  it('keeps the colour mark for the mono variant until a single-colour asset is registered', () => {
-    expect(MONO_MARK_SRC).toBeNull();
+  it('renders the mono mark as a currentColor mask', () => {
+    // Small SVGs are inlined as data URIs by the bundler, so match the asset by type.
+    expect(MONO_MARK_SRC).toMatch(/mark-mono|data:image\/svg\+xml/);
     render(<BrandMark size={24} variant='mono' data-testid='mark' />);
-    expect(screen.getByTestId('mark').getAttribute('data-variant')).toBe('color');
+    const mark = screen.getByTestId('mark');
+    expect(mark.getAttribute('data-variant')).toBe('mono');
+    expect(mark.style.backgroundColor).toBe('currentcolor');
+    const mask = mark.style.mask || mark.style.webkitMask;
+    expect(mask).toMatch(/mark-mono|data:image\/svg\+xml/);
   });
 });

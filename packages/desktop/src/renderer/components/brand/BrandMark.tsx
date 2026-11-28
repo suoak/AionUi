@@ -5,16 +5,16 @@
  */
 
 import appMark from '@renderer/assets/logos/brand/app.png';
+import monoMark from '@renderer/assets/logos/brand/mark-mono.svg';
 import classNames from 'classnames';
 import React from 'react';
 
 /**
  * Single-colour mark (an SVG drawn in one colour, tinted with currentColor).
- * None ships yet: until the artwork is provided, `variant='mono'` renders the
- * colour mark so nothing on screen changes. Register the asset here, e.g.
- * `import monoMark from '@renderer/assets/logos/brand/mark-mono.svg'`.
+ * Solid silhouette of the official colour mark, tinted with currentColor.
+ * Login keeps the colour variant. The installer and app icon are unchanged.
  */
-export const MONO_MARK_SRC: string | null = null;
+export const MONO_MARK_SRC: string | null = monoMark;
 
 export type BrandMarkProps = {
   /** Edge length in px. */

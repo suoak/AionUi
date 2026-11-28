@@ -420,7 +420,7 @@ const Layout: React.FC<{
                   })}
                   onClick={onClick}
                 >
-                  <BrandMark size={collapsed ? 24 : 32} className='block' />
+                  <BrandMark size={collapsed ? 24 : 32} variant='mono' className='block' />
                 </div>
                 {isSettingsRoute ? (
                   <Tooltip content={t('common.back', { defaultValue: 'Back to Chat' })} position='bottom'>
