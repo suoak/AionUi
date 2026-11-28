@@ -13,6 +13,7 @@ const mocks = vi.hoisted(() => ({
   markRead: vi.fn(),
   setUnread: vi.fn(),
   state: { support: 'supported', unread: 3, revision: 0 },
+  needsYou: 0,
 }));
 
 vi.mock('react-router-dom', () => ({ useNavigate: () => mocks.navigate }));
@@ -26,6 +27,9 @@ vi.mock('@/common', () => ({ ipcBridge: { inbox: { markRead: { invoke: mocks.mar
 vi.mock('@/renderer/hooks/system/inbox/inboxStore', () => ({
   useInboxState: () => mocks.state,
   setInboxUnread: mocks.setUnread,
+}));
+vi.mock('@/renderer/hooks/system/needsYou/needsYouStore', () => ({
+  useNeedsYou: () => ({ count: mocks.needsYou, entries: [] }),
 }));
 vi.mock('@/renderer/components/layout/Sider/SiderNav/SiderInboxEntry', () => ({
   InboxPanel: ({ onOpenItem }: { onOpenItem: (item: unknown) => void }) => (
@@ -46,6 +50,7 @@ describe('InboxBell (V3 titlebar)', () => {
     mocks.markRead.mockReset().mockResolvedValue({ updated: 1, unread_count: 2 });
     mocks.setUnread.mockReset();
     mocks.state = { support: 'supported', unread: 3, revision: 0 };
+    mocks.needsYou = 2;
   });
   afterEach(cleanup);
 
@@ -55,12 +60,17 @@ describe('InboxBell (V3 titlebar)', () => {
     expect(screen.queryByTestId('titlebar-inbox-bell')).toBeNull();
   });
 
-  it('shows the unread badge and caps it at 99+', () => {
+  it('badges only what needs you (not unread), capped at 99+', () => {
     const { rerender } = render(<InboxBell iconSize={18} />);
-    expect(screen.getByTestId('titlebar-inbox-unread').textContent).toBe('3');
-    mocks.state = { support: 'supported', unread: 120, revision: 1 };
+    expect(screen.getByTestId('titlebar-inbox-needs-you').textContent).toBe('2');
+    expect(screen.getByTestId('titlebar-inbox-bell').getAttribute('aria-label')).toBe('common.inbox.tooltipNeedsYou:2');
+    mocks.needsYou = 120;
     rerender(<InboxBell iconSize={18} />);
-    expect(screen.getByTestId('titlebar-inbox-unread').textContent).toBe('99+');
+    expect(screen.getByTestId('titlebar-inbox-needs-you').textContent).toBe('99+');
+    mocks.needsYou = 0;
+    rerender(<InboxBell iconSize={18} />);
+    expect(screen.queryByTestId('titlebar-inbox-needs-you')).toBeNull();
+    expect(screen.getByTestId('titlebar-inbox-bell').getAttribute('aria-label')).toBe('common.inbox.tooltip:3');
   });
 
   it('opens an item: marks it read and navigates to its target', async () => {

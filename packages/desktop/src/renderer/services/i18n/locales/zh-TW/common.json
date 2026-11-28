@@ -290,7 +290,8 @@
     "phoneApproved": "已在手機上核准",
     "phoneRejected": "已在手機上拒絕",
     "imApproved": "已在 IM 核准",
-    "imRejected": "已在 IM 拒絕"
+    "imRejected": "已在 IM 拒絕",
+    "tooltipNeedsYou": "收件匣 · {{count}} 項待你處理"
   },
   "extensionPanels": {
     "groupTitle": "外掛面板",
@@ -422,7 +423,7 @@
     "hostTooltip": "Host 連線設定",
     "working": "{{count}} 執行中",
     "needsYou": "{{count}} 需要你",
-    "needsYouTooltip": "開啟需要你處理的對話",
+    "needsYouTooltip": "開啟待你處理的事項",
     "usageToday": "今日 {{tokens}}",
     "usageTooltip": "查看用量",
     "updateReady": "可更新 {{version}}",

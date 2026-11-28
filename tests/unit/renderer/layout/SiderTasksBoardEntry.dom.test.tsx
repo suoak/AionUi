@@ -11,7 +11,7 @@ import SiderTasksBoardEntry from '@/renderer/components/layout/Sider/SiderNav/Si
 
 // The needs-you badge has its own test (tests/unit/tasks/siderTasksNeedsYou); here it
 // must not open a real board fetch / WebSocket that logs after the file tears down.
-vi.mock('@/renderer/pages/tasks/useNeedsYouCount', () => ({ useNeedsYouCount: () => 0 }));
+vi.mock('@/renderer/hooks/system/needsYou/needsYouStore', () => ({ useNeedsYou: () => ({ count: 0, entries: [] }) }));
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),

@@ -11,6 +11,7 @@ import { useNavigate } from 'react-router-dom';
 import { formatTokenCount } from '@/renderer/components/agent/ContextUsageIndicator';
 import { requestCommandPalette } from '@/renderer/components/command-palette/useCommandPalette';
 import { KeyHint, StatusGlyph } from '@/renderer/components/design';
+import { useNeedsYou } from '@/renderer/hooks/system/needsYou/needsYouStore';
 import { useConversationRunCounts } from '@/renderer/pages/conversation/GroupedHistory/hooks/useConversationListSync';
 import StatusBarItem from './StatusBarItem';
 import { useHostSignal, useTodayTokens, useUpdateReady } from './useStatusBarSignals';
@@ -26,6 +27,7 @@ const StatusBar: React.FC = () => {
   const navigate = useNavigate();
   const host = useHostSignal();
   const runs = useConversationRunCounts();
+  const needsYou = useNeedsYou();
   const todayTokens = useTodayTokens();
   const update = useUpdateReady();
 
@@ -60,15 +62,16 @@ const StatusBar: React.FC = () => {
         <StatusGlyph status={runs.working > 0 ? 'working' : 'idle'} size={10} />
         <span>{t('common.statusBar.working', { count: runs.working })}</span>
       </StatusBarItem>
-      {runs.needsYou > 0 && (
+      {needsYou.count > 0 && (
         <StatusBarItem
           testId='status-bar-needs-you'
           emphasis='attention'
           tooltip={t('common.statusBar.needsYouTooltip')}
-          onClick={runs.firstNeedsYouId ? () => go(`/conversation/${runs.firstNeedsYouId}`) : undefined}
+          // One item: go straight there. Several: Cmd+K lists them first (keys 1–6).
+          onClick={needsYou.count === 1 ? () => go(needsYou.entries[0].path) : requestCommandPalette}
         >
           <StatusGlyph status='needsYou' size={10} />
-          <span>{t('common.statusBar.needsYou', { count: runs.needsYou })}</span>
+          <span>{t('common.statusBar.needsYou', { count: needsYou.count })}</span>
         </StatusBarItem>
       )}
       <span className='flex-1' />

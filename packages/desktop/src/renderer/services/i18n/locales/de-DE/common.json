@@ -290,7 +290,8 @@
     "phoneApproved": "Auf dem Smartphone genehmigt",
     "phoneRejected": "Auf dem Smartphone abgelehnt",
     "imApproved": "Per IM freigegeben",
-    "imRejected": "Per IM abgelehnt"
+    "imRejected": "Per IM abgelehnt",
+    "tooltipNeedsYou": "Posteingang · {{count}} warten auf dich"
   },
   "primaryNav": {
     "sessions": "Sitzungen",
@@ -422,7 +423,7 @@
     "hostTooltip": "Host-Verbindungseinstellungen",
     "working": "{{count}} aktiv",
     "needsYou": "{{count}} brauchen dich",
-    "needsYouTooltip": "Unterhaltung öffnen, die dich braucht",
+    "needsYouTooltip": "Öffnen, was auf dich wartet",
     "usageToday": "Heute {{tokens}}",
     "usageTooltip": "Nutzung anzeigen",
     "updateReady": "Update bereit {{version}}",

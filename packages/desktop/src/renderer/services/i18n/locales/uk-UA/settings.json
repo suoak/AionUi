@@ -2069,5 +2069,7 @@
   "chatWidth": "Ширина чату",
   "chatWidthStandard": "Стандартна",
   "chatWidthWide": "Широка",
-  "chatWidthFull": "На всю ширину"
+  "chatWidthFull": "На всю ширину",
+  "appBadgeEnabled": "Показувати на значку застосунку, що чекає на вас",
+  "appBadgeEnabledDesc": "Число на значку в Dock або панелі запуску: схвалення, заблоковані завдання та чати, що чекають."
 }

@@ -290,7 +290,8 @@
     "phoneApproved": "Aprobado en el teléfono",
     "phoneRejected": "Rechazado en el teléfono",
     "imApproved": "Aprobado por mensajería",
-    "imRejected": "Rechazado por mensajería"
+    "imRejected": "Rechazado por mensajería",
+    "tooltipNeedsYou": "Bandeja · {{count}} te necesitan"
   },
   "primaryNav": {
     "sessions": "Sesiones",
@@ -422,7 +423,7 @@
     "hostTooltip": "Ajustes de conexión del host",
     "working": "{{count}} en curso",
     "needsYou": "{{count}} te necesitan",
-    "needsYouTooltip": "Abrir la conversación que te necesita",
+    "needsYouTooltip": "Abrir lo que te necesita",
     "usageToday": "Hoy {{tokens}}",
     "usageTooltip": "Ver uso",
     "updateReady": "Actualización lista {{version}}",

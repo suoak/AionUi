@@ -5,11 +5,8 @@
  */
 
 import { ipcBridge } from '@/common';
-import {
-  getSnapshotConversationName,
-  getWaitingConfirmationConversationIds,
-} from '@/renderer/pages/conversation/GroupedHistory/hooks/useConversationListSync';
-import { inboxItemTarget } from '@/renderer/hooks/system/inbox/inboxItemTarget';
+import type { NeedsYouReason } from '@/renderer/hooks/system/needsYou/needsYouModel';
+import { getNeedsYouState, refreshNeedsYou } from '@/renderer/hooks/system/needsYou/needsYouStore';
 import { NEEDS_YOU_LIMIT, type PaletteCommand } from './commandRegistry';
 
 /**
@@ -209,52 +206,39 @@ export async function loadPluginCommands(): Promise<PaletteCommand[]> {
 }
 
 /**
- * 3.0 V9 "Needs you": open approvals and blocked items from the inbox, plus
- * conversations waiting on a confirmation right now. One row per place,
- * newest first, at most six (number keys 1–6).
+ * 3.0 V9 "Needs you": the shared needs-you list (Needs-you lane tasks, open
+ * approvals / blocked turns, waiting conversations), refreshed on open so
+ * the rows match the sider, bell, status bar and Dock count. At most six
+ * (number keys 1–6).
  */
 export async function loadNeedsYouCommands(): Promise<PaletteCommand[]> {
-  const rows: PaletteCommand[] = [];
-  const seen = new Set<string>();
-  const inbox = await Promise.resolve()
-    .then(() => ipcBridge.inbox.list.invoke({ limit: 50 }))
-    .catch((): null => null);
-  const items = (Array.isArray(inbox?.items) ? inbox.items : []).toSorted(
-    (a, b) => (b?.created_at ?? 0) - (a?.created_at ?? 0)
-  );
-  for (const item of items) {
-    if (!item || item.resolved_at || (item.kind !== 'approval' && item.kind !== 'blocked')) continue;
-    const path = inboxItemTarget(item);
-    if (!path || seen.has(path)) continue;
-    seen.add(path);
-    rows.push({
-      id: `needsYou.inbox.${item.id}`,
-      title: clean(item.title),
-      group: 'needsYou',
-      path,
-      subtitleKey:
-        item.kind === 'approval' ? 'common.commandPalette.needsYou.approval' : 'common.commandPalette.needsYou.blocked',
-      keywords: [clean(item.summary), 'needs you', 'inbox'].filter(Boolean),
-      recency: item.created_at,
-    });
-  }
-  const now = Date.now();
-  for (const id of getWaitingConfirmationConversationIds()) {
-    const path = `/conversation/${encodeURIComponent(id)}`;
-    if (seen.has(path)) continue;
-    seen.add(path);
-    rows.push({
-      id: `needsYou.conversation.${id}`,
-      title: getSnapshotConversationName(id) ?? '',
-      group: 'needsYou',
-      path,
-      subtitleKey: 'common.commandPalette.needsYou.waiting',
-      keywords: ['needs you', 'waiting', 'approval'],
-      recency: now,
-    });
-  }
-  return rows.toSorted(byRecencyDesc).slice(0, NEEDS_YOU_LIMIT);
+  await refreshNeedsYou();
+  return getNeedsYouState()
+    .entries.slice(0, NEEDS_YOU_LIMIT)
+    .map(
+      (entry): PaletteCommand => ({
+        id: `needsYou.${entry.key}`,
+        title: clean(entry.title),
+        group: 'needsYou',
+        path: entry.path,
+        subtitleKey: NEEDS_YOU_SUBTITLE[entry.reason],
+        keywords: ['needs you', 'inbox'],
+        recency: entry.at,
+      })
+    );
 }
+
+const NEEDS_YOU_SUBTITLE: Record<NeedsYouReason, string> = {
+  approval: 'common.commandPalette.needsYou.approval',
+  blocked: 'common.commandPalette.needsYou.blocked',
+  waiting: 'common.commandPalette.needsYou.waiting',
+  plan_approval: 'conversation.taskBoard.needsYou.plan_approval',
+  tool_permission: 'conversation.taskBoard.needsYou.tool_permission',
+  review: 'conversation.taskBoard.needsYou.review',
+  failed: 'conversation.taskBoard.needsYou.failed',
+  merge_conflict: 'conversation.taskBoard.needsYou.merge_conflict',
+  input: 'conversation.taskBoard.needsYou.input',
+};
 
 export const DYNAMIC_LOADERS: Record<DynamicSourceKey, (ctx?: DynamicLoaderContext) => Promise<PaletteCommand[]>> = {
   needsYou: () => loadNeedsYouCommands(),

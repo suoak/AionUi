@@ -49,6 +49,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
   logFeedbackEvent: (payload: { details?: unknown; level: 'info' | 'warn' | 'error'; message: string }) =>
     ipcRenderer.send('feedback:renderer-log', payload),
   recoverCorruptedDatabase: () => ipcRenderer.invoke('backend:recover-corrupted-database'),
+  // 3.0 V9: Dock / launcher badge = what needs you (0 clears it)
+  setAppBadgeCount: (count: number) => ipcRenderer.send('app:set-badge-count', count),
 });
 
 // Synchronously fetch the aioncore port and expose it to the renderer

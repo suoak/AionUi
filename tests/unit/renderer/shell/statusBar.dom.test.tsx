@@ -13,6 +13,7 @@ const mocks = vi.hoisted(() => ({
   desktop: true,
   remote: { mode: 'local', port: 0 } as { mode: 'local' | 'remote'; port: number; baseUrl?: string },
   runs: { working: 0, needsYou: 0, firstNeedsYouId: null as string | null },
+  needsYou: { count: 0, entries: [] as Array<{ key: string; path: string }> },
   events: [] as unknown[],
 }));
 
@@ -36,6 +37,7 @@ vi.mock('@/renderer/utils/chat/tokenUsageAggregate', () => ({
 vi.mock('@/renderer/components/agent/ContextUsageIndicator', () => ({
   formatTokenCount: (n: number) => `${n}tok`,
 }));
+vi.mock('@/renderer/hooks/system/needsYou/needsYouStore', () => ({ useNeedsYou: () => mocks.needsYou }));
 vi.mock('@/renderer/pages/conversation/GroupedHistory/hooks/useConversationListSync', () => ({
   useConversationRunCounts: () => mocks.runs,
 }));
@@ -50,6 +52,7 @@ describe('StatusBar (V3)', () => {
     mocks.desktop = true;
     mocks.remote = { mode: 'local', port: 0 };
     mocks.runs = { working: 0, needsYou: 0, firstNeedsYouId: null };
+    mocks.needsYou = { count: 0, entries: [] };
     setUpdateReadyState({ ready: false, version: '' });
   });
   afterEach(cleanup);
@@ -79,15 +82,34 @@ describe('StatusBar (V3)', () => {
     expect(screen.queryByTestId('status-bar-host')).toBeNull();
   });
 
-  it('jumps to the conversation that needs you', () => {
+  it('jumps to the one thing that needs you', () => {
     mocks.runs = { working: 2, needsYou: 1, firstNeedsYouId: 'c9' };
+    mocks.needsYou = { count: 1, entries: [{ key: 'task:t1', path: '/tasks?task=t1' }] };
     render(<StatusBar />);
     expect(screen.getByTestId('status-bar-working').querySelector('[data-status]')).toHaveAttribute(
       'data-status',
       'working'
     );
+    expect(screen.getByTestId('status-bar-needs-you').textContent).toContain('common.statusBar.needsYou:1');
     fireEvent.click(screen.getByTestId('status-bar-needs-you'));
-    expect(mocks.navigate).toHaveBeenCalledWith('/conversation/c9');
+    expect(mocks.navigate).toHaveBeenCalledWith('/tasks?task=t1');
+  });
+
+  it('opens Cmd+K when several things need you', () => {
+    const onOpen = vi.fn();
+    window.addEventListener(OPEN_COMMAND_PALETTE_EVENT, onOpen);
+    mocks.needsYou = {
+      count: 2,
+      entries: [
+        { key: 'task:t1', path: '/tasks?task=t1' },
+        { key: 'conversation:c2', path: '/conversation/c2' },
+      ],
+    };
+    render(<StatusBar />);
+    fireEvent.click(screen.getByTestId('status-bar-needs-you'));
+    expect(onOpen).toHaveBeenCalledTimes(1);
+    expect(mocks.navigate).not.toHaveBeenCalled();
+    window.removeEventListener(OPEN_COMMAND_PALETTE_EVENT, onOpen);
   });
 
   it('links usage, update and the command palette', async () => {

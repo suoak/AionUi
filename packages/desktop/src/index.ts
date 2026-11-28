@@ -57,6 +57,7 @@ import { setSshTunnelExitHandler } from './process/services/sshTunnelManager';
 
 import { resolveBinaryPath } from '@process/backend';
 import './process/bridge/feedbackBridge';
+import './process/bridge/appBadgeBridge';
 import { wasLaunchedAtLogin } from '@process/bridge/applicationBridge';
 import { onLanguageChanged } from './process/bridge/systemSettingsBridge';
 import { readStoredLanguage, setInitialLanguage } from '@process/services/i18n';

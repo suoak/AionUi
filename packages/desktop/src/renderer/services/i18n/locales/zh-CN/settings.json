@@ -2055,5 +2055,7 @@
   "chatWidth": "聊天宽度",
   "chatWidthStandard": "标准",
   "chatWidthWide": "宽",
-  "chatWidthFull": "全宽"
+  "chatWidthFull": "全宽",
+  "appBadgeEnabled": "在应用图标上显示待你处理的数量",
+  "appBadgeEnabledDesc": "在程序坞或启动器图标上显示数量：待批准、受阻的任务和等待你确认的会话。"
 }

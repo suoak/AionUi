@@ -290,7 +290,8 @@
     "phoneApproved": "Approved on phone",
     "phoneRejected": "Rejected on phone",
     "imApproved": "Approved in IM",
-    "imRejected": "Rejected in IM"
+    "imRejected": "Rejected in IM",
+    "tooltipNeedsYou": "Inbox · {{count}} need you"
   },
   "primaryNav": {
     "sessions": "Sessions",
@@ -422,7 +423,7 @@
     "hostTooltip": "Host connection settings",
     "working": "{{count}} running",
     "needsYou": "{{count}} need you",
-    "needsYouTooltip": "Open the conversation that needs you",
+    "needsYouTooltip": "Open what needs you",
     "usageToday": "Today {{tokens}}",
     "usageTooltip": "View usage",
     "updateReady": "Update ready {{version}}",

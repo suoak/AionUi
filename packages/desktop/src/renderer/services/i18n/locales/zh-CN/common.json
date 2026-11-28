@@ -290,7 +290,8 @@
     "phoneApproved": "已在手机上批准",
     "phoneRejected": "已在手机上拒绝",
     "imApproved": "已在 IM 批准",
-    "imRejected": "已在 IM 拒绝"
+    "imRejected": "已在 IM 拒绝",
+    "tooltipNeedsYou": "收件箱 · {{count}} 项待你处理"
   },
   "primaryNav": {
     "sessions": "会话",
@@ -422,7 +423,7 @@
     "hostTooltip": "Host 连接设置",
     "working": "{{count}} 运行中",
     "needsYou": "{{count}} 需要你",
-    "needsYouTooltip": "打开需要你处理的会话",
+    "needsYouTooltip": "打开待你处理的事项",
     "usageToday": "今日 {{tokens}}",
     "usageTooltip": "查看用量",
     "updateReady": "更新可用 {{version}}",

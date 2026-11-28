@@ -2057,5 +2057,7 @@
   "chatWidth": "チャットの幅",
   "chatWidthStandard": "標準",
   "chatWidthWide": "広め",
-  "chatWidthFull": "全幅"
+  "chatWidthFull": "全幅",
+  "appBadgeEnabled": "アプリアイコンに対応待ちの件数を表示",
+  "appBadgeEnabledDesc": "Dock やランチャーのアイコンに件数を表示します：承認待ち、ブロック中のタスク、確認待ちの会話。"
 }

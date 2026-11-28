@@ -290,7 +290,8 @@
     "phoneApproved": "Aprovado no celular",
     "phoneRejected": "Rejeitado no celular",
     "imApproved": "Aprovado pelo mensageiro",
-    "imRejected": "Recusado pelo mensageiro"
+    "imRejected": "Recusado pelo mensageiro",
+    "tooltipNeedsYou": "Caixa de entrada · {{count}} precisam de você"
   },
   "extensionPanels": {
     "groupTitle": "Painéis de plugins",
@@ -422,7 +423,7 @@
     "hostTooltip": "Configurações de conexão do host",
     "working": "{{count}} em execução",
     "needsYou": "{{count}} precisam de você",
-    "needsYouTooltip": "Abrir a conversa que precisa de você",
+    "needsYouTooltip": "Abrir o que precisa de você",
     "usageToday": "Hoje {{tokens}}",
     "usageTooltip": "Ver uso",
     "updateReady": "Atualização pronta {{version}}",
