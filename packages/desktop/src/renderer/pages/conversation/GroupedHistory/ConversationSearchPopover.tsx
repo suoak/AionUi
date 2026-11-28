@@ -34,7 +34,7 @@ const SNIPPET_SUFFIX_CONTEXT_LENGTH = 58;
 
 const escapeRegExp = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-const buildSnippet = (text: string, keyword: string, maxLength = SNIPPET_MAX_LENGTH): string => {
+export const buildSnippet = (text: string, keyword: string, maxLength = SNIPPET_MAX_LENGTH): string => {
   const normalized = text.replace(/\s+/g, ' ').trim();
   if (!normalized) return '';
   if (!keyword.trim()) {

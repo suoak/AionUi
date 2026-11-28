@@ -62,7 +62,7 @@
   "more": "Ещё",
   "refresh": "Обновить",
   "commandPalette": {
-    "placeholder": "Поиск диалогов, задач, файлов, агентов, команд…",
+    "placeholder": "Поиск чатов, сообщений, задач, файлов, команд…",
     "empty": "Нет подходящих команд",
     "loading": "Загрузка…",
     "untitled": "Без названия",
@@ -73,7 +73,11 @@
       "agents": "Агенты",
       "settings": "Настройки",
       "files": "Файлы",
-      "commands": "Команды"
+      "commands": "Команды",
+      "needsYou": "Ждёт вас",
+      "actions": "Действия",
+      "messages": "Сообщения",
+      "create": "Создать"
     },
     "badge": {
       "scheduled": "Запланировано",
@@ -91,7 +95,18 @@
       "notifications": "Уведомления",
       "shortcuts": "Сочетания клавиш",
       "remoteHost": "Удалённый хост (SSH)",
-      "extensions": "Установленные расширения"
+      "extensions": "Установленные расширения",
+      "newTask": "Новая задача",
+      "toggleTheme": "Светлая / тёмная тема"
+    },
+    "create": {
+      "task": "Новая задача: «{{text}}»",
+      "chat": "Спросить в новом чате: «{{text}}»"
+    },
+    "needsYou": {
+      "approval": "Ждёт вашего одобрения",
+      "blocked": "Заблокировано, нужен ваш ответ",
+      "waiting": "Ждёт вашего подтверждения"
     }
   },
   "readOnly": "Только чтение",
@@ -414,7 +429,7 @@
     "usageTooltip": "Открыть использование",
     "updateReady": "Обновление готово {{version}}",
     "commandPalette": "Палитра команд",
-    "commandPaletteWithKeys": "Палитра команд ({{keys}})"
+    "commandPaletteWithKeys": "Поиск и команды ({{keys}})"
   },
   "newMenu": {
     "more": "Другие способы начать",

@@ -63,7 +63,7 @@
   "more": "更多",
   "refresh": "刷新",
   "commandPalette": {
-    "placeholder": "搜索会话、任务、文件、智能体、命令…",
+    "placeholder": "搜索会话、消息、任务、文件、命令…",
     "empty": "没有匹配的命令",
     "loading": "加载中…",
     "untitled": "未命名",
@@ -74,7 +74,11 @@
       "files": "文件",
       "agents": "智能体",
       "commands": "命令",
-      "settings": "设置"
+      "settings": "设置",
+      "needsYou": "待你处理",
+      "actions": "操作",
+      "messages": "消息",
+      "create": "新建"
     },
     "badge": {
       "scheduled": "定时任务",
@@ -92,7 +96,18 @@
       "notifications": "通知",
       "shortcuts": "键盘快捷键",
       "remoteHost": "远程 Host（SSH）",
-      "extensions": "已安装扩展"
+      "extensions": "已安装扩展",
+      "newTask": "新建任务",
+      "toggleTheme": "切换浅色 / 深色"
+    },
+    "create": {
+      "task": "新建任务：“{{text}}”",
+      "chat": "在新会话中提问：“{{text}}”"
+    },
+    "needsYou": {
+      "approval": "等待你批准",
+      "blocked": "已阻塞，需要你的输入",
+      "waiting": "等待你确认"
     }
   },
   "readOnly": "只读",
@@ -412,7 +427,7 @@
     "usageTooltip": "查看用量",
     "updateReady": "更新可用 {{version}}",
     "commandPalette": "命令面板",
-    "commandPaletteWithKeys": "命令面板（{{keys}}）"
+    "commandPaletteWithKeys": "搜索与命令（{{keys}}）"
   },
   "newMenu": {
     "more": "更多新建选项",

@@ -672,6 +672,19 @@ describe('3.0 new task entry', () => {
     expect(await screen.findByTestId('new-task-form')).toBeTruthy();
   });
 
+  it('prefills the prompt from Cmd+K (?new=1&prompt=…) and clears the params', async () => {
+    mocks.setSearchParams.mockClear();
+    mocks.searchParams = new URLSearchParams('new=1&prompt=Plan+the+offsite&view=list');
+    mocks.boardGet.mockResolvedValue(board(item('a', 'todo')));
+    render(<TasksBoardPage />);
+    const prompt = await screen.findByTestId('new-task-prompt');
+    const field = (prompt.tagName === 'TEXTAREA' ? prompt : prompt.querySelector('textarea')) as HTMLTextAreaElement;
+    expect(field.value).toBe('Plan the offsite');
+    await waitFor(() => expect(mocks.setSearchParams).toHaveBeenCalled());
+    const [update] = mocks.setSearchParams.mock.calls.at(-1) as [(prev: URLSearchParams) => URLSearchParams];
+    expect(update(new URLSearchParams('new=1&prompt=x&view=list')).toString()).toBe('view=list');
+  });
+
   it('hides New task on the read-only legacy board', async () => {
     mocks.searchParams = new URLSearchParams();
     mocks.boardGet.mockRejectedValue(

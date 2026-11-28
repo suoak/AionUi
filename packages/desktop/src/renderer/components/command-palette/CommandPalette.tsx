@@ -9,13 +9,16 @@ import { Message, Input, Modal, Typography } from '@arco-design/web-react';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import KeyHint from '@/renderer/components/design/KeyHint';
 import { useConversationContextSafe } from '@/renderer/hooks/context/ConversationContext';
+import { useThemeContextSafe } from '@/renderer/hooks/context/ThemeContext';
 import { usePreviewLauncher } from '@/renderer/hooks/file/usePreviewLauncher';
 import { useExtensionPanelSession } from '@/renderer/hooks/system/ExtensionPanelSessionContext';
 import {
   DYNAMIC_GROUPS,
   PALETTE_GROUP_ORDER,
   STATIC_PALETTE_COMMANDS,
+  buildCreateCommands,
   buildPaletteSections,
   type CommandGroup,
   type PaletteCommand,
@@ -23,6 +26,7 @@ import {
 import type { DynamicSourceKey } from './dynamicCommands';
 import { runPaletteCommand } from './runPaletteCommand';
 import { usePaletteDynamicCommands } from './usePaletteDynamicCommands';
+import { usePaletteMessageSearch } from './usePaletteMessageSearch';
 
 const { Text } = Typography;
 
@@ -36,13 +40,17 @@ export type CommandPaletteProps = {
 };
 
 const GROUP_LABEL_DEFAULTS: Record<CommandGroup, string> = {
+  needsYou: 'Needs you',
   navigation: 'Navigation',
   sessions: 'Sessions',
   workItems: 'Tasks',
+  actions: 'Actions',
   files: 'Files',
   agents: 'Agents',
+  messages: 'Messages',
   commands: 'Commands',
   settings: 'Settings',
+  create: 'Create',
 };
 
 const CommandPalette: React.FC<CommandPaletteProps> = ({
@@ -56,6 +64,7 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
   const conversation = useConversationContextSafe();
   const { launchPreview } = usePreviewLauncher();
   const { openPanel } = useExtensionPanelSession();
+  const themeContext = useThemeContextSafe();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -75,9 +84,14 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
       }),
     [commands, t]
   );
+  const messageSearch = usePaletteMessageSearch(open && dynamic, query);
+  const createCommands = useMemo(() => buildCreateCommands(query, t), [query, t]);
   const allCommands = useMemo(
-    () => (dynamic ? [...localizedCommands, ...dynamicCommands] : [...localizedCommands]),
-    [localizedCommands, dynamicCommands, dynamic]
+    () =>
+      dynamic
+        ? [...localizedCommands, ...dynamicCommands, ...messageSearch.commands, ...createCommands]
+        : [...localizedCommands, ...createCommands],
+    [localizedCommands, dynamicCommands, messageSearch.commands, createCommands, dynamic]
   );
   const sections = useMemo(() => buildPaletteSections(allCommands, query), [allCommands, query]);
   const flat = useMemo(() => sections.flatMap((s) => s.commands), [sections]);
@@ -88,8 +102,9 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
     for (const key of Object.keys(sources) as DynamicSourceKey[]) {
       if (sources[key].status === 'loading') out.add(key);
     }
+    if (messageSearch.loading) out.add('messages');
     return out;
-  }, [dynamic, sources]);
+  }, [dynamic, sources, messageSearch.loading]);
 
   useEffect(() => {
     if (!open) {
@@ -117,7 +132,13 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   const runCommand = (cmd: PaletteCommand) => {
     void runPaletteCommand(cmd, {
-      navigate,
+      navigate: (path, options) => {
+        if (options) void navigate(path, options);
+        else void navigate(path);
+      },
+      toggleTheme: themeContext
+        ? () => themeContext.setTheme(themeContext.theme === 'dark' ? 'light' : 'dark')
+        : undefined,
       launchPreview,
       invokeCommand: (req) => ipcBridge.extensions.invokeCommand.invoke(req),
       openPanel,
@@ -131,7 +152,18 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
       });
   };
 
+  const needsYouRows = sections.find((section) => section.group === 'needsYou')?.commands ?? [];
+
   const onKeyDown = (event: React.KeyboardEvent) => {
+    // Empty query: 1–6 open the matching "Needs you" row.
+    if (!query && !event.altKey && !event.ctrlKey && !event.metaKey && /^[1-6]$/.test(event.key)) {
+      const cmd = needsYouRows[Number(event.key) - 1];
+      if (cmd) {
+        event.preventDefault();
+        runCommand(cmd);
+        return;
+      }
+    }
     if (event.key === 'ArrowDown') {
       event.preventDefault();
       setActiveIndex((i) => Math.min(i + 1, Math.max(flat.length - 1, 0)));
@@ -213,14 +245,19 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
                   role='option'
                   aria-selected={index === activeIndex}
                   data-testid={`command-palette-item-${cmd.id}`}
-                  className={`text-left px-12px py-8px rounded-6px border-0 cursor-pointer ${
+                  className={`text-start px-12px py-8px rounded-6px border-0 cursor-pointer ${
                     index === activeIndex ? 'bg-[var(--color-fill-2)]' : 'bg-transparent'
                   }`}
                   onMouseEnter={() => setActiveIndex(index)}
                   onClick={() => runCommand(cmd)}
                 >
-                  <div className='font-medium text-13px truncate'>
-                    {cmd.title || t('common.commandPalette.untitled', { defaultValue: 'Untitled' })}
+                  <div className='flex items-center gap-8px'>
+                    <span className='min-w-0 flex-1 font-medium text-13px truncate'>
+                      {cmd.title || t('common.commandPalette.untitled', { defaultValue: 'Untitled' })}
+                    </span>
+                    {section.group === 'needsYou' && !query ? (
+                      <KeyHint keys={[String(section.commands.indexOf(cmd) + 1)]} className='shrink-0' />
+                    ) : null}
                   </div>
                   {/* Secondary line only when it says something; never a raw route. */}
                   {subtitle && (

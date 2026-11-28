@@ -79,6 +79,9 @@ export const ThemeProvider: React.FC<PropsWithChildren> = ({ children }) => {
   );
 };
 
+/** Same as useThemeContext but null outside ThemeProvider (shared chrome, isolated tests). */
+export const useThemeContextSafe = (): ThemeContextValue | null => useContext(ThemeContext);
+
 export const useThemeContext = () => {
   const context = useContext(ThemeContext);
   if (!context) {

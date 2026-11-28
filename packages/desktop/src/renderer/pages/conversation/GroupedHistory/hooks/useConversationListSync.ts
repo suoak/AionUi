@@ -301,6 +301,11 @@ const subscribeConversationListSync = (listener: () => void) => {
 
 const getConversationListSyncSnapshot = (): ConversationListSyncSnapshot => snapshotState;
 
+/** Conversations currently waiting on the user (approval, question), for Cmd+K "Needs you". */
+export const getWaitingConfirmationConversationIds = (): string[] => [
+  ...snapshotState.waitingConfirmationConversationIds,
+];
+
 /**
  * Synchronous lookup of a conversation's owning project id from the in-memory
  * list snapshot (loaded once via GET /api/conversations, every row carrying

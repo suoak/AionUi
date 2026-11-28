@@ -5,7 +5,12 @@
  */
 
 import { ipcBridge } from '@/common';
-import type { PaletteCommand } from './commandRegistry';
+import {
+  getSnapshotConversationName,
+  getWaitingConfirmationConversationIds,
+} from '@/renderer/pages/conversation/GroupedHistory/hooks/useConversationListSync';
+import { inboxItemTarget } from '@/renderer/hooks/system/inbox/inboxItemTarget';
+import { NEEDS_YOU_LIMIT, type PaletteCommand } from './commandRegistry';
 
 /**
  * Dynamic palette entries (Sessions, Work items, Files, Agents, plugin commands).
@@ -22,7 +27,7 @@ import type { PaletteCommand } from './commandRegistry';
 export const DYNAMIC_SOURCE_CAP = 50;
 const SESSIONS_FETCH_LIMIT = 100;
 
-export type DynamicSourceKey = 'sessions' | 'workItems' | 'files' | 'agents' | 'commands';
+export type DynamicSourceKey = 'needsYou' | 'sessions' | 'workItems' | 'files' | 'agents' | 'commands';
 
 export type DynamicLoaderContext = { workspace?: string };
 
@@ -203,7 +208,56 @@ export async function loadPluginCommands(): Promise<PaletteCommand[]> {
     .slice(0, DYNAMIC_SOURCE_CAP);
 }
 
+/**
+ * 3.0 V9 "Needs you": open approvals and blocked items from the inbox, plus
+ * conversations waiting on a confirmation right now. One row per place,
+ * newest first, at most six (number keys 1–6).
+ */
+export async function loadNeedsYouCommands(): Promise<PaletteCommand[]> {
+  const rows: PaletteCommand[] = [];
+  const seen = new Set<string>();
+  const inbox = await Promise.resolve()
+    .then(() => ipcBridge.inbox.list.invoke({ limit: 50 }))
+    .catch((): null => null);
+  const items = (Array.isArray(inbox?.items) ? inbox.items : []).toSorted(
+    (a, b) => (b?.created_at ?? 0) - (a?.created_at ?? 0)
+  );
+  for (const item of items) {
+    if (!item || item.resolved_at || (item.kind !== 'approval' && item.kind !== 'blocked')) continue;
+    const path = inboxItemTarget(item);
+    if (!path || seen.has(path)) continue;
+    seen.add(path);
+    rows.push({
+      id: `needsYou.inbox.${item.id}`,
+      title: clean(item.title),
+      group: 'needsYou',
+      path,
+      subtitleKey:
+        item.kind === 'approval' ? 'common.commandPalette.needsYou.approval' : 'common.commandPalette.needsYou.blocked',
+      keywords: [clean(item.summary), 'needs you', 'inbox'].filter(Boolean),
+      recency: item.created_at,
+    });
+  }
+  const now = Date.now();
+  for (const id of getWaitingConfirmationConversationIds()) {
+    const path = `/conversation/${encodeURIComponent(id)}`;
+    if (seen.has(path)) continue;
+    seen.add(path);
+    rows.push({
+      id: `needsYou.conversation.${id}`,
+      title: getSnapshotConversationName(id) ?? '',
+      group: 'needsYou',
+      path,
+      subtitleKey: 'common.commandPalette.needsYou.waiting',
+      keywords: ['needs you', 'waiting', 'approval'],
+      recency: now,
+    });
+  }
+  return rows.toSorted(byRecencyDesc).slice(0, NEEDS_YOU_LIMIT);
+}
+
 export const DYNAMIC_LOADERS: Record<DynamicSourceKey, (ctx?: DynamicLoaderContext) => Promise<PaletteCommand[]>> = {
+  needsYou: () => loadNeedsYouCommands(),
   sessions: () => loadSessionCommands(),
   workItems: () => loadWorkItemCommands(),
   agents: () => loadAgentCommands(),

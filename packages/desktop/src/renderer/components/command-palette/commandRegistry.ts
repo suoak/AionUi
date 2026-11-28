@@ -6,17 +6,36 @@
 
 import { PRIMARY_NAV_ENTRIES } from '@renderer/components/layout/primaryNav/primaryNav';
 
-export type CommandGroup = 'navigation' | 'sessions' | 'workItems' | 'files' | 'agents' | 'commands' | 'settings';
+export type CommandGroup =
+  | 'needsYou'
+  | 'navigation'
+  | 'sessions'
+  | 'workItems'
+  | 'actions'
+  | 'files'
+  | 'agents'
+  | 'messages'
+  | 'commands'
+  | 'settings'
+  | 'create';
 
-/** Render + keyboard order of palette groups. */
+/**
+ * Render + keyboard order of palette groups (3.0 V9): what needs you first,
+ * then recent sessions and tasks, then actions; `create` only shows when
+ * nothing else matches.
+ */
 export const PALETTE_GROUP_ORDER: readonly CommandGroup[] = [
+  'needsYou',
   'navigation',
   'sessions',
   'workItems',
+  'actions',
   'files',
   'agents',
+  'messages',
   'commands',
   'settings',
+  'create',
 ] as const;
 
 export type PaletteFileRef = {
@@ -30,7 +49,7 @@ export type PalettePluginCommandRef = {
   extensionName: string;
 };
 
-export type PaletteCommandAction = 'open-file' | 'invoke-command';
+export type PaletteCommandAction = 'open-file' | 'invoke-command' | 'toggle-theme';
 
 export type PaletteCommand = {
   id: string;
@@ -40,6 +59,8 @@ export type PaletteCommand = {
   group: CommandGroup;
   /** react-router path; optional when `action` is provided. */
   path?: string;
+  /** Router state passed with `path` (e.g. a prompt to prefill, a message to scroll to). */
+  pathState?: Record<string, unknown>;
   /** In-app action for dynamic rows (preview a file, invoke a plugin command). Never shell. */
   action?: PaletteCommandAction;
   file?: PaletteFileRef;
@@ -83,6 +104,22 @@ const PRIMARY_NAV_PALETTE_COMMANDS: readonly PaletteCommand[] = PRIMARY_NAV_ENTR
 }));
 
 export const STATIC_PALETTE_COMMANDS: readonly PaletteCommand[] = [
+  {
+    id: 'action.new-task',
+    title: 'New task',
+    titleKey: 'common.commandPalette.commands.newTask',
+    group: 'actions',
+    path: '/tasks?new=1',
+    keywords: ['task', 'create', 'start'],
+  },
+  {
+    id: 'action.toggle-theme',
+    title: 'Switch light / dark',
+    titleKey: 'common.commandPalette.commands.toggleTheme',
+    group: 'actions',
+    action: 'toggle-theme',
+    keywords: ['theme', 'dark', 'light', 'appearance', 'ember', 'dusk'],
+  },
   {
     id: 'nav.new-chat',
     title: 'New chat',
@@ -162,7 +199,7 @@ export const STATIC_PALETTE_COMMANDS: readonly PaletteCommand[] = [
     id: 'nav.settings.remoteHost',
     title: 'Remote Host (SSH)',
     titleKey: 'common.commandPalette.commands.remoteHost',
-    group: 'settings',
+    group: 'actions',
     path: '/settings/remote-host',
     keywords: ['remote', 'host', 'ssh', 'tunnel', 'headless'],
   },
@@ -203,13 +240,17 @@ export function filterPaletteCommands(commands: readonly PaletteCommand[], query
 
 export function groupPaletteCommands(commands: readonly PaletteCommand[]): Record<CommandGroup, PaletteCommand[]> {
   const out: Record<CommandGroup, PaletteCommand[]> = {
+    needsYou: [],
     navigation: [],
     sessions: [],
     workItems: [],
+    actions: [],
     files: [],
     agents: [],
+    messages: [],
     commands: [],
     settings: [],
+    create: [],
   };
   for (const cmd of commands) {
     out[cmd.group].push(cmd);
@@ -240,12 +281,46 @@ export function rankPaletteCommands(commands: readonly PaletteCommand[], query: 
 export const DYNAMIC_GROUP_LIMIT_IDLE = 5;
 export const DYNAMIC_GROUP_LIMIT_QUERY = 8;
 export const DYNAMIC_GROUPS: ReadonlySet<CommandGroup> = new Set([
+  'needsYou',
   'sessions',
   'workItems',
   'files',
   'agents',
+  'messages',
   'commands',
 ]);
+
+/** "Needs you" rows reachable with number keys 1–6 on an empty query. */
+export const NEEDS_YOU_LIMIT = 6;
+
+/**
+ * Rows for the no-match fallback: start a chat or a task with the query.
+ * Their titles carry the query, so they always pass the filter.
+ */
+export function buildCreateCommands(
+  query: string,
+  t: (key: string, options?: Record<string, unknown>) => string
+): PaletteCommand[] {
+  const text = query.trim();
+  if (!text) return [];
+  return [
+    {
+      id: 'create.task',
+      title: t('common.commandPalette.create.task', { text }),
+      group: 'create',
+      path: `/tasks?${new URLSearchParams({ new: '1', prompt: text }).toString()}`,
+      keywords: [text],
+    },
+    {
+      id: 'create.chat',
+      title: t('common.commandPalette.create.chat', { text }),
+      group: 'create',
+      path: '/guid',
+      pathState: { prefillPrompt: text },
+      keywords: [text],
+    },
+  ];
+}
 
 export type PaletteSection = { group: CommandGroup; commands: PaletteCommand[] };
 
@@ -259,8 +334,11 @@ export function buildPaletteSections(commands: readonly PaletteCommand[], query:
   const grouped = groupPaletteCommands(rankPaletteCommands(filterPaletteCommands(commands, query), query));
   const sections: PaletteSection[] = [];
   for (const group of PALETTE_GROUP_ORDER) {
-    const list = DYNAMIC_GROUPS.has(group) ? grouped[group].slice(0, limit) : grouped[group];
+    if (group === 'create') continue;
+    const cap = group === 'needsYou' ? NEEDS_YOU_LIMIT : limit;
+    const list = DYNAMIC_GROUPS.has(group) ? grouped[group].slice(0, cap) : grouped[group];
     if (list.length > 0) sections.push({ group, commands: list });
   }
+  if (sections.length === 0 && grouped.create.length > 0) sections.push({ group: 'create', commands: grouped.create });
   return sections;
 }

@@ -62,7 +62,7 @@
   "more": "Más",
   "refresh": "Actualizar",
   "commandPalette": {
-    "placeholder": "Buscar conversaciones, tareas, archivos, agentes, comandos…",
+    "placeholder": "Buscar chats, mensajes, tareas, archivos, comandos…",
     "empty": "No hay comandos coincidentes",
     "loading": "Cargando…",
     "untitled": "Sin título",
@@ -73,7 +73,11 @@
       "agents": "Agentes",
       "settings": "Ajustes",
       "files": "Archivos",
-      "commands": "Comandos"
+      "commands": "Comandos",
+      "needsYou": "Te necesita",
+      "actions": "Acciones",
+      "messages": "Mensajes",
+      "create": "Crear"
     },
     "badge": {
       "scheduled": "Programada",
@@ -91,7 +95,18 @@
       "notifications": "Notificaciones",
       "shortcuts": "Atajos de teclado",
       "remoteHost": "Host remoto (SSH)",
-      "extensions": "Extensiones instaladas"
+      "extensions": "Extensiones instaladas",
+      "newTask": "Nueva tarea",
+      "toggleTheme": "Cambiar claro / oscuro"
+    },
+    "create": {
+      "task": "Nueva tarea: «{{text}}»",
+      "chat": "Preguntar en un chat nuevo: «{{text}}»"
+    },
+    "needsYou": {
+      "approval": "Esperando tu aprobación",
+      "blocked": "Bloqueado, necesita tu respuesta",
+      "waiting": "Esperando tu confirmación"
     }
   },
   "readOnly": "Solo lectura",
@@ -412,7 +427,7 @@
     "usageTooltip": "Ver uso",
     "updateReady": "Actualización lista {{version}}",
     "commandPalette": "Paleta de comandos",
-    "commandPaletteWithKeys": "Paleta de comandos ({{keys}})"
+    "commandPaletteWithKeys": "Buscar y comandos ({{keys}})"
   },
   "newMenu": {
     "more": "Más formas de empezar",

@@ -63,7 +63,7 @@
   "more": "Daha Fazla",
   "refresh": "Yenile",
   "commandPalette": {
-    "placeholder": "Sohbet, görev, dosya, ajan, komut ara…",
+    "placeholder": "Sohbet, mesaj, görev, dosya, komut ara…",
     "empty": "Eşleşen komut yok",
     "loading": "Yükleniyor…",
     "untitled": "Adsız",
@@ -74,7 +74,11 @@
       "agents": "Ajanlar",
       "settings": "Ayarlar",
       "files": "Dosyalar",
-      "commands": "Komutlar"
+      "commands": "Komutlar",
+      "needsYou": "Sizi bekliyor",
+      "actions": "Eylemler",
+      "messages": "Mesajlar",
+      "create": "Oluştur"
     },
     "badge": {
       "scheduled": "Zamanlanmış",
@@ -92,7 +96,18 @@
       "notifications": "Bildirimler",
       "shortcuts": "Klavye kısayolları",
       "remoteHost": "Uzak ana bilgisayar (SSH)",
-      "extensions": "Yüklü uzantılar"
+      "extensions": "Yüklü uzantılar",
+      "newTask": "Yeni görev",
+      "toggleTheme": "Açık / koyu geçişi"
+    },
+    "create": {
+      "task": "Yeni görev: “{{text}}”",
+      "chat": "Yeni sohbette sor: “{{text}}”"
+    },
+    "needsYou": {
+      "approval": "Onayınızı bekliyor",
+      "blocked": "Engellendi, yanıtınız gerekiyor",
+      "waiting": "Onayınızı bekliyor"
     }
   },
   "readOnly": "Salt okunur",
@@ -412,7 +427,7 @@
     "usageTooltip": "Kullanımı görüntüle",
     "updateReady": "Güncelleme hazır {{version}}",
     "commandPalette": "Komut paleti",
-    "commandPaletteWithKeys": "Komut paleti ({{keys}})"
+    "commandPaletteWithKeys": "Arama ve komutlar ({{keys}})"
   },
   "newMenu": {
     "more": "Başlamanın diğer yolları",

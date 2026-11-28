@@ -62,7 +62,7 @@
   "more": "Mehr",
   "refresh": "Aktualisieren",
   "commandPalette": {
-    "placeholder": "Unterhaltungen, Aufgaben, Dateien, Agenten, Befehle durchsuchen…",
+    "placeholder": "Chats, Nachrichten, Aufgaben, Dateien, Befehle suchen…",
     "empty": "Keine passenden Befehle",
     "loading": "Wird geladen…",
     "untitled": "Ohne Titel",
@@ -73,7 +73,11 @@
       "agents": "Agenten",
       "settings": "Einstellungen",
       "files": "Dateien",
-      "commands": "Befehle"
+      "commands": "Befehle",
+      "needsYou": "Wartet auf dich",
+      "actions": "Aktionen",
+      "messages": "Nachrichten",
+      "create": "Erstellen"
     },
     "badge": {
       "scheduled": "Geplant",
@@ -91,7 +95,18 @@
       "notifications": "Benachrichtigungen",
       "shortcuts": "Tastenkürzel",
       "remoteHost": "Remote-Host (SSH)",
-      "extensions": "Installierte Erweiterungen"
+      "extensions": "Installierte Erweiterungen",
+      "newTask": "Neue Aufgabe",
+      "toggleTheme": "Hell / Dunkel umschalten"
+    },
+    "create": {
+      "task": "Neue Aufgabe: „{{text}}“",
+      "chat": "In neuem Chat fragen: „{{text}}“"
+    },
+    "needsYou": {
+      "approval": "Wartet auf deine Freigabe",
+      "blocked": "Blockiert, braucht deine Eingabe",
+      "waiting": "Wartet auf deine Bestätigung"
     }
   },
   "readOnly": "Schreibgeschützt",
@@ -412,7 +427,7 @@
     "usageTooltip": "Nutzung anzeigen",
     "updateReady": "Update bereit {{version}}",
     "commandPalette": "Befehlspalette",
-    "commandPaletteWithKeys": "Befehlspalette ({{keys}})"
+    "commandPaletteWithKeys": "Suche und Befehle ({{keys}})"
   },
   "newMenu": {
     "more": "Weitere Optionen zum Starten",
