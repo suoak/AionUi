@@ -134,22 +134,22 @@ export function assistantSwitchById(id: string): string {
   return `[data-testid="switch-enabled-${id}"]`;
 }
 
-/** Preset assistant pill by ID on guid page. */
-export function presetPillById(id: string): string {
-  return `[data-testid="preset-pill-${id}"]`;
-}
+/** 3.0 V6 composer agent pill on the guid page (opens the assistant menu). */
+export const ASSISTANT_PICKER = '[data-testid="assistant-more-btn"]';
 
-/** Overflow assistant pill by ID on guid page. */
+/** The open assistant menu under the agent pill. */
+export const ASSISTANT_PICKER_PANEL = '[data-testid="assistant-overflow-panel"]';
+
+/** Assistant menu item by ID on guid page (visible once the picker is open). */
 export function assistantOverflowPillById(id: string): string {
   return `[data-testid="assistant-overflow-${id}"]`;
 }
 
-/** Stable selector for all assistant pills on guid page. */
-export const ASSISTANT_PILL = '[data-testid^="preset-pill-"], [data-testid^="assistant-overflow-"]';
+/** Stable selector for all assistant menu items on guid page (open the picker first). */
+export const ASSISTANT_PILL = '[data-testid^="assistant-overflow-"]:not([data-testid="assistant-overflow-panel"])';
 
-/** Match currently selected assistant pill. */
-export const ASSISTANT_PILL_SELECTED =
-  '[data-testid^="preset-pill-"][data-assistant-selected="true"], [data-testid^="assistant-overflow-"][data-assistant-selected="true"]';
+/** The currently selected assistant: the agent pill itself, or its menu item. */
+export const ASSISTANT_PILL_SELECTED = `${ASSISTANT_PICKER}[data-assistant-selected="true"], [data-testid^="assistant-overflow-"][data-assistant-selected="true"]`;
 
 /** Assistant editor surface: full-page editor or legacy drawer wrapper. */
 export const ASSISTANT_EDITOR_SURFACE = '[data-testid="assistant-editor-page"], [data-testid="assistant-edit-drawer"]';

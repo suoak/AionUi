@@ -1,10 +1,4 @@
 {
-  "promptExamplesHint": "Essayez ces exemples de prompts :",
-  "defaultPrompts": {
-    "understand": "Découvre ce projet et explique-moi simplement ce qu'il fait et par où commencer",
-    "cleanup": "Trouve les fichiers en double et inutiles dans ce dossier et liste-les pour que je confirme",
-    "create": "Crée-moi une belle page personnelle et ouvre-la une fois terminée"
-  },
   "selectAssistantHint": "Sélectionnez un assistant pour démarrer une tâche",
   "workspace": {
     "workInProject": "Travailler dans un projet",
@@ -20,5 +14,61 @@
     "draft": "Vous prévisualisez le brouillon actuel. Après l'essai, vous pouvez revenir améliorer les instructions ou en faire une compétence.",
     "backToImprove": "Revenir pour améliorer",
     "openAgent": "Ouvrir les détails de l'agent"
+  },
+  "agentPicker": {
+    "label": "Agent",
+    "choose": "Choisir un agent",
+    "search": "Rechercher des agents",
+    "noMatch": "Aucun agent correspondant"
+  },
+  "starters": {
+    "cards": {
+      "office": "Documents bureautiques",
+      "code": "Code",
+      "research": "Recherche et analyse"
+    },
+    "continue": "Reprendre : {{name}}",
+    "lock": {
+      "folder": "Choisissez d’abord un dossier de projet",
+      "skill": "Nécessite la compétence {{skill}} — ouvrir la bibliothèque"
+    },
+    "templates": {
+      "deck": {
+        "title": "Présentation",
+        "prompt": "Crée une présentation de 10 diapositives sur "
+      },
+      "report": {
+        "title": "Rapport Word",
+        "prompt": "Rédige un rapport Word structuré, avec titres et synthèse, sur "
+      },
+      "sheet": {
+        "title": "Classeur Excel",
+        "prompt": "Crée un classeur Excel avec formules, totaux et graphique pour suivre "
+      },
+      "explain": {
+        "title": "Expliquer ce projet",
+        "prompt": "Explique simplement ce que fait ce projet, comment il est organisé et par où commencer."
+      },
+      "fix": {
+        "title": "Trouver et corriger un bug",
+        "prompt": "Trouve la cause de ce problème dans le projet, corrige-le et explique la modification : "
+      },
+      "tests": {
+        "title": "Ajouter des tests",
+        "prompt": "Ajoute des tests pour cette partie du projet, exécute-les et corrige les échecs : "
+      },
+      "summarize": {
+        "title": "Résumer un document",
+        "prompt": "Résume le document joint : points clés, décisions et questions ouvertes."
+      },
+      "dashboard": {
+        "title": "Tableau de bord",
+        "prompt": "Transforme la feuille jointe en tableau de bord Excel des indicateurs clés."
+      },
+      "diagram": {
+        "title": "Dessiner un diagramme",
+        "prompt": "Dessine un diagramme Mermaid qui explique "
+      }
+    }
   }
 }

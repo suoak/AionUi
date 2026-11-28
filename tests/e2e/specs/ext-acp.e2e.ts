@@ -12,6 +12,8 @@ import {
   takeScreenshot,
   waitForSettle,
   ASSISTANT_PILL,
+  ASSISTANT_PILL_SELECTED,
+  openAssistantPicker,
 } from '../helpers';
 
 test.describe('Extension: ACP Adapters', () => {
@@ -31,6 +33,7 @@ test.describe('Extension: ACP Adapters', () => {
 
   test('assistant pill bar on guid page still works with extensions', async ({ page }) => {
     await goToGuid(page);
+    await openAssistantPicker(page);
 
     const assistantPills = page.locator(ASSISTANT_PILL);
     await expect(assistantPills.first()).toBeVisible({ timeout: 5000 });
@@ -40,12 +43,13 @@ test.describe('Extension: ACP Adapters', () => {
 
   test('clicking an assistant pill does not crash with extensions loaded', async ({ page }) => {
     await goToGuid(page);
+    await openAssistantPicker(page);
 
     const assistantPills = page.locator(ASSISTANT_PILL);
     await expect(assistantPills.first()).toBeVisible({ timeout: 5000 });
 
     await assistantPills.first().click();
-    await expect(assistantPills.first()).toBeVisible();
+    await expect(page.locator(ASSISTANT_PILL_SELECTED).first()).toBeVisible();
 
     // Page should still be stable
     const body = await page.locator('body').textContent();

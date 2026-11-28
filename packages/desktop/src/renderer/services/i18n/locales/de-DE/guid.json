@@ -1,10 +1,4 @@
 {
-  "promptExamplesHint": "Diese Anweisungen ausprobieren",
-  "defaultPrompts": {
-    "understand": "Verschaffe dir einen Überblick über dieses Projekt und erkläre mir in einfachen Worten, was es macht und wo ich anfangen sollte",
-    "cleanup": "Finde doppelte und unnötige Dateien in diesem Ordner und liste sie zur Bestätigung auf",
-    "create": "Erstelle mir eine schöne persönliche Homepage und öffne sie, sobald sie fertig ist"
-  },
   "selectAssistantHint": "Wähle einen Assistenten, um eine Aufgabe zu starten",
   "workspace": {
     "workInProject": "In einem Projekt arbeiten",
@@ -20,5 +14,61 @@
     "draft": "Sie sehen eine Vorschau des aktuellen Entwurfs. Danach können Sie die Anweisungen verbessern oder daraus einen Skill machen.",
     "backToImprove": "Zurück zum Verbessern",
     "openAgent": "Agentendetails öffnen"
+  },
+  "agentPicker": {
+    "label": "Agent",
+    "choose": "Agent wählen",
+    "search": "Agents suchen",
+    "noMatch": "Keine passenden Agents"
+  },
+  "starters": {
+    "cards": {
+      "office": "Office-Dokumente",
+      "code": "Code",
+      "research": "Recherche & Analyse"
+    },
+    "continue": "Fortsetzen: {{name}}",
+    "lock": {
+      "folder": "Zum Verwenden zuerst einen Projektordner wählen",
+      "skill": "Benötigt den Skill {{skill}} – Skill-Bibliothek öffnen"
+    },
+    "templates": {
+      "deck": {
+        "title": "Präsentation",
+        "prompt": "Erstelle eine Präsentation mit 10 Folien über "
+      },
+      "report": {
+        "title": "Word-Bericht",
+        "prompt": "Schreibe einen gegliederten Word-Bericht mit Überschriften und Zusammenfassung über "
+      },
+      "sheet": {
+        "title": "Excel-Arbeitsmappe",
+        "prompt": "Erstelle eine Excel-Arbeitsmappe mit Formeln, Summen und Diagramm für "
+      },
+      "explain": {
+        "title": "Projekt erklären",
+        "prompt": "Erkläre in einfachen Worten, was dieses Projekt macht, wie es aufgebaut ist und wo man anfängt."
+      },
+      "fix": {
+        "title": "Fehler finden und beheben",
+        "prompt": "Finde im Projekt die Ursache dieses Problems, behebe es und erkläre die Änderung: "
+      },
+      "tests": {
+        "title": "Tests ergänzen",
+        "prompt": "Ergänze Tests für diesen Teil des Projekts, führe sie aus und behebe Fehlschläge: "
+      },
+      "summarize": {
+        "title": "Dokument zusammenfassen",
+        "prompt": "Fasse das angehängte Dokument zusammen: Kernpunkte, Entscheidungen und offene Fragen."
+      },
+      "dashboard": {
+        "title": "Daten-Dashboard",
+        "prompt": "Mache aus der angehängten Tabelle ein Excel-Dashboard der wichtigsten Kennzahlen."
+      },
+      "diagram": {
+        "title": "Diagramm zeichnen",
+        "prompt": "Zeichne ein Mermaid-Diagramm, das Folgendes erklärt: "
+      }
+    }
   }
 }

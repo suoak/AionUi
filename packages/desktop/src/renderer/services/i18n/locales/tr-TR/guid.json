@@ -1,10 +1,4 @@
 {
-  "promptExamplesHint": "Bu talimatları deneyin",
-  "defaultPrompts": {
-    "understand": "Bu projeyi incele ve ne yaptığını, nereden başlamam gerektiğini basit bir dille anlat",
-    "cleanup": "Bu klasördeki yinelenen ve gereksiz dosyaları bul, onaylamam için listele",
-    "create": "Bana şık bir kişisel ana sayfa yap ve bitince doğrudan açıp göster"
-  },
   "selectAssistantHint": "Göreve başlamak için bir asistan seçin",
   "workspace": {
     "workInProject": "Projede çalış",
@@ -20,5 +14,61 @@
     "draft": "Geçerli taslağı önizliyorsunuz. Denemeden sonra talimatları iyileştirmek için geri dönebilir veya bunu bir beceriye dönüştürebilirsiniz.",
     "backToImprove": "İyileştirmeye dön",
     "openAgent": "Ajan ayrıntılarını aç"
+  },
+  "agentPicker": {
+    "label": "Ajan",
+    "choose": "Bir ajan seçin",
+    "search": "Ajan ara",
+    "noMatch": "Eşleşen ajan yok"
+  },
+  "starters": {
+    "cards": {
+      "office": "Ofis belgeleri",
+      "code": "Kod",
+      "research": "Araştırma ve analiz"
+    },
+    "continue": "Devam et: {{name}}",
+    "lock": {
+      "folder": "Kullanmak için önce bir proje klasörü seçin",
+      "skill": "{{skill}} becerisi gerekir — beceri kitaplığını aç"
+    },
+    "templates": {
+      "deck": {
+        "title": "Sunum",
+        "prompt": "Şu konuda 10 slaytlık bir sunum hazırla: "
+      },
+      "report": {
+        "title": "Word raporu",
+        "prompt": "Başlıklar ve özet içeren yapılandırılmış bir Word raporu yaz. Konu: "
+      },
+      "sheet": {
+        "title": "Excel çalışma kitabı",
+        "prompt": "Formüller, toplamlar ve grafik içeren bir Excel çalışma kitabı hazırla. Takip edilecek: "
+      },
+      "explain": {
+        "title": "Projeyi açıkla",
+        "prompt": "Bu projenin ne yaptığını, nasıl düzenlendiğini ve nereden başlanacağını sade bir dille açıkla."
+      },
+      "fix": {
+        "title": "Hatayı bul ve düzelt",
+        "prompt": "Projede bu sorunun nedenini bul, düzelt ve değişikliği açıkla: "
+      },
+      "tests": {
+        "title": "Test ekle",
+        "prompt": "Projenin bu bölümü için test ekle, çalıştır ve başarısız olanları düzelt: "
+      },
+      "summarize": {
+        "title": "Belgeyi özetle",
+        "prompt": "Ekteki belgeyi özetle: ana noktalar, kararlar ve açık sorular."
+      },
+      "dashboard": {
+        "title": "Veri panosu",
+        "prompt": "Ekteki tabloyu temel ölçümleri gösteren bir Excel panosuna dönüştür."
+      },
+      "diagram": {
+        "title": "Diyagram çiz",
+        "prompt": "Şunu açıklayan bir Mermaid diyagramı çiz: "
+      }
+    }
   }
 }

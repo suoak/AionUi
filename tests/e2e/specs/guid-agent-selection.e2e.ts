@@ -1,54 +1,46 @@
 /**
- * Guid Assistant Selection — Phase 2 assistant-only coverage.
+ * Guid Assistant Selection — 3.0 V6 composer agent pill.
  *
- * Verifies that Guid no longer exposes direct agent pills and that assistant
- * pills are the only selectable runtime entry on the landing page.
+ * Verifies that Guid exposes no direct agent pills and that the assistant
+ * menu under the composer agent pill is the only runtime entry on the page.
  */
 import { test, expect } from '../fixtures';
-import { goToGuid, AGENT_PILL, GUID_INPUT } from '../helpers';
+import { goToGuid, openAssistantPicker, AGENT_PILL, ASSISTANT_PICKER, ASSISTANT_PILL, GUID_INPUT } from '../helpers';
 
 test.describe('Guid Assistant Selection', () => {
-  test('guid renders assistant pills and no direct agent pills', async ({ page }) => {
+  test('guid renders the agent pill and no direct agent pills', async ({ page }) => {
     await goToGuid(page);
 
-    const assistantPills = page.locator('[data-testid^="preset-pill-"]');
-    await expect(assistantPills.first()).toBeVisible({ timeout: 12_000 });
-    expect(await assistantPills.count()).toBeGreaterThanOrEqual(1);
-
+    await expect(page.locator(ASSISTANT_PICKER)).toBeVisible({ timeout: 12_000 });
     await expect(page.locator(AGENT_PILL)).toHaveCount(0);
   });
 
   test('selecting an assistant keeps guid input usable', async ({ page }) => {
     await goToGuid(page);
+    await openAssistantPicker(page);
 
-    const assistantPills = page.locator('[data-testid^="preset-pill-"]');
-    await expect(assistantPills.first()).toBeVisible({ timeout: 12_000 });
+    const items = page.locator(ASSISTANT_PILL);
+    await expect(items.first()).toBeVisible({ timeout: 12_000 });
+    const last = items.last();
+    const label = (await last.textContent())?.trim();
+    const assistantId = await last.getAttribute('data-assistant-id');
+    expect(label).toBeTruthy();
 
-    const firstLabel = (await assistantPills.first().textContent())?.trim();
-    expect(firstLabel).toBeTruthy();
-
-    await assistantPills.first().click();
+    await last.click();
 
     await expect(page.locator(GUID_INPUT)).toBeVisible();
-    await expect(page.locator('body')).toContainText(firstLabel!);
+    await expect(page.locator(ASSISTANT_PICKER)).toHaveAttribute('data-assistant-id', assistantId!);
+    await expect(page.locator(ASSISTANT_PICKER)).toContainText(label!);
     await expect(page.locator(AGENT_PILL)).toHaveCount(0);
   });
 
-  test('assistant overflow menu lists assistants only', async ({ page }) => {
+  test('assistant menu lists assistants only', async ({ page }) => {
     await goToGuid(page);
+    await openAssistantPicker(page);
 
-    const moreButton = page.locator('[data-testid="assistant-more-btn"]');
-    const hasMore = await moreButton.isVisible().catch(() => false);
-    if (!hasMore) {
-      test.skip(true, 'Assistant overflow menu is not needed in this environment');
-      return;
-    }
-
-    await moreButton.click();
-
-    const overflowItems = page.locator('[data-testid^="assistant-overflow-"]');
-    await expect(overflowItems.first()).toBeVisible({ timeout: 8_000 });
-    expect(await overflowItems.count()).toBeGreaterThanOrEqual(1);
+    const items = page.locator(ASSISTANT_PILL);
+    await expect(items.first()).toBeVisible({ timeout: 8_000 });
+    expect(await items.count()).toBeGreaterThanOrEqual(1);
     await expect(page.locator(AGENT_PILL)).toHaveCount(0);
   });
 });

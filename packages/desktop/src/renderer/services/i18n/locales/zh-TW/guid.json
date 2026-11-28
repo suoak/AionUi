@@ -1,10 +1,4 @@
 {
-  "promptExamplesHint": "試試這些指令",
-  "defaultPrompts": {
-    "understand": "了解一下這個專案，用白話告訴我它是做什麼的、從哪裡入手",
-    "cleanup": "幫我找出這個資料夾裡重複和沒用的檔案，列出來讓我確認",
-    "create": "幫我做一個精美的個人主頁網頁，做好後直接打開給我看"
-  },
   "selectAssistantHint": "選擇一位助手開始任務",
   "workspace": {
     "workInProject": "在專案中工作",
@@ -20,5 +14,61 @@
     "draft": "正在預覽目前的草稿設定。試跑後可返回改進指令或提煉技能。",
     "backToImprove": "返回改進",
     "openAgent": "開啟智慧體詳情"
+  },
+  "agentPicker": {
+    "label": "智慧體",
+    "choose": "選擇智慧體",
+    "search": "搜尋智慧體",
+    "noMatch": "沒有相符的智慧體"
+  },
+  "starters": {
+    "cards": {
+      "office": "辦公文件",
+      "code": "程式碼",
+      "research": "研究與分析"
+    },
+    "continue": "繼續：{{name}}",
+    "lock": {
+      "folder": "先選擇專案資料夾才能使用",
+      "skill": "需要 {{skill}} 技能，點此開啟技能庫"
+    },
+    "templates": {
+      "deck": {
+        "title": "簡報",
+        "prompt": "做一份 10 頁的簡報，主題是："
+      },
+      "report": {
+        "title": "Word 報告",
+        "prompt": "寫一份帶標題層級和摘要的 Word 報告，主題是："
+      },
+      "sheet": {
+        "title": "Excel 試算表",
+        "prompt": "做一個帶公式、合計和圖表的 Excel 試算表，用來追蹤："
+      },
+      "explain": {
+        "title": "講解這個專案",
+        "prompt": "用白話講清楚這個專案是做什麼的、程式碼怎麼組織、從哪裡入手。"
+      },
+      "fix": {
+        "title": "定位並修復問題",
+        "prompt": "在專案裡找到這個問題的原因，修好並說明改動："
+      },
+      "tests": {
+        "title": "補充測試",
+        "prompt": "為專案中的這部分補充測試，執行並修復失敗項："
+      },
+      "summarize": {
+        "title": "總結文件",
+        "prompt": "總結附件中的文件：重點、結論和待定問題。"
+      },
+      "dashboard": {
+        "title": "資料儀表板",
+        "prompt": "把附件裡的表格做成一個展示關鍵指標的 Excel 儀表板。"
+      },
+      "diagram": {
+        "title": "畫一張圖",
+        "prompt": "畫一張 Mermaid 圖，說明："
+      }
+    }
   }
 }

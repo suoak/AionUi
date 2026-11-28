@@ -3,8 +3,8 @@
  *
  * Covers:
  * - create/edit recommended prompts from assistant settings
- * - prompt chips render on guid after selecting the assistant
- * - clicking a prompt chip fills the guid input
+ * - the assistant's prompts render in its Guid starter card after selecting it
+ * - clicking a prompt fills the guid input
  * - editing name / prompt is reflected on next guid visit
  */
 import { test, expect } from '../fixtures';
@@ -18,6 +18,7 @@ import {
   openAssistantEditor,
   resetGuidLastSelectedAgent,
   saveAssistant,
+  selectGuidAssistant,
   waitForAssistantEditorClose,
 } from '../helpers';
 
@@ -61,7 +62,8 @@ test.describe('Assistant Settings Recommended Prompts', () => {
     await resetGuidLastSelectedAgent(page);
     await goToGuid(page);
     await page.reload();
-    await page.locator(`[data-testid="preset-pill-${assistantId}"]`).click();
+    await selectGuidAssistant(page, assistantId);
+    await page.locator('[data-testid="guid-starter-card-agent"]').click();
     await expect(page.locator(`text=${promptText}`)).toBeVisible();
 
     await page.locator(`text=${promptText}`).click();
@@ -107,8 +109,9 @@ test.describe('Assistant Settings Recommended Prompts', () => {
     await resetGuidLastSelectedAgent(page);
     await goToGuid(page);
     await page.reload();
-    await expect(page.locator(`[data-testid="preset-pill-${assistantId}"]`)).toContainText(updatedName);
-    await page.locator(`[data-testid="preset-pill-${assistantId}"]`).click();
+    await selectGuidAssistant(page, assistantId);
+    await expect(page.locator('[data-testid="assistant-more-btn"]')).toContainText(updatedName);
+    await page.locator('[data-testid="guid-starter-card-agent"]').click();
     await expect(page.locator(`text=${updatedPrompt}`)).toBeVisible();
     await expect(page.locator(`text=${originalPrompt}`)).toHaveCount(0);
   });

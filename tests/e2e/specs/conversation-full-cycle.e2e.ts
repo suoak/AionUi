@@ -20,7 +20,9 @@ import {
   deleteConversation,
   waitForSettle,
   AGENT_BADGE,
+  ASSISTANT_PICKER,
   ASSISTANT_PILL,
+  openAssistantPicker,
   SKILLS_INDICATOR,
   SKILLS_INDICATOR_COUNT,
   invokeBridge,
@@ -676,7 +678,8 @@ test.describe('Conversation Full Cycle', () => {
     await waitForSettle(page, 3_000);
 
     // Find preset assistant pills rendered on the guid page
-    const presetPills = page.locator('[data-testid^="preset-pill-"]');
+    await openAssistantPicker(page);
+    const presetPills = page.locator(ASSISTANT_PILL);
     const count = await presetPills.count();
     if (count === 0) {
       test.skip(true, 'No preset assistant pills visible on guid page');
@@ -755,7 +758,8 @@ test.describe('Conversation Full Cycle', () => {
     await waitForSettle(page, 3_000);
 
     // Select a preset which may have disabled skills from earlier tests
-    const presetPills = page.locator('[data-testid^="preset-pill-"]');
+    await openAssistantPicker(page);
+    const presetPills = page.locator(ASSISTANT_PILL);
     const count = await presetPills.count();
     if (count === 0) {
       test.skip(true, 'No preset assistant pills visible on guid page');
@@ -826,6 +830,7 @@ test.describe('Conversation Full Cycle', () => {
     expect(url).toContain('guid');
 
     // Can still see assistant choices on Guid.
+    await openAssistantPicker(page);
     const pills = page.locator(ASSISTANT_PILL);
     await expect(pills.first()).toBeVisible({ timeout: 8_000 });
 
@@ -1703,7 +1708,7 @@ test.describe('Conversation Full Cycle', () => {
   test('AgentBadge click navigates to AssistantSettings', async ({ page }) => {
     await goToGuid(page);
     const pillVisible = await page
-      .locator(ASSISTANT_PILL)
+      .locator(ASSISTANT_PICKER)
       .first()
       .waitFor({ state: 'visible', timeout: 15_000 })
       .then(() => true)
@@ -1714,7 +1719,8 @@ test.describe('Conversation Full Cycle', () => {
     }
 
     // Select a preset assistant (which provides assistantId for badge navigation)
-    const presetPills = page.locator('[data-testid^="preset-pill-"]');
+    await openAssistantPicker(page);
+    const presetPills = page.locator(ASSISTANT_PILL);
     if ((await presetPills.count()) === 0) {
       test.skip(true, 'No preset assistants -- AgentBadge navigation requires assistantId');
       return;

@@ -1,10 +1,4 @@
 {
-  "promptExamplesHint": "이 지시를 사용해 보세요",
-  "defaultPrompts": {
-    "understand": "이 프로젝트를 파악해서, 무엇을 하는 프로젝트인지 어디서부터 시작하면 되는지 쉽게 설명해 줘",
-    "cleanup": "이 폴더에서 중복되거나 쓸모없는 파일을 찾아 확인할 수 있게 목록으로 보여 줘",
-    "create": "멋진 개인 홈페이지를 만들어서 완성되면 바로 열어서 보여 줘"
-  },
   "selectAssistantHint": "어시스턴트를 선택하여 작업을 시작하세요",
   "workspace": {
     "workInProject": "프로젝트에서 작업",
@@ -20,5 +14,61 @@
     "draft": "현재 초안을 미리 보고 있습니다. 시험 실행 후 돌아가서 지침을 개선하거나 스킬로 만들 수 있습니다.",
     "backToImprove": "돌아가서 개선",
     "openAgent": "에이전트 세부 정보 열기"
+  },
+  "agentPicker": {
+    "label": "에이전트",
+    "choose": "에이전트 선택",
+    "search": "에이전트 검색",
+    "noMatch": "일치하는 에이전트가 없습니다"
+  },
+  "starters": {
+    "cards": {
+      "office": "오피스 문서",
+      "code": "코드",
+      "research": "리서치와 분석"
+    },
+    "continue": "이어서: {{name}}",
+    "lock": {
+      "folder": "사용하려면 프로젝트 폴더를 선택하세요",
+      "skill": "{{skill}} 스킬이 필요합니다. 스킬 라이브러리 열기"
+    },
+    "templates": {
+      "deck": {
+        "title": "프레젠테이션",
+        "prompt": "다음 주제로 10장짜리 프레젠테이션을 만들어 줘: "
+      },
+      "report": {
+        "title": "Word 보고서",
+        "prompt": "제목 구조와 요약이 있는 Word 보고서를 써 줘. 주제: "
+      },
+      "sheet": {
+        "title": "Excel 통합 문서",
+        "prompt": "수식, 합계, 차트가 있는 Excel 통합 문서를 만들어 줘. 추적할 내용: "
+      },
+      "explain": {
+        "title": "이 프로젝트 설명",
+        "prompt": "이 프로젝트가 무엇을 하는지, 어떻게 구성되어 있는지, 어디서 시작하면 되는지 쉽게 설명해 줘."
+      },
+      "fix": {
+        "title": "버그 찾아 고치기",
+        "prompt": "프로젝트에서 이 문제의 원인을 찾아 고치고 변경 내용을 설명해 줘: "
+      },
+      "tests": {
+        "title": "테스트 추가",
+        "prompt": "프로젝트의 이 부분에 테스트를 추가하고 실행해서 실패한 것을 고쳐 줘: "
+      },
+      "summarize": {
+        "title": "문서 요약",
+        "prompt": "첨부한 문서를 요약해 줘: 핵심, 결정 사항, 남은 질문."
+      },
+      "dashboard": {
+        "title": "데이터 대시보드",
+        "prompt": "첨부한 스프레드시트를 핵심 지표 Excel 대시보드로 만들어 줘."
+      },
+      "diagram": {
+        "title": "다이어그램 그리기",
+        "prompt": "다음을 설명하는 Mermaid 다이어그램을 그려 줘: "
+      }
+    }
   }
 }
