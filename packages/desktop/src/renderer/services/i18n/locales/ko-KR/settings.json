@@ -1247,7 +1247,8 @@
       "downloads": "다운로드",
       "files": "파일",
       "fileName": "파일",
-      "fileSize": "크기"
+      "fileSize": "크기",
+      "noFiles": "이 스킬에는 파일이 없습니다."
     },
     "importHistoryEmpty": "No import records yet.",
     "batchDeletePartial": "{{successCount}}개의 스킬 삭제됨, {{failedCount}}개 실패",

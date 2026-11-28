@@ -1245,7 +1245,8 @@
       "downloads": "Downloads",
       "files": "Files",
       "fileName": "File",
-      "fileSize": "Size"
+      "fileSize": "Size",
+      "noFiles": "Bu beceride dosya yok."
     },
     "importHistoryEmpty": "No import records yet.",
     "batchDeletePartial": "{{successCount}} beceri silindi, {{failedCount}} başarısız",

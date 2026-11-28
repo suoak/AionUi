@@ -8,8 +8,9 @@ import type {
   PresentationFileRequest,
   PresentationRenderJob,
 } from '@/common/types/office/presentation';
-import { Alert, Button, Empty, Message, Select, Spin } from '@arco-design/web-react';
-import { Check, Export, Refresh, Undo } from '@icon-park/react';
+import { Alert, Button, Message, Select, Spin } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { Check, Export, Refresh, Undo, Ppt } from '@icon-park/react';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { downloadTextContent } from '@/renderer/utils/file/download';
@@ -362,7 +363,7 @@ const PresentationStudio: React.FC<Props> = ({
   if (!slide)
     return (
       <div className='h-full flex items-center justify-center'>
-        <Empty description={t('presentation.error.noSlides')} />
+        <EmptyState icon={Ppt} size='compact' title={t('presentation.error.noSlides')} />
       </div>
     );
   const layout = catalog.layouts.find((item) => item.id === slide.layoutId);

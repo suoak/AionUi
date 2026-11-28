@@ -8,7 +8,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import classNames from 'classnames';
-import { Alert, Button, Dropdown, Empty, Menu, Message, Radio, Spin } from '@arco-design/web-react';
+import { Alert, Button, Dropdown, Menu, Message, Radio, Spin } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
 import {
   DndContext,
   PointerSensor,
@@ -522,9 +523,10 @@ const TasksBoardPage: React.FC = () => {
                 </header>
                 <div className='flex-1 min-h-0 overflow-y-auto px-8px pb-8px flex flex-col gap-8px'>
                   {lanes[lane].length === 0 ? (
-                    <Empty
+                    <EmptyState
+                      size='compact'
                       className='py-16px'
-                      description={t('conversation.taskBoard.emptyColumnHint', {
+                      title={t('conversation.taskBoard.emptyColumnHint', {
                         defaultValue: 'No work items here yet. Create a task or open Scheduled.',
                       })}
                     />

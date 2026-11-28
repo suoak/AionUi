@@ -1,6 +1,7 @@
 import type { TrajectoryRecord } from '@/common/types/journalTranscript';
-import { Button, Empty, Spin, Tag } from '@arco-design/web-react';
-import { Down, Right } from '@icon-park/react';
+import { Button, Spin, Tag } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { Down, Right, Time } from '@icon-park/react';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Virtuoso, type VirtuosoHandle } from 'react-virtuoso';
@@ -55,7 +56,7 @@ const TrajectoryList: React.FC<Props> = ({
   }, [followLatestSignal, visibleRecords.length]);
 
   if (loading) return <Spin className='h-full flex items-center justify-center' />;
-  if (records.length === 0) return <Empty description={t('conversation.trajectory.empty')} />;
+  if (records.length === 0) return <EmptyState icon={Time} size='compact' title={t('conversation.trajectory.empty')} />;
 
   return (
     <Virtuoso

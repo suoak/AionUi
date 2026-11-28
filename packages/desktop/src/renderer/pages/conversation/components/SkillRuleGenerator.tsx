@@ -1,18 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import {
-  Button,
-  Modal,
-  Radio,
-  Message,
-  Dropdown,
-  Menu,
-  List,
-  Spin,
-  Empty,
-  Typography,
-  Input,
-} from '@arco-design/web-react';
-import { Magic, FolderOpen, Lightning } from '@icon-park/react';
+import { Button, Modal, Radio, Message, Dropdown, Menu, List, Spin, Typography, Input } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { Magic, FolderOpen, Lightning, FileSearch } from '@icon-park/react';
 import { useTranslation } from 'react-i18next';
 import { mutate } from 'swr';
 import { ipcBridge } from '@/common';
@@ -121,8 +110,10 @@ Please acknowledge receiving this rule/skill and confirm you will apply it.
     >
       <Spin loading={loading} style={{ display: 'block' }}>
         {files.length === 0 ? (
-          <Empty
-            description={t('conversation.skill_generator.no_files', {
+          <EmptyState
+            icon={FileSearch}
+            size='compact'
+            title={t('conversation.skill_generator.no_files', {
               defaultValue: 'No relevant files found in workspace',
             })}
           />

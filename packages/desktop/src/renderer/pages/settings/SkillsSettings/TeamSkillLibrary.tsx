@@ -11,7 +11,9 @@
 
 import { ipcBridge } from '@/common';
 import type { TeamSkill, TeamSkillLibrary as TeamSkillLibraryData } from '@/common/types/skills/skillSources';
-import { Alert, Button, Empty, Message, Modal, Spin, Tag } from '@arco-design/web-react';
+import { Alert, Button, Message, Modal, Spin, Tag } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { Peoples } from '@icon-park/react';
 import React, { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR, { mutate as globalMutate } from 'swr';
@@ -90,7 +92,7 @@ const TeamSkillLibrary: React.FC<{ onCopied?: () => void }> = ({ onCopied }) => 
         content={t(data.can_manage ? 'settings.skillsHub.team.introManage' : 'settings.skillsHub.team.introMember')}
       />
       {data.skills.length === 0 ? (
-        <Empty description={t('settings.skillsHub.team.empty')} />
+        <EmptyState icon={Peoples} size='compact' title={t('settings.skillsHub.team.empty')} />
       ) : (
         data.skills.map((skill) => {
           const actions = teamSkillActions(skill, data.can_manage);

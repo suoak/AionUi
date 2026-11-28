@@ -11,8 +11,9 @@ import { useCronJobsMap } from '@/renderer/pages/cron';
 import { restrictToVerticalAxis } from '@/renderer/utils/ui/dndModifiers';
 import { DndContext, closestCenter } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
-import { Button, Dropdown, Empty, Input, Menu, Modal, Tooltip } from '@arco-design/web-react';
-import { FolderClose, MoreOne, Plus, Right } from '@icon-park/react';
+import { Button, Dropdown, Input, Menu, Modal, Tooltip } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { FolderClose, MoreOne, Plus, Right, History } from '@icon-park/react';
 import classNames from 'classnames';
 import React, { useCallback, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -258,7 +259,7 @@ const WorkspaceGroupedHistory: React.FC<WorkspaceGroupedHistoryProps> = ({
       <>
         {afterPinnedContent}
         <div className='py-48px flex-center'>
-          <Empty description={t('conversation.history.noHistory')} />
+          <EmptyState icon={History} size='compact' title={t('conversation.history.noHistory')} />
         </div>
       </>
     );

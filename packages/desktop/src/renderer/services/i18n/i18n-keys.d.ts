@@ -4769,6 +4769,7 @@ export type I18nKey =
   | 'settings.skillsHub.officialOnline.localVersion'
   | 'settings.skillsHub.officialOnline.nameConflict'
   | 'settings.skillsHub.officialOnline.nameConflictTitle'
+  | 'settings.skillsHub.officialOnline.noFiles'
   | 'settings.skillsHub.officialOnline.notInstalled'
   | 'settings.skillsHub.officialOnline.operationFailed'
   | 'settings.skillsHub.officialOnline.publisher'

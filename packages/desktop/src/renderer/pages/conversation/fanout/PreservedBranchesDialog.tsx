@@ -7,8 +7,9 @@
 import { ipcBridge } from '@/common';
 import { isBackendHttpError } from '@/common/adapter/httpBridge';
 import type { WorktreeInfo } from '@/common/types/worktree';
-import { Button, Empty, Message, Modal, Spin, Tag } from '@arco-design/web-react';
-import { Copy, FolderOpen } from '@icon-park/react';
+import { Button, Message, Modal, Spin, Tag } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { Copy, FolderOpen, BranchOne } from '@icon-park/react';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { detachedWorktrees, preservedBranches, repoDisplayName, worktreeErrorKey } from './worktreeModel';
@@ -160,7 +161,7 @@ const PreservedBranchesDialog: React.FC<PreservedBranchesDialogProps> = ({ visib
           <Spin />
         </div>
       ) : preserved.length === 0 && detached.length === 0 ? (
-        <Empty description={t('conversation.worktree.reviewEmpty')} />
+        <EmptyState icon={BranchOne} size='compact' title={t('conversation.worktree.reviewEmpty')} />
       ) : (
         <div className='flex max-h-420px flex-col gap-12px overflow-y-auto'>
           {detached.length > 0 && (

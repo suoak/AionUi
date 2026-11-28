@@ -9,8 +9,9 @@ import { scopeToToken } from '@/common/adapter/sidebarMapper';
 import type { SidebarItem } from '@/common/types/sidebar';
 import { useAgentLogos } from '@/renderer/utils/model/agentLogo';
 import { emitter } from '@/renderer/utils/emitter';
-import { Button, Checkbox, Empty, Message, Modal, Spin } from '@arco-design/web-react';
-import { DeleteOne, FolderClose, ListCheckbox, MessageOne, Peoples, Robot } from '@icon-park/react';
+import { Button, Checkbox, Message, Modal, Spin } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { DeleteOne, FolderClose, ListCheckbox, MessageOne, Peoples, Robot, Inbox } from '@icon-park/react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
@@ -511,7 +512,7 @@ const ArchivedSettings: React.FC = () => {
         </div>
       ) : total === 0 ? (
         <div className='flex items-center justify-center py-64px'>
-          <Empty description={t('settings.archived.empty')} />
+          <EmptyState icon={Inbox} title={t('settings.archived.empty')} />
         </div>
       ) : (
         <div className='mt-18px flex flex-col gap-12px'>

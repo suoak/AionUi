@@ -6,8 +6,9 @@
 
 import type { IToolSurfaceEntry } from '@/common/adapter/ipcBridge';
 import { iconColors } from '@/renderer/styles/colors';
-import { Alert, Button, Drawer, Empty, Tag, Tooltip } from '@arco-design/web-react';
-import { Toolkit } from '@icon-park/react';
+import { Alert, Button, Drawer, Tag, Tooltip } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { Toolkit, Tool } from '@icon-park/react';
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { groupToolSurface, type McpStatusTone, type ToolSurfaceMcpGroup } from './toolSurfaceModel';
@@ -95,7 +96,7 @@ export const ToolSurfacePanel: React.FC<{ state: ConversationToolSurfaceState }>
   if (state.status !== 'reported' || !groups) {
     return (
       <div data-testid='tool-surface-not-reported'>
-        <Empty description={t('conversation.toolSurface.notReported')} />
+        <EmptyState icon={Tool} size='compact' title={t('conversation.toolSurface.notReported')} />
         <div className='text-12px text-t-tertiary text-center'>{t('conversation.toolSurface.notReportedHint')}</div>
       </div>
     );

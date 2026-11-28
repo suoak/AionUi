@@ -6,8 +6,9 @@
 
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Button, Empty, Input, Message, Modal, Select, Tag, Typography } from '@arco-design/web-react';
-import { Iphone } from '@icon-park/react';
+import { Button, Input, Message, Modal, Select, Tag, Typography } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { Iphone, Devices } from '@icon-park/react';
 import { ipcBridge } from '@/common';
 import type { IDevice } from '@/common/types/device';
 import { formatDateTime } from '@/renderer/services/i18n/format';
@@ -93,7 +94,9 @@ const DeviceList: React.FC<DeviceListProps> = ({ devices, channels, onChanged, n
   };
 
   if (devices.length === 0) {
-    return <Empty data-testid='device-list-empty' description={t('settings.devices.empty')} />;
+    return (
+      <EmptyState icon={Devices} size='compact' data-testid='device-list-empty' title={t('settings.devices.empty')} />
+    );
   }
 
   return (

@@ -6,7 +6,9 @@
 
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Empty, Message, Select, Tag, Typography } from '@arco-design/web-react';
+import { Message, Select, Tag, Typography } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { People } from '@icon-park/react';
 import { ipcBridge } from '@/common';
 import { GOVERNANCE_ROLES, type IGovernanceRoles } from '@/common/types/governance';
 import { getGovernanceErrorMessage } from './governanceModel';
@@ -46,7 +48,9 @@ const RolesPanel: React.FC<RolesPanelProps> = ({ roles, currentUserId, canManage
             : t('settings.governance.roles.hintAdmin')
           : t('settings.governance.roles.inactive')}
       </Typography.Text>
-      {roles.items.length === 0 ? <Empty description={t('settings.governance.roles.empty')} /> : null}
+      {roles.items.length === 0 ? (
+        <EmptyState icon={People} size='compact' title={t('settings.governance.roles.empty')} />
+      ) : null}
       {roles.items.map((item) => (
         <div
           key={item.user_id}

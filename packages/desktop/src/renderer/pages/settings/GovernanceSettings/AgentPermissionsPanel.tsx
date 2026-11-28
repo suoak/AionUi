@@ -6,18 +6,9 @@
 
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  Button,
-  Checkbox,
-  Empty,
-  Input,
-  Message,
-  Modal,
-  Select,
-  Switch,
-  Tag,
-  Typography,
-} from '@arco-design/web-react';
+import { Button, Checkbox, Input, Message, Modal, Select, Switch, Tag, Typography } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { Permissions } from '@icon-park/react';
 import { ipcBridge } from '@/common';
 import {
   GOVERNANCE_ROLES,
@@ -109,7 +100,9 @@ const AgentPermissionsPanel: React.FC<AgentPermissionsPanelProps> = ({
           </Button>
         ) : null}
       </div>
-      {permissions.items.length === 0 ? <Empty description={t('settings.governance.permissions.empty')} /> : null}
+      {permissions.items.length === 0 ? (
+        <EmptyState icon={Permissions} size='compact' title={t('settings.governance.permissions.empty')} />
+      ) : null}
       {permissions.items.map((item) => {
         const roles = normalizeAllowedRoles(item.allowed_roles);
         return (

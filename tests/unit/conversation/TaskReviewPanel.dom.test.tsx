@@ -57,7 +57,6 @@ vi.mock('@arco-design/web-react', () => {
         ))}
       </dl>
     ),
-    Empty: ({ description }: { description: React.ReactNode }) => <div>{description}</div>,
     List: Object.assign(
       ({
         dataSource = [],

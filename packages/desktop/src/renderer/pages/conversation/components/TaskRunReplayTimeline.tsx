@@ -6,7 +6,9 @@
 
 import { ipcBridge } from '@/common';
 import type { TaskRunReplayPage, TaskTraceEvent } from '@/common/types/agent/taskSession';
-import { Alert, Button, Empty, Space, Spin, Tag, Typography } from '@arco-design/web-react';
+import { Alert, Button, Space, Spin, Tag, Typography } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { Time } from '@icon-park/react';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { emptyReplay, isErrorEvent, mergeReplayPage, missingBefore, type ReplayState } from './taskRunReplayModel';
@@ -125,7 +127,9 @@ const TaskRunReplayTimeline: React.FC<Props> = ({ taskId, runId, firstPage }) =>
           </Button>
         ) : null}
       </Space>
-      {state.events.length === 0 ? <Empty description={t('conversation.taskSession.replay.empty')} /> : null}
+      {state.events.length === 0 ? (
+        <EmptyState icon={Time} size='compact' title={t('conversation.taskSession.replay.empty')} />
+      ) : null}
       <div className='flex w-full gap-12px'>
         <div className='flex max-h-420px min-w-0 flex-1 flex-col gap-2px overflow-auto'>
           {state.events.map((event, index) => {

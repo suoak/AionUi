@@ -1247,7 +1247,8 @@
       "downloads": "Downloads",
       "files": "Files",
       "fileName": "File",
-      "fileSize": "Size"
+      "fileSize": "Size",
+      "noFiles": "В этом навыке нет файлов."
     },
     "importHistoryEmpty": "История импорта пока пуста.",
     "batchDeletePartial": "Удалено: {{successCount}}, не удалось: {{failedCount}}",

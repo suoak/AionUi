@@ -50,7 +50,6 @@ vi.mock('@arco-design/web-react', () => {
   return {
     Button,
     Dropdown,
-    Empty: () => <div />,
     Input: ({ onChange, placeholder, value }: any) => (
       <input placeholder={placeholder} value={value} onChange={(event) => onChange(event.target.value)} />
     ),
@@ -71,6 +70,7 @@ vi.mock('@arco-design/web-react', () => {
 });
 
 vi.mock('@icon-park/react', () => ({
+  FileSearch: () => <span />,
   FolderOpen: () => <span />,
   Lightning: () => <span />,
   Magic: () => <span />,

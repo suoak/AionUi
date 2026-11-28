@@ -13,8 +13,9 @@ import { addEventListener, emitter } from '@/renderer/utils/emitter';
 import { blockMobileInputFocus, blurActiveElement } from '@/renderer/utils/ui/focus';
 import { cleanupSiderTooltips, getSiderTooltipProps } from '@/renderer/utils/ui/siderTooltip';
 import { getActivityTime, createTimelineGrouper } from '@/renderer/utils/chat/timeline';
-import { Empty, Popconfirm, Input, Tooltip } from '@arco-design/web-react';
-import { DeleteOne, MessageOne, EditOne } from '@icon-park/react';
+import { Popconfirm, Input, Tooltip } from '@arco-design/web-react';
+import EmptyState from '@/renderer/components/design/EmptyState';
+import { DeleteOne, MessageOne, EditOne, History } from '@icon-park/react';
 import classNames from 'classnames';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -294,7 +295,12 @@ const ChatHistory: React.FC<{ onSessionClick?: () => void; collapsed?: boolean }
         })}
       >
         {!chatHistory.length ? (
-          <Empty className='chat-history__placeholder' description={t('conversation.history.noHistory')} />
+          <EmptyState
+            icon={History}
+            size='compact'
+            className='chat-history__placeholder'
+            title={t('conversation.history.noHistory')}
+          />
         ) : (
           chatHistory.map((item) => {
             const timeline = formatTimeline(item);
