@@ -15,7 +15,7 @@ export type DynamicSourceState = {
   commands: PaletteCommand[];
 };
 
-const SOURCE_KEYS: readonly DynamicSourceKey[] = ['sessions', 'workItems', 'files', 'agents', 'commands'];
+const SOURCE_KEYS: readonly DynamicSourceKey[] = ['needsYou', 'sessions', 'workItems', 'files', 'agents', 'commands'];
 
 /** Re-opening within this window reuses the last results (no refetch). */
 export const PALETTE_DYNAMIC_TTL_MS = 30_000;
@@ -58,7 +58,8 @@ export function usePaletteDynamicCommands(open: boolean, enabled = true, ctx?: D
     for (const key of SOURCE_KEYS) {
       const id = cacheId(key, workspace);
       const hit = cache.get(id);
-      if (hit && now - hit.at < PALETTE_DYNAMIC_TTL_MS) {
+      // "Needs you" is live state: always refetch it.
+      if (hit && key !== 'needsYou' && now - hit.at < PALETTE_DYNAMIC_TTL_MS) {
         setSources((prev) => ({ ...prev, [key]: { status: 'ready', commands: hit.commands } }));
         continue;
       }

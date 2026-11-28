@@ -63,7 +63,7 @@
   "more": "بیشتر",
   "refresh": "بازخوانی",
   "commandPalette": {
-    "placeholder": "جستجوی گفتگوها، کارها، پرونده‌ها، عامل‌ها، دستورها…",
+    "placeholder": "جستجوی گفتگوها، پیام‌ها، کارها، فایل‌ها، فرمان‌ها…",
     "empty": "فرمان منطبقی وجود ندارد",
     "loading": "در حال بارگذاری…",
     "untitled": "بدون عنوان",
@@ -74,7 +74,11 @@
       "agents": "عامل‌ها",
       "settings": "تنظیمات",
       "files": "پرونده‌ها",
-      "commands": "دستورها"
+      "commands": "دستورها",
+      "needsYou": "منتظر شما",
+      "actions": "کنش‌ها",
+      "messages": "پیام‌ها",
+      "create": "ایجاد"
     },
     "badge": {
       "scheduled": "زمان‌بندی‌شده",
@@ -92,7 +96,18 @@
       "notifications": "اعلان‌ها",
       "shortcuts": "میان‌برهای صفحه‌کلید",
       "remoteHost": "میزبان راه‌دور (SSH)",
-      "extensions": "افزونه‌های نصب‌شده"
+      "extensions": "افزونه‌های نصب‌شده",
+      "newTask": "کار جدید",
+      "toggleTheme": "تغییر روشن / تیره"
+    },
+    "create": {
+      "task": "کار جدید: «{{text}}»",
+      "chat": "پرسش در گفتگوی جدید: «{{text}}»"
+    },
+    "needsYou": {
+      "approval": "در انتظار تأیید شما",
+      "blocked": "مسدود شده، پاسخ شما لازم است",
+      "waiting": "در انتظار تأیید شما"
     }
   },
   "readOnly": "فقط خواندنی",
@@ -412,7 +427,7 @@
     "usageTooltip": "مشاهده مصرف",
     "updateReady": "به‌روزرسانی آماده است {{version}}",
     "commandPalette": "پالت فرمان",
-    "commandPaletteWithKeys": "پالت فرمان ({{keys}})"
+    "commandPaletteWithKeys": "جستجو و فرمان‌ها ({{keys}})"
   },
   "newMenu": {
     "more": "راه‌های دیگر برای شروع",

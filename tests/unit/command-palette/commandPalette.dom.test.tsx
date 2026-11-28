@@ -20,11 +20,17 @@ const mocks = vi.hoisted(() => ({
   launchPreview: vi.fn(),
   openPanel: vi.fn(),
   conversation: vi.fn(() => null as { workspace?: string } | null),
+  inbox: vi.fn(),
+  searchMessages: vi.fn(),
 }));
 
 vi.mock('@/common', () => ({
   ipcBridge: {
-    database: { getUserConversations: { invoke: mocks.conversations } },
+    database: {
+      getUserConversations: { invoke: mocks.conversations },
+      searchConversationMessages: { invoke: mocks.searchMessages },
+    },
+    inbox: { list: { invoke: mocks.inbox } },
     taskSession: { board: { get: { invoke: mocks.board } } },
     cron: { listJobs: { invoke: mocks.cron } },
     agentCenter: { list: { invoke: mocks.agents } },
@@ -118,6 +124,8 @@ const seedDefaults = () => {
   mocks.invokeCommand.mockResolvedValue({ status: 'accepted' });
   mocks.launchPreview.mockResolvedValue(undefined);
   mocks.conversation.mockReturnValue(null);
+  mocks.inbox.mockResolvedValue({ items: [], unread_count: 0 });
+  mocks.searchMessages.mockResolvedValue({ items: [], total: 0, page: 1, page_size: 8, has_more: false });
 };
 
 describe('CommandPalette dynamic groups (E11 PR2)', () => {
@@ -138,7 +146,7 @@ describe('CommandPalette dynamic groups (E11 PR2)', () => {
     await screen.findByTestId('command-palette-item-session.c0');
     await screen.findByTestId('command-palette-item-workItem.task.t1');
     await screen.findByTestId('command-palette-item-agent.a1');
-    expect(groups()).toEqual(['navigation', 'sessions', 'workItems', 'agents', 'settings']);
+    expect(groups()).toEqual(['navigation', 'sessions', 'workItems', 'actions', 'agents', 'settings']);
     const sessions = screen.getByTestId('command-palette-group-sessions');
     expect(within(sessions).getByText('Sessions')).toBeTruthy();
     expect(within(sessions).getByText('Quarterly report')).toBeTruthy();
@@ -153,7 +161,7 @@ describe('CommandPalette dynamic groups (E11 PR2)', () => {
     expect(mocks.conversations).not.toHaveBeenCalled();
     expect(mocks.board).not.toHaveBeenCalled();
     expect(mocks.agents).not.toHaveBeenCalled();
-    expect(groups()).toEqual(['navigation', 'agents', 'settings']);
+    expect(groups()).toEqual(['navigation', 'actions', 'agents', 'settings']);
   });
 
   it('filters across groups and navigates to the session on Enter', async () => {
@@ -197,11 +205,13 @@ describe('CommandPalette dynamic groups (E11 PR2)', () => {
     render(<CommandPalette open onClose={vi.fn()} />);
     await waitFor(() => expect(mocks.agents).toHaveBeenCalledTimes(3));
     await waitFor(() => expect(screen.queryByTestId(/command-palette-loading-/)).toBeNull());
-    expect(groups()).toEqual(['navigation', 'agents', 'settings']);
+    expect(groups()).toEqual(['navigation', 'actions', 'agents', 'settings']);
     type('settings');
     expect(screen.getByTestId('command-palette-item-nav.settings')).toBeTruthy();
     type('zzz-nothing');
-    expect(screen.getByTestId('command-palette-empty')).toBeTruthy();
+    // No match: offer to start a task or a chat with the text instead of a dead end.
+    expect(groups()).toEqual(['create']);
+    expect(screen.getByTestId('command-palette-item-create.task')).toBeTruthy();
   });
 
   it('shows a per-group loading row until the slow source resolves', async () => {
@@ -264,7 +274,7 @@ describe('CommandPalette files and plugin commands', () => {
     render(<CommandPalette open onClose={vi.fn()} />);
     await screen.findByTestId('command-palette-item-session.c0');
     expect(mocks.listFiles).not.toHaveBeenCalled();
-    expect(groups()).toEqual(['navigation', 'sessions', 'workItems', 'agents', 'settings']);
+    expect(groups()).toEqual(['navigation', 'sessions', 'workItems', 'actions', 'agents', 'settings']);
   });
 
   it('lists workspace files and opens the in-app preview', async () => {
@@ -315,5 +325,99 @@ describe('CommandPalette files and plugin commands', () => {
     expect(mocks.openPanel).toHaveBeenCalledWith('ext-notes-panel');
     expect(mocks.navigate).not.toHaveBeenCalled();
     expect(onClose).toHaveBeenCalled();
+  });
+});
+
+describe('CommandPalette 2.0 (3.0 V9)', () => {
+  beforeEach(() => {
+    for (const m of Object.values(mocks)) m.mockReset();
+    resetPaletteDynamicCache();
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    seedDefaults();
+  });
+  afterEach(() => {
+    cleanup();
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  it('lists "Needs you" first and opens a row with its number key', async () => {
+    mocks.inbox.mockResolvedValue({
+      unread_count: 1,
+      items: [
+        {
+          id: 'i1',
+          kind: 'approval',
+          source_kind: 'task',
+          source_id: 't9',
+          task_session_id: 't9',
+          title: 'Approve plan',
+          created_at: 2,
+        },
+        {
+          id: 'i2',
+          kind: 'completed',
+          source_kind: 'task',
+          source_id: 't8',
+          task_session_id: 't8',
+          title: 'Done',
+          created_at: 3,
+        },
+      ],
+    });
+    const onClose = vi.fn();
+    render(<CommandPalette open onClose={onClose} />);
+    await screen.findByTestId('command-palette-item-needsYou.inbox.i1');
+    expect(groups()[0]).toBe('needsYou');
+    expect(screen.queryByTestId('command-palette-item-needsYou.inbox.i2')).toBeNull();
+    key('1');
+    await waitFor(() => expect(mocks.navigate).toHaveBeenCalledWith('/tasks?task=t9'));
+  });
+
+  it('merges full-text message hits and opens the conversation at the message', async () => {
+    mocks.searchMessages.mockResolvedValue({
+      items: [
+        {
+          conversation: { id: 'c7', name: 'Launch notes' },
+          message_id: 'm42',
+          message_type: 'text',
+          message_created_at: 1,
+          preview_text: 'the rollout checklist is ready',
+        },
+      ],
+      total: 1,
+      page: 1,
+      page_size: 8,
+      has_more: false,
+    });
+    render(<CommandPalette open onClose={vi.fn()} />);
+    await screen.findByTestId('command-palette-item-session.c0');
+    type('rollout');
+    const row = await screen.findByTestId('command-palette-item-message.m42');
+    expect(mocks.searchMessages).toHaveBeenCalledWith({ keyword: 'rollout', page: 1, page_size: 8 });
+    expect(row.textContent).toContain('rollout checklist');
+    fireEvent.click(row);
+    expect(mocks.navigate).toHaveBeenCalledWith('/conversation/c7', {
+      state: { targetMessageId: 'm42', fromConversationSearch: true },
+    });
+  });
+
+  it('does not search messages for a single character', async () => {
+    vi.useFakeTimers();
+    render(<CommandPalette open onClose={vi.fn()} />);
+    type('r');
+    await act(async () => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(mocks.searchMessages).not.toHaveBeenCalled();
+  });
+
+  it('starts a task with the typed text when nothing matches', async () => {
+    render(<CommandPalette open onClose={vi.fn()} />);
+    await screen.findByTestId('command-palette-item-session.c0');
+    type('plan the offsite');
+    await waitFor(() => expect(mocks.searchMessages).toHaveBeenCalled());
+    fireEvent.click(await screen.findByTestId('command-palette-item-create.task'));
+    expect(mocks.navigate).toHaveBeenCalledWith('/tasks?new=1&prompt=plan+the+offsite');
   });
 });

@@ -71,13 +71,17 @@ const dyn = (id: string, group: PaletteCommand['group'], title: string): Palette
 describe('dynamic groups, ranking and sections (E11 PR2)', () => {
   it('groups expose the palette groups in order', () => {
     expect(PALETTE_GROUP_ORDER).toEqual([
+      'needsYou',
       'navigation',
       'sessions',
       'workItems',
+      'actions',
       'files',
       'agents',
+      'messages',
       'commands',
       'settings',
+      'create',
     ]);
     const g = groupPaletteCommands([dyn('s', 'sessions', 'S'), dyn('w', 'workItems', 'W')]);
     expect(g.sessions.map((c) => c.id)).toEqual(['s']);
@@ -98,7 +102,7 @@ describe('dynamic groups, ranking and sections (E11 PR2)', () => {
   it('builds ordered non-empty sections and caps only dynamic groups', () => {
     const sessions = Array.from({ length: 12 }, (_, i) => dyn(`s${i}`, 'sessions', `Chat ${i}`));
     const sections = buildPaletteSections([...STATIC_PALETTE_COMMANDS, ...sessions], '');
-    expect(sections.map((s) => s.group)).toEqual(['navigation', 'sessions', 'agents', 'settings']);
+    expect(sections.map((s) => s.group)).toEqual(['navigation', 'sessions', 'actions', 'agents', 'settings']);
     expect(sections.find((s) => s.group === 'sessions')?.commands).toHaveLength(DYNAMIC_GROUP_LIMIT_IDLE);
     expect(sections.find((s) => s.group === 'navigation')?.commands.length).toBe(
       STATIC_PALETTE_COMMANDS.filter((c) => c.group === 'navigation').length

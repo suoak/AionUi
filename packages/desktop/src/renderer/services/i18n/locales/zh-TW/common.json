@@ -63,7 +63,7 @@
   "more": "更多",
   "refresh": "重新整理",
   "commandPalette": {
-    "placeholder": "搜尋對話、任務、檔案、智慧體、命令…",
+    "placeholder": "搜尋對話、訊息、任務、檔案、命令…",
     "empty": "沒有符合的命令",
     "loading": "載入中…",
     "untitled": "未命名",
@@ -74,7 +74,11 @@
       "files": "檔案",
       "agents": "智慧體",
       "commands": "命令",
-      "settings": "設定"
+      "settings": "設定",
+      "needsYou": "待你處理",
+      "actions": "操作",
+      "messages": "訊息",
+      "create": "新建"
     },
     "badge": {
       "scheduled": "排程任務",
@@ -92,7 +96,18 @@
       "notifications": "通知",
       "shortcuts": "鍵盤快速鍵",
       "remoteHost": "遠端 Host（SSH）",
-      "extensions": "已安裝擴充功能"
+      "extensions": "已安裝擴充功能",
+      "newTask": "新增任務",
+      "toggleTheme": "切換淺色 / 深色"
+    },
+    "create": {
+      "task": "新增任務：「{{text}}」",
+      "chat": "在新對話中提問：「{{text}}」"
+    },
+    "needsYou": {
+      "approval": "等待你核准",
+      "blocked": "已受阻，需要你的輸入",
+      "waiting": "等待你確認"
     }
   },
   "readOnly": "唯讀",
@@ -412,7 +427,7 @@
     "usageTooltip": "查看用量",
     "updateReady": "可更新 {{version}}",
     "commandPalette": "命令面板",
-    "commandPaletteWithKeys": "命令面板（{{keys}}）"
+    "commandPaletteWithKeys": "搜尋與命令（{{keys}}）"
   },
   "newMenu": {
     "more": "更多新增選項",

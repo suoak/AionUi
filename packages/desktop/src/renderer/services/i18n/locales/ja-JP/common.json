@@ -63,7 +63,7 @@
   "more": "その他",
   "refresh": "更新",
   "commandPalette": {
-    "placeholder": "会話、タスク、ファイル、エージェント、コマンドを検索…",
+    "placeholder": "会話・メッセージ・タスク・ファイル・コマンドを検索…",
     "empty": "一致するコマンドはありません",
     "loading": "読み込み中…",
     "untitled": "無題",
@@ -74,7 +74,11 @@
       "agents": "エージェント",
       "settings": "設定",
       "files": "ファイル",
-      "commands": "コマンド"
+      "commands": "コマンド",
+      "needsYou": "対応待ち",
+      "actions": "アクション",
+      "messages": "メッセージ",
+      "create": "新規作成"
     },
     "badge": {
       "scheduled": "スケジュール",
@@ -92,7 +96,18 @@
       "notifications": "通知",
       "shortcuts": "キーボードショートカット",
       "remoteHost": "リモートホスト（SSH）",
-      "extensions": "インストール済み拡張機能"
+      "extensions": "インストール済み拡張機能",
+      "newTask": "新しいタスク",
+      "toggleTheme": "ライト / ダークを切り替え"
+    },
+    "create": {
+      "task": "新しいタスク：「{{text}}」",
+      "chat": "新しい会話で聞く：「{{text}}」"
+    },
+    "needsYou": {
+      "approval": "承認待ち",
+      "blocked": "ブロック中：入力が必要です",
+      "waiting": "確認待ち"
     }
   },
   "readOnly": "読み取り専用",
@@ -412,7 +427,7 @@
     "usageTooltip": "使用量を表示",
     "updateReady": "アップデート可能 {{version}}",
     "commandPalette": "コマンドパレット",
-    "commandPaletteWithKeys": "コマンドパレット（{{keys}}）"
+    "commandPaletteWithKeys": "検索とコマンド（{{keys}}）"
   },
   "newMenu": {
     "more": "その他の新規作成",

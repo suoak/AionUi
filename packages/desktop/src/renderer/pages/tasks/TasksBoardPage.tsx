@@ -29,7 +29,7 @@ import SettingsPageHeader from '@/renderer/pages/settings/components/SettingsPag
 import TaskBoardCard from './TaskBoardCard';
 import TaskBoardDetailDrawer from './TaskBoardDetailDrawer';
 import GithubIssueImportModal from './GithubIssueImportModal';
-import NewTaskDialog from './NewTaskDialog';
+import NewTaskDialog, { type NewTaskPrefill } from './NewTaskDialog';
 import { Check, More } from '@icon-park/react';
 import SplitButton from '@/renderer/components/design/SplitButton';
 import WmIcon from '@/renderer/components/design/WmIcon';
@@ -132,6 +132,27 @@ const TasksBoardPage: React.FC = () => {
   const [refreshKey, setRefreshKey] = useState(0);
   const [importOpen, setImportOpen] = useState(false);
   const [newTaskOpen, setNewTaskOpen] = useState(searchParams.get('new') === '1');
+  // Cmd+K "New task" / "Create task: …" land on `/tasks?new=1[&prompt=…]`, also while already here.
+  const [newTaskPrefill, setNewTaskPrefill] = useState<NewTaskPrefill | undefined>(() => {
+    const prompt = searchParams.get('new') === '1' ? searchParams.get('prompt')?.trim() : '';
+    return prompt ? { prompt } : undefined;
+  });
+  const newRequested = searchParams.get('new') === '1';
+  useEffect(() => {
+    if (!newRequested) return;
+    const prompt = searchParams.get('prompt')?.trim();
+    setNewTaskPrefill(prompt ? { prompt } : undefined);
+    setNewTaskOpen(true);
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete('new');
+        next.delete('prompt');
+        return next;
+      },
+      { replace: true }
+    );
+  }, [newRequested, searchParams, setSearchParams]);
   const loadSeq = useRef(0);
   // The pointer-up that ends a drag also clicks the card; ignore that click.
   const lastDragEndAt = useRef(0);
@@ -438,7 +459,10 @@ const TasksBoardPage: React.FC = () => {
                   <SplitButton
                     size='small'
                     label={t('conversation.taskBoard.newTask.open')}
-                    onClick={() => setNewTaskOpen(true)}
+                    onClick={() => {
+                      setNewTaskPrefill(undefined);
+                      setNewTaskOpen(true);
+                    }}
                     menuLabel={t('conversation.taskBoard.moreActions')}
                     options={[
                       { key: 'github', label: t('conversation.taskBoard.githubImport.open') },
@@ -562,7 +586,15 @@ const TasksBoardPage: React.FC = () => {
         onSquadStarted={() => setRefreshKey((k) => k + 1)}
       />
       <GithubIssueImportModal visible={importOpen} onClose={() => setImportOpen(false)} onImported={() => load(true)} />
-      <NewTaskDialog visible={newTaskOpen} onClose={() => setNewTaskOpen(false)} onCreated={() => load(true)} />
+      <NewTaskDialog
+        visible={newTaskOpen}
+        prefill={newTaskPrefill}
+        onClose={() => {
+          setNewTaskOpen(false);
+          setNewTaskPrefill(undefined);
+        }}
+        onCreated={() => load(true)}
+      />
     </div>
   );
 };

@@ -63,7 +63,7 @@
   "more": "More",
   "refresh": "Refresh",
   "commandPalette": {
-    "placeholder": "Search conversations, tasks, files, agents, commands…",
+    "placeholder": "Search chats, messages, tasks, files, commands…",
     "empty": "No matching commands",
     "loading": "Loading…",
     "untitled": "Untitled",
@@ -74,7 +74,11 @@
       "files": "Files",
       "agents": "Agents",
       "commands": "Commands",
-      "settings": "Settings"
+      "settings": "Settings",
+      "needsYou": "Needs you",
+      "actions": "Actions",
+      "messages": "Messages",
+      "create": "Create"
     },
     "badge": {
       "scheduled": "Scheduled",
@@ -92,7 +96,18 @@
       "notifications": "Notifications",
       "shortcuts": "Keyboard shortcuts",
       "remoteHost": "Remote Host (SSH)",
-      "extensions": "Installed extensions"
+      "extensions": "Installed extensions",
+      "newTask": "New task",
+      "toggleTheme": "Switch light / dark"
+    },
+    "create": {
+      "task": "New task: “{{text}}”",
+      "chat": "Ask in a new chat: “{{text}}”"
+    },
+    "needsYou": {
+      "approval": "Waiting for your approval",
+      "blocked": "Blocked, needs your input",
+      "waiting": "Waiting for your confirmation"
     }
   },
   "readOnly": "Read only",
@@ -412,7 +427,7 @@
     "usageTooltip": "View usage",
     "updateReady": "Update ready {{version}}",
     "commandPalette": "Command palette",
-    "commandPaletteWithKeys": "Command palette ({{keys}})"
+    "commandPaletteWithKeys": "Search and commands ({{keys}})"
   },
   "newMenu": {
     "more": "More ways to start",

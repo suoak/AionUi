@@ -10,13 +10,15 @@ import { getFileTypeInfo } from '@/renderer/utils/file/fileType';
 import type { PaletteCommand } from './commandRegistry';
 
 export type PaletteActionDeps = {
-  navigate: (path: string) => void;
+  navigate: (path: string, options?: { state?: Record<string, unknown> }) => void;
+  /** Flip light ↔ dark keeping the user's palette family (Ember/Dusk or classic). */
+  toggleTheme?: () => Promise<void> | void;
   launchPreview: (options: PreviewLaunchOptions) => Promise<void>;
   invokeCommand: (req: { id: string; extensionName?: string }) => Promise<IExtensionCommandInvokeResult | undefined>;
   openPanel: (id: string) => void;
 };
 
-export type PaletteActionResult = 'navigated' | 'previewed' | 'invoked' | 'noop';
+export type PaletteActionResult = 'navigated' | 'previewed' | 'invoked' | 'toggled' | 'noop';
 
 /**
  * Run a palette row in-app only (D11-k3): router navigation, in-app preview,
@@ -46,8 +48,13 @@ export async function runPaletteCommand(cmd: PaletteCommand, deps: PaletteAction
     }
     return 'invoked';
   }
+  if (cmd.action === 'toggle-theme' && deps.toggleTheme) {
+    await deps.toggleTheme();
+    return 'toggled';
+  }
   if (cmd.path) {
-    deps.navigate(cmd.path);
+    if (cmd.pathState) deps.navigate(cmd.path, { state: cmd.pathState });
+    else deps.navigate(cmd.path);
     return 'navigated';
   }
   return 'noop';

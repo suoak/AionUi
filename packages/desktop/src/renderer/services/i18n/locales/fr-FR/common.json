@@ -63,7 +63,7 @@
   "more": "Plus",
   "refresh": "Actualiser",
   "commandPalette": {
-    "placeholder": "Rechercher conversations, tâches, fichiers, agents, commandes…",
+    "placeholder": "Rechercher discussions, messages, tâches, fichiers, commandes…",
     "empty": "Aucune commande correspondante",
     "loading": "Chargement…",
     "untitled": "Sans titre",
@@ -74,7 +74,11 @@
       "agents": "Agents",
       "settings": "Paramètres",
       "files": "Fichiers",
-      "commands": "Commandes"
+      "commands": "Commandes",
+      "needsYou": "À traiter",
+      "actions": "Actions",
+      "messages": "Messages",
+      "create": "Créer"
     },
     "badge": {
       "scheduled": "Planifiée",
@@ -92,7 +96,18 @@
       "notifications": "Notifications",
       "shortcuts": "Raccourcis clavier",
       "remoteHost": "Hôte distant (SSH)",
-      "extensions": "Extensions installées"
+      "extensions": "Extensions installées",
+      "newTask": "Nouvelle tâche",
+      "toggleTheme": "Basculer clair / sombre"
+    },
+    "create": {
+      "task": "Nouvelle tâche : « {{text}} »",
+      "chat": "Demander dans une nouvelle discussion : « {{text}} »"
+    },
+    "needsYou": {
+      "approval": "En attente de votre accord",
+      "blocked": "Bloqué, votre réponse est requise",
+      "waiting": "En attente de votre confirmation"
     }
   },
   "readOnly": "Lecture seule",
@@ -412,7 +427,7 @@
     "usageTooltip": "Voir l’utilisation",
     "updateReady": "Mise à jour prête {{version}}",
     "commandPalette": "Palette de commandes",
-    "commandPaletteWithKeys": "Palette de commandes ({{keys}})"
+    "commandPaletteWithKeys": "Recherche et commandes ({{keys}})"
   },
   "newMenu": {
     "more": "Autres façons de commencer",
