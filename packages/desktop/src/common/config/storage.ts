@@ -47,6 +47,8 @@ export interface IConfigStorageRefer {
   'theme.userThemes': Theme[];
   /** The one-time 3.0 "new look" notice (Ember / Dusk, restore classic) was shown */
   'theme.refreshNoticeShown'?: boolean;
+  /** 3.0 V6: the first-run guide (new users) or "What's new" (upgraders) was shown */
+  'onboarding.v3Shown'?: boolean;
   // 是否在粘贴文件到工作区时询问确认（true = 不再询问）
   'workspace.pasteConfirm'?: boolean;
   // 上传的文件是否保存到工作区目录（true = 保存到工作区，false = 保存到缓存目录）

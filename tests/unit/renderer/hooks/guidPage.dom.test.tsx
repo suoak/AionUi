@@ -184,6 +184,12 @@ vi.mock('@/renderer/pages/guid/hooks/useTypewriterPlaceholder', () => ({
   useTypewriterPlaceholder: () => '',
 }));
 
+vi.mock('@/renderer/pages/guid/firstRun/useFirstRun', () => ({
+  useFirstRun: () => ({ mode: null, finish: vi.fn() }),
+}));
+vi.mock('@/renderer/pages/guid/firstRun/FirstRunGuide', () => ({ default: () => null }));
+vi.mock('@/renderer/pages/guid/firstRun/WhatsNewDialog', () => ({ default: () => null }));
+
 vi.mock('@/renderer/pages/guid/components/GuidAgentPicker', () => ({
   default: (props: Record<string, unknown>) => {
     capturedAgentPickerProps.push(props);

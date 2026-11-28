@@ -70,5 +70,48 @@
         "prompt": "Draw a Mermaid diagram that explains "
       }
     }
+  },
+  "firstRun": {
+    "step": "Step {{current}} of {{total}}",
+    "skip": "Skip setup",
+    "back": "Back",
+    "next": "Continue",
+    "start": "Start",
+    "welcome": {
+      "title": "Welcome to CSBU WorkMate",
+      "desc": "Pick a language and a look. Both can be changed later in Settings.",
+      "theme": "Theme"
+    },
+    "agents": {
+      "title": "Check your agents",
+      "desc": "Work runs through the agents on this computer. At least one should be ready.",
+      "checking": "Checking agents…",
+      "none": "This core can’t run agent checks. You can continue and set agents up in Agents.",
+      "recheck": "Check again",
+      "later": "Set up later"
+    },
+    "folder": {
+      "title": "Where do you want to work?",
+      "desc": "Pick a project folder so agents can read and change its files, or just start chatting.",
+      "pick": "Choose a project folder",
+      "change": "Project folder · change",
+      "chat": "Just chat for now",
+      "remote": "Connect a remote Host"
+    }
+  },
+  "whatsNew": {
+    "title": "What’s new in 3.0",
+    "skip": "Skip",
+    "done": "Done",
+    "tasks": {
+      "title": "Tasks",
+      "body": "Hand work to an agent as a task. It runs on its own; you review the result, then adopt it or send it back.",
+      "open": "Open Tasks"
+    },
+    "agents": {
+      "title": "Agents in one place",
+      "body": "Assistants and the agent runtimes behind them now live together under Agents, each with a readiness check and a fix button.",
+      "open": "Open Agents"
+    }
   }
 }
