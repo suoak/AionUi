@@ -1319,7 +1319,7 @@
     "ambientMcpTip": "Este backend pode carregar servidores MCP configurados nesta máquina; o que foi realmente carregado é desconhecido."
   },
   "taskBoard": {
-    "title": "Quadro de trabalho",
+    "title": "Tarefas",
     "description": "Sessões de tarefa por etapa do fluxo",
     "refresh": "Atualizar",
     "loadFailed": "Falha ao carregar tarefas",
@@ -1624,6 +1624,7 @@
       },
       "commit": "Commit {{ref}}"
     },
+    "moreActions": "Mais ações",
     "advanced": {
       "title": "Avançado",
       "squad": "Passar para uma Squad",

@@ -1319,7 +1319,7 @@
     "ambientMcpTip": "このバックエンドはこのマシンで設定された MCP サーバーを読み込む可能性があります。実際の読み込み状況は不明です。"
   },
   "taskBoard": {
-    "title": "作業ボード",
+    "title": "タスク",
     "description": "タスクセッションをワークフロー段階ごとに表示",
     "refresh": "更新",
     "loadFailed": "タスクの読み込みに失敗しました",
@@ -1624,6 +1624,7 @@
       },
       "commit": "コミット {{ref}}"
     },
+    "moreActions": "その他の操作",
     "advanced": {
       "title": "詳細設定",
       "squad": "Squad に引き渡す",
