@@ -1874,5 +1874,9 @@
     "desktopOnly": "Worktree terminal is desktop-only in this version. Open CSBU WorkMate desktop to use an embedded terminal for the current project worktree.",
     "attachHelp": "Agent cannot read this terminal unless you click Attach agent. Uses the system shell via node-pty (MIT) + xterm.",
     "selectWorkspace": "Select a workspace to choose the PTY working directory."
+  },
+  "header": {
+    "more": "More",
+    "schedule": "Schedule"
   }
 }

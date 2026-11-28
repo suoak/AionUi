@@ -6,6 +6,7 @@ import { useResizableSplit } from '@/renderer/hooks/ui/useResizableSplit';
 import ChatTitleEditor from '@/renderer/pages/conversation/components/ChatTitleEditor';
 import MobileWorkspaceOverlay from './MobileWorkspaceOverlay';
 import WorkspacePanelHeader from './WorkspacePanelHeader';
+import { HeaderMenuButton, HeaderMenuProvider } from './HeaderMenu';
 import { useContainerWidth } from '@/renderer/pages/conversation/hooks/useContainerWidth';
 import { useLayoutConstraints } from '@/renderer/pages/conversation/hooks/useLayoutConstraints';
 import { useTitleRename } from '@/renderer/pages/conversation/hooks/useTitleRename';
@@ -24,6 +25,9 @@ import { Layout as ArcoLayout } from '@arco-design/web-react';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import './chat-layout.css';
+
+/** Chat-column width (px) under which the conversation header goes compact. */
+export const HEADER_COMPACT_BELOW_PX = 640;
 
 const TrajectoryHostContext = createContext<HTMLElement | null>(null);
 
@@ -67,6 +71,10 @@ const ChatLayout: React.FC<{
   onRenameTitle?: (new_name: string) => Promise<boolean>;
   /** Optional override for the leading icon shown before the title (e.g. team Peoples icon) */
   headerLeading?: React.ReactNode;
+  /** 3.0 V4 breadcrumb segment before the title (e.g. the project name); hidden when the header is narrow. */
+  breadcrumb?: React.ReactNode;
+  /** Context chip right after the title (e.g. the worktree branch). */
+  titleAccessory?: React.ReactNode;
 }> = (props) => {
   const { conversation_id, workspacePath, isTemporaryWorkspace } = props;
   const { backend, presetAssistant, agent_name, workspaceEnabled = true, workspacePreferenceKey } = props;
@@ -201,13 +209,29 @@ const ChatLayout: React.FC<{
     return () => observer.disconnect();
   }, [layout?.isMobile]);
 
+  // 3.0 V4: below this chat-column width the header drops the breadcrumb and
+  // squeezes the model pill so the title always keeps room.
+  const chatColumnWidth =
+    containerWidth - (workspaceEnabled && isDesktop && !rightSiderCollapsed ? Math.round(workspaceWidthPx) : 0);
+  const headerCompact = isDesktop && containerWidth > 0 && chatColumnWidth < HEADER_COMPACT_BELOW_PX;
+
   const desktopHeader = (
     <ArcoLayout.Header
+      data-compact={headerCompact ? 'true' : undefined}
       className={classNames(
-        'min-h-44px flex items-center justify-between px-16px pt-8px pb-10px gap-16px !bg-1 chat-layout-header chat-layout-header--glass overflow-hidden'
+        'min-h-44px flex items-center justify-between px-16px pt-8px pb-10px gap-12px !bg-1 chat-layout-header chat-layout-header--glass overflow-hidden',
+        headerCompact && 'chat-layout-header--compact'
       )}
     >
-      <FlexFullContainer className='h-full min-w-0' containerClassName='flex items-center'>
+      {props.breadcrumb && !headerCompact && !isTemporaryWorkspace ? (
+        <div className='shrink-[4] min-w-0 max-w-160px flex items-center gap-6px text-13px text-t-tertiary'>
+          {props.breadcrumb}
+          <span aria-hidden className='shrink-0 rtl:rotate-180'>
+            ›
+          </span>
+        </div>
+      ) : null}
+      <FlexFullContainer className='h-full min-w-120px' containerClassName='flex items-center gap-6px'>
         <ChatTitleEditor
           editingTitle={editingTitle}
           titleDraft={titleDraft}
@@ -232,18 +256,27 @@ const ChatLayout: React.FC<{
             ))
           }
         />
+        {props.titleAccessory ? <div className='shrink min-w-0 flex items-center'>{props.titleAccessory}</div> : null}
       </FlexFullContainer>
-      <div className='flex items-center gap-12px shrink-0'>{props.headerExtra}</div>
+      <div className='flex items-center justify-end gap-8px min-w-0 shrink'>
+        {props.headerExtra}
+        <HeaderMenuButton />
+      </div>
     </ArcoLayout.Header>
   );
 
+  const mobileControls = (
+    <div className='chat-layout-mobile-controls flex items-center gap-8px'>
+      {props.headerExtra}
+      <HeaderMenuButton />
+    </div>
+  );
+
   const headerBlock = (
-    <>
-      {layout?.isMobile
-        ? mobileActionsSlot && props.headerExtra && createPortal(props.headerExtra, mobileActionsSlot)
-        : desktopHeader}
+    <HeaderMenuProvider>
+      {layout?.isMobile ? mobileActionsSlot && createPortal(mobileControls, mobileActionsSlot) : desktopHeader}
       {props.tabsSlot}
-    </>
+    </HeaderMenuProvider>
   );
 
   return (

@@ -1874,5 +1874,9 @@
     "desktopOnly": "此版本的工作树终端仅支持桌面端。请打开 CSBU WorkMate 桌面应用，在当前项目工作树中使用内嵌终端。",
     "attachHelp": "除非点击「附加智能体」，否则智能体无法读取此终端。使用系统 shell，经由 node-pty（MIT）和 xterm。",
     "selectWorkspace": "请选择工作区以确定 PTY 的工作目录。"
+  },
+  "header": {
+    "more": "更多",
+    "schedule": "定时"
   }
 }

@@ -13,6 +13,7 @@ import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { groupToolSurface, type McpStatusTone, type ToolSurfaceMcpGroup } from './toolSurfaceModel';
 import { useConversationToolSurface, type ConversationToolSurfaceState } from './useConversationToolSurface';
+import { useHeaderMenuItem, useInHeaderMenu } from '../ChatLayout/HeaderMenu';
 
 const TONE_COLOR: Record<McpStatusTone, string> = {
   ok: 'green',
@@ -180,10 +181,38 @@ const ConversationToolsButton: React.FC<ConversationToolsButtonProps> = ({ conve
   const { t } = useTranslation();
   const state = useConversationToolSurface(conversationId);
   const [visible, setVisible] = useState(false);
-
-  if (state.status === 'unavailable' || state.status === 'loading') return null;
-
+  const inHeaderMenu = useInHeaderMenu();
+  const ready = state.status !== 'unavailable' && state.status !== 'loading';
   const external = state.status === 'reported' ? (state.surface.external_mcp_servers?.length ?? 0) > 0 : false;
+  useHeaderMenuItem(
+    inHeaderMenu && ready
+      ? {
+          key: 'tools',
+          order: 40,
+          label: t('conversation.toolSurface.tooltip'),
+          icon: <Toolkit theme='outline' size='14' fill='currentColor' strokeWidth={3} />,
+          tone: external ? 'warning' : undefined,
+          testId: 'conversation-tools-button',
+          onSelect: () => setVisible(true),
+        }
+      : null
+  );
+
+  if (!ready) return null;
+  const drawer = (
+    <Drawer
+      width={380}
+      title={t('conversation.toolSurface.title')}
+      visible={visible}
+      footer={null}
+      unmountOnExit
+      onCancel={() => setVisible(false)}
+    >
+      <ToolSurfacePanel state={state} />
+    </Drawer>
+  );
+  if (inHeaderMenu) return drawer;
+
   return (
     <>
       <Tooltip content={t('conversation.toolSurface.tooltip')}>
@@ -206,16 +235,7 @@ const ConversationToolsButton: React.FC<ConversationToolsButtonProps> = ({ conve
           onClick={() => setVisible(true)}
         />
       </Tooltip>
-      <Drawer
-        width={380}
-        title={t('conversation.toolSurface.title')}
-        visible={visible}
-        footer={null}
-        unmountOnExit
-        onCancel={() => setVisible(false)}
-      >
-        <ToolSurfacePanel state={state} />
-      </Drawer>
+      {drawer}
     </>
   );
 };

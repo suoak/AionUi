@@ -39,7 +39,7 @@ import {
   Tooltip,
   Typography,
 } from '@arco-design/web-react';
-import { History, ListCheckbox } from '@icon-park/react';
+import { CheckCorrect, FileText, History, ListCheckbox } from '@icon-park/react';
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -47,6 +47,8 @@ import useSWR from 'swr';
 import { emitter } from '../../../utils/emitter';
 import AcpChat from '../platforms/acp/AcpChat';
 import ChatLayout from './ChatLayout';
+import { useHeaderMenuItem, useInHeaderMenu } from './ChatLayout/HeaderMenu';
+import ProjectCrumb from './ProjectCrumb';
 import ChatSlider from './ChatSlider.tsx';
 import ConversationTrajectoryButton from './Trajectory';
 import ConversationToolsButton from './ToolSurface/ConversationToolsButton';
@@ -235,8 +237,34 @@ const TaskSessionControl: React.FC<{ conversation: TChatConversation }> = ({ con
       });
     });
 
+  const inHeaderMenu = useInHeaderMenu();
+  useHeaderMenuItem(
+    inHeaderMenu && taskSession
+      ? {
+          key: 'task-review',
+          order: 10,
+          label: t('conversation.taskSession.review.open'),
+          icon: <CheckCorrect theme='outline' size='14' fill='currentColor' />,
+          testId: 'task-review-open',
+          onSelect: () => setReviewVisible(true),
+        }
+      : null
+  );
+  useHeaderMenuItem(
+    inHeaderMenu && taskSession && mode !== 'agent'
+      ? {
+          key: 'task-contract',
+          order: 20,
+          label: t('conversation.taskSession.contract.open'),
+          icon: <FileText theme='outline' size='14' fill='currentColor' />,
+          testId: 'task-session-contract-open',
+          onSelect: () => setContractVisible(true),
+        }
+      : null
+  );
+
   return (
-    <div className='flex items-center gap-6px shrink-0' data-testid='task-session-control'>
+    <div className='flex items-center gap-6px min-w-0 overflow-hidden' data-testid='task-session-control'>
       {/* 3.0 U5: no Execute/Plan/Goal switch any more. A conversation either
           runs for a task (pill → task detail) or can be turned into one. */}
       {taskSession ? (
@@ -274,7 +302,7 @@ const TaskSessionControl: React.FC<{ conversation: TChatConversation }> = ({ con
           {phoneDecisionLabel}
         </Tag>
       ) : null}
-      {taskSession && mode !== 'agent' ? (
+      {taskSession && mode !== 'agent' && !inHeaderMenu ? (
         <Button
           size='mini'
           type='outline'
@@ -284,7 +312,7 @@ const TaskSessionControl: React.FC<{ conversation: TChatConversation }> = ({ con
           {t('conversation.taskSession.contract.open')}
         </Button>
       ) : null}
-      {taskSession ? (
+      {taskSession && !inHeaderMenu ? (
         <Button size='mini' type='outline' data-testid='task-review-open' onClick={() => setReviewVisible(true)}>
           {t('conversation.taskSession.review.open')}
         </Button>
@@ -584,9 +612,10 @@ const AionrsConversationPanel: React.FC<{ conversation: AionrsConversation; slid
     title: conversation.name,
     siderTitle: sliderTitle,
     sider: <ChatSlider conversation={conversation} />,
+    breadcrumb: conversation.project_id ? <ProjectCrumb projectId={conversation.project_id} /> : undefined,
+    titleAccessory: <WorktreeStatusBadge conversationId={conversation.id} extra={conversation.extra} />,
     headerExtra: (
-      <div className='flex items-center gap-8px'>
-        <WorktreeStatusBadge conversationId={conversation.id} extra={conversation.extra} />
+      <div className='flex items-center gap-8px min-w-0'>
         <TaskSessionControl conversation={conversation} />
         <ConversationTrajectoryButton conversationId={conversation.id} />
         <ConversationToolsButton conversationId={conversation.id} />
@@ -788,26 +817,21 @@ const ChatConversation: React.FC<{
         };
 
   const headerExtraNode = (
-    <div className='flex items-center gap-8px'>
+    <div className='flex items-center gap-8px min-w-0'>
       {conversation && (
         <>
-          <WorktreeStatusBadge conversationId={conversation.id} extra={conversation.extra} />
           <TaskSessionControl conversation={conversation} />
           <ConversationTrajectoryButton conversationId={conversation.id} />
           <ConversationToolsButton conversationId={conversation.id} />
-          <div className='shrink-0'>
-            <CronJobManager conversation_id={conversation.id} cron_job_id={cronJobId} />
-          </div>
+          <CronJobManager conversation_id={conversation.id} cron_job_id={cronJobId} />
         </>
       )}
-      {modelSelector && <div className='shrink-0'>{modelSelector}</div>}
-      {conversation && conversation.type === 'acp' && !isMobile && !isLegacyReadOnlyConversation && (
-        <div className='shrink-0'>
-          <AcpRuntimeRestartButton
-            conversation_id={conversation.id}
-            availability={runtimeReadyConversationId === conversation.id ? 'ready' : 'initializing'}
-          />
-        </div>
+      {modelSelector && <div className='min-w-0'>{modelSelector}</div>}
+      {conversation && conversation.type === 'acp' && !isLegacyReadOnlyConversation && (
+        <AcpRuntimeRestartButton
+          conversation_id={conversation.id}
+          availability={runtimeReadyConversationId === conversation.id ? 'ready' : 'initializing'}
+        />
       )}
     </div>
   );
@@ -817,6 +841,10 @@ const ChatConversation: React.FC<{
       title={conversation?.name}
       {...chatLayoutProps}
       headerExtra={headerExtraNode}
+      breadcrumb={conversation?.project_id ? <ProjectCrumb projectId={conversation.project_id} /> : undefined}
+      titleAccessory={
+        conversation ? <WorktreeStatusBadge conversationId={conversation.id} extra={conversation.extra} /> : undefined
+      }
       siderTitle={sliderTitle}
       sider={<ChatSlider conversation={conversation} />}
       workspaceEnabled={workspaceEnabled}

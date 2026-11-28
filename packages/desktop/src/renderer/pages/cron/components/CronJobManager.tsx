@@ -15,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { useCronJobs } from '../useCronJobs';
 import { getJobStatusFlags } from '../cronUtils';
+import { useHeaderMenuItem, useInHeaderMenu } from '@/renderer/pages/conversation/components/ChatLayout/HeaderMenu';
 
 interface CronJobManagerProps {
   conversation_id: string;
@@ -87,6 +88,22 @@ const CronJobManager: React.FC<CronJobManagerProps> = ({ conversation_id, cron_j
 
   const job = cron_job_id ? (directJob ?? jobs[0] ?? null) : (jobs[0] ?? null);
   const loading = cron_job_id ? directLoading && listLoading : listLoading;
+  const inHeaderMenu = useInHeaderMenu();
+  const flags = job ? getJobStatusFlags(job) : null;
+  useHeaderMenuItem(
+    inHeaderMenu && !loading && job
+      ? {
+          key: 'schedule',
+          order: 50,
+          label: `${t('conversation.header.schedule')} · ${job.name}`,
+          icon: <AlarmClock theme='outline' size='14' fill='currentColor' />,
+          tone: flags?.hasError ? 'danger' : flags?.isPaused ? 'warning' : 'success',
+          testId: 'cron-job-manager',
+          onSelect: () => navigate(`/scheduled/${job.id}`),
+        }
+      : null
+  );
+  if (inHeaderMenu) return null;
 
   // No job associated with this conversation: render nothing. The unconfigured
   // "create now" affordance has been removed to keep the titlebar uncluttered;

@@ -1771,6 +1771,8 @@ export type I18nKey =
   | 'conversation.fanout.totals'
   | 'conversation.fanout.unmergedKept'
   | 'conversation.fanout.viewDiff'
+  | 'conversation.header.more'
+  | 'conversation.header.schedule'
   | 'conversation.history.activeTaskDeleteBlocked'
   | 'conversation.history.archive'
   | 'conversation.history.archiveFailed'

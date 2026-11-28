@@ -11,6 +11,7 @@ import React from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { useTrajectoryHost } from '../ChatLayout';
+import { useHeaderMenuItem, useInHeaderMenu } from '../ChatLayout/HeaderMenu';
 import TrajectoryView from './components/TrajectoryView';
 import { useConversationTrajectory } from './hooks/useConversationTrajectory';
 
@@ -22,6 +23,19 @@ const ConversationTrajectoryButton: React.FC<ConversationTrajectoryButtonProps> 
   const { t } = useTranslation();
   const trajectory = useConversationTrajectory(conversationId);
   const trajectoryHost = useTrajectoryHost();
+  const inHeaderMenu = useInHeaderMenu();
+  useHeaderMenuItem(
+    inHeaderMenu
+      ? {
+          key: 'trajectory',
+          order: 30,
+          label: t('conversation.trajectory.tooltip'),
+          icon: <Timeline theme='outline' size='14' fill='currentColor' strokeWidth={3} />,
+          testId: 'conversation-trajectory-button',
+          onSelect: () => trajectory.setVisible(true),
+        }
+      : null
+  );
   const view = (
     <TrajectoryView
       conversationId={conversationId}
@@ -46,6 +60,9 @@ const ConversationTrajectoryButton: React.FC<ConversationTrajectoryButtonProps> 
     />
   );
 
+  const portal = trajectoryHost ? createPortal(view, trajectoryHost) : view;
+  if (inHeaderMenu) return portal;
+
   return (
     <>
       <Tooltip content={t('conversation.trajectory.tooltip')}>
@@ -67,7 +84,7 @@ const ConversationTrajectoryButton: React.FC<ConversationTrajectoryButtonProps> 
           onClick={() => trajectory.setVisible(true)}
         />
       </Tooltip>
-      {trajectoryHost ? createPortal(view, trajectoryHost) : view}
+      {portal}
     </>
   );
 };

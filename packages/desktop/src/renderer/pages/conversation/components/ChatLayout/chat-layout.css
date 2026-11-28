@@ -91,3 +91,23 @@
     margin-inline-end: 4px;
   }
 }
+
+/* 3.0 V4: narrow chat column — the model pill gives way to the title. */
+.chat-layout-header--compact .header-model-btn {
+  max-width: 140px;
+}
+
+.chat-layout-header--compact .header-model-btn span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Narrow chat column and mobile titlebar slot: the title needs the room, so the
+   task pill keeps only its icon (aria-label, tooltip and click still name and
+   open the task; the lane color stays). */
+.chat-layout-header--compact [data-testid='conversation-task-pill'] > :not(:first-child),
+.chat-layout-mobile-controls [data-testid='conversation-task-pill'] > :not(:first-child) {
+  display: none;
+}

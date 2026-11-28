@@ -11,7 +11,8 @@ import { revalidateAcpConfigOptions } from '@/renderer/hooks/agent/useAcpConfigO
 import { useConversationRuntimeView } from '@/renderer/pages/conversation/runtime/useConversationRuntimeView';
 import { getConversationOrNull } from '@/renderer/pages/conversation/utils/conversationCache';
 import { iconColors } from '@/renderer/styles/colors';
-import { Button, Message, Popconfirm, Tooltip } from '@arco-design/web-react';
+import { Button, Message, Modal, Popconfirm, Tooltip } from '@arco-design/web-react';
+import { useHeaderMenuItem, useInHeaderMenu } from '@/renderer/pages/conversation/components/ChatLayout/HeaderMenu';
 import { Refresh } from '@icon-park/react';
 import React, { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -94,8 +95,31 @@ const AcpRuntimeRestartButton: React.FC<{
 }> = ({ conversation_id, team, availability = 'ready', disabled, disabledReason }) => {
   const { t } = useTranslation();
   const { restart, restarting } = useAcpRuntimeRestart({ conversation_id, team });
+  const inHeaderMenu = useInHeaderMenu();
+  useHeaderMenuItem(
+    inHeaderMenu && availability !== 'unavailable'
+      ? {
+          key: 'runtime-restart',
+          order: 90,
+          label: t('agent.runtimeRestart.tooltip'),
+          icon: <Refresh theme='outline' size='14' fill='currentColor' />,
+          disabled: disabled || availability === 'initializing' || restarting,
+          testId: 'conversation-runtime-restart',
+          onSelect: () =>
+            Modal.confirm({
+              title: t('agent.runtimeRestart.tooltip'),
+              content: t('agent.runtimeRestart.confirmContent'),
+              okText: t('common.confirm'),
+              cancelText: t('common.cancel'),
+              onOk: () => {
+                void restart().catch((): void => undefined);
+              },
+            }),
+        }
+      : null
+  );
 
-  if (availability === 'unavailable') {
+  if (availability === 'unavailable' || inHeaderMenu) {
     return null;
   }
 
