@@ -69,6 +69,7 @@ describe('GuidStarters', () => {
     fireEvent.click(screen.getByTestId('guid-starter-card-office'));
     fireEvent.click(screen.getByTestId('guid-starter-template-deck'));
     expect(onUsePrompt).toHaveBeenCalledWith('guid.starters.templates.deck.prompt', 'officecli-pptx');
+    expect(screen.queryByTestId('guid-starter-templates')).not.toBeInTheDocument();
   });
 
   it('toggles a card closed on a second click', () => {

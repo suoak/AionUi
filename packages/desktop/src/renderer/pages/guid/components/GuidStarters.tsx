@@ -5,6 +5,7 @@
  */
 
 import WmIcon from '@/renderer/components/design/WmIcon';
+import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
 import { Code, FileSearch, History, Lock, Notes, Right, Robot } from '@icon-park/react';
 import type { Icon } from '@icon-park/react/es/runtime';
 import classNames from 'classnames';
@@ -48,6 +49,8 @@ const GuidStarters: React.FC<GuidStartersProps> = ({
   onOpenRecent,
 }) => {
   const { t } = useTranslation();
+  // Line up with the composer, which bleeds 14px each side on mobile.
+  const isMobile = useLayoutContext()?.isMobile ?? false;
   const [open, setOpen] = useState<OpenCard>(null);
   const cards = orderStarterCards(STARTER_CARDS, codeFirst);
   const showAgent = Boolean(agentPrompts && agentPrompts.prompts.length > 0);
@@ -57,6 +60,7 @@ const GuidStarters: React.FC<GuidStartersProps> = ({
       key={id}
       type='button'
       data-testid={`guid-starter-card-${id}`}
+      title={label}
       aria-expanded={open === id}
       onClick={() => setOpen((current) => (current === id ? null : id))}
       className={classNames(
@@ -90,7 +94,10 @@ const GuidStarters: React.FC<GuidStartersProps> = ({
         onClick={() => {
           if (lock === 'folder') onPickFolder();
           else if (lock === 'skill') onOpenSkills();
-          else onUsePrompt(prompt, template.skill);
+          else {
+            onUsePrompt(prompt, template.skill);
+            setOpen(null);
+          }
         }}
         className='group w-full flex items-center gap-10px px-12px py-8px rd-[var(--wm-radius-control)] border-0 bg-transparent cursor-pointer text-start hover:bg-wm-raised transition-colors duration-120'
       >
@@ -115,7 +122,10 @@ const GuidStarters: React.FC<GuidStartersProps> = ({
       key={`${index}-${prompt}`}
       type='button'
       data-testid={`guid-starter-agent-prompt-${index}`}
-      onClick={() => onUsePrompt(prompt)}
+      onClick={() => {
+        onUsePrompt(prompt);
+        setOpen(null);
+      }}
       className='group w-full flex items-center gap-10px px-12px py-8px rd-[var(--wm-radius-control)] border-0 bg-transparent cursor-pointer text-start hover:bg-wm-raised transition-colors duration-120'
     >
       <span className='min-w-0 flex-1 text-13px text-wm-text-primary'>{prompt}</span>
@@ -130,7 +140,11 @@ const GuidStarters: React.FC<GuidStartersProps> = ({
   const openCard = open && open !== 'agent' ? cards.find((card) => card.id === open) : undefined;
 
   return (
-    <div className='mt-16px w-full' data-testid='guid-starters'>
+    <div
+      className='mt-16px'
+      style={isMobile ? { width: 'calc(100% + 28px)', marginInline: -14 } : { width: '100%' }}
+      data-testid='guid-starters'
+    >
       <div className='grid gap-8px' style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))' }}>
         {showAgent ? cardButton('agent', Robot, agentPrompts!.name) : null}
         {cards.map((card) => cardButton(card.id, CARD_ICON[card.id], t(`guid.starters.cards.${card.id}`)))}
