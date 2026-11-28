@@ -1371,11 +1371,7 @@
       "urgent": "Urgente"
     },
     "assignee": {
-      "title": "Responsable",
       "none": "Non assigné",
-      "idPlaceholder": "ID du responsable",
-      "save": "Assigner",
-      "unassign": "Retirer l'assignation",
       "kind": {
         "user": "Utilisateur",
         "agent": "Agent",
@@ -1628,7 +1624,16 @@
       },
       "commit": "Commit {{ref}}"
     },
-    "moreActions": "Plus d’actions"
+    "moreActions": "Plus d’actions",
+    "advanced": {
+      "title": "Avancé",
+      "squad": "Confier à une Squad",
+      "squadHint": "Une Squad fait travailler plusieurs agents sur cette tâche dans un même worktree.",
+      "squadPlaceholder": "Choisir un modèle de Squad",
+      "assign": "Confier",
+      "unassign": "Reprendre",
+      "noSquads": "Aucun modèle de Squad. Créez-en un dans Agents › Avancé › Squads."
+    }
   },
   "squadRouteOnly": {
     "title": "Le Squad Leader ne peut que répartir le travail",
