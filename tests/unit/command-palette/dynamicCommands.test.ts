@@ -120,7 +120,7 @@ describe('loadWorkItemCommands', () => {
     expect(cmds.find((c) => c.id === 'workItem.task.t 2')).toMatchObject({
       group: 'workItems',
       path: '/tasks?task=t%202',
-      subtitleKey: 'conversation.taskBoard.columns.in_review',
+      subtitleKey: 'conversation.taskBoard.needsYou.review',
     });
     expect(cmds.find((c) => c.id === 'workItem.task.t1')?.keywords).toContain('docs');
     expect(cmds.find((c) => c.id === 'workItem.scheduled.j1')).toMatchObject({
@@ -131,6 +131,21 @@ describe('loadWorkItemCommands', () => {
       'common.commandPalette.badge.scheduledPaused'
     );
     expect(mocks.board).toHaveBeenCalledWith({});
+  });
+
+  it('labels a failed task by why it needs you, not by its column', async () => {
+    mocks.board.mockResolvedValue(
+      boardOf({
+        in_progress: [
+          { id: 'f', title: 'Broke', labels: [], updated_at: 2, board_status: 'in_progress', status: 'failed' },
+          { id: 'r', title: 'Runs', labels: [], updated_at: 1, board_status: 'in_progress', status: 'running' },
+        ],
+      })
+    );
+    mocks.cron.mockResolvedValue([]);
+    const cmds = await loadWorkItemCommands();
+    expect(cmds.find((c) => c.id === 'workItem.task.f')?.subtitleKey).toBe('conversation.taskBoard.needsYou.failed');
+    expect(cmds.find((c) => c.id === 'workItem.task.r')?.subtitleKey).toBe('conversation.taskBoard.lanes.in_progress');
   });
 
   it('keeps scheduled jobs when the board API fails (and vice versa)', async () => {
