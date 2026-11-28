@@ -13,7 +13,7 @@ import { ipcBridge } from '@/common';
 import type { ICronJob } from '@/common/adapter/ipcBridge';
 import type { TChatConversation } from '@/common/config/storage';
 import { useConversationAssistants } from '@renderer/pages/conversation/hooks/useConversationAssistants';
-import CronStatusTag from './CronStatusTag';
+import CronStatusTag, { CronRunAsTag } from './CronStatusTag';
 import CreateTaskDialog from './CreateTaskDialog';
 import { getJobAgentMeta } from './jobAgentMeta';
 import ThemedLogo from '@/renderer/components/agent/ThemedLogo';
@@ -125,6 +125,11 @@ const TaskDetailPage: React.FC = () => {
     try {
       const result = await ipcBridge.cron.runNow.invoke({ job_id: job.id });
       Message.success(t('cron.runNowSuccess'));
+      // 3.0 U6: a job that queues tasks opens the task it just created.
+      if (result?.task_session_id) {
+        void navigate(`/tasks?task=${encodeURIComponent(result.task_session_id)}`);
+        return;
+      }
       if (result?.conversation_id) {
         const conversationKey = `conversation/${result.conversation_id}`;
         const deadline = Date.now() + 15_000;
@@ -300,7 +305,7 @@ const TaskDetailPage: React.FC = () => {
           <Button
             type='text'
             size='small'
-            className='w-fit !px-0 !text-14px md:!text-15px !text-t-secondary hover:!text-t-primary'
+            className='w-fit !px-0 !text-14px !text-t-secondary hover:!text-t-primary'
             icon={<Left theme='outline' size={16} className='line-height-0 shrink-0' />}
             onClick={() => navigate('/scheduled')}
           >
@@ -315,12 +320,18 @@ const TaskDetailPage: React.FC = () => {
   }
 
   const descriptionPreview = job.description?.trim() || '';
-  const currentExecutionModeLabel = isNewConversationMode
-    ? t('cron.page.form.newConversation')
-    : t('cron.page.form.existingConversation');
-  const executionModeExplanation = isNewConversationMode
-    ? t('cron.detail.executionModeDescriptionNew')
-    : t('cron.detail.executionModeDescriptionExisting');
+  const currentExecutionModeLabel =
+    job.target.run_as === 'task'
+      ? t('cron.page.form.runAs.task')
+      : isNewConversationMode
+        ? t('cron.page.form.newConversation')
+        : t('cron.page.form.existingConversation');
+  const queuesTask = job.target.run_as === 'task';
+  const executionModeExplanation = queuesTask
+    ? t('cron.page.form.runAs.taskHint')
+    : isNewConversationMode
+      ? t('cron.detail.executionModeDescriptionNew')
+      : t('cron.detail.executionModeDescriptionExisting');
   const latestExecutionError = job.state.last_status === 'error' ? job.state.last_error?.trim() || '' : '';
   const statusTag = <CronStatusTag job={job} />;
 
@@ -330,7 +341,7 @@ const TaskDetailPage: React.FC = () => {
         <Button
           type='text'
           size='small'
-          className='w-fit !px-0 !text-14px md:!text-15px !text-t-secondary hover:!text-t-primary'
+          className='w-fit !px-0 !text-14px !text-t-secondary hover:!text-t-primary'
           icon={<Left theme='outline' size={16} className='line-height-0 shrink-0' />}
           onClick={() => navigate('/scheduled')}
         >
@@ -340,7 +351,7 @@ const TaskDetailPage: React.FC = () => {
         <div className='flex flex-col gap-20px pb-8px'>
           <div className='flex flex-col gap-12px'>
             <div className='flex flex-wrap items-start justify-between gap-14px'>
-              <h1 className='m-0 min-w-0 flex-1 break-words text-30px font-bold leading-38px text-t-primary md:text-34px md:leading-42px'>
+              <h1 className='m-0 min-w-0 flex-1 break-words text-28px font-bold leading-36px text-t-primary'>
                 {job.name}
               </h1>
               <div className='flex shrink-0 items-center gap-8px'>
@@ -372,7 +383,7 @@ const TaskDetailPage: React.FC = () => {
               </div>
             </div>
             {descriptionPreview && (
-              <p data-testid='task-detail-summary' className='m-0 w-full text-15px leading-24px text-t-secondary'>
+              <p data-testid='task-detail-summary' className='m-0 w-full text-14px leading-22px text-t-secondary'>
                 {descriptionPreview}
               </p>
             )}
@@ -393,6 +404,7 @@ const TaskDetailPage: React.FC = () => {
             ) : (
               statusTag
             )}
+            <CronRunAsTag job={job} />
             {job.state.next_run_at_ms && (
               <span className='text-14px text-t-secondary'>
                 {t('cron.nextRun')} {formatNextRun(job.state.next_run_at_ms, locale)}
