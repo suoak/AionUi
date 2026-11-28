@@ -107,12 +107,13 @@ export const STATIC_PALETTE_COMMANDS: readonly PaletteCommand[] = [
   },
   {
     // 3.0 V12: the sider no longer has an Assistants row; presets stay one search away.
+    // The palette also matches the localized title, so Chinese users find it by 助手.
     id: 'nav.assistants',
     title: 'Assistants',
     titleKey: 'settings.assistants',
     group: 'agents',
     path: '/assistants',
-    keywords: ['assistant', 'preset', '助手'],
+    keywords: ['assistant', 'preset', 'presets'],
   },
   {
     id: 'nav.settings',
