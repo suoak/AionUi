@@ -202,7 +202,7 @@ const CommandPalette: React.FC<CommandPaletteProps> = ({
       footer={null}
       closable={false}
       unmountOnExit
-      style={{ width: 560 }}
+      style={{ width: 'min(560px, calc(100vw - 24px))' }}
       className='workmate-command-palette'
       data-testid='command-palette'
     >
