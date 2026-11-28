@@ -16,7 +16,13 @@
  * conversation layout. When a plugin tab is selected the Explorer stays
  * mounted (hidden) so tree and WS state survive the switch, matching collapse.
  *
- * Seam for the explorer: the host still passes only `projectId` down. Plugin
+ * 3.0 V4: the column ends in an icon rail (Files, Changes, one icon per plugin
+ * view). The rail stays visible when the panel collapses; the chosen view and
+ * the open/closed state are remembered (view in localStorage, open state per
+ * project via `useProjectPanelCollapse`, width via `useProjectExplorerColumnWidth`).
+ *
+ * Seam for the explorer: the host passes `projectId` and the rail's Files /
+ * Changes choice down. Plugin
  * frames load through the verified asset-token channel in
  * {@link ExtensionPanelFrame}.
  *
@@ -29,21 +35,51 @@
  */
 
 import { Button } from '@arco-design/web-react';
-import React, { useRef } from 'react';
+import { BranchOne, Close, FolderClose, Puzzle } from '@icon-park/react';
+import React, { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { RailNav, type RailItem } from '@/renderer/components/design';
 import { ExtensionPanelFrame } from '@/renderer/components/extensions/ExtensionPanelFrame';
 import {
   SESSION_WORKSPACE_FILES_TAB_ID,
   useExtensionPanelSession,
 } from '@/renderer/hooks/system/ExtensionPanelSessionContext';
-import { ExplorerContainer } from '@/renderer/pages/conversation/explorer/ExplorerContainer';
+import { ExplorerContainer, type ExplorerView } from '@/renderer/pages/conversation/explorer/ExplorerContainer';
 import { useCurrentProject } from '@/renderer/pages/conversation/explorer/currentProjectStore';
+import { dispatchWorkspaceToggleEvent } from '@/renderer/utils/workspace/workspaceEvents';
+
+/** Width of the icon rail on the column's inline-end edge; it stays visible when the panel is collapsed. */
+export const SESSION_RAIL_PX = 40;
+
+const EXPLORER_VIEW_STORAGE_KEY = 'session-workspace-explorer-view';
+
+const readStoredExplorerView = (): ExplorerView => {
+  try {
+    return localStorage.getItem(EXPLORER_VIEW_STORAGE_KEY) === 'changes' ? 'changes' : 'files';
+  } catch {
+    return 'files';
+  }
+};
+
+/** Files / Changes choice, remembered across reloads (the open/closed state is remembered per project by Layout). */
+const useExplorerView = (): [ExplorerView, (view: ExplorerView) => void] => {
+  const [view, setView] = useState<ExplorerView>(readStoredExplorerView);
+  const update = useCallback((next: ExplorerView) => {
+    setView(next);
+    try {
+      localStorage.setItem(EXPLORER_VIEW_STORAGE_KEY, next);
+    } catch {
+      // ignore persistence errors
+    }
+  }, []);
+  return [view, update];
+};
 
 export type ProjectPanelHostProps = {
-  /** Rendered width in px (clamped by Layout against the chat+preview reserve). */
+  /** Panel width in px (clamped by Layout against the chat+preview reserve); the rail adds {@link SESSION_RAIL_PX}. */
   widthPx: number;
-  /** Collapsed → width 0, component kept mounted (no remount). */
+  /** Collapsed → only the icon rail shows; panels stay mounted at width 0 (no remount). */
   collapsed: boolean;
   /** Left-edge resize handle from Layout's `useResizableSplit`. */
   dragHandle?: React.ReactNode;
@@ -53,21 +89,63 @@ export const ProjectPanelHost: React.FC<ProjectPanelHostProps> = ({ widthPx, col
   const { t } = useTranslation();
   const projectId = useCurrentProject();
   const { workspaceTabs, activeWorkspaceTabId, setActiveWorkspaceTab, closeOpenedPanel } = useExtensionPanelSession();
+  const [explorerView, setExplorerView] = useExplorerView();
   const mountIdRef = useRef<string>('');
   if (mountIdRef.current === '') mountIdRef.current = `pec-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
   const hasFiles = Boolean(projectId);
   const hasPluginTabs = workspaceTabs.length > 0;
-  const showTabBar = hasFiles && hasPluginTabs;
 
   // Default to Files when a project is bound and the user has not picked a plugin tab.
   // Without a project, the first workspace tab is active on first paint (no effect flash).
   const pluginTabActive = Boolean(activeWorkspaceTabId && workspaceTabs.some((tab) => tab.id === activeWorkspaceTabId));
   const filesActive = hasFiles && (!pluginTabActive || !hasPluginTabs);
   const activePluginId = pluginTabActive ? activeWorkspaceTabId : filesActive ? null : (workspaceTabs[0]?.id ?? null);
+  const activeKey = filesActive ? explorerView : activePluginId;
 
   // No active project and no plugin workspace tabs → no host (legacy gating).
   if (!hasFiles && !hasPluginTabs) return null;
+
+  const railItems: RailItem[] = [
+    ...(hasFiles
+      ? [
+          {
+            key: 'files',
+            icon: FolderClose,
+            label: t('conversation.explorer.tabs.files'),
+            testId: 'session-workspace-tab-files',
+          },
+          {
+            key: 'changes',
+            icon: BranchOne,
+            label: t('conversation.explorer.tabs.changes'),
+            testId: 'session-workspace-tab-changes',
+          },
+        ]
+      : []),
+    ...workspaceTabs.map((tab) => ({
+      key: tab.id,
+      icon: Puzzle,
+      label: tab.title,
+      testId: `session-workspace-tab-${tab.id}`,
+    })),
+  ];
+
+  // Clicking the open view collapses the panel to the rail; any click on a
+  // collapsed rail opens that view. The toggle event persists the choice per project.
+  const handleSelect = (key: string) => {
+    if (!collapsed && key === activeKey) {
+      dispatchWorkspaceToggleEvent();
+      return;
+    }
+    if (key === 'files' || key === 'changes') {
+      setExplorerView(key);
+      setActiveWorkspaceTab(SESSION_WORKSPACE_FILES_TAB_ID);
+    } else {
+      setActiveWorkspaceTab(key);
+    }
+    if (collapsed) dispatchWorkspaceToggleEvent();
+  };
 
   return (
     <div
@@ -76,99 +154,64 @@ export const ProjectPanelHost: React.FC<ProjectPanelHostProps> = ({ widthPx, col
       data-session-workspace
       data-mount-id={mountIdRef.current}
       data-collapsed={collapsed ? 'true' : 'false'}
-      className='!bg-1 h-full flex-shrink-0 overflow-hidden relative'
+      className='!bg-1 h-full flex-shrink-0 overflow-hidden relative flex'
       style={{
-        width: collapsed ? '0px' : `${widthPx}px`,
-        borderLeft: collapsed ? 'none' : '1px solid var(--bg-3)',
+        width: collapsed ? `${SESSION_RAIL_PX}px` : `${widthPx + SESSION_RAIL_PX}px`,
+        borderInlineStart: '1px solid var(--bg-3)',
       }}
     >
       {!collapsed && dragHandle}
-      <div className='h-full flex flex-col min-h-0'>
-        {(showTabBar || (!hasFiles && hasPluginTabs)) && (
-          <div
-            className='flex items-center gap-4px ps-12px pe-8px py-4px flex-shrink-0 border-b border-[var(--bg-3)]'
-            data-testid='session-plugin-workspace-tabs'
-          >
-            <div className='flex items-center gap-2px overflow-x-auto flex-1 min-w-0'>
-              {hasFiles && (
-                <Button
-                  type='text'
-                  size='small'
-                  className={`flex-shrink-0 !px-8px ${filesActive ? '!text-t-primary !font-medium !bg-2' : '!text-t-secondary'}`}
-                  data-testid='session-workspace-tab-files'
-                  onClick={() => setActiveWorkspaceTab(SESSION_WORKSPACE_FILES_TAB_ID)}
-                >
-                  {t('conversation.explorer.tabs.files')}
-                </Button>
-              )}
-              {workspaceTabs.map((tab) => {
-                const isActive = tab.id === activePluginId;
-                // Closable = opened from the sidebar (not a placement-pinned workspace view).
-                const canClose = tab.kind === 'panel' || (tab.kind === 'work-panel-view' && !isWorkspacePinned(tab));
-                return (
-                  <Button
-                    key={tab.id}
-                    type='text'
-                    size='small'
-                    className={`flex-shrink-0 !px-8px ${isActive ? '!text-t-primary !font-medium !bg-2' : '!text-t-secondary'}`}
-                    data-testid={`session-workspace-tab-${tab.id}`}
-                    onClick={() => setActiveWorkspaceTab(tab.id)}
-                  >
-                    {tab.title}
-                    {canClose && isActive && (
-                      <span
-                        role='button'
-                        tabIndex={0}
-                        aria-label={t('common.extensionPanels.closeTab', 'Close panel')}
-                        className='ms-4px text-12px opacity-70 hover:opacity-100'
-                        data-testid={`session-workspace-tab-close-${tab.id}`}
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          closeOpenedPanel(tab.id);
-                        }}
-                        onKeyDown={(event) => {
-                          if (event.key === 'Enter' || event.key === ' ') {
-                            event.preventDefault();
-                            event.stopPropagation();
-                            closeOpenedPanel(tab.id);
-                          }
-                        }}
-                      >
-                        ×
-                      </span>
-                    )}
-                  </Button>
-                );
-              })}
-            </div>
-          </div>
-        )}
-
+      <div className='h-full flex flex-col min-h-0 min-w-0 flex-1' inert={collapsed}>
         {hasFiles && (
           <div className='flex-1 min-h-0 overflow-hidden' hidden={!filesActive} data-testid='session-workspace-files'>
-            <ExplorerContainer projectId={projectId as string} />
+            <ExplorerContainer projectId={projectId as string} view={explorerView} />
           </div>
         )}
 
         {workspaceTabs.map((tab) => {
           const isActive = tab.id === activePluginId;
+          // Closable = opened from the sidebar (not a placement-pinned workspace view).
+          const canClose = tab.kind === 'panel' || (tab.kind === 'work-panel-view' && !isWorkspacePinned(tab));
           return (
             <div
               key={tab.id}
-              className='flex-1 min-h-0 overflow-hidden'
+              className={isActive ? 'flex-1 min-h-0 overflow-hidden flex flex-col' : undefined}
               hidden={!isActive}
               data-testid={`session-workspace-panel-${tab.id}`}
             >
-              <ExtensionPanelFrame
-                id={tab.id}
-                title={tab.title}
-                extensionName={tab.extensionName}
-                entryPoint={tab.entryPoint}
-              />
+              <div className='flex items-center gap-4px ps-20px pe-8px py-4px h-36px flex-shrink-0 border-b border-[var(--bg-3)]'>
+                <span className='flex-1 min-w-0 truncate text-14px font-medium text-t-primary'>{tab.title}</span>
+                {canClose && (
+                  <Button
+                    type='text'
+                    size='small'
+                    className='flex-shrink-0'
+                    aria-label={t('common.extensionPanels.closeTab', 'Close panel')}
+                    data-testid={`session-workspace-tab-close-${tab.id}`}
+                    icon={<Close theme='outline' size='14' />}
+                    onClick={() => closeOpenedPanel(tab.id)}
+                  />
+                )}
+              </div>
+              <div className='flex-1 min-h-0 overflow-hidden'>
+                <ExtensionPanelFrame
+                  id={tab.id}
+                  title={tab.title}
+                  extensionName={tab.extensionName}
+                  entryPoint={tab.entryPoint}
+                />
+              </div>
             </div>
           );
         })}
       </div>
+      <RailNav
+        items={railItems}
+        activeKey={collapsed ? null : activeKey}
+        onSelect={handleSelect}
+        label={t('conversation.workspace.rail')}
+        className={collapsed ? 'flex-shrink-0 h-full !border-s-0' : 'flex-shrink-0 h-full'}
+      />
     </div>
   );
 };

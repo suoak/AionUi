@@ -2464,6 +2464,7 @@ export type I18nKey =
   | 'conversation.workspace.preview.errors.notFound'
   | 'conversation.workspace.preview.errors.outsideSandbox'
   | 'conversation.workspace.preview.errors.timeout'
+  | 'conversation.workspace.rail'
   | 'conversation.workspace.refresh'
   | 'conversation.workspace.search.empty'
   | 'conversation.workspace.searchPlaceholder'

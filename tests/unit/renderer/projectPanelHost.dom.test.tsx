@@ -13,7 +13,7 @@ vi.mock('@/renderer/pages/conversation/explorer/ExplorerContainer', () => ({
   ExplorerContainer: ({ projectId }: { projectId: string }) => <div data-testid='explorer'>{projectId}</div>,
 }));
 
-import { ProjectPanelHost } from '@/renderer/components/layout/ProjectPanelHost';
+import { ProjectPanelHost, SESSION_RAIL_PX } from '@/renderer/components/layout/ProjectPanelHost';
 import {
   setCurrentProject,
   resetCurrentProjectForTest,
@@ -36,16 +36,17 @@ describe('ProjectPanelHost (Layout-level host chrome)', () => {
     expect(col).not.toBeNull();
     expect(col.getAttribute('data-mount-id')).toBeTruthy();
     expect(col.getAttribute('data-collapsed')).toBe('false');
-    expect(col.style.width).toBe('280px');
+    expect(col.style.width).toBe(`${280 + SESSION_RAIL_PX}px`);
     expect(screen.getByTestId('explorer')).toHaveTextContent('proj-9');
   });
 
-  it('collapses to width 0 but keeps the explorer mounted (no remount)', () => {
+  it('collapses to the icon rail but keeps the explorer mounted (no remount)', () => {
     setCurrentProject('proj-9');
     render(<ProjectPanelHost widthPx={280} collapsed />);
     const col = document.querySelector('[data-explorer-column]') as HTMLElement;
     expect(col.getAttribute('data-collapsed')).toBe('true');
-    expect(col.style.width).toBe('0px');
+    expect(col.style.width).toBe(`${SESSION_RAIL_PX}px`);
+    expect(screen.getByTestId('session-workspace-tab-files')).toHaveAttribute('aria-selected', 'false');
     // Component stays mounted — collapse is width-only, not an unmount.
     expect(screen.getByTestId('explorer')).toHaveTextContent('proj-9');
   });

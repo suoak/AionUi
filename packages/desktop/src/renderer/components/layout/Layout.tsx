@@ -19,7 +19,7 @@ import { useTranslation } from 'react-i18next';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { setGlobalNavigate } from '@/renderer/utils/navigation';
 import { usePreviewContext } from '@renderer/pages/conversation/Preview';
-import { ProjectPanelHost } from '@renderer/components/layout/ProjectPanelHost';
+import { ProjectPanelHost, SESSION_RAIL_PX } from '@renderer/components/layout/ProjectPanelHost';
 import { ProjectPanelMobileOverlay } from '@renderer/components/layout/ProjectPanelMobileOverlay';
 import { setCurrentProject, useCurrentProject } from '@renderer/pages/conversation/explorer/currentProjectStore';
 import { setCurrentConversation } from '@renderer/pages/conversation/explorer/currentConversationStore';
@@ -185,13 +185,14 @@ const Layout: React.FC<{
   // [content | explorer] row, clamp the explorer width so chat (+ preview) keep
   // their reserve. Active only when a project is bound and on desktop.
   const currentProject = useCurrentProject();
-  const { workspaceColumnRequested, activeWorkspaceTabId } = useExtensionPanelSession();
+  const { workspaceColumnRequested, revealRequest } = useExtensionPanelSession();
   const { containerRef: mainRowRef, containerWidth: mainRowWidth } = useContainerWidth();
   // The right session-workspace column is live for a bound project (explorer) and
   // also when plugin work-panel views or an opened standalone panel need a host.
   const explorerActive = (Boolean(currentProject) || workspaceColumnRequested) && !isMobile;
+  // The icon rail (always shown with the column) comes out of the row before the panel is clamped.
   const { widthPx: explorerWidthPx, createDragHandle: createExplorerDragHandle } = useProjectExplorerColumnWidth(
-    mainRowWidth,
+    Math.max(0, mainRowWidth - SESSION_RAIL_PX),
     isPreviewOpen,
     explorerActive
   );
@@ -207,11 +208,13 @@ const Layout: React.FC<{
     dispatchWorkspaceToggleEvent();
   }, []);
   // Opening a plugin panel from the sider should reveal the workspace column.
+  // Keyed on explicit open requests, so restoring the remembered view on reload
+  // (or the rail switching views) never overrides a collapsed column.
   useEffect(() => {
-    if (!isMobile && activeWorkspaceTabId) {
+    if (!isMobile && revealRequest > 0) {
       setExplorerCollapsed(false);
     }
-  }, [activeWorkspaceTabId, isMobile, setExplorerCollapsed]);
+  }, [revealRequest, isMobile, setExplorerCollapsed]);
   // Mobile overlay width: most of the viewport, capped.
   const explorerMobileWidthPx = Math.min(420, Math.max(280, Math.round(viewportWidth * 0.85)));
   // P4 (②B): hoist the preview region to the Layout host for project
@@ -224,7 +227,7 @@ const Layout: React.FC<{
   const previewMaximized = previewRegionActive && isPreviewMaximized;
   const { widthPx: previewWidthPx, createDragHandle: createPreviewRegionDragHandle } = useProjectPreviewRegionWidth(
     mainRowWidth,
-    explorerCollapsed ? 0 : explorerWidthPx,
+    explorerActive ? (explorerCollapsed ? 0 : explorerWidthPx) + SESSION_RAIL_PX : 0,
     previewRegionActive
   );
   const routeLayoutMountedRef = useRef(false);

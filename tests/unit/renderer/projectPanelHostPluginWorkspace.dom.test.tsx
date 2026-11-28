@@ -116,7 +116,8 @@ describe('ProjectPanelHost plugin workspace', () => {
       </ExtensionPanelSessionProvider>
     );
     expect(document.querySelector('[data-session-workspace]')).not.toBeNull();
-    expect(screen.getByTestId('session-workspace-tab-ext-hello-work')).toHaveTextContent('Work');
+    expect(screen.getByTestId('session-workspace-tab-ext-hello-work')).toHaveAttribute('aria-label', 'Work');
+    expect(screen.getByTestId('session-workspace-panel-ext-hello-work')).toHaveTextContent('Work');
     expect(screen.getByTestId('session-workspace-panel-ext-hello-work')).toBeInTheDocument();
     expect(screen.queryByTestId('explorer')).not.toBeInTheDocument();
     const iframe = screen.getByTestId('extension-panel-iframe');

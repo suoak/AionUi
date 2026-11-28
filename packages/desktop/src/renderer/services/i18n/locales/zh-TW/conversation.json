@@ -763,7 +763,8 @@
       "explorer": "檔案總管"
     },
     "dragOverlayDesc": "將檔案或資料夾拖曳到此處即可複製到目前專案。",
-    "pasteConfirm_noAsk": "不再提示"
+    "pasteConfirm_noAsk": "不再提示",
+    "rail": "工作區檢視"
   },
   "explorer": {
     "imported": "已匯入 {{count}} 個檔案",

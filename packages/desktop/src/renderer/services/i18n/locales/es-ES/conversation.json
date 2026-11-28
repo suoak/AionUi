@@ -763,7 +763,8 @@
       "explorer": "Explorador de archivos"
     },
     "dragOverlayDesc": "Arrastra archivos o carpetas aquí para copiarlos en este proyecto.",
-    "pasteConfirm_noAsk": "No volver a preguntar"
+    "pasteConfirm_noAsk": "No volver a preguntar",
+    "rail": "Vistas del espacio de trabajo"
   },
   "explorer": {
     "imported": "{{count}} archivo(s) importado(s)",

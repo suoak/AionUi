@@ -763,7 +763,8 @@
       "explorer": "فایل اکسپلورر"
     },
     "dragOverlayDesc": "فایل‌ها یا پوشه‌ها را اینجا بکشید تا در این پروژه کپی شوند.",
-    "pasteConfirm_noAsk": "دیگر نپرس"
+    "pasteConfirm_noAsk": "دیگر نپرس",
+    "rail": "نماهای فضای کاری"
   },
   "explorer": {
     "imported": "{{count}} فایل وارد شد",

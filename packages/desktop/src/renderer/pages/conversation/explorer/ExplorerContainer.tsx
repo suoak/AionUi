@@ -66,9 +66,16 @@ import { rediscoverRepos, refreshAllRepos } from '../SourceControl/scmStore';
 
 import { WorktreeTerminalPanel } from '@/renderer/components/worktree-terminal';
 
+export type ExplorerView = 'files' | 'changes';
+
 export type ExplorerContainerProps = {
   /** Owning project id — scopes the store's fact cache + localStorage UI state. */
   projectId: string;
+  /**
+   * Controlled Files / Changes view. When set, the host's icon rail switches views
+   * and this container shows the view's name instead of its own tab buttons.
+   */
+  view?: ExplorerView;
 };
 
 /** A local absolute path → `file://` URI (normalize `\`, ensure leading slash, encode). */
@@ -175,7 +182,7 @@ export const buildExplorerPreviewPayload = async (
   };
 };
 
-export const ExplorerContainer: React.FC<ExplorerContainerProps> = ({ projectId }) => {
+export const ExplorerContainer: React.FC<ExplorerContainerProps> = ({ projectId, view }) => {
   const { t } = useTranslation();
   const { openPreview } = usePreviewContext();
   const activeConversationId = useCurrentConversation();
@@ -254,7 +261,8 @@ export const ExplorerContainer: React.FC<ExplorerContainerProps> = ({ projectId 
   // unmounts the inactive one for `changes`, which is safe because the SCM
   // subscription is owned by its store per project, not by the component's mount
   // (see ScmPanel's lifecycle note) — a tab switch never drops the backend watch.
-  const [activeTab, setActiveTab] = useState<'files' | 'changes'>('files');
+  const [ownTab, setActiveTab] = useState<ExplorerView>('files');
+  const activeTab: ExplorerView = view ?? ownTab;
   // Busy flag for the top-bar refresh: spins the icon and disables re-click while a
   // refresh is in flight (so rapid clicks don't fan out redundant backend round-trips).
   const [refreshing, setRefreshing] = useState(false);
@@ -511,7 +519,7 @@ export const ExplorerContainer: React.FC<ExplorerContainerProps> = ({ projectId 
     }
   };
 
-  const tabButton = (key: 'files' | 'changes', label: string) => (
+  const tabButton = (key: ExplorerView, label: string) => (
     <Button
       type='text'
       size='small'
@@ -543,8 +551,16 @@ export const ExplorerContainer: React.FC<ExplorerContainerProps> = ({ projectId 
           content, so anything placed to its left cannot be clicked. */}
       <div className='flex items-center gap-4px ps-12px pe-8px py-4px flex-shrink-0 border-b border-[var(--bg-3)]'>
         <div className='flex items-center gap-2px overflow-x-auto flex-1 min-w-0'>
-          {tabButton('files', t('conversation.explorer.tabs.files'))}
-          {tabButton('changes', t('conversation.explorer.tabs.changes'))}
+          {view ? (
+            <span className='px-8px text-14px font-medium text-t-primary truncate' data-testid='explorer-view-title'>
+              {view === 'changes' ? t('conversation.explorer.tabs.changes') : t('conversation.explorer.tabs.files')}
+            </span>
+          ) : (
+            <>
+              {tabButton('files', t('conversation.explorer.tabs.files'))}
+              {tabButton('changes', t('conversation.explorer.tabs.changes'))}
+            </>
+          )}
         </div>
         <div className='flex items-center gap-2px flex-shrink-0'>
           {/* Right cluster order (VS Code parity): project-scope actions first (add
