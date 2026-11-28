@@ -223,11 +223,19 @@ async function createAionScenario(
   return { conversationId: conversation.id, task };
 }
 
+/** Review / Contract live in the conversation header's `⋯` menu (3.0 V4). */
+async function openHeaderMenuItem(page: Page, testId: string): Promise<void> {
+  const more = page.getByTestId('conversation-header-more');
+  await expect(more).toBeVisible({ timeout: 30_000 });
+  await more.click();
+  const item = page.getByTestId(testId);
+  await expect(item).toBeVisible();
+  await item.click();
+}
+
 async function assertUiAutomaticPlanning(page: Page, conversationId: string, enabled: boolean): Promise<void> {
   await openRoute(page, `/conversation/${conversationId}`);
-  const openContract = page.getByTestId('task-session-contract-open');
-  await expect(openContract).toBeVisible({ timeout: 30_000 });
-  await openContract.click();
+  await openHeaderMenuItem(page, 'task-session-contract-open');
   if (enabled) {
     await expect(page.getByTestId('task-session-automatic-plan-start')).toBeVisible();
     await expect(page.getByTestId('task-session-automatic-plan-unavailable')).toHaveCount(0);
@@ -383,7 +391,7 @@ test.describe('M3 packaged strict planning release gate', () => {
         expect.arrayContaining(['run.started', 'tool.allowed', 'run.completed'])
       );
       await openRoute(page, `/conversation/${normal.conversationId}`);
-      await page.getByTestId('task-review-open').click();
+      await openHeaderMenuItem(page, 'task-review-open');
       const reviewPanel = page.locator('.arco-modal');
       await expect(reviewPanel).toBeVisible();
       await expect(reviewPanel.getByText(/^(Overview|概览)$/)).toBeVisible();
