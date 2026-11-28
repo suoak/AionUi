@@ -23,6 +23,7 @@ import {
   waitForAssistantEditorClose,
   closeAssistantEditor,
   ASSISTANT_PILL,
+  openAssistantPicker,
   GUID_INPUT,
   BTN_CREATE_ASSISTANT,
   BTN_SAVE_ASSISTANT,
@@ -45,6 +46,9 @@ async function goToGuidListView(page: import('@playwright/test').Page): Promise<
   await resetGuidLastSelectedAgent(page);
   await goToGuid(page);
   await page.reload();
+  await page.locator(GUID_INPUT).first().waitFor({ state: 'visible', timeout: 8_000 });
+  // 3.0 V6: assistants live in the composer agent pill's menu.
+  await openAssistantPicker(page);
 }
 
 async function fetchAssistantCatalog(
@@ -365,15 +369,15 @@ test.describe('Assistant Settings CRUD', () => {
     await deleteAssistant(page);
   });
 
-  test('disabled builtin assistant removed from guid page presets', async ({ page }) => {
+  test('disabled builtin assistant removed from the guid assistant menu', async ({ page }) => {
     await goToGuidListView(page);
     await page.locator(ASSISTANT_PILL).first().waitFor({ state: 'visible', timeout: 8_000 });
 
     const visiblePresetIds = await page
-      .locator('[data-testid^="preset-pill-"]')
+      .locator(ASSISTANT_PILL)
       .evaluateAll((elements) =>
         elements
-          .map((element) => element.getAttribute('data-testid')?.replace('preset-pill-', '') ?? '')
+          .map((element) => element.getAttribute('data-testid')?.replace('assistant-overflow-', '') ?? '')
           .filter(Boolean)
       );
     const builtinCandidateIds = new Set(
@@ -396,7 +400,7 @@ test.describe('Assistant Settings CRUD', () => {
       .poll(
         async () =>
           page
-            .locator(`[data-testid="preset-pill-${builtinId}"]`)
+            .locator(`[data-testid="assistant-overflow-${builtinId}"]`)
             .isVisible()
             .catch(() => false),
         { timeout: 10_000 }
@@ -533,19 +537,19 @@ test.describe('Assistant Settings CRUD', () => {
     if (!assistantId) return;
 
     await goToGuidListView(page);
-    await expect(page.locator(`[data-testid="preset-pill-${assistantId}"]`)).toBeVisible();
+    await expect(page.locator(`[data-testid="assistant-overflow-${assistantId}"]`)).toBeVisible();
 
     await goToAssistantSettings(page);
     await toggleAssistantEnabled(page, assistantId);
 
     await goToGuidListView(page);
-    await expect(page.locator(`[data-testid="preset-pill-${assistantId}"]`)).toHaveCount(0);
+    await expect(page.locator(`[data-testid="assistant-overflow-${assistantId}"]`)).toHaveCount(0);
 
     await goToAssistantSettings(page);
     await toggleAssistantEnabled(page, assistantId);
 
     await goToGuidListView(page);
-    await expect(page.locator(`[data-testid="preset-pill-${assistantId}"]`)).toBeVisible();
+    await expect(page.locator(`[data-testid="assistant-overflow-${assistantId}"]`)).toBeVisible();
 
     await goToAssistantSettings(page);
     await openAssistantEditor(page, assistantId);
@@ -618,12 +622,12 @@ test.describe('Assistant Settings CRUD', () => {
     await expect
       .poll(async () => {
         const guidOrder = await page
-          .locator('[data-testid^="preset-pill-"]')
+          .locator(ASSISTANT_PILL)
           .evaluateAll((elements) => elements.map((element) => element.getAttribute('data-testid')));
         return (
-          guidOrder.indexOf(`preset-pill-${draggedId}`) !== -1 &&
-          guidOrder.indexOf(`preset-pill-${targetId}`) !== -1 &&
-          guidOrder.indexOf(`preset-pill-${draggedId}`) < guidOrder.indexOf(`preset-pill-${targetId}`)
+          guidOrder.indexOf(`assistant-overflow-${draggedId}`) !== -1 &&
+          guidOrder.indexOf(`assistant-overflow-${targetId}`) !== -1 &&
+          guidOrder.indexOf(`assistant-overflow-${draggedId}`) < guidOrder.indexOf(`assistant-overflow-${targetId}`)
         );
       })
       .toBe(true);

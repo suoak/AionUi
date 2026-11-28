@@ -7,7 +7,7 @@
  * and assistant pill integration from the unified assistant catalog.
  */
 import { test, expect } from '../fixtures';
-import { ASSISTANT_PILL, goToGuid, goToSettings, httpGet, waitForSettle } from '../helpers';
+import { ASSISTANT_PILL, goToGuid, openAssistantPicker, goToSettings, httpGet, waitForSettle } from '../helpers';
 
 type ManagedAgent = {
   id: string;
@@ -67,6 +67,7 @@ test.describe('Agent Management Diagnostics — E2E', () => {
 
   test('assistant pill bar on guid page renders available assistants', async ({ page }) => {
     await goToGuid(page);
+    await openAssistantPicker(page);
 
     const pills = page.locator(ASSISTANT_PILL);
     await expect(pills.first()).toBeVisible({ timeout: 8_000 });
@@ -75,6 +76,7 @@ test.describe('Agent Management Diagnostics — E2E', () => {
 
   test('selecting an assistant in pill bar activates chat input', async ({ page }) => {
     await goToGuid(page);
+    await openAssistantPicker(page);
 
     const pills = page.locator(ASSISTANT_PILL);
     await expect(pills.first()).toBeVisible({ timeout: 8_000 });

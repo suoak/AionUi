@@ -84,8 +84,9 @@ export function auditBranding(root = DEFAULT_ROOT) {
     if (containsForbiddenPromotion(read(file))) violations.push(`${file}: forbidden promotional content`);
   }
 
-  const quickActions = read('packages/desktop/src/renderer/pages/guid/components/QuickActionButtons.tsx');
-  if (quickActions.includes('quickActionStar')) violations.push('repository star promotion must remain removed');
+  const homeSources = listFiles(root, 'packages/desktop/src/renderer/pages/guid', new Set(['.ts', '.tsx']));
+  if (homeSources.some((file) => read(file).includes('quickActionStar')))
+    violations.push('repository star promotion must remain removed');
   if (existsSync(join(root, '.github/workflows/bump-homebrew.yml')))
     violations.push('public Homebrew workflow must remain removed');
   if (existsSync(join(root, '.github/workflows/release-distribute.yml'))) {

@@ -15,12 +15,15 @@ import { useInputFocusRing } from '@/renderer/hooks/chat/useInputFocusRing';
 import { appendPromptToDraft } from '@/renderer/hooks/chat/useSendBoxDraft';
 import { getFuzzyMatchIndices, useSlashCommandController } from '@/renderer/hooks/chat/useSlashCommandController';
 import SlashCommandMenu, { type SlashCommandMenuItem } from '@/renderer/components/chat/SlashCommandMenu';
-import AssistantSelectionArea from './components/AssistantSelectionArea';
+import GuidAgentPicker from './components/GuidAgentPicker';
 import GuidActionRow from './components/GuidActionRow';
 import GuidInputCard from './components/GuidInputCard';
 import GuidModelSelector from './components/GuidModelSelector';
-import QuickActionButtons from './components/QuickActionButtons';
-import FeedbackReportModal from '@/renderer/components/settings/SettingsModal/contents/FeedbackReportModal';
+import GuidStarters from './components/GuidStarters';
+import { withStarterSkill } from './starters';
+import { useAgentPreflight } from '@/renderer/pages/agent-center/useAgentPreflight';
+import { addRecentWorkspace } from '@/renderer/components/workspace';
+import { useConversationHistoryContextSafe } from '@/renderer/hooks/context/ConversationHistoryContext';
 import { useGuidAssistantSelection } from './hooks/useGuidAssistantSelection';
 import { useGuidInput } from './hooks/useGuidInput';
 import { useGuidModelSelection } from './hooks/useGuidModelSelection';
@@ -39,8 +42,7 @@ import { chatFileRefPath, uploadFileRef } from '@/common/types/chatFile';
 import { useOpenFileSelector } from '@/renderer/hooks/file/useOpenFileSelector';
 import { appendSpeechTranscript } from '@/renderer/hooks/system/useSpeechInput';
 import { useLiveTranscriptInsertion } from '@/renderer/hooks/system/useLiveTranscriptInsertion';
-import { ArrowRightUp } from '@icon-park/react';
-import { Button, ConfigProvider } from '@arco-design/web-react';
+import { ConfigProvider } from '@arco-design/web-react';
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -79,7 +81,6 @@ const GuidPage: React.FC = () => {
   const { activeBorderColor, inactiveBorderColor, activeShadow } = useInputFocusRing();
 
   const localeKey = resolveLocaleKey(i18n.language);
-  const [showFeedbackModal, setShowFeedbackModal] = useState(false);
 
   // --- Skills state ---
   // Skill metadata comes from the database-backed catalog. Built-in auto-inject
@@ -404,6 +405,57 @@ const GuidPage: React.FC = () => {
     [agentSelection.setSelectedAssistantId]
   );
 
+  // --- 3.0 V6 home: agent pill + starters ---
+  const { byAgentId: preflightByAgent } = useAgentPreflight();
+  const historyContext = useConversationHistoryContextSafe();
+  const recentConversation = useMemo(() => {
+    let newest: { id: string; name: string; modified_at: number } | null = null;
+    for (const conversation of historyContext?.conversations ?? []) {
+      if (!newest || conversation.modified_at > newest.modified_at) newest = conversation;
+    }
+    return newest ? { id: newest.id, name: newest.name } : null;
+  }, [historyContext?.conversations]);
+  const availableSkillNames = useMemo(() => new Set(allSkills.map((skill) => skill.name)), [allSkills]);
+  const [starterFocusKey, setStarterFocusKey] = useState<string | undefined>(undefined);
+  useEffect(() => {
+    if (!starterFocusKey) return;
+    // One focus request per pick; later typing must not jump the caret.
+    const timer = setTimeout(() => setStarterFocusKey(undefined), 0);
+    return () => clearTimeout(timer);
+  }, [starterFocusKey]);
+  const handleUseStarterPrompt = useCallback(
+    (prompt: string, skill?: string) => {
+      guidInput.setInput(prompt);
+      if (skill) {
+        const meta = allSkills.find((item) => item.name === skill);
+        if (meta?.isAuto) {
+          setGuidDisabledBuiltinSkills((prev) =>
+            (prev ?? resolvedAssistantDefaults.disabledBuiltinSkillIds).filter((name) => name !== skill)
+          );
+        } else {
+          setGuidEnabledSkills((prev) => withStarterSkill(prev ?? resolvedAssistantDefaults.skillIds, skill));
+        }
+      }
+      setStarterFocusKey(`starter-${Date.now()}`);
+    },
+    [
+      allSkills,
+      guidInput.setInput,
+      resolvedAssistantDefaults.disabledBuiltinSkillIds,
+      resolvedAssistantDefaults.skillIds,
+    ]
+  );
+  const handlePickStarterFolder = useCallback(() => {
+    ipcBridge.dialog.showOpen
+      .invoke({ properties: ['openDirectory', 'createDirectory'] })
+      .then((dirs) => {
+        if (dirs && dirs[0]) {
+          addRecentWorkspace(dirs[0]);
+          guidInput.setDir(dirs[0]);
+        }
+      })
+      .catch((error) => console.error('[GuidPage] Failed to open directory dialog:', error));
+  }, [guidInput.setDir]);
   // Typewriter placeholder
   const typewriterPlaceholder = useTypewriterPlaceholder(t('conversation.welcome.placeholder'));
   const selectedAssistantRecord = useMemo(() => {
@@ -413,23 +465,20 @@ const GuidPage: React.FC = () => {
     const candidates = new Set([selectedId, `builtin-${strippedId}`, strippedId]);
     return agentSelection.assistants.find((item) => candidates.has(item.id));
   }, [agentSelection.assistants, selectedAssistantId, agentSelection.selectedAssistantId]);
+  // The agent's own example prompts (none for agents without any); the
+  // generic examples live in the home starters instead.
   const selectedAssistantPrompts = useMemo(() => {
     if (!selectedAssistantId) return [];
-    const resolvedPrompts =
+    return (
       selectedAssistantDetail?.prompts.recommended_i18n?.[localeKey] ||
       selectedAssistantDetail?.prompts.recommended_i18n?.['en-US'] ||
       selectedAssistantDetail?.prompts.recommended ||
       selectedAssistantRecord?.prompts_i18n?.[localeKey] ||
       selectedAssistantRecord?.prompts_i18n?.['en-US'] ||
       selectedAssistantRecord?.prompts ||
-      [];
-
-    if (resolvedPrompts.length > 0) {
-      return resolvedPrompts;
-    }
-
-    return [t('guid.defaultPrompts.understand'), t('guid.defaultPrompts.cleanup'), t('guid.defaultPrompts.create')];
-  }, [localeKey, selectedAssistantDetail, selectedAssistantRecord, selectedAssistantId, t]);
+      []
+    );
+  }, [localeKey, selectedAssistantDetail, selectedAssistantRecord, selectedAssistantId]);
 
   // Sync disabledBuiltinSkills + enabledSkills from assistant detail defaults.
   useEffect(() => {
@@ -732,6 +781,15 @@ const GuidPage: React.FC = () => {
       loading={guidInput.loading}
       isButtonDisabled={send.isButtonDisabled}
       onSend={send.sendMessageHandler}
+      agentPickerNode={
+        <GuidAgentPicker
+          assistants={agentSelection.assistants}
+          selectedAssistantId={agentSelection.selectedAssistantId}
+          localeKey={localeKey}
+          onSelectAssistant={handleSelectAssistant}
+          preflightByAgent={preflightByAgent}
+        />
+      }
     />
   );
   const slashCommandMenuNode = slashController.isOpen ? (
@@ -794,18 +852,11 @@ const GuidPage: React.FC = () => {
               </div>
             </div>
           )}
-          <AssistantSelectionArea
-            selectedAssistantId={agentSelection.selectedAssistantId}
-            assistants={agentSelection.assistants}
-            localeKey={localeKey}
-            onSelectAssistant={handleSelectAssistant}
-          />
-
           <GuidInputCard
             focusRequestKey={
               navState?.focusPrefill && (navState.prefillPrompt || navState.agentWorkflowStartAssistantId)
                 ? location.key
-                : undefined
+                : starterFocusKey
             }
             input={guidInput.input}
             onInputChange={handleInputChange}
@@ -858,41 +909,25 @@ const GuidPage: React.FC = () => {
             }
           />
 
-          {selectedAssistantPrompts.length > 0 ? (
-            <div className='mt-18px w-full animate-fade-in ps-20px'>
-              <div className={`${styles.assistantPromptHint} mb-10px text-start`}>
-                {t('guid.promptExamplesHint', { defaultValue: 'Try these example prompts:' })}
-              </div>
-              <div className='flex flex-col gap-9px'>
-                {selectedAssistantPrompts.map((prompt, index) => (
-                  <Button
-                    key={`${index}-${prompt}`}
-                    type='text'
-                    className='group !h-auto !w-full !border-none !bg-transparent !px-0 !py-6px !text-start !text-13px !text-t-secondary !whitespace-normal !break-words transition-colors hover:!bg-transparent hover:!text-t-primary'
-                    onClick={() => {
-                      guidInput.setInput(prompt);
-                      guidInput.handleTextareaFocus();
-                    }}
-                  >
-                    <span>{prompt}</span>
-                    <ArrowRightUp
-                      theme='outline'
-                      size='13'
-                      className='ms-6px inline-flex flex-shrink-0 align-[-1px] text-t-primary opacity-0 transition-opacity group-hover:opacity-100'
-                    />
-                  </Button>
-                ))}
-              </div>
-            </div>
-          ) : null}
+          <GuidStarters
+            codeFirst={worktreeAvailability.canUseWorktree}
+            hasFolder={Boolean(guidInput.dir)}
+            availableSkills={availableSkillNames}
+            agentPrompts={
+              selectedAssistantPrompts.length > 0 && selectedAssistantRecord
+                ? {
+                    name: selectedAssistantRecord.name_i18n?.[localeKey] || selectedAssistantRecord.name,
+                    prompts: selectedAssistantPrompts,
+                  }
+                : null
+            }
+            recent={recentConversation}
+            onUsePrompt={handleUseStarterPrompt}
+            onPickFolder={handlePickStarterFolder}
+            onOpenSkills={() => navigate('/settings/skills')}
+            onOpenRecent={(id) => navigate(`/conversation/${id}`)}
+          />
         </div>
-
-        <QuickActionButtons
-          onOpenBugReport={() => setShowFeedbackModal(true)}
-          inactiveBorderColor={inactiveBorderColor}
-          activeShadow={activeShadow}
-        />
-        <FeedbackReportModal visible={showFeedbackModal} onCancel={() => setShowFeedbackModal(false)} />
       </div>
     </ConfigProvider>
   );

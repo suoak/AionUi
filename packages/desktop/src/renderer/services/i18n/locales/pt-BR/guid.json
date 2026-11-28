@@ -1,10 +1,4 @@
 {
-  "promptExamplesHint": "Experimente estas instruções",
-  "defaultPrompts": {
-    "understand": "Conheça este projeto e explique em palavras simples o que ele faz e por onde começar",
-    "cleanup": "Encontre arquivos duplicados e inúteis nesta pasta e liste-os para minha confirmação",
-    "create": "Crie uma página pessoal bonita para mim e abra-a quando estiver pronta"
-  },
   "selectAssistantHint": "Selecione um assistente para iniciar uma tarefa",
   "workspace": {
     "workInProject": "Trabalhar em um projeto",
@@ -20,5 +14,61 @@
     "draft": "Você está visualizando o rascunho atual. Depois do teste, pode voltar para melhorar as instruções ou transformá-lo em uma habilidade.",
     "backToImprove": "Voltar para melhorar",
     "openAgent": "Abrir detalhes do agente"
+  },
+  "agentPicker": {
+    "label": "Agente",
+    "choose": "Escolher um agente",
+    "search": "Buscar agentes",
+    "noMatch": "Nenhum agente corresponde"
+  },
+  "starters": {
+    "cards": {
+      "office": "Documentos de escritório",
+      "code": "Código",
+      "research": "Pesquisa e análise"
+    },
+    "continue": "Continuar: {{name}}",
+    "lock": {
+      "folder": "Escolha primeiro uma pasta de projeto",
+      "skill": "Requer a skill {{skill}} — abrir a biblioteca"
+    },
+    "templates": {
+      "deck": {
+        "title": "Apresentação",
+        "prompt": "Crie uma apresentação de 10 slides sobre "
+      },
+      "report": {
+        "title": "Relatório Word",
+        "prompt": "Escreva um relatório Word estruturado, com títulos e resumo, sobre "
+      },
+      "sheet": {
+        "title": "Pasta de trabalho Excel",
+        "prompt": "Crie uma pasta de trabalho Excel com fórmulas, totais e um gráfico para acompanhar "
+      },
+      "explain": {
+        "title": "Explicar este projeto",
+        "prompt": "Explique com palavras simples o que este projeto faz, como está organizado e por onde começar."
+      },
+      "fix": {
+        "title": "Encontrar e corrigir um bug",
+        "prompt": "Encontre a causa deste problema no projeto, corrija e explique a alteração: "
+      },
+      "tests": {
+        "title": "Adicionar testes",
+        "prompt": "Adicione testes para esta parte do projeto, execute-os e corrija o que falhar: "
+      },
+      "summarize": {
+        "title": "Resumir um documento",
+        "prompt": "Resuma o documento anexado: pontos-chave, decisões e perguntas em aberto."
+      },
+      "dashboard": {
+        "title": "Painel de dados",
+        "prompt": "Transforme a planilha anexada em um painel do Excel com as métricas principais."
+      },
+      "diagram": {
+        "title": "Desenhar um diagrama",
+        "prompt": "Desenhe um diagrama Mermaid que explique "
+      }
+    }
   }
 }

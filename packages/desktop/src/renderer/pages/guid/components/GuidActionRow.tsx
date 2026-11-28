@@ -119,6 +119,8 @@ type GuidActionRowProps = {
   isButtonDisabled: boolean;
   speechInputNode?: React.ReactNode;
   onSend: () => void;
+  /** 3.0 V6: the agent pill, right after the + menu. */
+  agentPickerNode?: React.ReactNode;
 };
 
 const GuidActionRow: React.FC<GuidActionRowProps> = ({
@@ -152,6 +154,7 @@ const GuidActionRow: React.FC<GuidActionRowProps> = ({
   isButtonDisabled,
   speechInputNode,
   onSend,
+  agentPickerNode,
 }) => {
   const { t } = useTranslation();
   const layout = useLayoutContext();
@@ -662,6 +665,7 @@ const GuidActionRow: React.FC<GuidActionRowProps> = ({
             />
           )}
         </div>
+        {agentPickerNode}
       </div>
       {isMobile && (
         <MobileActionSheet

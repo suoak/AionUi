@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { LayoutContext } from '@/renderer/hooks/context/LayoutContext';
@@ -15,7 +15,7 @@ const {
   locationMock,
   guidInputMock,
   capturedGuidActionRowProps,
-  capturedAssistantSelectionAreaProps,
+  capturedAgentPickerProps,
   capturedGuidInputCardProps,
   capturedGuidSendDeps,
   resolveGuidAssistantDefaultsMock,
@@ -109,7 +109,7 @@ const {
     hash: '',
   },
   capturedGuidActionRowProps: [] as Array<Record<string, unknown>>,
-  capturedAssistantSelectionAreaProps: [] as Array<Record<string, unknown>>,
+  capturedAgentPickerProps: [] as Array<Record<string, unknown>>,
   capturedGuidInputCardProps: [] as Array<Record<string, unknown>>,
   capturedGuidSendDeps: [] as Array<Record<string, unknown>>,
   resolveGuidAssistantDefaultsMock: vi.fn(() => ({
@@ -184,17 +184,17 @@ vi.mock('@/renderer/pages/guid/hooks/useTypewriterPlaceholder', () => ({
   useTypewriterPlaceholder: () => '',
 }));
 
-vi.mock('@/renderer/pages/guid/components/AssistantSelectionArea', () => ({
+vi.mock('@/renderer/pages/guid/components/GuidAgentPicker', () => ({
   default: (props: Record<string, unknown>) => {
-    capturedAssistantSelectionAreaProps.push(props);
-    return <div data-testid='assistant-selection-area' />;
+    capturedAgentPickerProps.push(props);
+    return <div data-testid='guid-agent-picker' />;
   },
 }));
 
 vi.mock('@/renderer/pages/guid/components/GuidActionRow', () => ({
   default: (props: Record<string, unknown>) => {
     capturedGuidActionRowProps.push(props);
-    return <div data-testid='guid-action-row' />;
+    return <div data-testid='guid-action-row'>{props.agentPickerNode as React.ReactNode}</div>;
   },
 }));
 
@@ -228,14 +228,6 @@ const latestWorktreeToggleProps = () =>
 
 vi.mock('@/renderer/pages/guid/components/GuidModelSelector', () => ({
   default: () => <div data-testid='guid-model-selector' />,
-}));
-
-vi.mock('@/renderer/pages/guid/components/QuickActionButtons', () => ({
-  default: () => <div data-testid='guid-quick-actions' />,
-}));
-
-vi.mock('@/renderer/components/settings/SettingsModal/contents/FeedbackReportModal', () => ({
-  default: () => null,
 }));
 
 vi.mock('@/renderer/components/chat/SpeechInputButton', () => ({
@@ -298,6 +290,7 @@ vi.mock('swr', async () => {
 });
 
 import GuidPage from '@/renderer/pages/guid/GuidPage';
+import { ipcBridge } from '@/common';
 
 const guidInputCardProps = {
   input: 'Existing Guid draft\nCreate with /cron in CSBU WorkMate',
@@ -329,7 +322,7 @@ describe('GuidPage', () => {
     navigateMock.mockReset();
     swrMock.useSWRMock.mockReturnValue({ data: null });
     capturedGuidActionRowProps.length = 0;
-    capturedAssistantSelectionAreaProps.length = 0;
+    capturedAgentPickerProps.length = 0;
     capturedGuidInputCardProps.length = 0;
     capturedGuidSendDeps.length = 0;
     useGuidAssistantSelectionMock.mockClear();
@@ -514,14 +507,14 @@ describe('GuidPage', () => {
     expect(screen.queryByLabelText('common.back')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Assistant Details')).not.toBeInTheDocument();
     expect(screen.getByText('conversation.welcome.title')).toBeInTheDocument();
-    expect(screen.getByTestId('assistant-selection-area')).toBeInTheDocument();
-    const latestAssistantSelectionAreaProps = capturedAssistantSelectionAreaProps.at(-1);
+    expect(screen.getByTestId('guid-agent-picker')).toBeInTheDocument();
+    const latestAgentPickerProps = capturedAgentPickerProps.at(-1);
     const latestGuidActionRowProps = capturedGuidActionRowProps.at(-1);
     const latestGuidInputCardProps = capturedGuidInputCardProps.at(-1);
 
-    expect(capturedAssistantSelectionAreaProps.length).toBeGreaterThan(0);
-    expect(latestAssistantSelectionAreaProps).not.toHaveProperty('is_presetAgent');
-    expect(latestAssistantSelectionAreaProps).not.toHaveProperty('selectedAgentInfo');
+    expect(capturedAgentPickerProps.length).toBeGreaterThan(0);
+    expect(latestAgentPickerProps).not.toHaveProperty('is_presetAgent');
+    expect(latestAgentPickerProps).not.toHaveProperty('selectedAgentInfo');
     expect(capturedGuidActionRowProps.length).toBeGreaterThan(0);
     expect(latestGuidActionRowProps).not.toHaveProperty('hidePresetTag');
     expect(latestGuidActionRowProps).not.toHaveProperty('is_presetAgent');
@@ -548,7 +541,7 @@ describe('GuidPage', () => {
     );
   });
 
-  it('renders example prompts with wrapping text for long assistant suggestions', () => {
+  it("offers the selected assistant's own prompts as a starter card that fills the composer", () => {
     agentSelectionMock.assistants = [
       {
         id: 'bare-aionrs',
@@ -587,20 +580,46 @@ describe('GuidPage', () => {
 
     render(<GuidPage />);
 
-    const promptButton = screen.getByRole('button', {
-      name: /Create a three-page financial dashboard with profit/i,
-    });
+    fireEvent.click(screen.getByTestId('guid-starter-card-agent'));
+    fireEvent.click(screen.getByTestId('guid-starter-agent-prompt-0'));
 
-    expect(promptButton.className).toContain('!whitespace-normal');
-    expect(promptButton.className).toContain('!break-words');
+    expect(guidInputMock.setInput).toHaveBeenCalledWith(
+      'Create a three-page financial dashboard with profit, revenue mix, and conditional formatting highlights'
+    );
   });
 
-  it('falls back to default instruction prompts when the selected assistant has no recommendations', () => {
+  it('shows scene starters without generic prompts when the assistant has none', () => {
     render(<GuidPage />);
 
-    expect(screen.getByRole('button', { name: 'guid.defaultPrompts.understand' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'guid.defaultPrompts.cleanup' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'guid.defaultPrompts.create' })).toBeInTheDocument();
+    expect(screen.queryByTestId('guid-starter-card-agent')).not.toBeInTheDocument();
+    expect(screen.getByTestId('guid-starter-card-office')).toBeInTheDocument();
+    expect(screen.getByTestId('guid-starter-card-code')).toBeInTheDocument();
+    expect(screen.getByTestId('guid-starter-card-research')).toBeInTheDocument();
+  });
+
+  it('switches on the template skill when a starter is picked', async () => {
+    vi.mocked(ipcBridge.fs.listAvailableSkills.invoke).mockResolvedValueOnce([
+      { name: 'officecli-pptx', description: 'Decks', source: 'builtin', is_auto_inject: false },
+    ] as never);
+    render(<GuidPage />);
+
+    fireEvent.click(screen.getByTestId('guid-starter-card-office'));
+    await vi.waitFor(() => expect(screen.getByTestId('guid-starter-template-deck')).not.toHaveAttribute('data-locked'));
+    fireEvent.click(screen.getByTestId('guid-starter-template-deck'));
+
+    expect(guidInputMock.setInput).toHaveBeenCalledWith('guid.starters.templates.deck.prompt');
+    await vi.waitFor(() =>
+      expect(capturedGuidSendDeps.at(-1)?.guidEnabledSkills).toEqual(expect.arrayContaining(['officecli-pptx']))
+    );
+  });
+
+  it('sends a starter whose skill is missing to the skill library', () => {
+    render(<GuidPage />);
+
+    fireEvent.click(screen.getByTestId('guid-starter-card-research'));
+    fireEvent.click(screen.getByTestId('guid-starter-template-diagram'));
+
+    expect(navigateMock).toHaveBeenCalledWith('/settings/skills');
   });
 
   it('does not seed skill defaults from the assistant list while detail is loading', async () => {

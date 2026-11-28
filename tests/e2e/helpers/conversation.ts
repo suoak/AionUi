@@ -4,7 +4,7 @@
  * Provides utilities for creating, waiting on, and deleting ACP conversations
  * through the actual UI flow (guid page → conversation page → cleanup).
  */
-import type { Locator, Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { expect } from '../fixtures';
 import { goToGuid } from './navigation';
 import { httpGet } from './httpBridge';
@@ -13,8 +13,9 @@ import {
   AGENT_STATUS_MESSAGE,
   MODEL_SELECTOR_BTN,
   NEW_CHAT_TRIGGER,
+  ASSISTANT_PICKER,
+  ASSISTANT_PICKER_PANEL,
   assistantOverflowPillById,
-  presetPillById,
 } from './selectors';
 import { assistantRuntimeKey, type Assistant } from '@/common/types/agent/assistantTypes';
 
@@ -42,77 +43,42 @@ function pickAssistantForBackend(assistants: Assistant[], backend: string, optio
   );
 }
 
-async function clickAssistantPillById(page: Page, assistantId: string): Promise<void> {
+/**
+ * 3.0 V6: the Guid agent is one pill in the composer. Open its menu (no-op
+ * when it is already open) so `ASSISTANT_PILL` items become visible.
+ */
+export async function openAssistantPicker(page: Page): Promise<void> {
+  const panel = page.locator(ASSISTANT_PICKER_PANEL);
+  if (await panel.isVisible().catch(() => false)) return;
+  await page.locator(ASSISTANT_PICKER).click();
+  await panel.waitFor({ state: 'visible', timeout: 5_000 });
+}
+
+/** Select a Guid assistant by its real id through the composer agent pill. */
+export async function selectGuidAssistant(page: Page, assistantId: string): Promise<void> {
   await page.locator(GUID_INPUT).waitFor({ state: 'visible', timeout: 10_000 });
 
-  const isSelected = async () =>
-    page
-      .locator(`[data-assistant-id="${assistantId}"][data-assistant-selected="true"]`)
-      .first()
-      .isVisible()
-      .catch(() => false);
-  const clickPill = async (pill: Locator) => {
-    try {
-      await pill.click({ timeout: 5_000 });
-    } catch {
-      if (await isSelected()) return;
-      const handle = await pill.elementHandle({ timeout: 1_000 }).catch(() => null);
-      if (!handle) {
-        throw new Error(`Assistant pill "${assistantId}" detached before click could complete`);
-      }
-      await handle.evaluate((element) => {
-        (element as HTMLElement).click();
-      });
-    }
-  };
-  const waitForSelected = async () => {
-    await page
-      .locator(`[data-assistant-id="${assistantId}"][data-assistant-selected="true"]`)
-      .waitFor({ state: 'visible', timeout: 5_000 });
-  };
-  const visiblePill = page.locator(presetPillById(assistantId));
-  const moreButton = page.locator('[data-testid="assistant-more-btn"]');
+  const selectedTrigger = page.locator(
+    `${ASSISTANT_PICKER}[data-assistant-id="${assistantId}"][data-assistant-selected="true"]`
+  );
   const deadline = Date.now() + 10_000;
-
   while (Date.now() < deadline) {
-    if (await visiblePill.isVisible().catch(() => false)) {
-      await clickPill(visiblePill).catch(async () => {
-        await page.waitForTimeout(200);
-      });
-      if (!(await isSelected())) {
-        await page.waitForTimeout(200);
-        continue;
-      }
-      await waitForSelected();
+    if (await selectedTrigger.isVisible().catch(() => false)) return;
+    try {
+      await openAssistantPicker(page);
+      const item = page.locator(assistantOverflowPillById(assistantId));
+      await item.waitFor({ state: 'visible', timeout: 5_000 });
+      await item.click({ timeout: 5_000 });
+      await selectedTrigger.waitFor({ state: 'visible', timeout: 5_000 });
       await page.locator(GUID_INPUT).waitFor({ state: 'visible', timeout: 3_000 });
       return;
+    } catch {
+      await page.keyboard.press('Escape').catch(() => {});
+      await page.waitForTimeout(200);
     }
-
-    if (await moreButton.isVisible().catch(() => false)) {
-      await moreButton.click();
-      const overflowPill = page.locator(assistantOverflowPillById(assistantId));
-      await overflowPill.waitFor({ state: 'visible', timeout: 5_000 });
-      await clickPill(overflowPill).catch(async () => {
-        await page.keyboard.press('Escape').catch(() => {});
-        await page.waitForTimeout(200);
-      });
-      if (!(await isSelected())) {
-        await page.waitForTimeout(200);
-        continue;
-      }
-      await waitForSelected();
-      await page
-        .locator(presetPillById(assistantId))
-        .waitFor({ state: 'visible', timeout: 3_000 })
-        .catch(() => {});
-      await page.locator(GUID_INPUT).waitFor({ state: 'visible', timeout: 3_000 });
-      return;
-    }
-
-    await page.waitForTimeout(200);
   }
 
-  throw new Error(`Assistant "${assistantId}" was not rendered as a visible pill or overflow menu item within 10s`);
+  throw new Error(`Assistant "${assistantId}" could not be selected from the Guid agent pill within 10s`);
 }
 
 /** Select an assistant on the guid page by backend name (e.g. 'claude', 'codex'). */
@@ -131,7 +97,7 @@ export async function selectAgent(page: Page, backend: string, model?: string): 
     }
 
     try {
-      await clickAssistantPillById(page, assistant.id);
+      await selectGuidAssistant(page, assistant.id);
       selected = true;
     } catch {
       // Element may have been detached during click — retry
@@ -158,7 +124,7 @@ export async function findAssistantIdForBackend(
 export async function selectAssistantForBackend(page: Page, backend: string): Promise<string | null> {
   const assistantId = await findAssistantIdForBackend(page, backend, { requireAvailable: true });
   if (!assistantId) return null;
-  await clickAssistantPillById(page, assistantId);
+  await selectGuidAssistant(page, assistantId);
   return assistantId;
 }
 

@@ -1,5 +1,4 @@
 {
-  "promptExamplesHint": "Prueba estos ejemplos:",
   "selectAssistantHint": "Selecciona un asistente para comenzar una tarea",
   "workspace": {
     "workInProject": "Trabajar en un proyecto",
@@ -9,16 +8,67 @@
     "searchPlaceholder": "Buscar proyectos...",
     "noProject": "Sin proyecto"
   },
-  "defaultPrompts": {
-    "understand": "Familiarízate con este proyecto y explícame con palabras sencillas qué hace y por dónde empezar",
-    "cleanup": "Encuentra archivos duplicados e inútiles en esta carpeta y lístalos para que los confirme",
-    "create": "Créame una página personal bonita y ábrela cuando esté lista"
-  },
   "agentPreview": {
     "title": "Vista previa de prueba del agente",
     "published": "Estás viendo la configuración publicada.",
     "draft": "Estás viendo el borrador actual. Después de la prueba puedes volver a mejorar las instrucciones o convertirlo en una habilidad.",
     "backToImprove": "Volver a mejorar",
     "openAgent": "Abrir detalles del agente"
+  },
+  "agentPicker": {
+    "label": "Agente",
+    "choose": "Elegir un agente",
+    "search": "Buscar agentes",
+    "noMatch": "Ningún agente coincide"
+  },
+  "starters": {
+    "cards": {
+      "office": "Documentos de oficina",
+      "code": "Código",
+      "research": "Investigación y análisis"
+    },
+    "continue": "Continuar: {{name}}",
+    "lock": {
+      "folder": "Elige primero una carpeta de proyecto",
+      "skill": "Necesita la habilidad {{skill}}: abrir la biblioteca"
+    },
+    "templates": {
+      "deck": {
+        "title": "Presentación",
+        "prompt": "Haz una presentación de 10 diapositivas sobre "
+      },
+      "report": {
+        "title": "Informe de Word",
+        "prompt": "Escribe un informe de Word estructurado, con títulos y resumen, sobre "
+      },
+      "sheet": {
+        "title": "Libro de Excel",
+        "prompt": "Crea un libro de Excel con fórmulas, totales y un gráfico para seguir "
+      },
+      "explain": {
+        "title": "Explicar este proyecto",
+        "prompt": "Explica con palabras sencillas qué hace este proyecto, cómo está organizado y por dónde empezar."
+      },
+      "fix": {
+        "title": "Encontrar y corregir un error",
+        "prompt": "Encuentra la causa de este problema en el proyecto, corrígelo y explica el cambio: "
+      },
+      "tests": {
+        "title": "Añadir pruebas",
+        "prompt": "Añade pruebas para esta parte del proyecto, ejecútalas y corrige lo que falle: "
+      },
+      "summarize": {
+        "title": "Resumir un documento",
+        "prompt": "Resume el documento adjunto: puntos clave, decisiones y preguntas abiertas."
+      },
+      "dashboard": {
+        "title": "Panel de datos",
+        "prompt": "Convierte la hoja adjunta en un panel de Excel con las métricas clave."
+      },
+      "diagram": {
+        "title": "Dibujar un diagrama",
+        "prompt": "Dibuja un diagrama Mermaid que explique "
+      }
+    }
   }
 }
