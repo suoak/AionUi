@@ -6,7 +6,8 @@
 
 import { worktreePty, type IWorktreePtySession } from '@/common/adapter/ipcBridge';
 import { isElectronDesktop } from '@/renderer/utils/platform';
-import { Button, Message, Space, Typography } from '@arco-design/web-react';
+import { Button, Message, Space, Tooltip, Typography } from '@arco-design/web-react';
+import { Close } from '@icon-park/react';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -16,6 +17,7 @@ import {
   nextTerminalOpenState,
   resolveWorktreeTerminalAvailability,
 } from './worktreeTerminalState';
+import { isTerminalDrawerChord } from './terminalDrawerStore';
 
 const { Text, Title } = Typography;
 
@@ -24,22 +26,31 @@ export type WorktreeTerminalPanelProps = {
   isDesktop?: boolean;
   /** Worktree / workspace cwd for the PTY. */
   cwd?: string;
+  /**
+   * Drawer mode (3.0 V4, Cmd/Ctrl+J): always open, fills its container, shows the
+   * cwd and a close button instead of Show / Hide.
+   */
+  onClose?: () => void;
 };
 
 /**
  * E11 worktree terminal: xterm view + node-pty host (desktop).
  * Agent cannot read PTY output until the user attaches (explicit gate).
  */
-const WorktreeTerminalPanel: React.FC<WorktreeTerminalPanelProps> = ({ isDesktop, cwd }) => {
+const WorktreeTerminalPanel: React.FC<WorktreeTerminalPanelProps> = ({ isDesktop, cwd, onClose }) => {
+  const drawer = Boolean(onClose);
   const { t } = useTranslation();
   const desktop = isDesktop ?? isElectronDesktop();
   const availability = resolveWorktreeTerminalAvailability(desktop);
-  const [open, setOpen] = useState(WORKTREE_TERMINAL_DEFAULT_OPEN);
+  const [ownOpen, setOpen] = useState(WORKTREE_TERMINAL_DEFAULT_OPEN);
+  const open = drawer || ownOpen;
   const [session, setSession] = useState<IWorktreePtySession | null>(null);
   const [agentAttached, setAgentAttached] = useState(WORKTREE_TERMINAL_DEFAULT_AGENT_ATTACHED);
   const [busy, setBusy] = useState(false);
   const hostRef = useRef<HTMLDivElement | null>(null);
   const termRef = useRef<{
+    cols: number;
+    rows: number;
     write: (data: string) => void;
     dispose: () => void;
     focus: () => void;
@@ -64,6 +75,7 @@ const WorktreeTerminalPanel: React.FC<WorktreeTerminalPanelProps> = ({ isDesktop
       fontSize: 12,
       theme: { background: '#1e1e1e' },
     });
+    term.attachCustomKeyEventHandler((event) => !isTerminalDrawerChord(event));
     const fit = new FitAddon();
     term.loadAddon(fit);
     term.open(hostRef.current);
@@ -80,8 +92,9 @@ const WorktreeTerminalPanel: React.FC<WorktreeTerminalPanelProps> = ({ isDesktop
     setBusy(true);
     try {
       await ensureXterm();
-      const cols = 80;
-      const rows = 24;
+      fitRef.current?.fit();
+      const cols = termRef.current?.cols ?? 80;
+      const rows = termRef.current?.rows ?? 24;
       const created = await worktreePty.create.invoke({ cwd, cols, rows });
       setSession(created);
       setAgentAttached(created.agentAttached);
@@ -146,6 +159,33 @@ const WorktreeTerminalPanel: React.FC<WorktreeTerminalPanelProps> = ({ isDesktop
     void ensureXterm().then(() => fitRef.current?.fit());
   }, [open, ensureXterm]);
 
+  // Drawer mode: refit when the drawer is dragged taller / the window resizes,
+  // and tell the PTY the new size so full-screen programs redraw correctly.
+  const sessionId = session?.available ? session.id : null;
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!open || !host || typeof ResizeObserver === 'undefined') return;
+    let frame = 0;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const term = termRef.current;
+        if (!term || !fitRef.current || host.clientHeight === 0) return;
+        fitRef.current.fit();
+        if (sessionId) {
+          void worktreePty.resize.invoke({ id: sessionId, cols: term.cols, rows: term.rows }).catch(() => {
+            /* session may have exited */
+          });
+        }
+      });
+    });
+    observer.observe(host);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, [open, sessionId]);
+
   useEffect(
     () => () => {
       void (async () => {
@@ -180,12 +220,26 @@ const WorktreeTerminalPanel: React.FC<WorktreeTerminalPanelProps> = ({ isDesktop
   };
 
   return (
-    <div className='worktree-terminal border-t border-[var(--color-border-2)]' data-testid='worktree-terminal'>
-      <div className='flex items-center justify-between px-12px py-8px gap-8px'>
-        <Title heading={6} className='!mb-0'>
-          {t('conversation.worktreeTerminal.title')}
-        </Title>
-        <Space size='mini'>
+    <div
+      className={
+        drawer
+          ? 'worktree-terminal h-full min-h-0 flex flex-col'
+          : 'worktree-terminal border-t border-[var(--color-border-2)]'
+      }
+      data-testid='worktree-terminal'
+    >
+      <div className='flex items-center justify-between px-12px py-8px gap-8px flex-shrink-0'>
+        <div className='flex items-baseline gap-8px min-w-0'>
+          <Title heading={6} className='!mb-0 shrink-0'>
+            {t('conversation.worktreeTerminal.title')}
+          </Title>
+          {drawer && cwd ? (
+            <Text type='secondary' className='text-12px truncate' title={cwd} data-testid='worktree-terminal-cwd'>
+              {cwd}
+            </Text>
+          ) : null}
+        </div>
+        <Space size='mini' className='shrink-0'>
           {open && availability === 'desktop' ? (
             <>
               {!session ? (
@@ -211,29 +265,49 @@ const WorktreeTerminalPanel: React.FC<WorktreeTerminalPanelProps> = ({ isDesktop
               )}
             </>
           ) : null}
-          <Button
-            size='mini'
-            data-testid='worktree-terminal-toggle'
-            onClick={() => setOpen((v) => nextTerminalOpenState(v))}
-          >
-            {open ? t('conversation.worktreeTerminal.hide') : t('conversation.worktreeTerminal.show')}
-          </Button>
+          {onClose ? (
+            <Tooltip content={t('common.close')} mini>
+              <Button
+                size='mini'
+                type='text'
+                aria-label={t('common.close')}
+                data-testid='worktree-terminal-close'
+                icon={<Close theme='outline' size='14' />}
+                onClick={onClose}
+              />
+            </Tooltip>
+          ) : (
+            <Button
+              size='mini'
+              data-testid='worktree-terminal-toggle'
+              onClick={() => setOpen((v) => nextTerminalOpenState(v))}
+            >
+              {open ? t('conversation.worktreeTerminal.hide') : t('conversation.worktreeTerminal.show')}
+            </Button>
+          )}
         </Space>
       </div>
       {open ? (
-        <div className='px-12px pb-12px' data-testid='worktree-terminal-body'>
+        <div
+          className={drawer ? 'px-12px pb-8px flex-1 min-h-0 flex flex-col' : 'px-12px pb-12px'}
+          data-testid='worktree-terminal-body'
+        >
           {availability === 'webui-stub' ? (
             <Text type='secondary' data-testid='worktree-terminal-webui-stub'>
               {t('conversation.worktreeTerminal.desktopOnly')}
             </Text>
           ) : (
             <>
-              <Text type='secondary' className='block mb-8px text-12px'>
+              <Text type='secondary' className={drawer ? 'block mb-6px text-12px truncate' : 'block mb-8px text-12px'}>
                 {t('conversation.worktreeTerminal.attachHelp')}
               </Text>
               <div
                 ref={hostRef}
-                className='xterm rounded-6px bg-[#1e1e1e] min-h-160px overflow-hidden'
+                className={
+                  drawer
+                    ? 'xterm rounded-6px bg-[#1e1e1e] flex-1 min-h-0 overflow-hidden'
+                    : 'xterm rounded-6px bg-[#1e1e1e] min-h-160px overflow-hidden'
+                }
                 data-testid='worktree-terminal-xterm'
               />
               {!cwd ? (

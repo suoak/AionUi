@@ -5,6 +5,13 @@ import { useVisibleConversationIds } from '@/renderer/pages/conversation/Grouped
 import { isElectronDesktop } from '@/renderer/utils/platform';
 import { isPlatformPrimaryModifier, isPrimaryApplicationShortcut } from '@/renderer/utils/ui/keyboardShortcuts';
 import { dispatchWorkspaceToggleEvent } from '@/renderer/utils/workspace/workspaceEvents';
+import {
+  isTerminalDrawerChord,
+  toggleTerminalDrawer,
+} from '@/renderer/components/worktree-terminal/terminalDrawerStore';
+
+const isInTerminalDrawer = (target: EventTarget | null): boolean =>
+  target instanceof Element && Boolean(target.closest('[data-terminal-drawer]'));
 
 type UseConversationShortcutsParams = {
   navigate: NavigateFunction;
@@ -78,11 +85,26 @@ export const useConversationShortcuts = ({ navigate, toggleSider }: UseConversat
         return;
       }
 
-      if (isPrimaryApplicationShortcut(event, { key: 'l', targetGuard: 'embedded-editor' })) {
+      // Cmd/Ctrl+E (3.0 V4) and the older Cmd/Ctrl+L both show or hide the right workspace panel.
+      if (
+        isPrimaryApplicationShortcut(event, { key: 'e', targetGuard: 'embedded-editor' }) ||
+        isPrimaryApplicationShortcut(event, { key: 'l', targetGuard: 'embedded-editor' })
+      ) {
         const handled = dispatchWorkspaceToggleEvent();
         if (handled) {
           event.preventDefault();
         }
+        return;
+      }
+
+      // Cmd/Ctrl+J: bottom terminal drawer. Also works while the shell itself has
+      // focus (xterm lets this chord through), unlike the editor-guarded chords.
+      if (
+        isPrimaryApplicationShortcut(event, { key: 'j', targetGuard: 'embedded-editor' }) ||
+        (isTerminalDrawerChord(event) && isInTerminalDrawer(event.target))
+      ) {
+        event.preventDefault();
+        toggleTerminalDrawer();
         return;
       }
     };

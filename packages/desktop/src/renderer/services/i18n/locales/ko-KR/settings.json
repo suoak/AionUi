@@ -2046,7 +2046,8 @@
       "history": "보낸 메시지 탐색",
       "leaveHistory": "메시지 기록 나가기",
       "saveFile": "파일 저장",
-      "closeTab": "미리보기 탭 닫기"
+      "closeTab": "미리보기 탭 닫기",
+      "toggleTerminal": "터미널 표시 또는 숨기기"
     }
   },
   "pageIntro": {

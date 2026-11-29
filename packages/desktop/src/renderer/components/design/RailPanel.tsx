@@ -27,10 +27,12 @@ export type RailNavProps = {
   onSelect: (key: string) => void;
   label?: string;
   className?: string;
+  /** Pinned to the bottom of the strip (e.g. a toggle that is not a panel). */
+  footer?: React.ReactNode;
 };
 
 /** The vertical icon strip on its own, for hosts that keep their panels mounted. */
-export const RailNav: React.FC<RailNavProps> = ({ items, activeKey, onSelect, label, className }) => (
+export const RailNav: React.FC<RailNavProps> = ({ items, activeKey, onSelect, label, className, footer }) => (
   <nav
     role='tablist'
     aria-orientation='vertical'
@@ -62,6 +64,7 @@ export const RailNav: React.FC<RailNavProps> = ({ items, activeKey, onSelect, la
         </Tooltip>
       );
     })}
+    {footer ? <div className='mt-auto flex flex-col items-center gap-4px'>{footer}</div> : null}
   </nav>
 );
 

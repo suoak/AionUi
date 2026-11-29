@@ -20,7 +20,8 @@ const locales = fs
 const HANDLER_KEY: Record<string, RegExp> = {
   commandPalette: /key: 'k'/,
   toggleSidebar: /key: 'b'/,
-  toggleWorkspace: /key: 'l'/,
+  toggleWorkspace: /key: 'e'[\s\S]*key: 'l'/,
+  toggleTerminal: /key: 'j'/,
   newConversation: /=== 't'/,
   nextConversation: /event\.key === 'Tab'/,
   previousConversation: /event\.shiftKey \? -1 : 1/,

@@ -2046,7 +2046,8 @@
       "history": "送信済みメッセージをたどる",
       "leaveHistory": "メッセージ履歴を終了",
       "saveFile": "ファイルを保存",
-      "closeTab": "プレビュータブを閉じる"
+      "closeTab": "プレビュータブを閉じる",
+      "toggleTerminal": "ターミナルの表示/非表示"
     }
   },
   "pageIntro": {

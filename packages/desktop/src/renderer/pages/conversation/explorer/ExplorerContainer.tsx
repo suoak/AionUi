@@ -64,8 +64,6 @@ import type { SearchHit } from './search/searchModel';
 import { ScmPanel } from '../SourceControl/ScmPanel';
 import { rediscoverRepos, refreshAllRepos } from '../SourceControl/scmStore';
 
-import { WorktreeTerminalPanel } from '@/renderer/components/worktree-terminal';
-
 export type ExplorerView = 'files' | 'changes';
 
 export type ExplorerContainerProps = {
@@ -665,9 +663,6 @@ export const ExplorerContainer: React.FC<ExplorerContainerProps> = ({ projectId,
           <ScmPanel projectId={projectId} />
         </div>
       )}
-      <div className='flex-shrink-0'>
-        <WorktreeTerminalPanel cwd={workspacePath} />
-      </div>
       <Modal
         title={nameDialog ? t(nameDialogTitleKey(nameDialog.mode)) : ''}
         visible={nameDialog !== null}

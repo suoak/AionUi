@@ -2044,7 +2044,8 @@
       "history": "浏览已发送的消息",
       "leaveHistory": "退出消息历史",
       "saveFile": "保存文件",
-      "closeTab": "关闭预览标签页"
+      "closeTab": "关闭预览标签页",
+      "toggleTerminal": "显示或隐藏终端"
     }
   },
   "pageIntro": {

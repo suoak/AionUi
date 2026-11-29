@@ -2046,7 +2046,8 @@
       "history": "瀏覽已傳送的訊息",
       "leaveHistory": "離開訊息紀錄",
       "saveFile": "儲存檔案",
-      "closeTab": "關閉預覽分頁"
+      "closeTab": "關閉預覽分頁",
+      "toggleTerminal": "顯示或隱藏終端機"
     }
   },
   "pageIntro": {

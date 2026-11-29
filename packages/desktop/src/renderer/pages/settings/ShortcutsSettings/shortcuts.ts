@@ -44,7 +44,17 @@ export const SHORTCUTS: readonly ShortcutEntry[] = [
   {
     id: 'toggleWorkspace',
     section: 'general',
-    chords: [['Mod', 'L']],
+    chords: [
+      ['Mod', 'E'],
+      ['Mod', 'L'],
+    ],
+    desktopOnly: true,
+    source: 'hooks/ui/useConversationShortcuts.ts',
+  },
+  {
+    id: 'toggleTerminal',
+    section: 'general',
+    chords: [['Mod', 'J']],
     desktopOnly: true,
     source: 'hooks/ui/useConversationShortcuts.ts',
   },

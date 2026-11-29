@@ -2044,7 +2044,8 @@
       "history": "Browse your sent messages",
       "leaveHistory": "Leave message history",
       "saveFile": "Save the file",
-      "closeTab": "Close the preview tab"
+      "closeTab": "Close the preview tab",
+      "toggleTerminal": "Show or hide the terminal"
     }
   },
   "pageIntro": {

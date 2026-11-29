@@ -2044,7 +2044,8 @@
       "history": "Navegar pelas mensagens enviadas",
       "leaveHistory": "Sair do histórico de mensagens",
       "saveFile": "Salvar o arquivo",
-      "closeTab": "Fechar a aba de visualização"
+      "closeTab": "Fechar a aba de visualização",
+      "toggleTerminal": "Mostrar ou ocultar o terminal"
     }
   },
   "pageIntro": {
