@@ -72,6 +72,7 @@ import { remoteRunOwnsApproval } from '@/renderer/pages/tasks/remoteApprovalMode
 import { useRemoteApprovalRequests } from '@/renderer/pages/tasks/useRemoteApprovalRequests';
 import { useActiveLease } from '../hooks/useActiveLease';
 import WorktreeStatusBadge from '../fanout/WorktreeStatusBadge';
+import { usePublishConversationTerminalCwd } from '@/renderer/components/worktree-terminal/usePublishConversationTerminalCwd';
 // import SkillRuleGenerator from './components/SkillRuleGenerator'; // Temporarily hidden
 
 const configErrorMessageKey = (error: unknown) => {
@@ -689,6 +690,7 @@ const ChatConversation: React.FC<{
     [conversation?.id]
   );
   useActiveLease({ type: 'conversation', id: conversation?.id });
+  usePublishConversationTerminalCwd(conversation?.id, conversation?.extra);
   const workspaceEnabled = Boolean(conversation?.extra?.workspace) && !conversation?.project_id;
   const cronJobId = resolveCronJobId(conversation?.extra);
   const layout = useLayoutContext();

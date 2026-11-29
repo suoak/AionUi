@@ -2044,7 +2044,8 @@
       "history": "Gönderilen mesajlarda gezin",
       "leaveHistory": "Mesaj geçmişinden çık",
       "saveFile": "Dosyayı kaydet",
-      "closeTab": "Önizleme sekmesini kapat"
+      "closeTab": "Önizleme sekmesini kapat",
+      "toggleTerminal": "Terminali göster veya gizle"
     }
   },
   "pageIntro": {

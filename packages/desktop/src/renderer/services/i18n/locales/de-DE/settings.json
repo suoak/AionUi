@@ -2044,7 +2044,8 @@
       "history": "Gesendete Nachrichten durchblättern",
       "leaveHistory": "Nachrichtenverlauf verlassen",
       "saveFile": "Datei speichern",
-      "closeTab": "Vorschau-Tab schließen"
+      "closeTab": "Vorschau-Tab schließen",
+      "toggleTerminal": "Terminal ein- oder ausblenden"
     }
   },
   "pageIntro": {

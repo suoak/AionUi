@@ -20,6 +20,7 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { setGlobalNavigate } from '@/renderer/utils/navigation';
 import { usePreviewContext } from '@renderer/pages/conversation/Preview';
 import { ProjectPanelHost, SESSION_RAIL_PX } from '@renderer/components/layout/ProjectPanelHost';
+import { TerminalDrawer } from '@renderer/components/layout/TerminalDrawer';
 import { ProjectPanelMobileOverlay } from '@renderer/components/layout/ProjectPanelMobileOverlay';
 import { setCurrentProject, useCurrentProject } from '@renderer/pages/conversation/explorer/currentProjectStore';
 import { setCurrentConversation } from '@renderer/pages/conversation/explorer/currentConversationStore';
@@ -483,80 +484,84 @@ const Layout: React.FC<{
                 explorer clamp (independent of the split → non-circular). The
                 explorer column is a sibling of the route content, above the
                 per-conversation subtree → persists across same-project switches. */}
-            <div ref={mainRowRef} className='flex flex-1 min-h-0 overflow-hidden'>
-              <ArcoLayout.Content
-                className={'bg-1 layout-content flex flex-col min-h-0 flex-1'}
-                onClick={() => {
-                  if (isMobile && !collapsed) setCollapsed(true);
-                }}
-                style={
-                  isMobile
-                    ? {
-                        width: '100%',
-                      }
-                    : previewMaximized
-                      ? // 最大化时聊天区隐藏（保持挂载不卸载，还原后即刻恢复）
-                        // Hidden while maximized (kept mounted so restoring is instant)
-                        { display: 'none' }
-                      : undefined
-                }
-              >
-                <Outlet />
-                <PwaPullToRefresh />
-              </ArcoLayout.Content>
-              {/* Hoisted preview region (project conversations only). Structurally
+            <div className='flex flex-col flex-1 min-w-0 min-h-0'>
+              <div ref={mainRowRef} className='flex flex-1 min-h-0 overflow-hidden'>
+                <ArcoLayout.Content
+                  className={'bg-1 layout-content flex flex-col min-h-0 flex-1'}
+                  onClick={() => {
+                    if (isMobile && !collapsed) setCollapsed(true);
+                  }}
+                  style={
+                    isMobile
+                      ? {
+                          width: '100%',
+                        }
+                      : previewMaximized
+                        ? // 最大化时聊天区隐藏（保持挂载不卸载，还原后即刻恢复）
+                          // Hidden while maximized (kept mounted so restoring is instant)
+                          { display: 'none' }
+                        : undefined
+                  }
+                >
+                  <Outlet />
+                  <PwaPullToRefresh />
+                </ArcoLayout.Content>
+                {/* Hoisted preview region (project conversations only). Structurally
                   persistent: lives above the per-conversation subtree, so a
                   same-project conversation switch does not remount it. */}
-              {previewRegionActive && (
-                <div
-                  data-project-preview-region
-                  className='preview-panel flex flex-col relative overflow-visible'
-                  style={{
-                    // 最大化时铺满聊天区腾出的空间（explorer 列仍占其固定宽度）；
-                    // 否则用拖拽得到的固定宽度。还原后自动回到该宽度。
-                    // Maximized: fill the space the chat vacated (the explorer column
-                    // keeps its own fixed width); otherwise the dragged fixed width,
-                    // which restoring returns to automatically.
-                    ...(previewMaximized
-                      ? { flexGrow: 1, flexShrink: 1, flexBasis: 0 }
-                      : { width: `${Math.round(previewWidthPx)}px`, flexGrow: 0, flexShrink: 0 }),
-                    // 只保留左边框作为与会话区的分界；上/右/下不留边距，
-                    // 否则窗口底色会从缝隙里透出来（深色模式下尤其突兀）。
-                    // Left border only, as the divider from the chat area. No outer
-                    // margins: any gap would expose the window's own background,
-                    // which is jarring in dark mode.
-                    borderLeft: '1px solid var(--bg-3)',
-                    minWidth: `${MIN_PREVIEW_PANEL_PX}px`,
-                    boxSizing: 'border-box',
-                  }}
-                >
-                  {/* 最大化时聊天区已隐藏，拖拽把手无处可拖，隐藏之。
+                {previewRegionActive && (
+                  <div
+                    data-project-preview-region
+                    className='preview-panel flex flex-col relative overflow-visible'
+                    style={{
+                      // 最大化时铺满聊天区腾出的空间（explorer 列仍占其固定宽度）；
+                      // 否则用拖拽得到的固定宽度。还原后自动回到该宽度。
+                      // Maximized: fill the space the chat vacated (the explorer column
+                      // keeps its own fixed width); otherwise the dragged fixed width,
+                      // which restoring returns to automatically.
+                      ...(previewMaximized
+                        ? { flexGrow: 1, flexShrink: 1, flexBasis: 0 }
+                        : { width: `${Math.round(previewWidthPx)}px`, flexGrow: 0, flexShrink: 0 }),
+                      // 只保留左边框作为与会话区的分界；上/右/下不留边距，
+                      // 否则窗口底色会从缝隙里透出来（深色模式下尤其突兀）。
+                      // Left border only, as the divider from the chat area. No outer
+                      // margins: any gap would expose the window's own background,
+                      // which is jarring in dark mode.
+                      borderLeft: '1px solid var(--bg-3)',
+                      minWidth: `${MIN_PREVIEW_PANEL_PX}px`,
+                      boxSizing: 'border-box',
+                    }}
+                  >
+                    {/* 最大化时聊天区已隐藏，拖拽把手无处可拖，隐藏之。
                       While maximized the chat is hidden, so the resize handle has
                       nothing to drag against — hide it. */}
-                  {!previewMaximized &&
-                    createPreviewRegionDragHandle({
-                      className: 'absolute top-0 bottom-0 z-30',
-                      style: { width: '20px', left: '-20px' },
-                      reverse: true,
-                      linePlacement: 'end',
-                      lineClassName: 'opacity-30 group-hover:opacity-100 group-active:opacity-100',
-                      lineStyle: { width: '2px' },
-                    })}
-                  <div className='h-full w-full overflow-hidden'>
-                    <PreviewPanel />
+                    {!previewMaximized &&
+                      createPreviewRegionDragHandle({
+                        className: 'absolute top-0 bottom-0 z-30',
+                        style: { width: '20px', left: '-20px' },
+                        reverse: true,
+                        linePlacement: 'end',
+                        lineClassName: 'opacity-30 group-hover:opacity-100 group-active:opacity-100',
+                        lineStyle: { width: '2px' },
+                      })}
+                    <div className='h-full w-full overflow-hidden'>
+                      <PreviewPanel />
+                    </div>
                   </div>
-                </div>
-              )}
-              {!isMobile && (
-                <ProjectPanelHost
-                  widthPx={explorerWidthPx}
-                  collapsed={explorerCollapsed}
-                  dragHandle={createExplorerDragHandle({
-                    className: 'absolute start-0 top-0 bottom-0 z-20',
-                    reverse: true,
-                  })}
-                />
-              )}
+                )}
+                {!isMobile && (
+                  <ProjectPanelHost
+                    widthPx={explorerWidthPx}
+                    collapsed={explorerCollapsed}
+                    dragHandle={createExplorerDragHandle({
+                      className: 'absolute start-0 top-0 bottom-0 z-20',
+                      reverse: true,
+                    })}
+                  />
+                )}
+              </div>
+              {/* Bottom terminal drawer (Cmd/Ctrl+J), desktop app only. */}
+              {!isMobile && isElectronDesktop() && <TerminalDrawer visible={workspaceAvailable} />}
             </div>
 
             {/* Mobile overlay: backdrop + fixed panel + floating collapse handle. */}

@@ -34,12 +34,14 @@
  * mount) is the live-test proof it is not remounted across switches or collapse.
  */
 
-import { Button } from '@arco-design/web-react';
-import { BranchOne, Close, FolderClose, Puzzle } from '@icon-park/react';
+import { Button, Tooltip } from '@arco-design/web-react';
+import { BranchOne, Close, FolderClose, Puzzle, Terminal } from '@icon-park/react';
 import React, { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { RailNav, type RailItem } from '@/renderer/components/design';
+import { RailNav, WmIcon, formatKeys, type RailItem } from '@/renderer/components/design';
+import { toggleTerminalDrawer, useTerminalDrawer } from '@/renderer/components/worktree-terminal/terminalDrawerStore';
+import { isElectronDesktop } from '@/renderer/utils/platform';
 import { ExtensionPanelFrame } from '@/renderer/components/extensions/ExtensionPanelFrame';
 import {
   SESSION_WORKSPACE_FILES_TAB_ID,
@@ -90,6 +92,7 @@ export const ProjectPanelHost: React.FC<ProjectPanelHostProps> = ({ widthPx, col
   const projectId = useCurrentProject();
   const { workspaceTabs, activeWorkspaceTabId, setActiveWorkspaceTab, closeOpenedPanel } = useExtensionPanelSession();
   const [explorerView, setExplorerView] = useExplorerView();
+  const { open: terminalOpen } = useTerminalDrawer();
   const mountIdRef = useRef<string>('');
   if (mountIdRef.current === '') mountIdRef.current = `pec-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
@@ -210,11 +213,32 @@ export const ProjectPanelHost: React.FC<ProjectPanelHostProps> = ({ widthPx, col
         activeKey={collapsed ? null : activeKey}
         onSelect={handleSelect}
         label={t('conversation.workspace.rail')}
+        footer={
+          isElectronDesktop() ? (
+            <TerminalRailButton open={terminalOpen} label={t('conversation.worktreeTerminal.title')} />
+          ) : undefined
+        }
         className={collapsed ? 'flex-shrink-0 h-full !border-s-0' : 'flex-shrink-0 h-full'}
       />
     </div>
   );
 };
+
+/** Desktop only: shows or hides the bottom terminal drawer (same as Cmd/Ctrl+J). */
+const TerminalRailButton: React.FC<{ open: boolean; label: string }> = ({ open, label }) => (
+  <Tooltip content={`${label} (${formatKeys(['Mod', 'J'])})`} position='left' mini>
+    <Button
+      type='text'
+      size='small'
+      aria-label={label}
+      aria-pressed={open}
+      data-testid='session-workspace-terminal-toggle'
+      onClick={toggleTerminalDrawer}
+      className={open ? '!bg-wm-accent-subtle !text-wm-accent' : '!text-t-secondary'}
+      icon={<WmIcon icon={Terminal} />}
+    />
+  </Tooltip>
+);
 
 function isWorkspacePinned(tab: { kind: string; placement?: string }): boolean {
   if (tab.kind !== 'work-panel-view') return false;

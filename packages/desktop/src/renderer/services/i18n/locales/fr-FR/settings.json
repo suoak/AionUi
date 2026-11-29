@@ -2044,7 +2044,8 @@
       "history": "Parcourir les messages envoyés",
       "leaveHistory": "Quitter l'historique des messages",
       "saveFile": "Enregistrer le fichier",
-      "closeTab": "Fermer l'onglet d'aperçu"
+      "closeTab": "Fermer l'onglet d'aperçu",
+      "toggleTerminal": "Afficher ou masquer le terminal"
     }
   },
   "pageIntro": {

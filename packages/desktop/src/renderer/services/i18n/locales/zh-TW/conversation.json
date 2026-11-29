@@ -1874,7 +1874,8 @@
     "detachedHint": "已取消附加：智能體無法讀取此終端機",
     "desktopOnly": "此版本的工作樹終端機僅支援桌面端。請開啟 CSBU WorkMate 桌面應用程式，在目前專案工作樹中使用內嵌終端機。",
     "attachHelp": "除非點選「附加智能體」，否則智能體無法讀取此終端機。使用系統 shell，經由 node-pty（MIT）與 xterm。",
-    "selectWorkspace": "請選擇工作區以決定 PTY 的工作目錄。"
+    "selectWorkspace": "請選擇工作區以決定 PTY 的工作目錄。",
+    "resize": "調整終端機高度"
   },
   "header": {
     "more": "更多",
