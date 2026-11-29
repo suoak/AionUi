@@ -69,13 +69,21 @@ const ConversationTaskPill: React.FC<{ task: TaskSession }> = ({ task }) => {
     ? t(`conversation.taskBoard.lanes.${lane}`) + (reason ? ` · ${t(`conversation.taskBoard.needsYou.${reason}`)}` : '')
     : t(`conversation.taskSession.status.${task.status}`);
   return (
-    <Tooltip content={t('conversation.taskBoard.conversationTask.open')}>
+    <Tooltip
+      content={
+        <span className='flex flex-col'>
+          <span>{stateLabel}</span>
+          <span>{t('conversation.taskBoard.conversationTask.open')}</span>
+        </span>
+      }
+    >
       <button
         type='button'
         data-testid='conversation-task-pill'
         data-lane={lane ?? undefined}
+        aria-label={stateLabel}
         className={classNames(
-          'shrink-0 max-w-260px flex items-center gap-6px h-24px px-8px rd-12px border border-solid cursor-pointer text-12px',
+          'min-w-0 shrink max-w-260px flex items-center gap-6px h-24px px-8px rd-12px border border-solid cursor-pointer text-12px',
           lane === 'needs_you'
             ? 'bg-[rgba(var(--warning-6),0.10)] border-[rgba(var(--warning-6),0.35)] text-[rgb(var(--warning-6))]'
             : 'bg-fill-1 border-[var(--color-border-2)] text-t-secondary'
