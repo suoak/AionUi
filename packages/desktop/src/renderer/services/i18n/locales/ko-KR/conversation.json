@@ -763,7 +763,8 @@
       "explorer": "파일 탐색기"
     },
     "dragOverlayDesc": "파일이나 폴더를 여기로 드래그하여 이 프로젝트로 복사하세요.",
-    "pasteConfirm_noAsk": "다시 묻지 않음"
+    "pasteConfirm_noAsk": "다시 묻지 않음",
+    "rail": "작업 공간 보기"
   },
   "explorer": {
     "imported": "{{count}}개 파일을 가져왔습니다",

@@ -763,7 +763,8 @@
       "explorer": "Explorateur de fichiers"
     },
     "dragOverlayDesc": "Faites glisser des fichiers ou dossiers ici pour les copier dans cet espace de travail.",
-    "pasteConfirm_noAsk": "Ne plus me demander"
+    "pasteConfirm_noAsk": "Ne plus me demander",
+    "rail": "Vues de l’espace de travail"
   },
   "explorer": {
     "imported": "{{count}} fichier(s) importé(s)",

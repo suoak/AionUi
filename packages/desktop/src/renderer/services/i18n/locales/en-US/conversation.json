@@ -763,7 +763,8 @@
       "explorer": "File Explorer"
     },
     "dragOverlayDesc": "Drag files or folders here to copy them into this project.",
-    "pasteConfirm_noAsk": "Do not ask me again"
+    "pasteConfirm_noAsk": "Do not ask me again",
+    "rail": "Workspace views"
   },
   "explorer": {
     "imported": "Imported {{count}} file(s)",

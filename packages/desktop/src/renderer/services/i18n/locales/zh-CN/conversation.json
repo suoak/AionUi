@@ -763,7 +763,8 @@
       "explorer": "文件资源管理器"
     },
     "dragOverlayDesc": "将文件或文件夹拖到此处，即可复制到当前项目。",
-    "pasteConfirm_noAsk": "不再提示"
+    "pasteConfirm_noAsk": "不再提示",
+    "rail": "工作区视图"
   },
   "explorer": {
     "imported": "已导入 {{count}} 个文件",

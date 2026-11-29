@@ -19,6 +19,8 @@ export type ExtensionPanelSessionValue = {
   sidebarEntries: ExtensionPanelEntry[];
   workspaceTabs: ExtensionPanelEntry[];
   activeWorkspaceTabId: string | null;
+  /** Bumps each time a panel is opened from outside the column (sider, Cmd+K) so the host can reveal it. */
+  revealRequest: number;
   /** True when the session-workspace column should appear even without a project. */
   workspaceColumnRequested: boolean;
   openPanel: (id: string) => void;
@@ -32,10 +34,31 @@ const EMPTY_SESSION: ExtensionPanelSessionValue = {
   sidebarEntries: [],
   workspaceTabs: [],
   activeWorkspaceTabId: null,
+  revealRequest: 0,
   workspaceColumnRequested: false,
   openPanel: () => undefined,
   setActiveWorkspaceTab: () => undefined,
   closeOpenedPanel: () => undefined,
+};
+
+/** Last chosen session-workspace view (Files or a plugin view id), restored on reload. */
+const ACTIVE_TAB_STORAGE_KEY = 'session-workspace-active-tab';
+
+const readStoredActiveTab = (): string | null => {
+  try {
+    return typeof window === 'undefined' ? null : localStorage.getItem(ACTIVE_TAB_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+};
+
+const storeActiveTab = (id: string | null): void => {
+  try {
+    if (id) localStorage.setItem(ACTIVE_TAB_STORAGE_KEY, id);
+    else localStorage.removeItem(ACTIVE_TAB_STORAGE_KEY);
+  } catch {
+    // ignore persistence errors
+  }
 };
 
 const ExtensionPanelSessionContext = createContext<ExtensionPanelSessionValue>(EMPTY_SESSION);
@@ -47,7 +70,12 @@ export const ExtensionPanelSessionProvider: React.FC<React.PropsWithChildren> = 
     if (authStatus === 'authenticated') void refreshExtensionPanelCatalogIfFailed();
   }, [authStatus]);
   const [openSidebarId, setOpenSidebarId] = useState<string | null>(null);
-  const [activeWorkspaceTabId, setActiveWorkspaceTabIdState] = useState<string | null>(null);
+  // A stored plugin id stays unresolved (Files shows) until the catalog lists it.
+  const [activeWorkspaceTabId, setActiveWorkspaceTabIdState] = useState<string | null>(readStoredActiveTab);
+  const [revealRequest, setRevealRequest] = useState(0);
+  useEffect(() => {
+    storeActiveTab(activeWorkspaceTabId);
+  }, [activeWorkspaceTabId]);
 
   const { sidebarEntries, workspaceEntries } = useMemo(() => partitionPanelCatalog(panels, views), [panels, views]);
 
@@ -70,6 +98,7 @@ export const ExtensionPanelSessionProvider: React.FC<React.PropsWithChildren> = 
   const openPanel = useCallback((id: string) => {
     setOpenSidebarId(id);
     setActiveWorkspaceTabIdState(id);
+    setRevealRequest((n) => n + 1);
   }, []);
 
   const setActiveWorkspaceTab = useCallback((id: string) => {
@@ -95,12 +124,23 @@ export const ExtensionPanelSessionProvider: React.FC<React.PropsWithChildren> = 
       sidebarEntries,
       workspaceTabs,
       activeWorkspaceTabId: resolvedActiveId,
+      revealRequest,
       workspaceColumnRequested: workspaceTabs.length > 0,
       openPanel,
       setActiveWorkspaceTab,
       closeOpenedPanel,
     }),
-    [panels, views, sidebarEntries, workspaceTabs, resolvedActiveId, openPanel, setActiveWorkspaceTab, closeOpenedPanel]
+    [
+      panels,
+      views,
+      sidebarEntries,
+      workspaceTabs,
+      resolvedActiveId,
+      revealRequest,
+      openPanel,
+      setActiveWorkspaceTab,
+      closeOpenedPanel,
+    ]
   );
 
   return <ExtensionPanelSessionContext.Provider value={value}>{children}</ExtensionPanelSessionContext.Provider>;

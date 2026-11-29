@@ -763,7 +763,8 @@
       "explorer": "Datei-Explorer"
     },
     "dragOverlayDesc": "Dateien oder Ordner hierher ziehen, um sie in diesen Arbeitsbereich zu kopieren.",
-    "pasteConfirm_noAsk": "Nicht mehr fragen"
+    "pasteConfirm_noAsk": "Nicht mehr fragen",
+    "rail": "Arbeitsbereich-Ansichten"
   },
   "explorer": {
     "imported": "{{count}} Datei(en) importiert",

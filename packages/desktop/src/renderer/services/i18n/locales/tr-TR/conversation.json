@@ -763,7 +763,8 @@
       "explorer": "Dosya Gezgini"
     },
     "dragOverlayDesc": "Dosyaları veya klasörleri bu çalışma alanına kopyalamak için buraya sürükleyin.",
-    "pasteConfirm_noAsk": "Bana tekrar sorma"
+    "pasteConfirm_noAsk": "Bana tekrar sorma",
+    "rail": "Çalışma alanı görünümleri"
   },
   "explorer": {
     "imported": "{{count}} dosya içe aktarıldı",

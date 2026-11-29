@@ -763,7 +763,8 @@
       "explorer": "エクスプローラー"
     },
     "dragOverlayDesc": "ここにファイルやフォルダーをドロップすると、このプロジェクトにコピーされます。",
-    "pasteConfirm_noAsk": "次回から表示しない"
+    "pasteConfirm_noAsk": "次回から表示しない",
+    "rail": "ワークスペースのビュー"
   },
   "explorer": {
     "imported": "{{count}} 件のファイルをインポートしました",

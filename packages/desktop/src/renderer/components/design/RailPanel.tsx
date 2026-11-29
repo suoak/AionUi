@@ -15,7 +15,55 @@ export type RailItem = {
   label: string;
   /** Count badge (0 hides it). */
   badge?: number;
+  /** Overrides the default `wm-rail-item-<key>` test id. */
+  testId?: string;
 };
+
+export type RailNavProps = {
+  items: RailItem[];
+  /** Highlighted item, or null when none is shown as open. */
+  activeKey: string | null;
+  /** Raw click; the host decides whether that opens, switches or collapses. */
+  onSelect: (key: string) => void;
+  label?: string;
+  className?: string;
+};
+
+/** The vertical icon strip on its own, for hosts that keep their panels mounted. */
+export const RailNav: React.FC<RailNavProps> = ({ items, activeKey, onSelect, label, className }) => (
+  <nav
+    role='tablist'
+    aria-orientation='vertical'
+    aria-label={label}
+    className={[
+      'flex flex-col items-center gap-4px w-40px py-8px bg-wm-panel border-0 border-solid border-s border-wm-border-subtle',
+      className,
+    ]
+      .filter(Boolean)
+      .join(' ')}
+  >
+    {items.map((item) => {
+      const active = item.key === activeKey;
+      return (
+        <Tooltip key={item.key} content={item.label} position='left' mini>
+          <Badge count={item.badge ?? 0} dot={false} maxCount={99} offset={[-2, 2]}>
+            <Button
+              type='text'
+              size='small'
+              role='tab'
+              aria-selected={active}
+              aria-label={item.label}
+              data-testid={item.testId ?? `wm-rail-item-${item.key}`}
+              onClick={() => onSelect(item.key)}
+              className={active ? '!bg-wm-accent-subtle !text-wm-accent' : '!text-t-secondary'}
+              icon={<WmIcon icon={item.icon} />}
+            />
+          </Badge>
+        </Tooltip>
+      );
+    })}
+  </nav>
+);
 
 export type RailPanelProps = {
   items: RailItem[];
@@ -47,32 +95,7 @@ const RailPanel: React.FC<RailPanelProps> = ({ items, activeKey, onChange, child
           {children}
         </section>
       )}
-      <nav
-        role='tablist'
-        aria-orientation='vertical'
-        className='flex flex-col items-center gap-4px w-40px py-8px bg-wm-panel border-0 border-solid border-s border-wm-border-subtle'
-      >
-        {items.map((item) => {
-          const active = item.key === activeKey;
-          return (
-            <Tooltip key={item.key} content={item.label} position='left' mini>
-              <Badge count={item.badge ?? 0} dot={false} maxCount={99} offset={[-2, 2]}>
-                <Button
-                  type='text'
-                  size='small'
-                  role='tab'
-                  aria-selected={active}
-                  aria-label={item.label}
-                  data-testid={`wm-rail-item-${item.key}`}
-                  onClick={() => onChange(active ? null : item.key)}
-                  className={active ? '!bg-wm-accent-subtle !text-wm-accent' : '!text-t-secondary'}
-                  icon={<WmIcon icon={item.icon} />}
-                />
-              </Badge>
-            </Tooltip>
-          );
-        })}
-      </nav>
+      <RailNav items={items} activeKey={activeKey} onSelect={(key) => onChange(key === activeKey ? null : key)} />
     </aside>
   );
 };
