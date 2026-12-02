@@ -6,7 +6,7 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Tooltip } from '@arco-design/web-react';
+import { Button, Tooltip } from '@arco-design/web-react';
 import { ViewGridCard } from '@icon-park/react';
 import classNames from 'classnames';
 import type { SiderTooltipProps } from '@renderer/utils/ui/siderTooltip';
@@ -29,15 +29,14 @@ const SiderTasksBoardEntry: React.FC<SiderTasksBoardEntryProps> = ({
 }) => {
   const { t } = useTranslation();
   const needsYou = useNeedsYou().count;
+  const label = t('common.primaryNav.tasks');
   const tooltip =
-    needsYou > 0
-      ? `${t('common.primaryNav.tasks')} · ${t('conversation.taskBoard.flow.needsYouCount', { count: needsYou })}`
-      : t('common.primaryNav.tasks');
+    needsYou > 0 ? `${label} · ${t('conversation.taskBoard.flow.needsYouCount', { count: needsYou })}` : label;
   const badge =
     needsYou > 0 ? (
       <span
         data-testid='sider-tasks-needs-you'
-        aria-label={t('conversation.taskBoard.flow.needsYouCount', { count: needsYou })}
+        aria-hidden='true'
         className={classNames(
           'shrink-0 min-w-16px h-16px px-4px rd-8px bg-[rgb(var(--warning-6))] text-white text-11px leading-16px text-center',
           collapsed && 'absolute -top-2px -end-2px'
@@ -47,55 +46,39 @@ const SiderTasksBoardEntry: React.FC<SiderTasksBoardEntryProps> = ({
       </span>
     ) : null;
 
-  if (collapsed) {
-    return (
-      <Tooltip {...siderTooltipProps} content={tooltip} position='right'>
-        <div
-          className={classNames(
-            'relative w-full h-34px flex items-center justify-center cursor-pointer transition-colors rd-8px text-t-primary',
-            isActive ? 'bg-fill-3' : 'hover:bg-fill-3 active:bg-fill-4'
-          )}
-          onClick={onClick}
-          data-testid='sider-tasks-board-entry'
-        >
-          <ViewGridCard
-            theme='outline'
-            size='20'
-            fill='currentColor'
-            className='block leading-none shrink-0'
-            style={{ lineHeight: 0 }}
-          />
-          {badge}
-        </div>
-      </Tooltip>
-    );
-  }
-
   return (
     <Tooltip {...siderTooltipProps} content={tooltip} position='right'>
-      <div
+      <Button
+        type='text'
         className={classNames(
-          'box-border group h-34px w-full flex items-center justify-start gap-8px ps-10px pe-8px rd-0.5rem cursor-pointer shrink-0 transition-all text-t-primary',
-          isMobile && 'sider-action-btn-mobile',
+          'relative box-border h-34px w-full transition-colors rd-8px text-t-primary',
+          collapsed ? 'p-0' : 'ps-10px pe-8px',
+          isMobile && !collapsed && 'sider-action-btn-mobile',
           isActive ? 'bg-fill-3' : 'hover:bg-fill-3 active:bg-fill-4'
         )}
         onClick={onClick}
+        aria-label={tooltip}
+        aria-current={isActive ? 'page' : undefined}
         data-testid='sider-tasks-board-entry'
       >
-        <span className='size-22px flex items-center justify-center shrink-0 text-t-primary'>
-          <ViewGridCard
-            theme='outline'
-            size='16'
-            fill='currentColor'
-            className='block leading-none'
-            style={{ lineHeight: 0 }}
-          />
+        <span className={classNames('flex w-full items-center', collapsed ? 'justify-center' : 'gap-8px')}>
+          <span className='size-22px flex items-center justify-center shrink-0' aria-hidden='true'>
+            <ViewGridCard
+              theme='outline'
+              size={collapsed ? '20' : '16'}
+              fill='currentColor'
+              className='block leading-none'
+              style={{ lineHeight: 0 }}
+            />
+          </span>
+          {!collapsed && (
+            <span className='collapsed-hidden min-w-0 flex-1 truncate text-start text-t-primary text-14px font-[500] leading-24px'>
+              {label}
+            </span>
+          )}
+          {badge}
         </span>
-        <span className='collapsed-hidden min-w-0 flex-1 truncate text-t-primary text-14px font-[500] leading-24px'>
-          {t('common.primaryNav.tasks')}
-        </span>
-        {badge}
-      </div>
+      </Button>
     </Tooltip>
   );
 };
