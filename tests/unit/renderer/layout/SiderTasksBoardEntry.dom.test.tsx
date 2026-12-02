@@ -6,6 +6,7 @@
 
 import React from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import SiderTasksBoardEntry from '@/renderer/components/layout/Sider/SiderNav/SiderTasksBoardEntry';
 
@@ -36,13 +37,15 @@ describe('SiderTasksBoardEntry', () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
-  it('marks the active state and stays clickable when collapsed', () => {
+  it('exposes the active page and can be reached and opened by keyboard when collapsed', async () => {
+    const user = userEvent.setup();
     const onClick = vi.fn();
     render(<SiderTasksBoardEntry isMobile={false} isActive collapsed siderTooltipProps={{}} onClick={onClick} />);
-    const entry = screen.getByTestId('sider-tasks-board-entry');
-    expect(entry.className).toContain('bg-fill-3');
-    expect(screen.queryByText('common.primaryNav.tasks')).toBeNull();
-    fireEvent.click(entry);
+    const entry = screen.getByRole('button', { name: 'common.primaryNav.tasks' });
+    expect(entry).toHaveAttribute('aria-current', 'page');
+    await user.tab();
+    expect(entry).toHaveFocus();
+    await user.keyboard('{Enter}');
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 });
