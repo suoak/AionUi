@@ -1065,6 +1065,18 @@
     "review": {
       "openRunReview": "查看运行记录和产物",
       "recordedFiles": {
+        "registerTitle": "登记文件版本",
+        "registerNotice": "为本次运行选择工作区中的 DOCX 或 XLSX。只登记文件当前的指纹，不代表文件由本次运行生成。",
+        "searchName": "输入文件名搜索",
+        "search": "搜索工作区",
+        "chooseFile": "从搜索结果选择文件",
+        "searching": "正在搜索工作区…",
+        "searchFailed": "搜索工作区失败，请重试。",
+        "noMatchingFiles": "没有匹配的 Word 或 Excel 文件。",
+        "refineSearch": "已达到搜索结果上限，请输入更具体的文件名。",
+        "register": "登记版本",
+        "registered": "版本已登记。",
+        "registerFailed": "未能确认登记结果。请先查看列表再重试。文件须为工作区中不超过 32 MiB 的 DOCX 或 XLSX。",
         "previewSheet": "预览登记版表格",
         "sheetNotice": "仅显示首个可见工作表，最多 A1:J20。公式有已保存的结果才会显示，不重新计算。",
         "sheetEmpty": "预览范围内没有单元格内容。",

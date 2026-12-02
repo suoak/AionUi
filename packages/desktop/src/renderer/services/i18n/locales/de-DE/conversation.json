@@ -1065,6 +1065,18 @@
     "review": {
       "openRunReview": "Ausführungen und Artefakte anzeigen",
       "recordedFiles": {
+        "registerTitle": "Dateiversion registrieren",
+        "registerNotice": "Wählen Sie für diesen Lauf eine DOCX- oder XLSX-Datei im Arbeitsbereich aus. Gespeichert wird nur der aktuelle Fingerabdruck der Datei, nicht ihre Urheberschaft.",
+        "searchName": "Nach Dateiname suchen",
+        "search": "Arbeitsbereich durchsuchen",
+        "chooseFile": "Suchergebnis auswählen",
+        "searching": "Arbeitsbereich wird durchsucht…",
+        "searchFailed": "Der Arbeitsbereich konnte nicht durchsucht werden. Versuchen Sie es erneut.",
+        "noMatchingFiles": "Keine passenden Word- oder Excel-Dateien.",
+        "refineSearch": "Das Suchlimit ist erreicht. Geben Sie einen genaueren Dateinamen ein.",
+        "register": "Version registrieren",
+        "registered": "Version registriert.",
+        "registerFailed": "Die Registrierung konnte nicht bestätigt werden. Prüfen Sie die Liste vor einem erneuten Versuch. Verwenden Sie eine DOCX- oder XLSX-Datei bis 32 MiB aus dem Arbeitsbereich.",
         "previewSheet": "Erfasstes Tabellenblatt ansehen",
         "sheetNotice": "Erstes sichtbares Tabellenblatt bis A1:J20. Nur gespeicherte Formelergebnisse werden angezeigt, ohne Neuberechnung.",
         "sheetEmpty": "Keine Zellinhalte im Vorschaubereich gefunden.",

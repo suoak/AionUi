@@ -1065,6 +1065,18 @@
     "review": {
       "openRunReview": "実行履歴と成果物を表示",
       "recordedFiles": {
+        "registerTitle": "ファイルのバージョンを登録",
+        "registerNotice": "この実行に関連付けるワークスペース内の DOCX または XLSX を選択してください。現在のファイルのハッシュのみを記録し、作成者は記録しません。",
+        "searchName": "ファイル名で検索",
+        "search": "ワークスペースを検索",
+        "chooseFile": "検索結果から選択",
+        "searching": "ワークスペースを検索中…",
+        "searchFailed": "検索できませんでした。もう一度お試しください。",
+        "noMatchingFiles": "該当する Word または Excel ファイルがありません。",
+        "refineSearch": "検索結果が上限に達しました。詳しいファイル名で再検索してください。",
+        "register": "バージョンを登録",
+        "registered": "登録しました。",
+        "registerFailed": "登録を確認できませんでした。再試行する前に一覧を確認してください。ワークスペース内の 32 MiB 以下の DOCX または XLSX を選択してください。",
         "previewSheet": "記録したワークシートをプレビュー",
         "sheetNotice": "最初に表示されるワークシートの A1:J20 まで。数式は保存済みの結果のみ表示し、再計算しません。",
         "sheetEmpty": "プレビュー範囲内にセルの内容がありません。",

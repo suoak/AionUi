@@ -1065,6 +1065,18 @@
     "review": {
       "openRunReview": "Voir les exécutions et les artefacts",
       "recordedFiles": {
+        "registerTitle": "Enregistrer une version du fichier",
+        "registerNotice": "Sélectionnez un DOCX ou XLSX de l’espace de travail pour cette exécution. Seule l’empreinte du fichier actuel est enregistrée, pas son auteur.",
+        "searchName": "Rechercher par nom de fichier",
+        "search": "Rechercher dans l’espace de travail",
+        "chooseFile": "Sélectionnez un résultat",
+        "searching": "Recherche dans l’espace de travail…",
+        "searchFailed": "Impossible de rechercher dans l’espace de travail. Réessayez.",
+        "noMatchingFiles": "Aucun fichier Word ou Excel correspondant.",
+        "refineSearch": "La limite de recherche a été atteinte. Saisissez un nom de fichier plus précis.",
+        "register": "Enregistrer la version",
+        "registered": "Version enregistrée.",
+        "registerFailed": "L’enregistrement n’a pas pu être confirmé. Vérifiez la liste avant de réessayer. Sélectionnez un DOCX ou XLSX de 32 Mio maximum dans l’espace de travail.",
         "previewSheet": "Aperçu de la feuille enregistrée",
         "sheetNotice": "Première feuille visible, jusqu’à A1:J20. Les résultats de formules enregistrés sont affichés sans recalcul.",
         "sheetEmpty": "Aucun contenu de cellule dans la zone d’aperçu.",

@@ -1065,6 +1065,18 @@
     "review": {
       "openRunReview": "View runs and artifacts",
       "recordedFiles": {
+        "registerTitle": "Register a file version",
+        "registerNotice": "Select a workspace DOCX or XLSX for this run. WorkMate records the current file fingerprint. This does not mean the run produced the file.",
+        "searchName": "Search by filename",
+        "search": "Search workspace",
+        "chooseFile": "Select a search result",
+        "searching": "Searching the workspace…",
+        "searchFailed": "Could not search the workspace. Try again.",
+        "noMatchingFiles": "No matching Word or Excel files.",
+        "refineSearch": "The search limit was reached. Try a more specific filename.",
+        "register": "Register version",
+        "registered": "Version registered.",
+        "registerFailed": "Could not confirm registration. Check the list before trying again. Use a workspace DOCX or XLSX no larger than 32 MiB.",
         "previewSheet": "Preview recorded worksheet",
         "sheetNotice": "First visible worksheet, up to A1:J20. Formula results shown here were saved in the file; nothing is recalculated.",
         "sheetEmpty": "No cells found in the preview area.",
