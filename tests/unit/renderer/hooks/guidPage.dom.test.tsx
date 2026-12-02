@@ -21,6 +21,8 @@ const {
   resolveGuidAssistantDefaultsMock,
   sendMock,
   navigateMock,
+  historyMock,
+  needsYouMock,
 } = vi.hoisted(() => ({
   modelSelectionMock: {
     modelList: [],
@@ -123,6 +125,8 @@ const {
     isButtonDisabled: false,
   },
   navigateMock: vi.fn(),
+  historyMock: vi.fn(),
+  needsYouMock: vi.fn(),
 }));
 
 vi.mock('react-i18next', () => ({
@@ -135,6 +139,13 @@ vi.mock('react-i18next', () => ({
 vi.mock('react-router-dom', () => ({
   useNavigate: () => navigateMock,
   useLocation: () => locationMock,
+}));
+
+vi.mock('@/renderer/hooks/context/ConversationHistoryContext', () => ({
+  useConversationHistoryContextSafe: historyMock,
+}));
+vi.mock('@/renderer/hooks/system/needsYou/needsYouStore', () => ({
+  useNeedsYou: needsYouMock,
 }));
 
 vi.mock('@/common', () => ({
@@ -326,6 +337,8 @@ describe('GuidPage', () => {
     locationMock.key = 'guid-location';
     fanoutTrialMock.canUseWorktree = false;
     navigateMock.mockReset();
+    historyMock.mockReturnValue(null);
+    needsYouMock.mockReturnValue({ entries: [], count: 0 });
     swrMock.useSWRMock.mockReturnValue({ data: null });
     capturedGuidActionRowProps.length = 0;
     capturedAgentPickerProps.length = 0;
@@ -367,6 +380,22 @@ describe('GuidPage', () => {
         deletable: false,
       },
     ];
+  });
+
+  it('opens existing task and conversation routes from the workbench', () => {
+    historyMock.mockReturnValue({
+      conversations: [{ id: 'chat-old', name: 'Previous test analysis', modified_at: 1 }],
+    });
+    needsYouMock.mockReturnValue({
+      entries: [
+        { key: 'task:work', title: 'Check validation report', reason: 'review', path: '/tasks?task=work', at: 5 },
+      ],
+      count: 1,
+    });
+    render(<GuidPage />);
+    fireEvent.click(screen.getByRole('button', { name: /Check validation report/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Previous test analysis' }));
+    expect(navigateMock.mock.calls).toEqual([['/tasks?task=work'], ['/conversation/chat-old']]);
   });
 
   it('keeps the existing replace contract for ordinary Guid prefills', () => {

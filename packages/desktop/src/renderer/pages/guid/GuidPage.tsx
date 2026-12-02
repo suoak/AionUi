@@ -20,6 +20,7 @@ import GuidActionRow from './components/GuidActionRow';
 import GuidInputCard from './components/GuidInputCard';
 import GuidModelSelector from './components/GuidModelSelector';
 import GuidStarters from './components/GuidStarters';
+import GuidQuickAccess, { selectRecentConversations } from './components/GuidQuickAccess';
 import { withStarterSkill } from './starters';
 import { useAgentPreflight } from '@/renderer/pages/agent-center/useAgentPreflight';
 import FirstRunGuide from './firstRun/FirstRunGuide';
@@ -27,6 +28,7 @@ import { useFirstRun } from './firstRun/useFirstRun';
 import WhatsNewDialog from './firstRun/WhatsNewDialog';
 import { addRecentWorkspace } from '@/renderer/components/workspace';
 import { useConversationHistoryContextSafe } from '@/renderer/hooks/context/ConversationHistoryContext';
+import { useNeedsYou } from '@/renderer/hooks/system/needsYou/needsYouStore';
 import { useGuidAssistantSelection } from './hooks/useGuidAssistantSelection';
 import { useGuidInput } from './hooks/useGuidInput';
 import { useGuidModelSelection } from './hooks/useGuidModelSelection';
@@ -412,13 +414,11 @@ const GuidPage: React.FC = () => {
   const firstRun = useFirstRun();
   const { byAgentId: preflightByAgent } = useAgentPreflight();
   const historyContext = useConversationHistoryContextSafe();
-  const recentConversation = useMemo(() => {
-    let newest: { id: string; name: string; modified_at: number } | null = null;
-    for (const conversation of historyContext?.conversations ?? []) {
-      if (!newest || conversation.modified_at > newest.modified_at) newest = conversation;
-    }
-    return newest ? { id: newest.id, name: newest.name } : null;
-  }, [historyContext?.conversations]);
+  const recentConversations = useMemo(
+    () => selectRecentConversations(historyContext?.conversations ?? []),
+    [historyContext?.conversations]
+  );
+  const { entries: needsYou } = useNeedsYou();
   const availableSkillNames = useMemo(() => new Set(allSkills.map((skill) => skill.name)), [allSkills]);
   const [starterFocusKey, setStarterFocusKey] = useState<string | undefined>(undefined);
   useEffect(() => {
@@ -913,6 +913,8 @@ const GuidPage: React.FC = () => {
             }
           />
 
+          <GuidQuickAccess recent={recentConversations} needsYou={needsYou} onOpen={(target) => navigate(target)} />
+
           <GuidStarters
             codeFirst={worktreeAvailability.canUseWorktree}
             hasFolder={Boolean(guidInput.dir)}
@@ -925,11 +927,9 @@ const GuidPage: React.FC = () => {
                   }
                 : null
             }
-            recent={recentConversation}
             onUsePrompt={handleUseStarterPrompt}
             onPickFolder={handlePickStarterFolder}
             onOpenSkills={() => navigate('/settings/skills')}
-            onOpenRecent={(id) => navigate(`/conversation/${id}`)}
           />
         </div>
       </div>
