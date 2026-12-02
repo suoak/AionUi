@@ -21,7 +21,7 @@ import path from 'path';
 import fs from 'fs';
 import { createHash } from 'node:crypto';
 import os from 'os';
-import { measureHistoryFirstScreen } from './startup-bench/historyScenario';
+import { measureHistoryFirstScreen, measureSqliteHistory } from './startup-bench/historyScenario';
 
 // ── CLI args ────────────────────────────────────────────────────────────────
 
@@ -33,6 +33,7 @@ type Args = {
   outputJson: string | null;
   withMemory: boolean;
   withHistory: boolean;
+  withSqliteHistory: boolean;
 };
 
 function parseArgs(): Args {
@@ -45,6 +46,7 @@ function parseArgs(): Args {
     outputJson: null,
     withMemory: false,
     withHistory: false,
+    withSqliteHistory: false,
   };
 
   for (let i = 0; i < argv.length; i++) {
@@ -69,9 +71,14 @@ function parseArgs(): Args {
       args.withMemory = true;
     } else if (flag === '--with-history') {
       args.withHistory = true;
+    } else if (flag === '--with-sqlite-history') {
+      args.withSqliteHistory = true;
     }
   }
 
+  if (args.withHistory && args.withSqliteHistory) {
+    throw new Error('Choose one history scenario per run: --with-history or --with-sqlite-history.');
+  }
   if (!Number.isFinite(args.iterations) || args.iterations < 1) args.iterations = 5;
   return args;
 }
@@ -120,6 +127,7 @@ type StartupTiming = {
   wallTimeToInteractiveMs: number; // Legacy metric: visible chat input.
   readyBackendMs: number | null;
   historyFirstScreenMs: number | null;
+  sqlitePreviousPageMs: number | null;
   historyFailureReason: string | null;
   electronVersion: string | null;
   wallTotalMs: number;
@@ -384,6 +392,7 @@ async function runOneIteration(iteration: number, args: Args, build: BenchmarkBu
   let wallTotal = 0;
   let historyFirstScreenMs: number | null = null;
   let historyFailureReason: string | null = null;
+  let sqlitePreviousPageMs: number | null = null;
 
   try {
     app = await launchApp(build, profileDir, args);
@@ -427,13 +436,19 @@ async function runOneIteration(iteration: number, args: Args, build: BenchmarkBu
         ...computeMemoryDeltas(idle, afterConversation, afterClose),
       };
     }
-    if (args.withHistory) {
+    if (args.withHistory || args.withSqliteHistory) {
       try {
         const activeProfile = await app.evaluate(({ app: application }) => application.getPath('userData'));
         if (fs.realpathSync(activeProfile) !== fs.realpathSync(profileDir)) {
           throw new Error('History benchmark: refusing to seed outside the temporary profile.');
         }
-        historyFirstScreenMs = await measureHistoryFirstScreen(page, args.interactiveTimeoutMs);
+        if (args.withSqliteHistory) {
+          const sample = await measureSqliteHistory(page, args.interactiveTimeoutMs, profileDir);
+          historyFirstScreenMs = sample.firstScreenMs;
+          sqlitePreviousPageMs = sample.previousPageMs;
+        } else {
+          historyFirstScreenMs = await measureHistoryFirstScreen(page, args.interactiveTimeoutMs);
+        }
       } catch (err) {
         historyFailureReason = err instanceof Error ? err.message : String(err);
       }
@@ -485,6 +500,7 @@ async function runOneIteration(iteration: number, args: Args, build: BenchmarkBu
     wallTimeToInteractiveMs: wallInteractive,
     readyBackendMs,
     historyFirstScreenMs,
+    sqlitePreviousPageMs,
     historyFailureReason,
     electronVersion,
     wallTotalMs: wallTotal,
@@ -579,6 +595,7 @@ function printTerminalReport(results: StartupTiming[]): void {
     ['Wall: DOM loaded', computeStats(successful.map((r) => r.wallDomContentLoadedMs))],
     ['Wall: chat input visible', computeStats(successful.map((r) => r.wallTimeToInteractiveMs))],
     ['History: newest reply visible', computeStats(successful.map((r) => r.historyFirstScreenMs ?? 0))],
+    ['SQLite: previous page', computeStats(successful.map((r) => r.sqlitePreviousPageMs ?? 0))],
     ['Ready: Core healthy', computeStats(successful.map((r) => r.readyBackendMs ?? 0))],
     ['Wall: total', computeStats(successful.map((r) => r.wallTotalMs))],
     ['ready: initializeProcess', computeStats(successful.map((r) => r.readyInitializeProcessMs))],
@@ -641,10 +658,10 @@ function printTerminalReport(results: StartupTiming[]): void {
   console.log('='.repeat(80) + '\n');
 }
 
-function writeJsonReport(results: StartupTiming[], outputPath: string | null, build: BenchmarkBuild): string {
+function writeJsonReport(results: StartupTiming[], args: Args, build: BenchmarkBuild): string {
   const outputDir = path.join(__dirname, 'benchmark-results');
   const now = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
-  const resolved = outputPath ?? path.join(outputDir, `startup-${now}.json`);
+  const resolved = args.outputJson ?? path.join(outputDir, `startup-${now}.json`);
   fs.mkdirSync(path.dirname(resolved), { recursive: true });
 
   const successful = results.filter((r) => !r.failed);
@@ -657,6 +674,7 @@ function writeJsonReport(results: StartupTiming[], outputPath: string | null, bu
       arch: process.arch,
       osRelease: os.release(),
       profile: 'fresh-per-iteration',
+      historyScenario: args.withSqliteHistory ? 'sqlite' : args.withHistory ? 'journal' : null,
     },
     iterations: results.length,
     successful: successful.length,
@@ -665,6 +683,7 @@ function writeJsonReport(results: StartupTiming[], outputPath: string | null, bu
     stats: {
       wallTimeToInteractive: computeStats(successful.map((r) => r.wallTimeToInteractiveMs)),
       historyFirstScreen: computeStats(successful.map((r) => r.historyFirstScreenMs ?? 0)),
+      sqlitePreviousPage: computeStats(successful.map((r) => r.sqlitePreviousPageMs ?? 0)),
       readyBackend: computeStats(successful.map((r) => r.readyBackendMs ?? 0)),
       wallTotal: computeStats(successful.map((r) => r.wallTotalMs)),
       readyInitializeProcess: computeStats(successful.map((r) => r.readyInitializeProcessMs)),
@@ -690,7 +709,7 @@ async function main(): Promise<void> {
   const build = resolveBenchmarkBuild();
   console.log(`[bench:startup] entry=${build.mainEntry} sha256=${build.mainEntrySha256}`);
   console.log(
-    `[bench:startup] iterations=${args.iterations} cooldown=${args.cooldownMs}ms launchTimeout=${args.launchTimeoutMs}ms withMemory=${args.withMemory} withHistory=${args.withHistory}`
+    `[bench:startup] iterations=${args.iterations} cooldown=${args.cooldownMs}ms launchTimeout=${args.launchTimeoutMs}ms withMemory=${args.withMemory} withHistory=${args.withHistory} withSqliteHistory=${args.withSqliteHistory}`
   );
 
   const results: StartupTiming[] = [];
@@ -721,7 +740,7 @@ async function main(): Promise<void> {
   }
 
   printTerminalReport(results);
-  const reportPath = writeJsonReport(results, args.outputJson, build);
+  const reportPath = writeJsonReport(results, args, build);
   console.log(`[bench:startup] JSON report: ${reportPath}`);
   if (results.some((result) => result.failed || result.historyFailureReason !== null)) process.exitCode = 1;
 }
