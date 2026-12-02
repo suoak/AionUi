@@ -1065,6 +1065,18 @@
     "review": {
       "openRunReview": "Çalıştırmaları ve çıktıları görüntüle",
       "recordedFiles": {
+        "registerTitle": "Dosya sürümünü kaydet",
+        "registerNotice": "Bu çalıştırma için çalışma alanından bir DOCX veya XLSX seçin. Yalnızca dosyanın mevcut parmak izi kaydedilir, oluşturan kişi kaydedilmez.",
+        "searchName": "Dosya adına göre ara",
+        "search": "Çalışma alanında ara",
+        "chooseFile": "Arama sonuçlarından seçin",
+        "searching": "Çalışma alanı aranıyor…",
+        "searchFailed": "Çalışma alanında arama yapılamadı. Tekrar deneyin.",
+        "noMatchingFiles": "Eşleşen Word veya Excel dosyası yok.",
+        "refineSearch": "Arama sınırına ulaşıldı. Daha belirgin bir dosya adı deneyin.",
+        "register": "Sürümü kaydet",
+        "registered": "Sürüm kaydedildi.",
+        "registerFailed": "Kayıt doğrulanamadı. Tekrar denemeden önce listeyi kontrol edin. Çalışma alanından en fazla 32 MiB boyutunda bir DOCX veya XLSX kullanın.",
         "previewSheet": "Kaydedilen çalışma sayfasını önizle",
         "sheetNotice": "İlk görünür çalışma sayfası, en fazla A1:J20. Yalnızca dosyada kaydedilen formül sonuçları gösterilir; yeniden hesaplama yapılmaz.",
         "sheetEmpty": "Önizleme aralığında hücre içeriği bulunamadı.",

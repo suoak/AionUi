@@ -1065,6 +1065,18 @@
     "review": {
       "openRunReview": "Ver ejecuciones y artefactos",
       "recordedFiles": {
+        "registerTitle": "Registrar una versión del archivo",
+        "registerNotice": "Seleccione un DOCX o XLSX del espacio de trabajo para esta ejecución. Solo se registra la huella del archivo actual, no su autoría.",
+        "searchName": "Buscar por nombre de archivo",
+        "search": "Buscar en el espacio de trabajo",
+        "chooseFile": "Seleccione un resultado de búsqueda",
+        "searching": "Buscando en el espacio de trabajo…",
+        "searchFailed": "No se pudo buscar en el espacio de trabajo. Vuelva a intentarlo.",
+        "noMatchingFiles": "No hay archivos de Word ni de Excel que coincidan.",
+        "refineSearch": "Se alcanzó el límite de búsqueda. Pruebe un nombre de archivo más concreto.",
+        "register": "Registrar versión",
+        "registered": "Versión registrada.",
+        "registerFailed": "No se pudo confirmar el registro. Revise la lista antes de volver a intentarlo. Use un DOCX o XLSX de hasta 32 MiB del espacio de trabajo.",
         "previewSheet": "Vista previa de la hoja registrada",
         "sheetNotice": "Primera hoja visible, hasta A1:J20. Se muestran los resultados guardados de fórmulas, sin volver a calcular.",
         "sheetEmpty": "No se encontró contenido de celdas en el área de vista previa.",

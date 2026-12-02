@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -7,6 +7,9 @@ const mocks = vi.hoisted(() => ({
   getReview: vi.fn(),
   checkReviewFile: vi.fn(),
   previewReviewFile: vi.fn(),
+  recordReviewFile: vi.fn(),
+  search: vi.fn(),
+  cancelSearch: vi.fn(),
   getRetainedOutput: vi.fn(),
   listDeliveries: vi.fn(),
   openExternalUrl: vi.fn(),
@@ -22,6 +25,7 @@ vi.mock('@/common', () => ({
         replay: { invoke: mocks.replay },
         checkReviewFile: { invoke: mocks.checkReviewFile },
         previewReviewFile: { invoke: mocks.previewReviewFile },
+        recordReviewFile: { invoke: mocks.recordReviewFile },
       },
     },
     conversation: { getRetainedOutput: { invoke: mocks.getRetainedOutput } },
@@ -34,6 +38,34 @@ vi.mock('@/renderer/pages/conversation/components/TaskRetryPolicyControl', () =>
 }));
 
 vi.mock('@/renderer/utils/platform', () => ({ openExternalUrl: mocks.openExternalUrl }));
+
+vi.mock('@/renderer/pages/conversation/explorer/search/useFileSearch', () => ({
+  useFileSearch: (owner: string, roots: unknown[]) => {
+    const [query, setQuery] = React.useState('');
+    return {
+      view: {
+        owner: query ? owner : null,
+        query,
+        status: 'done',
+        hits: [
+          { pe_id: 'main-pe', relative_path: 'reports/release.xlsx' },
+          { pe_id: 'other-pe', relative_path: 'release.docx' },
+          { pe_id: 'main-pe', relative_path: '../release.docx' },
+          { pe_id: 'main-pe', relative_path: '/release.docx' },
+          { pe_id: 'main-pe', relative_path: 'release.txt' },
+        ],
+      },
+      runSearch: (name: string) => {
+        mocks.search(roots, name);
+        setQuery(name);
+      },
+      cancel: React.useCallback(() => {
+        mocks.cancelSearch();
+        setQuery('');
+      }, []),
+    };
+  },
+}));
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -58,9 +90,28 @@ vi.mock('@arco-design/web-react', () => {
   };
   return {
     Alert: ({ content }: { content: React.ReactNode }) => <div>{content}</div>,
-    Button: ({ children, onClick }: { children?: React.ReactNode; onClick?: () => void }) => (
-      <button onClick={onClick}>{children}</button>
+    Button: ({
+      children,
+      onClick,
+      disabled,
+    }: {
+      children?: React.ReactNode;
+      onClick?: () => void;
+      disabled?: boolean;
+    }) => (
+      <button onClick={onClick} disabled={disabled}>
+        {children}
+      </button>
     ),
+    Input: ({
+      value,
+      onChange,
+      'aria-label': label,
+    }: {
+      value: string;
+      onChange: (text: string) => void;
+      'aria-label': string;
+    }) => <input aria-label={label} value={value} onChange={(event) => onChange(event.currentTarget.value)} />,
     Descriptions: ({ data }: { data: Array<{ label: React.ReactNode; value: React.ReactNode }> }) => (
       <dl>
         {data.map((item, index) => (
@@ -96,12 +147,19 @@ vi.mock('@arco-design/web-react', () => {
         children,
         value,
         onChange,
+        placeholder,
       }: {
         children?: React.ReactNode;
         value?: string;
         onChange?: (id: string) => void;
+        placeholder?: string;
       }) => (
-        <select aria-label='Run' value={value} onChange={(event) => onChange?.(event.currentTarget.value)}>
+        <select
+          aria-label={placeholder || 'Run'}
+          value={value ?? ''}
+          onChange={(event) => onChange?.(event.currentTarget.value)}
+        >
+          {placeholder ? <option value=''>{placeholder}</option> : null}
           {children}
         </select>
       ),
@@ -128,14 +186,128 @@ vi.mock('@/renderer/pages/conversation/Preview/components/annotate', async (impo
   ),
 }));
 
-import TaskReviewPanel from '@/renderer/pages/conversation/components/TaskReviewPanel';
+import TaskReviewPanel from '@/renderer/pages/conversation/components/taskReview/TaskReviewPanel';
 
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
 });
 
+const captureCopy = (key: string) => 'conversation.taskSession.review.recordedFiles.' + key;
+const captureReview = (taskId: string, id: string, run_kind = 'execution', status = 'completed') => ({
+  task: { id: taskId, project_id: 'project-a' },
+  run: { id, task_session_id: taskId, run_kind, status, started_at: 100 },
+  approvals: [],
+  artifacts: [],
+  evidence: [],
+  acceptance_criteria: [],
+  trace: [],
+  review_file_capture_workspace_pe_id: 'main-pe',
+});
+
 describe('TaskReviewPanel', () => {
+  it('registers only an explicitly selected workspace result once and isolates run changes', async () => {
+    const taskId = 'capture-interactive-task';
+    const first = captureReview(taskId, 'capture-first-run');
+    const second = captureReview(taskId, 'capture-second-run');
+    mocks.getReview.mockImplementation(({ run_id }) => Promise.resolve(run_id === first.run.id ? first : second));
+    mocks.listRuns.mockResolvedValue([first.run, second.run]);
+    mocks.replay.mockResolvedValue(undefined);
+    let finish!: (value: unknown) => void;
+    mocks.recordReviewFile.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          finish = resolve;
+        })
+    );
+
+    render(<TaskReviewPanel visible taskId={taskId} onCancel={() => {}} />);
+    const search = await screen.findByRole('textbox', { name: captureCopy('searchName') });
+    const register = screen.getByRole('button', { name: captureCopy('register') });
+    expect((register as HTMLButtonElement).disabled).toBe(true);
+    expect(mocks.search).not.toHaveBeenCalled();
+    fireEvent.change(search, { target: { value: 'release' } });
+    fireEvent.click(screen.getByRole('button', { name: captureCopy('search') }));
+    expect(mocks.search).toHaveBeenCalledWith([{ pe_id: 'main-pe', relative_path: '' }], 'release');
+    const picker = await screen.findByRole('combobox', { name: captureCopy('chooseFile') });
+    expect(Array.from((picker as HTMLSelectElement).options).map((o) => o.value)).toEqual(['', 'reports/release.xlsx']);
+    fireEvent.change(picker, { target: { value: 'reports/release.xlsx' } });
+    expect(mocks.recordReviewFile).not.toHaveBeenCalled();
+    fireEvent.click(register);
+    fireEvent.click(register);
+    expect(mocks.recordReviewFile).toHaveBeenCalledTimes(1);
+    const file = { kind: 'project', pe_id: 'main-pe', relative_path: 'reports/release.xlsx' };
+    expect(mocks.recordReviewFile).toHaveBeenCalledWith({ id: taskId, run_id: first.run.id, file });
+
+    fireEvent.change(screen.getByRole('combobox', { name: 'Run' }), { target: { value: second.run.id } });
+    await waitFor(() => expect(mocks.getReview).toHaveBeenCalledWith({ id: taskId, run_id: second.run.id }));
+    await screen.findByRole('textbox', { name: captureCopy('searchName') });
+    expect(screen.queryByRole('combobox', { name: captureCopy('chooseFile') })).toBeNull();
+    await act(async () => {
+      finish({
+        id: 'saved',
+        task_id: taskId,
+        run_id: first.run.id,
+        kind: 'review_file_version',
+        created_at: 100,
+        metadata: {
+          schema_version: 1,
+          project_id: 'project-a',
+          folder_id: 'folder-a',
+          file,
+          sha256: 'a'.repeat(64),
+          size_bytes: 8,
+        },
+      });
+    });
+    expect(screen.queryByText('reports/release.xlsx')).toBeNull();
+    expect(screen.queryByText(captureCopy('registered'))).toBeNull();
+  });
+
+  it('refetches only the selected run after an unconfirmed save without retrying the POST', async () => {
+    const taskId = 'capture-failed-task';
+    const review = captureReview(taskId, 'capture-failed-run');
+    mocks.getReview.mockResolvedValue(review);
+    mocks.listRuns.mockResolvedValue([review.run]);
+    mocks.replay.mockResolvedValue(undefined);
+    mocks.recordReviewFile.mockRejectedValueOnce(new Error('response lost'));
+
+    render(<TaskReviewPanel visible taskId={taskId} onCancel={() => {}} />);
+    const input = await screen.findByRole('textbox', { name: captureCopy('searchName') });
+    fireEvent.change(input, { target: { value: 'release' } });
+    fireEvent.click(screen.getByRole('button', { name: captureCopy('search') }));
+    fireEvent.change(await screen.findByRole('combobox', { name: captureCopy('chooseFile') }), {
+      target: { value: 'reports/release.xlsx' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: captureCopy('register') }));
+    await screen.findByText(captureCopy('registerFailed'));
+    expect(mocks.getReview.mock.calls).toEqual(Array(2).fill([{ id: taskId, run_id: review.run.id }]));
+    expect(mocks.recordReviewFile).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText(captureCopy('registered'))).toBeNull();
+  });
+
+  it.each([
+    { readOnly: true, runKind: 'execution', status: 'completed', dropCapability: false },
+    { readOnly: false, runKind: 'planning', status: 'completed', dropCapability: false },
+    { readOnly: false, runKind: 'execution', status: 'running', dropCapability: false },
+    { readOnly: false, runKind: 'execution', status: 'completed', dropCapability: true },
+  ])(
+    'does not offer registration without an eligible writable run: %j',
+    async ({ readOnly, runKind, status, dropCapability }) => {
+      const taskId = `capture-${readOnly}-${runKind}-${status}-${dropCapability}`;
+      const review = captureReview(taskId, taskId + '-run', runKind, status);
+      mocks.getReview.mockResolvedValue(
+        dropCapability ? { ...review, review_file_capture_workspace_pe_id: undefined } : review
+      );
+      mocks.listRuns.mockResolvedValue([review.run]);
+      mocks.replay.mockResolvedValue(undefined);
+      render(<TaskReviewPanel visible readOnly={readOnly} taskId={taskId} onCancel={() => {}} />);
+      await screen.findByText('conversation.taskSession.review.overview');
+      expect(screen.queryByRole('textbox', { name: captureCopy('searchName') })).toBeNull();
+      expect(mocks.recordReviewFile).not.toHaveBeenCalled();
+    }
+  );
+
   it('shows only typed file versions for the selected run and never opens a live path', async () => {
     const taskId = 'file-versions-task';
     const projectId = 'project-a';

@@ -25,17 +25,18 @@ import EmptyState from '@/renderer/components/design/EmptyState';
 import { BranchOne, FileCode, Plan } from '@icon-park/react';
 import React, { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import useSWR from 'swr';
+import useSWR, { useSWRConfig } from 'swr';
 import { formatByteSize, formatDateTime } from '@/renderer/services/i18n/format';
 import { openExternalUrl } from '@/renderer/utils/platform';
-import { AnnotatableDiff, parseDiffModel } from '../Preview/components/annotate';
-import { CreatePullRequestModal } from '../SourceControl/delivery/CreatePullRequestModal';
-import { pullRequestEvidence } from '../SourceControl/delivery/prDeliveryModel';
-import { repoOption, useDeliverySupported } from '../SourceControl/delivery/useDeliverySupport';
-import { useScm } from '../SourceControl/scmStore';
-import TaskRetryPolicyControl from './TaskRetryPolicyControl';
-import TaskRunReplayTimeline, { useFirstReplayPage } from './TaskRunReplayTimeline';
-import { runAttemptLabel } from './taskRetryPolicyModel';
+import { AnnotatableDiff, parseDiffModel } from '../../Preview/components/annotate';
+import { CreatePullRequestModal } from '../../SourceControl/delivery/CreatePullRequestModal';
+import { pullRequestEvidence } from '../../SourceControl/delivery/prDeliveryModel';
+import { repoOption, useDeliverySupported } from '../../SourceControl/delivery/useDeliverySupport';
+import { useScm } from '../../SourceControl/scmStore';
+import TaskRetryPolicyControl from '../TaskRetryPolicyControl';
+import TaskRunReplayTimeline, { useFirstReplayPage } from '../TaskRunReplayTimeline';
+import { runAttemptLabel } from '../taskRetryPolicyModel';
+import ReviewFileRegistration from './ReviewFileRegistration';
 
 type Props = {
   visible: boolean;
@@ -184,7 +185,7 @@ const ReviewOfficePreview: React.FC<{
           Array.isArray(response.rows) &&
           response.rows.length <= 20 &&
           response.rows.every(
-            (row) => Array.isArray(row) && row.length <= 10 && row.every((value) => typeof value === 'string')
+            (row) => Array.isArray(row) && row.length <= 10 && row.every((cell) => typeof cell === 'string')
           )) ||
         response?.status === 'differs'
       ) {
@@ -336,6 +337,7 @@ const TaskReviewPanel: React.FC<Props> = ({ visible, taskId, conversationId, rea
   );
   const runId = selectedRunId ?? runs?.[0]?.id;
   const [prOpen, setPrOpen] = useState(false);
+  const { mutate: mutateCache } = useSWRConfig();
   const deliverySupported = useDeliverySupported(visible && !readOnly);
   const scm = useScm();
   const repoOptions = useMemo(
@@ -352,6 +354,19 @@ const TaskReviewPanel: React.FC<Props> = ({ visible, taskId, conversationId, rea
   // Older aioncore has no replay endpoint: the tab stays hidden.
   const replayFirstPage = useFirstReplayPage(taskId, runId, visible);
   const fileVersions = useMemo(() => recordedFileVersions(review, taskId, runId), [review, taskId, runId]);
+  const captureWorkspace =
+    !readOnly &&
+    visible &&
+    review?.task.project_id &&
+    review.task.id === taskId &&
+    review.run.id === runId &&
+    review.run.task_session_id === taskId &&
+    review.run.run_kind === 'execution' &&
+    review.run.status === 'completed' &&
+    typeof review.review_file_capture_workspace_pe_id === 'string'
+      ? review.review_file_capture_workspace_pe_id
+      : undefined;
+
   const changes = useMemo(() => review?.evidence.filter((item) => item.kind === 'file') ?? [], [review]);
   const artifacts = useMemo(
     () =>
@@ -526,10 +541,36 @@ const TaskReviewPanel: React.FC<Props> = ({ visible, taskId, conversationId, rea
                 <EmptyState icon={Plan} size='compact' title={t('conversation.taskSession.review.noArtifacts')} />
               )}
             </Tabs.TabPane>
-            {fileVersions.length ? (
-              <Tabs.TabPane key='recordedFiles' title={t('conversation.taskSession.review.recordedFiles.title')}>
+            {fileVersions.length || captureWorkspace ? (
+              <Tabs.TabPane
+                key='recordedFiles'
+                destroyOnHide
+                title={t('conversation.taskSession.review.recordedFiles.title')}
+              >
                 <div className='flex flex-col gap-12px' data-testid='task-run-file-versions'>
                   <Alert type='info' content={t('conversation.taskSession.review.recordedFiles.notice')} />
+                  {captureWorkspace && runId ? (
+                    <ReviewFileRegistration
+                      key={JSON.stringify([taskId, runId, captureWorkspace])}
+                      taskId={taskId}
+                      runId={runId}
+                      workspacePeId={captureWorkspace}
+                      onUnconfirmed={() => mutateCache(['taskReview', taskId, runId])}
+                      onRecorded={(evidence) => {
+                        // Capture this run's cache key even if the user navigated while saving.
+                        void mutateCache<TaskReview>(['taskReview', taskId, runId], (current) => {
+                          if (
+                            !current ||
+                            evidence.task_id !== taskId ||
+                            evidence.run_id !== runId ||
+                            current.evidence.some((item) => item.id === evidence.id)
+                          )
+                            return current;
+                          return { ...current, evidence: [...current.evidence, evidence] };
+                        });
+                      }}
+                    />
+                  ) : null}
                   <List
                     dataSource={fileVersions}
                     render={(item) => (

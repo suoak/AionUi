@@ -8,7 +8,7 @@ import { ipcBridge } from '@/common';
 import { isBackendHttpError } from '@/common/adapter/httpBridge';
 import type { StartTaskResult, TaskBoardItem } from '@/common/types/agent/taskSession';
 import type { FanoutGroup } from '@/common/types/fanout';
-import TaskReviewPanel from '@/renderer/pages/conversation/components/TaskReviewPanel';
+import TaskReviewPanel from '@/renderer/pages/conversation/components/taskReview/TaskReviewPanel';
 import AdoptDialog from '@/renderer/pages/conversation/fanout/AdoptDialog';
 import FanoutCompareView from '@/renderer/pages/conversation/fanout/FanoutCompareView';
 import { Alert, Button, Checkbox, Input, Message, Modal, Spin } from '@arco-design/web-react';

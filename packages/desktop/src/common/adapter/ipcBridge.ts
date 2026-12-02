@@ -109,6 +109,7 @@ import type {
   TaskRun,
   TaskSession,
   TaskReview,
+  TaskEvidence,
   TaskReviewFileCheck,
   TaskReviewFilePreview,
   TaskRunReplayPage,
@@ -1486,6 +1487,11 @@ export const taskSession = {
     list: httpGet<TaskRun[], { id: string }>((params) => `/api/task-sessions/${encodeURIComponent(params.id)}/runs`),
     review: httpGet<TaskReview, { id: string; run_id: string }>(
       (params) => `/api/task-sessions/${encodeURIComponent(params.id)}/runs/${encodeURIComponent(params.run_id)}/review`
+    ),
+    recordReviewFile: httpPost<TaskEvidence, { id: string; run_id: string; file: ChatFileRef }>(
+      ({ id, run_id }) =>
+        `/api/task-sessions/${encodeURIComponent(id)}/runs/${encodeURIComponent(run_id)}/review/files`,
+      ({ file }) => ({ file })
     ),
     checkReviewFile: httpGet<TaskReviewFileCheck, { id: string; run_id: string; evidence_id: string }>(
       ({ id, run_id, evidence_id }) =>

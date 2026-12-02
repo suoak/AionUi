@@ -34,7 +34,7 @@ vi.mock('@/common', () => ({
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'en-US' } }),
 }));
-vi.mock('@/renderer/pages/conversation/components/TaskReviewPanel', () => ({
+vi.mock('@/renderer/pages/conversation/components/taskReview/TaskReviewPanel', () => ({
   default: (props: { onCancel: () => void }) => {
     mocks.runReview(props);
     return <button onClick={props.onCancel}>Close run review</button>;

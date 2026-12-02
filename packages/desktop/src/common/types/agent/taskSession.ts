@@ -439,6 +439,7 @@ export type TaskReview = {
   checkpoints: TaskCheckpoint[];
   evidence: TaskEvidence[];
   review_file_check_supported?: boolean;
+  review_file_capture_workspace_pe_id?: string;
   review_docx_preview_supported?: boolean;
   review_xlsx_preview_supported?: boolean;
   summary: {

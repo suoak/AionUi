@@ -1065,6 +1065,18 @@
     "review": {
       "openRunReview": "檢視執行紀錄與產出",
       "recordedFiles": {
+        "registerTitle": "登記檔案版本",
+        "registerNotice": "為本次執行選擇工作區中的 DOCX 或 XLSX。只登記檔案目前的指紋，不代表檔案由本次執行產生。",
+        "searchName": "輸入檔名搜尋",
+        "search": "搜尋工作區",
+        "chooseFile": "從搜尋結果選擇檔案",
+        "searching": "正在搜尋工作區…",
+        "searchFailed": "搜尋工作區失敗，請重試。",
+        "noMatchingFiles": "沒有符合的 Word 或 Excel 檔案。",
+        "refineSearch": "已達搜尋結果上限，請輸入更明確的檔名。",
+        "register": "登記版本",
+        "registered": "版本已登記。",
+        "registerFailed": "未能確認登記結果。請先查看清單再重試。檔案須為工作區中不超過 32 MiB 的 DOCX 或 XLSX。",
         "previewSheet": "預覽登記版表格",
         "sheetNotice": "僅顯示首個可見工作表，最多 A1:J20。公式有已儲存的結果才會顯示，不重新計算。",
         "sheetEmpty": "預覽範圍內沒有儲存格內容。",
