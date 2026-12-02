@@ -1065,6 +1065,11 @@
     "review": {
       "openRunReview": "Ausführungen und Artefakte anzeigen",
       "recordedFiles": {
+        "check": "Aktuelle Datei prüfen",
+        "matches": "Bei der Prüfung identisch",
+        "differs": "Version weicht ab",
+        "unavailable": "Aktuelle Datei nicht verfügbar",
+        "checkFailed": "Datei konnte nicht geprüft werden",
         "title": "Erfasste Dateien",
         "notice": "Die Prüfsummen beziehen sich auf die Dateiversionen zum angezeigten Zeitpunkt. WorkMate hat keine Dateikopien gespeichert.",
         "details": "Erfasst: {{time}} · Größe: {{size}}"

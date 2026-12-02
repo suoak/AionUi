@@ -1,5 +1,5 @@
 import { ipcBridge } from '@/common';
-import type { TaskReview, TaskRun, TaskTraceEvent } from '@/common/types/agent/taskSession';
+import type { TaskReview, TaskReviewFileCheck, TaskRun, TaskTraceEvent } from '@/common/types/agent/taskSession';
 import { isChatFileRef } from '@/common/types/chatFile';
 import {
   Alert,
@@ -17,7 +17,7 @@ import {
 } from '@arco-design/web-react';
 import EmptyState from '@/renderer/components/design/EmptyState';
 import { BranchOne, FileCode, Plan } from '@icon-park/react';
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
 import { formatByteSize, formatDateTime } from '@/renderer/services/i18n/format';
@@ -90,6 +90,56 @@ const recordedFileVersions = (review: TaskReview | undefined, taskId: string, ru
     });
   }
   return versions;
+};
+
+const ReviewFileCheck: React.FC<{ taskId: string; runId: string; evidenceId: string }> = ({
+  taskId,
+  runId,
+  evidenceId,
+}) => {
+  const { t } = useTranslation();
+  const locked = useRef(false);
+  const [state, setState] = useState<TaskReviewFileCheck['status'] | 'loading' | 'error'>();
+  const check = async () => {
+    if (locked.current) return;
+    locked.current = true;
+    setState('loading');
+    try {
+      const response = await ipcBridge.taskSession.run.checkReviewFile.invoke({
+        id: taskId,
+        run_id: runId,
+        evidence_id: evidenceId,
+      });
+      setState(
+        response?.status === 'matches' || response?.status === 'differs' || response?.status === 'unavailable'
+          ? response.status
+          : 'error'
+      );
+    } catch {
+      setState('error');
+    } finally {
+      locked.current = false;
+    }
+  };
+
+  return (
+    <Space wrap>
+      <Button size='mini' loading={state === 'loading'} onClick={() => void check()}>
+        {t('conversation.taskSession.review.recordedFiles.check')}
+      </Button>
+      <span role='status'>
+        {state === 'matches' ? (
+          <Tag color='green'>{t('conversation.taskSession.review.recordedFiles.matches')}</Tag>
+        ) : state === 'differs' ? (
+          <Tag color='orange'>{t('conversation.taskSession.review.recordedFiles.differs')}</Tag>
+        ) : state === 'unavailable' ? (
+          <Tag>{t('conversation.taskSession.review.recordedFiles.unavailable')}</Tag>
+        ) : state === 'error' ? (
+          <Tag>{t('conversation.taskSession.review.recordedFiles.checkFailed')}</Tag>
+        ) : null}
+      </span>
+    </Space>
+  );
 };
 
 /**
@@ -347,6 +397,9 @@ const TaskReviewPanel: React.FC<Props> = ({ visible, taskId, conversationId, rea
                               {item.sha256}
                             </Typography.Text>
                           </div>
+                          {review.review_file_check_supported === true ? (
+                            <ReviewFileCheck taskId={taskId} runId={review.run.id} evidenceId={item.id} />
+                          ) : null}
                         </div>
                       </List.Item>
                     )}
