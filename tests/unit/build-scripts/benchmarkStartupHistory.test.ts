@@ -26,6 +26,7 @@ function setup(port?: number) {
       runInThisContext(`(${String(fn)})`)(arg),
     getByTestId: vi.fn().mockReturnValue({ getByTestId: getRowByTestId }),
     getByText,
+    setViewportSize: vi.fn(),
     waitForFunction,
   } as unknown as Page;
   return { page, fetch, location, getByText, marker, waitForFunction, dispose };
