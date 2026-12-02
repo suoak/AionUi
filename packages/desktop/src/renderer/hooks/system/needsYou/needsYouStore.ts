@@ -100,12 +100,20 @@ const start = () => {
     inboxTimer = setTimeout(() => void refreshInbox(), PUSH_DEBOUNCE_MS);
   });
   const offConversations = subscribeConversationListChanges(recompute);
+  const offReconnect = ipcBridge.realtime?.reconnected?.on(() => {
+    if (boardTimer) clearTimeout(boardTimer);
+    if (inboxTimer) clearTimeout(inboxTimer);
+    boardTimer = null;
+    inboxTimer = null;
+    void refreshNeedsYou();
+  });
   return () => {
     clearInterval(poll);
     if (boardTimer) clearTimeout(boardTimer);
     if (inboxTimer) clearTimeout(inboxTimer);
     offBoard?.();
     offInbox?.();
+    offReconnect?.();
     offConversations();
   };
 };

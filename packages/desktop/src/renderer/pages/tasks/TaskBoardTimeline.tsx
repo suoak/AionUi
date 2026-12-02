@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, Input, Message, Spin, Tag } from '@arco-design/web-react';
 import { ipcBridge } from '@/common';
@@ -49,7 +49,8 @@ const loadLatestTrace = async (taskId: string): Promise<TaskTraceEvent[]> => {
   } catch (error) {
     // 404/405 on older cores — comments-only timeline is still useful.
     console.warn('[TasksBoard] Trace merge skipped:', error);
-    return [];
+    if (isBackendHttpError(error) && (error.status === 404 || error.status === 405)) return [];
+    throw error;
   }
 };
 
@@ -68,27 +69,58 @@ const TaskBoardTimeline: React.FC<TaskBoardTimelineProps> = ({ taskId, refreshKe
   const [editing, setEditing] = useState<{ id: string; body: string } | null>(null);
   const [savingEdit, setSavingEdit] = useState(false);
 
+  const commentRead = useRef(0);
+  const traceRead = useRef(0);
+  const commentsDuringRead = useRef<Map<string, TaskComment> | null>(null);
+  const applyComment = useCallback((comment: TaskComment) => {
+    const pending = commentsDuringRead.current;
+    const current = pending?.get(comment.id);
+    if (!current || (comment.edited_at ?? comment.created_at) >= (current.edited_at ?? current.created_at)) {
+      pending?.set(comment.id, comment);
+    }
+    setEntries((prev) => upsertComment(prev, comment));
+  }, []);
+  const refreshTrace = useCallback(() => {
+    const read = ++traceRead.current;
+    void loadLatestTrace(taskId)
+      .then((next) => {
+        if (read === traceRead.current) setTraces(next);
+      })
+      .catch(() => {
+        // A reconnect or older response must not blank out already shown trace.
+      });
+  }, [taskId]);
   const load = useCallback(() => {
+    const read = ++commentRead.current;
+    const liveComments = new Map(commentsDuringRead.current ?? []);
+    commentsDuringRead.current = liveComments;
     setState('loading');
-    Promise.all([
-      ipcBridge.taskSession.board.comments.list
-        .invoke({ id: taskId })
-        .then((list) => (Array.isArray(list) ? list : [])),
-      loadLatestTrace(taskId),
-    ])
-      .then(([list, nextTraces]) => {
-        setEntries(list);
-        setTraces(nextTraces);
+    refreshTrace();
+    ipcBridge.taskSession.board.comments.list
+      .invoke({ id: taskId })
+      .then((list) => {
+        if (read !== commentRead.current) return;
+        commentsDuringRead.current = null;
+        let next = Array.isArray(list) ? list : [];
+        for (const comment of liveComments.values()) next = upsertComment(next, comment);
+        setEntries(next);
         setState('ready');
       })
       .catch((error) => {
+        if (read !== commentRead.current) return;
+        commentsDuringRead.current = null;
         console.error('[TasksBoard] Failed to load comments:', error);
         setState('failed');
       });
-  }, [taskId]);
+  }, [refreshTrace, taskId]);
 
   useEffect(() => {
     load();
+    return () => {
+      commentRead.current += 1;
+      traceRead.current += 1;
+      // Do not drop pushes received during a read about to be replaced.
+    };
   }, [load, refreshKey]);
 
   // Realtime: comments and timeline events of this item (deduped by id).
@@ -96,7 +128,7 @@ const TaskBoardTimeline: React.FC<TaskBoardTimelineProps> = ({ taskId, refreshKe
     const apply = (event: TaskCommentEvent) => {
       const comment = event?.comment;
       if (!comment?.id || (event.task_session_id ?? comment.task_session_id) !== taskId) return;
-      setEntries((prev) => upsertComment(prev, comment));
+      applyComment(comment);
     };
     const offCreated = ipcBridge.taskSession.board.comments.created.on(apply);
     const offUpdated = ipcBridge.taskSession.board.comments.updated.on(apply);
@@ -104,18 +136,16 @@ const TaskBoardTimeline: React.FC<TaskBoardTimelineProps> = ({ taskId, refreshKe
       offCreated();
       offUpdated();
     };
-  }, [taskId]);
+  }, [applyComment, taskId]);
 
   // Realtime: metadata-only push → refetch the latest run slice.
-  useEffect(() => {
-    const dispose = ipcBridge.taskTrace?.appended?.on?.((event) => {
-      if (event?.task_session_id !== taskId) return;
-      void loadLatestTrace(taskId).then(setTraces);
-    });
-    return () => {
-      dispose?.();
-    };
-  }, [taskId]);
+  useEffect(
+    () =>
+      ipcBridge.taskTrace?.appended?.on?.((event) => {
+        if (event?.task_session_id === taskId) refreshTrace();
+      }),
+    [refreshTrace, taskId]
+  );
 
   const rows: BoardTimelineRow[] = useMemo(() => mergeBoardTimeline(entries, traces), [entries, traces]);
 
@@ -127,7 +157,7 @@ const TaskBoardTimeline: React.FC<TaskBoardTimelineProps> = ({ taskId, refreshKe
       .invoke({ id: taskId, body })
       .then((created) => {
         setDraft('');
-        setEntries((prev) => upsertComment(prev, created));
+        applyComment(created);
       })
       .catch((error) => {
         console.error('[TasksBoard] Failed to post comment:', error);
@@ -145,7 +175,7 @@ const TaskBoardTimeline: React.FC<TaskBoardTimelineProps> = ({ taskId, refreshKe
       .invoke({ id: taskId, comment_id: editing.id, body })
       .then((updated) => {
         setEditing(null);
-        setEntries((prev) => upsertComment(prev, updated));
+        applyComment(updated);
       })
       .catch((error) => {
         console.error('[TasksBoard] Failed to edit comment:', error);
@@ -211,18 +241,19 @@ const TaskBoardTimeline: React.FC<TaskBoardTimelineProps> = ({ taskId, refreshKe
   return (
     <section className='flex flex-col gap-8px' data-testid='task-board-timeline'>
       <div className='text-13px font-medium text-t-primary'>{t('conversation.taskBoard.timeline.title')}</div>
-      {state === 'loading' && entries.length === 0 && traces.length === 0 ? (
-        <Spin size={16} />
-      ) : state === 'failed' ? (
-        <div className='flex items-center gap-8px text-12px text-t-secondary'>
+      {state === 'failed' && (
+        <div className='flex items-center gap-8px text-12px text-t-secondary' role='status'>
           {t('conversation.taskBoard.timeline.loadFailed')}
           <Button size='mini' onClick={load}>
             {t('conversation.taskBoard.retry')}
           </Button>
         </div>
-      ) : rows.length === 0 ? (
+      )}
+      {rows.length === 0 && state === 'loading' && <Spin size={16} />}
+      {rows.length === 0 && state === 'ready' && (
         <div className='text-12px text-t-tertiary'>{t('conversation.taskBoard.timeline.empty')}</div>
-      ) : (
+      )}
+      {rows.length > 0 && (
         <ol className='m-0 p-0 list-none flex flex-col gap-8px'>
           {rows.map((row) =>
             row.source === 'comment' ? (

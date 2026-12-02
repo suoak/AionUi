@@ -238,7 +238,9 @@ export const REALTIME_FALLBACK_MS = 1500;
 
 /** Insert or replace a timeline entry by id, keeping oldest-first order. */
 export const upsertComment = (entries: TaskComment[], comment: TaskComment): TaskComment[] => {
-  if (entries.some((entry) => entry.id === comment.id)) {
+  const current = entries.find((entry) => entry.id === comment.id);
+  if (current) {
+    if ((current.edited_at ?? current.created_at) > (comment.edited_at ?? comment.created_at)) return entries;
     return entries.map((entry) => (entry.id === comment.id ? comment : entry));
   }
   const next = [...entries, comment];

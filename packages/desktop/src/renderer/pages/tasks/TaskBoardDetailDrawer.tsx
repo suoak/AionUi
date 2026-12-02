@@ -98,7 +98,7 @@ const TaskBoardDetailDrawer: React.FC<TaskBoardDetailDrawerProps> = ({
   }, [taskId]);
 
   useEffect(() => {
-    setSession(null);
+    setSession((current) => (current?.id === taskId ? current : null));
     if (!taskId) return;
     let cancelled = false;
     ipcBridge.taskSession.get
@@ -110,7 +110,7 @@ const TaskBoardDetailDrawer: React.FC<TaskBoardDetailDrawerProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [taskId]);
+  }, [taskId, refreshKey]);
 
   const moveTargets = task ? userMoveTargets(task.board_status) : [];
   const delivery = parseDelivery(task);
@@ -375,7 +375,7 @@ const TaskBoardDetailDrawer: React.FC<TaskBoardDetailDrawerProps> = ({
             </Tabs.TabPane>
             <Tabs.TabPane key='activity' title={t('conversation.taskBoard.detail3.tabs.activity')}>
               {interactive ? (
-                <TaskBoardTimeline taskId={task.id} refreshKey={refreshKey} />
+                <TaskBoardTimeline key={task.id} taskId={task.id} refreshKey={refreshKey} />
               ) : (
                 <div className='text-13px text-t-secondary'>{t('conversation.taskBoard.detail.none')}</div>
               )}

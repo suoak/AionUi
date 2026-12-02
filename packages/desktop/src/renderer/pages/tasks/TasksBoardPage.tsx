@@ -125,6 +125,7 @@ const TasksBoardPage: React.FC = () => {
   const [source, setSource] = useState<DataSource>('board');
   const [loadState, setLoadState] = useState<LoadState>('loading');
   const [hasData, setHasData] = useState(false);
+  const [syncFailed, setSyncFailed] = useState(false);
   const [showCancelled, setShowCancelled] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(deepLinkTask);
   const [dragItemId, setDragItemId] = useState<string | null>(null);
@@ -154,6 +155,15 @@ const TasksBoardPage: React.FC = () => {
     );
   }, [newRequested, searchParams, setSearchParams]);
   const loadSeq = useRef(0);
+  const hasLoaded = useRef(false);
+  const liveDuringLoad = useRef<Map<string, TaskBoardItem> | null>(null);
+  const startingItems = useRef(new Set<string>());
+  const recordLiveItem = useCallback((item: TaskBoardItem) => {
+    const live = liveDuringLoad.current;
+    const prior = live?.get(item.id);
+    if (live && (!prior || prior.updated_at <= item.updated_at)) live.set(item.id, item);
+    setColumns((prev) => applyBoardItem(prev, item));
+  }, []);
   // The pointer-up that ends a drag also clicks the card; ignore that click.
   const lastDragEndAt = useRef(0);
   // Item id → updated_at a push must reach before its fallback timer is dropped.
@@ -162,20 +172,34 @@ const TasksBoardPage: React.FC = () => {
   // Pointer only: Enter/Space on a card opens the drawer, which also offers the column move.
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 6 } }));
 
-  const load = useCallback((silent = false) => {
+  const load = useCallback((silent = false, refreshDetails = false) => {
     const seq = ++loadSeq.current;
+    // A new request can supersede one already receiving live events. Keep those
+    // copies until the latest authoritative read completes, never replay writes.
+    const updates = new Map(liveDuringLoad.current ?? []);
+    liveDuringLoad.current = updates;
     if (!silent) setLoadState('loading');
     const done = (next: BoardItemColumns, nextSource: DataSource) => {
       if (seq !== loadSeq.current) return;
-      setColumns(next);
+      liveDuringLoad.current = null;
+      let merged = next;
+      for (const item of updates.values()) merged = applyBoardItem(merged, item);
+      setColumns(merged);
       setSource(nextSource);
+      hasLoaded.current = true;
       setHasData(true);
       setLoadState('ready');
+      setSyncFailed(false);
+      if (refreshDetails) setRefreshKey((k) => k + 1);
     };
     const fail = (error: unknown) => {
       if (seq !== loadSeq.current) return;
+      liveDuringLoad.current = null;
       console.error('[TasksBoard] Failed to load board:', error);
-      if (!silent) setLoadState('failed');
+      if (hasLoaded.current) {
+        setLoadState('ready');
+        setSyncFailed(true);
+      } else setLoadState('failed');
     };
     ipcBridge.taskSession.board.get
       .invoke({})
@@ -191,7 +215,15 @@ const TasksBoardPage: React.FC = () => {
 
   useEffect(() => {
     load();
+    return () => {
+      loadSeq.current += 1;
+      liveDuringLoad.current = null;
+    };
   }, [load]);
+
+  // Reconnect is read-only. Replay may omit old events or come from a restarted
+  // Core, so refresh the board and the open detail from the source of truth.
+  useEffect(() => ipcBridge.realtime?.reconnected?.on(() => load(true, true)), [load]);
 
   const interactive = source === 'board';
   // M8 Q12: one shared worktree per work item (branch on the card, details in the drawer).
@@ -247,7 +279,7 @@ const TasksBoardPage: React.FC = () => {
   /** Mutation response: apply now; refetch later unless the push confirms it. */
   const applyServerItem = useCallback(
     (item: TaskBoardItem) => {
-      setColumns((prev) => applyBoardItem(prev, item));
+      recordLiveItem(item);
       const pending = pendingFallbacks.current;
       const previous = pending.get(item.id);
       if (previous) clearTimeout(previous.timer);
@@ -258,7 +290,7 @@ const TasksBoardPage: React.FC = () => {
       }, REALTIME_FALLBACK_MS);
       pending.set(item.id, { updatedAt: item.updated_at, timer });
     },
-    [load]
+    [load, recordLiveItem]
   );
 
   useEffect(
@@ -271,9 +303,9 @@ const TasksBoardPage: React.FC = () => {
           clearTimeout(pending.timer);
           pendingFallbacks.current.delete(item.id);
         }
-        setColumns((prev) => applyBoardItem(prev, item));
+        recordLiveItem(item);
       }),
-    []
+    [recordLiveItem]
   );
 
   /** Optimistic-lock conflict: show the latest server state and let the user retry. */
@@ -297,7 +329,12 @@ const TasksBoardPage: React.FC = () => {
         .then(applyServerItem)
         .catch((error) => {
           console.error('[TasksBoard] Move rejected:', error);
-          setColumns((prev) => moveItemInColumns(prev, item.id, from));
+          setColumns((prev) => {
+            const current = findBoardItem(prev, item.id);
+            return current?.updated_at === item.updated_at && current.board_status === to
+              ? moveItemInColumns(prev, item.id, from)
+              : prev;
+          });
           if (isBoardItemStale(error)) handleStale();
           else Message.error(t(boardErrorKey(error)));
         });
@@ -308,6 +345,8 @@ const TasksBoardPage: React.FC = () => {
   /** 3.0 C2: start a task (run slot or queue); the server copy replaces the card. */
   const startItem = useCallback(
     (item: TaskBoardItem) => {
+      if (startingItems.current.has(item.id)) return;
+      startingItems.current.add(item.id);
       ipcBridge.taskSession.board.start
         .invoke({ id: item.id })
         .then((result) => {
@@ -320,7 +359,8 @@ const TasksBoardPage: React.FC = () => {
           console.error('[TasksBoard] Start failed:', error);
           const detail = isBackendHttpError(error) && error.message ? error.message : '';
           Message.error(detail || t('conversation.taskBoard.flow.startFailed'));
-        });
+        })
+        .finally(() => startingItems.current.delete(item.id));
     },
     [applyServerItem, t]
   );
@@ -490,6 +530,22 @@ const TasksBoardPage: React.FC = () => {
             </div>
           }
         />
+        {syncFailed && (
+          <Alert
+            className='mt-12px'
+            type='warning'
+            showIcon
+            content={
+              <div className='flex flex-wrap items-center justify-between gap-8px'>
+                <span role='status'>{t('conversation.taskBoard.loadFailed')}</span>
+                <Button type='text' size='small' onClick={() => load(true, true)}>
+                  {t('conversation.taskBoard.retry')}
+                </Button>
+              </div>
+            }
+            data-testid='tasks-board-sync-failed'
+          />
+        )}
         {source === 'legacy' ? (
           <Alert
             className='mt-12px'
