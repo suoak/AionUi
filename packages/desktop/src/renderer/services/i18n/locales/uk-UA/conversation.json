@@ -1081,6 +1081,8 @@
       "imRejected": "Відхилено в месенджері"
     },
     "review": {
+      "openRunReview": "Переглянути запуски й артефакти",
+      "noArtifacts": "Із цим запуском не пов’язано плану чи цілі",
       "open": "Review",
       "title": "Execution review",
       "run": "Run",

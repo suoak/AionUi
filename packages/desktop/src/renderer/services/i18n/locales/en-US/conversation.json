@@ -1063,6 +1063,8 @@
       "imRejected": "Rejected in IM"
     },
     "review": {
+      "openRunReview": "View runs and artifacts",
+      "noArtifacts": "No plan or goal is linked to this run",
       "open": "Review",
       "title": "Execution review",
       "run": "Run",

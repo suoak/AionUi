@@ -1063,6 +1063,8 @@
       "imRejected": "已在 IM 拒絕"
     },
     "review": {
+      "openRunReview": "檢視執行紀錄與產出",
+      "noArtifacts": "本次執行未關聯計畫或目標",
       "open": "Review",
       "title": "Execution review",
       "run": "Run",

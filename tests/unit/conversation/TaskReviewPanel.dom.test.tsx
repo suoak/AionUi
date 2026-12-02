@@ -21,7 +21,9 @@ vi.mock('@/common', () => ({
   },
 }));
 
-vi.mock('@/renderer/pages/conversation/components/TaskRetryPolicyControl', () => ({ default: () => null }));
+vi.mock('@/renderer/pages/conversation/components/TaskRetryPolicyControl', () => ({
+  default: () => <span>Retry policy control</span>,
+}));
 
 vi.mock('@/renderer/utils/platform', () => ({ openExternalUrl: mocks.openExternalUrl }));
 
@@ -105,6 +107,63 @@ afterEach(() => {
 });
 
 describe('TaskReviewPanel', () => {
+  it('shows only run-bound artifacts and reads the diff from the run conversation in read-only mode', async () => {
+    const taskId = 'read-only-task';
+    const run = {
+      id: 'read-only-run',
+      run_kind: 'execution',
+      status: 'completed',
+      started_at: 1,
+      task_session_id: taskId,
+      conversation_id: 'run-conversation',
+      plan_artifact_id: 'plan-bound',
+    };
+    mocks.listRuns.mockResolvedValue([run]);
+    mocks.replay.mockResolvedValue(undefined);
+    mocks.getReview.mockResolvedValue({
+      task: { id: taskId, mode: 'plan' },
+      run,
+      artifacts: [
+        { id: 'plan-bound', task_session_id: taskId, kind: 'plan', version: 2, content: '<b>Bound plan</b>' },
+        { id: 'plan-newer', task_session_id: taskId, kind: 'plan', version: 3, content: 'Unbound newer plan' },
+        { id: 'plan-bound', task_session_id: 'another-task', kind: 'plan', version: 2, content: 'Wrong task' },
+      ],
+      approvals: [],
+      trace: [],
+      acceptance_criteria: [],
+      evidence: [
+        { id: 'f1', kind: 'file', trace_event_id: 'event-1', metadata: { path: 'bound.ts' } },
+        { id: 'd1', kind: 'diff', trace_event_id: 'event-1', reference: 'bound-output', metadata: {} },
+        { id: 'f2', kind: 'file', metadata: { path: 'unlinked.ts' } },
+        { id: 'd2', kind: 'diff', reference: 'unlinked-output', metadata: {} },
+      ],
+    });
+    mocks.getRetainedOutput.mockResolvedValue({ content: 'Synthetic patch body' });
+
+    render(<TaskReviewPanel visible readOnly taskId={taskId} conversationId='board-conversation' onCancel={vi.fn()} />);
+
+    const literal = await screen.findByText('<b>Bound plan</b>');
+    expect(literal.querySelector('b')).toBeNull();
+    expect(screen.queryByText(/Unbound newer plan|Wrong task/)).toBeNull();
+    expect(screen.queryByText('Retry policy control')).toBeNull();
+    expect(mocks.listDeliveries).not.toHaveBeenCalled();
+    expect(screen.getAllByText('conversation.taskSession.review.viewDiff')).toHaveLength(1);
+    fireEvent.click(screen.getByText('conversation.taskSession.review.viewDiff'));
+    expect(await screen.findByText('Synthetic patch body')).toBeTruthy();
+    expect(mocks.getRetainedOutput).toHaveBeenCalledWith({
+      conversation_id: 'run-conversation',
+      reference: 'bound-output',
+    });
+    expect(document.querySelector('[data-annotatable-stub]')).toBeNull();
+  });
+
+  it('shows an empty state when no run exists, without requesting run details', async () => {
+    mocks.listRuns.mockResolvedValue([]);
+    render(<TaskReviewPanel visible readOnly taskId='empty-task' onCancel={vi.fn()} />);
+    expect(await screen.findByText('conversation.taskSession.review.noRuns')).toBeTruthy();
+    expect(mocks.getReview).not.toHaveBeenCalled();
+  });
+
   it('renders authoritative review sections and retrieves retained diff evidence', async () => {
     mocks.listRuns.mockResolvedValue([
       {

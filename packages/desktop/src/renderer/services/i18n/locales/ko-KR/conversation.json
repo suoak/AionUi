@@ -1063,6 +1063,8 @@
       "imRejected": "메신저에서 거절됨"
     },
     "review": {
+      "openRunReview": "실행 기록 및 산출물 보기",
+      "noArtifacts": "이 실행에 연결된 계획이나 목표가 없습니다",
       "open": "Review",
       "title": "Execution review",
       "run": "Run",

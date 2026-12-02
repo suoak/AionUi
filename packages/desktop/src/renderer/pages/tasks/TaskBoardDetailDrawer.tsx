@@ -368,6 +368,7 @@ const TaskBoardDetailDrawer: React.FC<TaskBoardDetailDrawerProps> = ({
             </Tabs.TabPane>
             <Tabs.TabPane key='review' title={t('conversation.taskBoard.detail3.tabs.review')}>
               <TaskReviewTab
+                key={task.id}
                 item={task}
                 interactive={interactive}
                 refreshKey={refreshKey}
