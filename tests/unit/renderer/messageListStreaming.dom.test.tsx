@@ -40,7 +40,8 @@ vi.mock('react-router-dom', () => ({
   }),
 }));
 
-vi.mock('@arco-design/web-react', () => ({
+vi.mock('@arco-design/web-react', async (importOriginal) => ({
+  Button: (await importOriginal<typeof import('@arco-design/web-react')>()).Button,
   Image: {
     PreviewGroup: ({ children }: PropsWithChildren) => <>{children}</>,
   },
