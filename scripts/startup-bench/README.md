@@ -20,3 +20,14 @@ bun run bench:startup --iterations 5 --with-sqlite-history --output ./bench-sqli
 ```
 
 This scenario writes 1,000 ordinary text rows into a new synthetic conversation in the runner's disposable DB. It verifies that the latest reply is initially visible and that a specific older reply is not already mounted. It then scrolls to the top and measures when that older reply attaches via cursor pagination. Fixture writes and deliberately pre-opening profile steps are outside the history measurement. Both history modes are opt-in and mutually exclusive. The measured database is neither the user's DB nor a production copy.
+
+On Linux, add `--verify-linux-core` to a binary-only A/B run
+with an absolute `AIONUI_BACKEND_BIN`. The report records the candidate's
+expected SHA-256 and the SHA-256 read from the actual Electron child for each
+successful sample. Missing or mismatched processes fail the run. This does not
+verify an installation package.
+
+The SQLite response milestone is measured from the scroll to the matching
+successful `GET /api/conversations/:id/messages?before=…` response headers.
+It includes scheduling and loopback transport, not just SQL. The full page
+milestone waits for the older message to attach in the renderer.
