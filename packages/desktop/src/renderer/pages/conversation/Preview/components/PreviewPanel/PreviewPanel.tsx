@@ -110,6 +110,9 @@ const PreviewPanel: React.FC = () => {
     persistQuotaExceededAt,
   } = usePreviewContext();
   const layout = useLayoutContext();
+  const officeRefreshes = useRef(new Set<PreviewTab>());
+  const tabSnapshot = useRef({ tabs, tabsWithUpdate });
+  tabSnapshot.current = { tabs, tabsWithUpdate };
 
   // 视图状态 / View states
   const [viewMode, setViewMode] = useState<'source' | 'preview'>('preview');
@@ -202,25 +205,36 @@ const PreviewPanel: React.FC = () => {
         return;
       }
 
-      // office documents are rendered by a separate process that does not watch the
-      // filesystem, so refreshing one means asking that process to re-read the file.
-      // Not wired yet — the endpoint exists (POST /api/{word|excel|ppt}-preview/refresh)
-      // but connecting it is a follow-up, so say so rather than appear to succeed.
-      //
-      // When it is wired: the response is `ApiResponse<{ ok: boolean, error?: string }>`
-      // and `ok: false` comes back as HTTP 200. That is deliberate on the backend's part
-      // — a failed refresh still leaves the previous document being served, so the tab
-      // is not broken and an error status would overstate it. The consequence here is
-      // that the status code cannot tell success from failure: read `ok` from the body
-      // and report `error` through the office error path.
-      //
-      // Getting that wrong is worse than it looks. A 200 read as success shows the user
-      // nothing at all while the content stays stale, so they conclude the file really
-      // did not change — doubting their own memory rather than the software, which is
-      // the one failure mode no amount of retrying gets them out of.
-      const tabType = tabs.find((tab) => tab.id === tabId)?.content_type;
+      const tab = tabSnapshot.current.tabs.find((item) => item.id === tabId);
+      const tabType = tab?.content_type;
       if (tabType === 'word' || tabType === 'excel' || tabType === 'ppt') {
-        messageApi.info(t('preview.refresh.officeNotWired'));
+        if (tabType === 'ppt' || !isElectronDesktop()) {
+          messageApi.info(t('preview.refresh.officeNotWired'));
+          return;
+        }
+        if (officeRefreshes.current.has(tab)) return;
+        officeRefreshes.current.add(tab);
+        const updatesAtStart = tabSnapshot.current.tabsWithUpdate;
+        try {
+          const bridge = tabType === 'word' ? ipcBridge.wordPreview : ipcBridge.excelPreview;
+          const result = await bridge.refresh.invoke({
+            file: tab.metadata?.fileRef,
+            file_path: tab.metadata?.file_path,
+            workspace: tab.metadata?.workspace,
+          });
+          if (!tabSnapshot.current.tabs.includes(tab)) return;
+          // Core can return HTTP 200 with ok:false and keep serving the old view.
+          if (result?.ok !== true) {
+            messageApi.error(t('preview.refresh.failed'));
+          } else if (updatesAtStart === tabSnapshot.current.tabsWithUpdate) {
+            // Preserve pending changes signalled while the document was rendering.
+            clearTabUpdate(tabId);
+          }
+        } catch {
+          if (tabSnapshot.current.tabs.includes(tab)) messageApi.error(t('preview.refresh.failed'));
+        } finally {
+          officeRefreshes.current.delete(tab);
+        }
         return;
       }
 
@@ -232,7 +246,7 @@ const PreviewPanel: React.FC = () => {
       // on screen is now known to be out of date.
       messageApi.error(t('preview.refresh.failed'));
     },
-    [tabs, reloadTabContent, clearTabUpdate, messageApi, t]
+    [reloadTabContent, clearTabUpdate, messageApi, t]
   );
 
   /**

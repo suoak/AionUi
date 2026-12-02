@@ -42,10 +42,18 @@ vi.mock('@/renderer/hooks/context/ThemeContext', () => ({
 // panel → context → IPC chain inside what is under test.
 //
 // `vi.hoisted` because the factory below is lifted above ordinary declarations.
-const { readContent } = vi.hoisted(() => ({ readContent: vi.fn(async () => 'disk contents') }));
+const { readContent, refreshWord, refreshExcel } = vi.hoisted(() => ({
+  readContent: vi.fn(async () => 'disk contents'),
+  refreshWord: vi.fn(),
+  refreshExcel: vi.fn(),
+}));
+vi.mock('@/renderer/pages/conversation/Preview/components/viewers/OfficeDocViewer', () => ({ default: () => null }));
+vi.mock('@/renderer/pages/conversation/Preview/components/viewers/ExcelViewer', () => ({ default: () => null }));
 
 vi.mock('@/common', () => ({
   ipcBridge: {
+    wordPreview: { refresh: { invoke: refreshWord } },
+    excelPreview: { refresh: { invoke: refreshExcel } },
     fileStream: { contentUpdate: { on: () => () => {} } },
     preview: { open: { on: () => () => {} } },
     shell: { openFile: { invoke: async () => undefined } },
@@ -61,6 +69,12 @@ vi.mock('@/common', () => ({
   },
 }));
 
+import { peKey } from '@/renderer/pages/conversation/explorer/explorerModel';
+import {
+  configurePreviewWatch,
+  notifyPreviewWatchChange,
+  resetPreviewWatch,
+} from '@/renderer/pages/conversation/Preview/context/previewWatchStore';
 import PreviewPanel from '@/renderer/pages/conversation/Preview/components/PreviewPanel/PreviewPanel';
 import {
   PreviewProvider,
@@ -118,10 +132,16 @@ beforeEach(() => {
 beforeEach(() => {
   localStorage.clear();
   readContent.mockClear();
+  refreshWord.mockReset();
+  refreshExcel.mockReset();
+  configurePreviewWatch({ subscribe: vi.fn(async () => ({ snapshots: [] })), unsubscribe: vi.fn() });
+  resetPreviewWatch();
 });
 
 afterEach(() => {
   cleanup();
+  resetPreviewWatch();
+  configurePreviewWatch(null);
   localStorage.clear();
 });
 
@@ -226,4 +246,61 @@ describe('refreshing a tab with unsaved changes', () => {
     },
     TIMEOUT_MS
   );
+});
+
+const prepareOfficeTab = async (type: 'word' | 'excel') => {
+  const { rerender } = render(<Harness showPanel={false} />);
+  const name = type === 'word' ? 'sample.docx' : 'sample.xlsx';
+  const file = { kind: 'project' as const, pe_id: 'peA', relative_path: `reports/${name}` };
+  act(() => ctx.openPreview('', type, { title: name, file_name: name, fileRef: file }));
+  act(() => rerender(<Harness showPanel />));
+  const control = await screen.findByTestId('preview-refresh');
+  const markChanged = () =>
+    act(() => notifyPreviewWatchChange(peKey('peA', 'reports'), { kind: 'files', names: [name] }));
+  await waitFor(() => {
+    markChanged();
+    expect(control).toHaveAttribute('data-refresh-state', 'updated');
+  });
+  return { control, file, markChanged };
+};
+
+describe('desktop Office refresh', () => {
+  it('refreshes an Explorer Word document through its file identity and clears its update marker', async () => {
+    refreshWord.mockResolvedValue({ ok: true });
+    const { control, file } = await prepareOfficeTab('word');
+    fireEvent.click(control);
+
+    await waitFor(() => expect(control).not.toHaveAttribute('data-refresh-state', 'updated'));
+    expect(refreshWord).toHaveBeenCalledWith({ file, file_path: undefined, workspace: undefined });
+    expect(readContent).not.toHaveBeenCalled();
+  });
+
+  it('keeps the Excel update marker when Core reports a refresh failure with HTTP 200', async () => {
+    refreshExcel.mockResolvedValue({ ok: false, error: 'OFFICECLI_START_FAILED' });
+    const { control } = await prepareOfficeTab('excel');
+    fireEvent.click(control);
+
+    expect(await screen.findByText('preview.refresh.failed')).toBeInTheDocument();
+    expect(control).toHaveAttribute('data-refresh-state', 'updated');
+    expect(refreshExcel).toHaveBeenCalledTimes(1);
+  });
+
+  it('coalesces repeated clicks and preserves a new file notification received during refresh', async () => {
+    let finish: ((value: { ok: boolean }) => void) | undefined;
+    refreshWord.mockReturnValue(
+      new Promise((resolve) => {
+        finish = resolve;
+      })
+    );
+    const { control, markChanged } = await prepareOfficeTab('word');
+    fireEvent.click(control);
+    fireEvent.click(control);
+    expect(refreshWord).toHaveBeenCalledTimes(1);
+    markChanged();
+    await act(async () => {
+      if (!finish) throw new Error('Refresh promise was not initialized');
+      finish({ ok: true });
+    });
+    expect(control).toHaveAttribute('data-refresh-state', 'updated');
+  });
 });
