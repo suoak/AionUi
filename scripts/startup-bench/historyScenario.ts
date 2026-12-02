@@ -84,7 +84,7 @@ export async function measureSqliteHistory(
   page: Page,
   timeoutMs: number,
   profile: string
-): Promise<{ firstScreenMs: number; previousPageMs: number }> {
+): Promise<{ firstScreenMs: number; previousPageMs: number; previousPageResponseMs: number }> {
   const conversationId = await createSyntheticConversation(page, timeoutMs, SQLITE_FIXTURE_TITLE);
   await seedSqliteHistory(
     profile,
@@ -97,11 +97,33 @@ export async function measureSqliteHistory(
   const earlier = assistantMarker(page, 'WorkMate benchmark reply 0475');
   if (await earlier.count()) throw new Error('SQLite history benchmark: an older row appeared before pagination.');
   const startedAt = performance.now();
-  await page.getByTestId('message-list-scroller').evaluate((scroller) => {
-    scroller.scrollTop = 0;
-  });
-  await earlier.waitFor({ state: 'attached', timeout: timeoutMs });
-  return { firstScreenMs, previousPageMs: performance.now() - startedAt };
+  const previousPath = `/api/conversations/${encodeURIComponent(conversationId)}/messages`;
+  const response = page
+    .waitForResponse(
+      (result) => {
+        const url = new URL(result.url());
+        return (
+          url.hostname === '127.0.0.1' &&
+          url.pathname === previousPath &&
+          url.searchParams.has('before') &&
+          result.request().method() === 'GET'
+        );
+      },
+      { timeout: timeoutMs }
+    )
+    .then((result) => {
+      if (!result.ok()) throw new Error(`SQLite history benchmark: previous page HTTP ${result.status()}.`);
+      return performance.now() - startedAt;
+    });
+  const scrollAndWaitForRow = async () => {
+    await page.getByTestId('message-list-scroller').evaluate((scroller) => {
+      scroller.scrollTop = 0;
+    });
+    await earlier.waitFor({ state: 'attached', timeout: timeoutMs });
+    return performance.now() - startedAt;
+  };
+  const [previousPageResponseMs, previousPageMs] = await Promise.all([response, scrollAndWaitForRow()]);
+  return { firstScreenMs, previousPageMs, previousPageResponseMs };
 }
 
 async function measureFirstScreen(page: Page, conversationId: string, timeoutMs: number): Promise<number> {

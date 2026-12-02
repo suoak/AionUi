@@ -15,6 +15,7 @@
  *   bunx tsx scripts/benchmark-startup.ts [--iterations 5] [--cooldown 2000]
  *   bunx tsx scripts/benchmark-startup.ts --with-memory
  *   bunx tsx scripts/benchmark-startup.ts --with-history
+ *   AIONUI_BACKEND_BIN=/path/to/aioncore bunx tsx scripts/benchmark-startup.ts --with-sqlite-history --verify-linux-core
  */
 import { _electron as electron, type ElectronApplication, type Page } from 'playwright';
 import path from 'path';
@@ -34,6 +35,7 @@ type Args = {
   withMemory: boolean;
   withHistory: boolean;
   withSqliteHistory: boolean;
+  verifyLinuxCore: boolean;
 };
 
 function parseArgs(): Args {
@@ -47,6 +49,7 @@ function parseArgs(): Args {
     withMemory: false,
     withHistory: false,
     withSqliteHistory: false,
+    verifyLinuxCore: false,
   };
 
   for (let i = 0; i < argv.length; i++) {
@@ -73,6 +76,8 @@ function parseArgs(): Args {
       args.withHistory = true;
     } else if (flag === '--with-sqlite-history') {
       args.withSqliteHistory = true;
+    } else if (flag === '--verify-linux-core') {
+      args.verifyLinuxCore = true;
     }
   }
 
@@ -128,8 +133,10 @@ type StartupTiming = {
   readyBackendMs: number | null;
   historyFirstScreenMs: number | null;
   sqlitePreviousPageMs: number | null;
+  sqlitePreviousPageResponseMs: number | null;
   historyFailureReason: string | null;
   electronVersion: string | null;
+  coreSha256: string | null;
   wallTotalMs: number;
   // Parsed from [CSBU WorkMate:ready] marks
   readyInitializeProcessMs: number;
@@ -372,13 +379,60 @@ async function closeConversation(page: Page): Promise<void> {
   await new Promise((r) => setTimeout(r, 500));
 }
 
+type ExpectedLinuxCore = { executable: string; sha256: string };
+
+async function sha256(file: string): Promise<string> {
+  const hash = createHash('sha256');
+  for await (const chunk of fs.createReadStream(file)) hash.update(chunk);
+  return hash.digest('hex');
+}
+
+async function resolveExpectedLinuxCore(args: Args): Promise<ExpectedLinuxCore | null> {
+  if (!args.verifyLinuxCore) return null;
+  const override = process.env.AIONUI_BACKEND_BIN?.trim();
+  if (process.platform !== 'linux' || !override || !path.isAbsolute(override)) {
+    throw new Error('--verify-linux-core requires Linux and an absolute AIONUI_BACKEND_BIN.');
+  }
+  const executable = fs.realpathSync(override);
+  return { executable, sha256: await sha256(executable) };
+}
+
+/** Read the executable backing the actual child, not just the requested file. */
+async function verifyLinuxCoreChild(electronPid: number, expected: ExpectedLinuxCore): Promise<string> {
+  const matches = [];
+  for (const pid of fs.readdirSync('/proc')) {
+    if (!/^\d+$/.test(pid)) continue;
+    const proc = path.join('/proc', pid);
+    const executable = path.join(proc, 'exe');
+    try {
+      if (fs.readlinkSync(executable) !== expected.executable) continue;
+      const status = fs.readFileSync(path.join(proc, 'status'), 'utf8');
+      if (Number(/^PPid:\s+(\d+)$/m.exec(status)?.[1]) === electronPid) matches.push(executable);
+    } catch {
+      // Other processes can exit during the scan or be inaccessible.
+    }
+  }
+  if (matches.length !== 1) {
+    throw new Error('Expected exactly one matching AionCore child process.');
+  }
+  const actual = await sha256(matches[0]);
+  if (actual !== expected.sha256) throw new Error('Running AionCore hash differs from the expected binary.');
+  return actual;
+}
+
 // ── Single iteration ────────────────────────────────────────────────────────
 
-async function runOneIteration(iteration: number, args: Args, build: BenchmarkBuild): Promise<StartupTiming> {
+async function runOneIteration(
+  iteration: number,
+  args: Args,
+  build: BenchmarkBuild,
+  expectedCore: ExpectedLinuxCore | null
+): Promise<StartupTiming> {
   const profileDir = fs.mkdtempSync(path.join(os.tmpdir(), 'workmate-startup-'));
   const startedAt = new Date();
   const timestamp = startedAt.toISOString();
   let electronVersion: string | null = null;
+  let coreSha256: string | null = null;
 
   let failed = false;
   let failureReason: string | null = null;
@@ -393,6 +447,7 @@ async function runOneIteration(iteration: number, args: Args, build: BenchmarkBu
   let historyFirstScreenMs: number | null = null;
   let historyFailureReason: string | null = null;
   let sqlitePreviousPageMs: number | null = null;
+  let sqlitePreviousPageResponseMs: number | null = null;
 
   try {
     app = await launchApp(build, profileDir, args);
@@ -446,12 +501,19 @@ async function runOneIteration(iteration: number, args: Args, build: BenchmarkBu
           const sample = await measureSqliteHistory(page, args.interactiveTimeoutMs, profileDir);
           historyFirstScreenMs = sample.firstScreenMs;
           sqlitePreviousPageMs = sample.previousPageMs;
+          sqlitePreviousPageResponseMs = sample.previousPageResponseMs;
         } else {
           historyFirstScreenMs = await measureHistoryFirstScreen(page, args.interactiveTimeoutMs);
         }
       } catch (err) {
         historyFailureReason = err instanceof Error ? err.message : String(err);
       }
+    }
+    if (expectedCore) {
+      const pid = app.process().pid;
+      if (!pid) throw new Error('Playwright did not provide a running Electron PID.');
+      // Verify after timed work to avoid warming the binary inside any sample.
+      coreSha256 = await verifyLinuxCoreChild(pid, expectedCore);
     }
   } catch (err) {
     failed = true;
@@ -501,8 +563,10 @@ async function runOneIteration(iteration: number, args: Args, build: BenchmarkBu
     readyBackendMs,
     historyFirstScreenMs,
     sqlitePreviousPageMs,
+    sqlitePreviousPageResponseMs,
     historyFailureReason,
     electronVersion,
+    coreSha256,
     wallTotalMs: wallTotal,
     readyInitializeProcessMs: marks.ready.get('initializeProcess') ?? 0,
     readyInitializeZoomFactorMs: marks.ready.get('initializeZoomFactor') ?? 0,
@@ -596,6 +660,7 @@ function printTerminalReport(results: StartupTiming[]): void {
     ['Wall: chat input visible', computeStats(successful.map((r) => r.wallTimeToInteractiveMs))],
     ['History: newest reply visible', computeStats(successful.map((r) => r.historyFirstScreenMs ?? 0))],
     ['SQLite: previous page', computeStats(successful.map((r) => r.sqlitePreviousPageMs ?? 0))],
+    ['SQLite: previous page response', computeStats(successful.map((r) => r.sqlitePreviousPageResponseMs ?? 0))],
     ['Ready: Core healthy', computeStats(successful.map((r) => r.readyBackendMs ?? 0))],
     ['Wall: total', computeStats(successful.map((r) => r.wallTotalMs))],
     ['ready: initializeProcess', computeStats(successful.map((r) => r.readyInitializeProcessMs))],
@@ -658,7 +723,12 @@ function printTerminalReport(results: StartupTiming[]): void {
   console.log('='.repeat(80) + '\n');
 }
 
-function writeJsonReport(results: StartupTiming[], args: Args, build: BenchmarkBuild): string {
+function writeJsonReport(
+  results: StartupTiming[],
+  args: Args,
+  build: BenchmarkBuild,
+  expectedCore: ExpectedLinuxCore | null
+): string {
   const outputDir = path.join(__dirname, 'benchmark-results');
   const now = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
   const resolved = args.outputJson ?? path.join(outputDir, `startup-${now}.json`);
@@ -674,6 +744,7 @@ function writeJsonReport(results: StartupTiming[], args: Args, build: BenchmarkB
       arch: process.arch,
       osRelease: os.release(),
       profile: 'fresh-per-iteration',
+      expectedCoreSha256: expectedCore?.sha256 ?? null,
       historyScenario: args.withSqliteHistory ? 'sqlite' : args.withHistory ? 'journal' : null,
     },
     iterations: results.length,
@@ -684,6 +755,7 @@ function writeJsonReport(results: StartupTiming[], args: Args, build: BenchmarkB
       wallTimeToInteractive: computeStats(successful.map((r) => r.wallTimeToInteractiveMs)),
       historyFirstScreen: computeStats(successful.map((r) => r.historyFirstScreenMs ?? 0)),
       sqlitePreviousPage: computeStats(successful.map((r) => r.sqlitePreviousPageMs ?? 0)),
+      sqlitePreviousPageResponse: computeStats(successful.map((r) => r.sqlitePreviousPageResponseMs ?? 0)),
       readyBackend: computeStats(successful.map((r) => r.readyBackendMs ?? 0)),
       wallTotal: computeStats(successful.map((r) => r.wallTotalMs)),
       readyInitializeProcess: computeStats(successful.map((r) => r.readyInitializeProcessMs)),
@@ -707,6 +779,7 @@ function writeJsonReport(results: StartupTiming[], args: Args, build: BenchmarkB
 async function main(): Promise<void> {
   const args = parseArgs();
   const build = resolveBenchmarkBuild();
+  const expectedCore = await resolveExpectedLinuxCore(args);
   console.log(`[bench:startup] entry=${build.mainEntry} sha256=${build.mainEntrySha256}`);
   console.log(
     `[bench:startup] iterations=${args.iterations} cooldown=${args.cooldownMs}ms launchTimeout=${args.launchTimeoutMs}ms withMemory=${args.withMemory} withHistory=${args.withHistory} withSqliteHistory=${args.withSqliteHistory}`
@@ -715,7 +788,7 @@ async function main(): Promise<void> {
   const results: StartupTiming[] = [];
   for (let i = 1; i <= args.iterations; i++) {
     console.log(`\n[bench:startup] --- iteration ${i}/${args.iterations} ---`);
-    const timing = await runOneIteration(i, args, build);
+    const timing = await runOneIteration(i, args, build, expectedCore);
     results.push(timing);
 
     if (timing.failed) {
@@ -740,7 +813,7 @@ async function main(): Promise<void> {
   }
 
   printTerminalReport(results);
-  const reportPath = writeJsonReport(results, args, build);
+  const reportPath = writeJsonReport(results, args, build, expectedCore);
   console.log(`[bench:startup] JSON report: ${reportPath}`);
   if (results.some((result) => result.failed || result.historyFailureReason !== null)) process.exitCode = 1;
 }
