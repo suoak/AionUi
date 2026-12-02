@@ -1065,6 +1065,11 @@
     "review": {
       "openRunReview": "Ver execuções e artefatos",
       "recordedFiles": {
+        "check": "Conferir arquivo atual",
+        "matches": "Correspondia no momento da conferência",
+        "differs": "A versão é diferente",
+        "unavailable": "Arquivo atual indisponível",
+        "checkFailed": "Não foi possível conferir o arquivo",
         "title": "Arquivos registrados",
         "notice": "As impressões digitais correspondem às versões registradas nos horários exibidos. O WorkMate não salvou cópias dos arquivos.",
         "details": "Registro: {{time}} · Tamanho: {{size}}"

@@ -1065,6 +1065,11 @@
     "review": {
       "openRunReview": "查看运行记录和产物",
       "recordedFiles": {
+        "check": "核对当前文件",
+        "matches": "核对时与登记版本一致",
+        "differs": "与登记版本不同",
+        "unavailable": "当前文件无法读取",
+        "checkFailed": "核对未完成",
         "title": "已登记文件",
         "notice": "指纹对应登记时的文件版本。WorkMate 未保存文件副本。",
         "details": "登记时间：{{time}} · 大小：{{size}}"

@@ -109,6 +109,7 @@ import type {
   TaskRun,
   TaskSession,
   TaskReview,
+  TaskReviewFileCheck,
   TaskRunReplayPage,
   TaskRetryPolicyInput,
   UpdateTaskSessionInput,
@@ -1484,6 +1485,10 @@ export const taskSession = {
     list: httpGet<TaskRun[], { id: string }>((params) => `/api/task-sessions/${encodeURIComponent(params.id)}/runs`),
     review: httpGet<TaskReview, { id: string; run_id: string }>(
       (params) => `/api/task-sessions/${encodeURIComponent(params.id)}/runs/${encodeURIComponent(params.run_id)}/review`
+    ),
+    checkReviewFile: httpGet<TaskReviewFileCheck, { id: string; run_id: string; evidence_id: string }>(
+      ({ id, run_id, evidence_id }) =>
+        `/api/task-sessions/${encodeURIComponent(id)}/runs/${encodeURIComponent(run_id)}/review/files/${encodeURIComponent(evidence_id)}/check`
     ),
     /** Paged run replay (aioncore ≥ M7 E5-2); older cores answer 404. */
     replay: httpGet<TaskRunReplayPage, { id: string; run_id: string; after_sequence?: number; limit?: number }>(

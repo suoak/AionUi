@@ -1065,6 +1065,11 @@
     "review": {
       "openRunReview": "檢視執行紀錄與產出",
       "recordedFiles": {
+        "check": "核對目前檔案",
+        "matches": "核對時與登記版本一致",
+        "differs": "與登記版本不同",
+        "unavailable": "目前無法讀取檔案",
+        "checkFailed": "未能完成核對",
         "title": "已登記檔案",
         "notice": "指紋對應登記時的檔案版本。WorkMate 未儲存檔案副本。",
         "details": "登記時間：{{time}} · 大小：{{size}}"

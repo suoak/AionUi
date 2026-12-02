@@ -1065,6 +1065,11 @@
     "review": {
       "openRunReview": "Çalıştırmaları ve çıktıları görüntüle",
       "recordedFiles": {
+        "check": "Mevcut dosyayı kontrol et",
+        "matches": "Kontrol anında eşleşti",
+        "differs": "Sürüm farklı",
+        "unavailable": "Mevcut dosya okunamıyor",
+        "checkFailed": "Dosya kontrol edilemedi",
         "title": "Kayda alınan dosyalar",
         "notice": "Parmak izleri, belirtilen zamanda kayda alınan dosya sürümlerini gösterir. WorkMate dosyaların kopyasını saklamadı.",
         "details": "Kayıt: {{time}} · Boyut: {{size}}"

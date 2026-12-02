@@ -1065,6 +1065,11 @@
     "review": {
       "openRunReview": "実行履歴と成果物を表示",
       "recordedFiles": {
+        "check": "現在のファイルを照合",
+        "matches": "照合時点で記録と一致",
+        "differs": "記録したバージョンと不一致",
+        "unavailable": "現在のファイルを読み取れません",
+        "checkFailed": "照合できませんでした",
         "title": "記録済みファイル",
         "notice": "指紋は表示された時点のファイルのバージョンを示します。WorkMate はファイルのコピーを保存していません。",
         "details": "記録日時：{{time}} · サイズ：{{size}}"

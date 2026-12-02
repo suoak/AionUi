@@ -422,6 +422,8 @@ export type TaskEvidence = {
   created_at: number;
 };
 
+export type TaskReviewFileCheck = { status: 'matches' | 'differs' | 'unavailable' };
+
 export type TaskReview = {
   task: TaskSession;
   run: TaskRun;
@@ -431,6 +433,7 @@ export type TaskReview = {
   trace: TaskTraceEvent[];
   checkpoints: TaskCheckpoint[];
   evidence: TaskEvidence[];
+  review_file_check_supported?: boolean;
   summary: {
     status: TaskRunStatus;
     files_changed: number;

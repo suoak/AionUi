@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 const mocks = vi.hoisted(() => ({
   listRuns: vi.fn(),
   getReview: vi.fn(),
+  checkReviewFile: vi.fn(),
   getRetainedOutput: vi.fn(),
   listDeliveries: vi.fn(),
   openExternalUrl: vi.fn(),
@@ -14,7 +15,12 @@ const mocks = vi.hoisted(() => ({
 vi.mock('@/common', () => ({
   ipcBridge: {
     taskSession: {
-      run: { list: { invoke: mocks.listRuns }, review: { invoke: mocks.getReview }, replay: { invoke: mocks.replay } },
+      run: {
+        list: { invoke: mocks.listRuns },
+        review: { invoke: mocks.getReview },
+        replay: { invoke: mocks.replay },
+        checkReviewFile: { invoke: mocks.checkReviewFile },
+      },
     },
     conversation: { getRetainedOutput: { invoke: mocks.getRetainedOutput } },
     scmDelivery: { list: { invoke: mocks.listDeliveries } },
@@ -265,6 +271,80 @@ describe('TaskReviewPanel', () => {
       reference: 'bound-output',
     });
     expect(document.querySelector('[data-annotatable-stub]')).toBeNull();
+  });
+
+  it('checks on demand once per record and leaves older Core runs read-only', async () => {
+    const taskId = 'check-task';
+    const run = {
+      id: 'check-run',
+      task_session_id: taskId,
+      run_kind: 'execution',
+      status: 'completed',
+      started_at: 1,
+    };
+    const older = { ...run, id: 'check-older-run' };
+    const key = 'conversation.taskSession.review.recordedFiles';
+    mocks.listRuns.mockResolvedValue([run, older]);
+    mocks.replay.mockResolvedValue(undefined);
+    mocks.getReview.mockImplementation(async ({ run_id }) => ({
+      task: { id: taskId, project_id: 'project' },
+      run: run_id === run.id ? run : older,
+      ...(run_id === run.id ? { review_file_check_supported: true } : {}),
+      evidence: [
+        {
+          id: 'evidence-1',
+          task_id: taskId,
+          run_id,
+          kind: 'review_file_version',
+          created_at: 1_782_000_000_000,
+          metadata: {
+            schema_version: 1,
+            project_id: 'project',
+            folder_id: 'folder',
+            file: { kind: 'project', pe_id: 'workspace', relative_path: 'report.xlsx' },
+            sha256: 'c'.repeat(64),
+            size_bytes: 25,
+          },
+        },
+      ],
+      artifacts: [],
+      trace: [],
+      approvals: [],
+      acceptance_criteria: [],
+    }));
+    let finishCheck!: (result: { status: string }) => void;
+    const pending = new Promise<{ status: string }>((resolve) => {
+      finishCheck = resolve;
+    });
+    mocks.checkReviewFile
+      .mockReturnValueOnce(pending)
+      .mockResolvedValueOnce({ status: 'matches' })
+      .mockResolvedValueOnce({ status: 'unavailable' })
+      .mockRejectedValueOnce(new Error('Transport failed'));
+    render(<TaskReviewPanel visible readOnly taskId={taskId} onCancel={vi.fn()} />);
+
+    const check = await screen.findByRole('button', { name: key + '.check' });
+    expect(mocks.checkReviewFile).not.toHaveBeenCalled();
+    fireEvent.click(check);
+    fireEvent.click(check);
+    expect(mocks.checkReviewFile).toHaveBeenCalledTimes(1);
+    expect(mocks.checkReviewFile).toHaveBeenCalledWith({ id: taskId, run_id: run.id, evidence_id: 'evidence-1' });
+    finishCheck({ status: 'differs' });
+    expect(await screen.findByText(key + '.differs')).toBeTruthy();
+
+    fireEvent.click(check);
+    expect(await screen.findByText(key + '.matches')).toBeTruthy();
+    fireEvent.click(check);
+    expect(await screen.findByText(key + '.unavailable')).toBeTruthy();
+    fireEvent.click(check);
+    expect(await screen.findByText(key + '.checkFailed')).toBeTruthy();
+    expect(screen.queryByText(key + '.unavailable')).toBeNull();
+
+    fireEvent.change(screen.getByRole('combobox', { name: 'Run' }), { target: { value: older.id } });
+    await waitFor(() => expect(mocks.getReview).toHaveBeenCalledWith({ id: taskId, run_id: older.id }));
+    expect(await screen.findByText('report.xlsx')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: key + '.check' })).toBeNull();
+    expect(screen.queryByText(key + '.checkFailed')).toBeNull();
   });
 
   it('shows an empty state when no run exists, without requesting run details', async () => {

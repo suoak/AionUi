@@ -1065,6 +1065,11 @@
     "review": {
       "openRunReview": "Ver ejecuciones y artefactos",
       "recordedFiles": {
+        "check": "Comprobar el archivo actual",
+        "matches": "Coincidía al comprobarlo",
+        "differs": "La versión es distinta",
+        "unavailable": "Archivo actual no disponible",
+        "checkFailed": "No se pudo comprobar el archivo",
         "title": "Archivos registrados",
         "notice": "Las huellas corresponden a las versiones registradas en las fechas indicadas. WorkMate no guardó copias de los archivos.",
         "details": "Registro: {{time}} · Tamaño: {{size}}"
