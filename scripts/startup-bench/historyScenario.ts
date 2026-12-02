@@ -5,6 +5,7 @@
  */
 
 import type { Page } from 'playwright';
+import { seedSqliteHistory, SQLITE_FIXTURE_TITLE } from './sqliteFixture';
 
 const HISTORY_ITEMS = 1_000;
 const LAST_MESSAGE = 'WorkMate benchmark reply 0500';
@@ -30,17 +31,19 @@ async function postCore<T>(page: Page, route: string, body: unknown, timeoutMs: 
   );
 }
 
-/** Seed a deterministic transcript, then measure navigation to its newest visible reply. */
-export async function measureHistoryFirstScreen(page: Page, timeoutMs: number): Promise<number> {
+async function createSyntheticConversation(page: Page, timeoutMs: number, name: string): Promise<string> {
   const created = await postCore<{ id?: string }>(
     page,
     '/api/conversations',
-    { type: 'aionrs', name: 'WorkMate synthetic history benchmark', extra: {} },
+    { type: 'aionrs', name, extra: {} },
     timeoutMs
   );
   if (!created?.id) throw new Error('History benchmark: Core did not return a conversation ID.');
+  return created.id;
+}
 
-  const items = Array.from({ length: HISTORY_ITEMS }, (_, index) => {
+function fixtureMessages() {
+  return Array.from({ length: HISTORY_ITEMS }, (_, index) => {
     const reply = index % 2 === 1;
     const turn = String(Math.floor(index / 2) + 1).padStart(4, '0');
     return {
@@ -48,29 +51,67 @@ export async function measureHistoryFirstScreen(page: Page, timeoutMs: number): 
       content: `WorkMate benchmark ${reply ? 'reply' : 'prompt'} ${turn}`,
     };
   });
+}
+
+/** Seed a deterministic transcript, then measure navigation to its newest visible reply. */
+export async function measureHistoryFirstScreen(page: Page, timeoutMs: number): Promise<number> {
+  const conversationId = await createSyntheticConversation(page, timeoutMs, 'WorkMate synthetic history benchmark');
+  const items = fixtureMessages();
   const seed = await postCore<{ event_count: number; model_visible_count: number }>(
     page,
-    `/api/conversations/${encodeURIComponent(created.id)}/journal/seed`,
+    `/api/conversations/${encodeURIComponent(conversationId)}/journal/seed`,
     { source: 'synthetic-benchmark', items },
     timeoutMs
   );
   if (seed?.event_count !== HISTORY_ITEMS || seed.model_visible_count !== HISTORY_ITEMS) {
     throw new Error('History benchmark: Core did not confirm the full synthetic history.');
   }
-  const conversationId = created.id;
+  return measureFirstScreen(page, conversationId, timeoutMs);
+}
 
+function assistantMarker(page: Page, text: string) {
+  // Markdown can render the text inside a shadow root. Resolve the outer row.
+  return page
+    .getByTestId('message-list-scroller')
+    .getByTestId('message-text-left')
+    .filter({
+      has: page.getByText(text, { exact: true }),
+    });
+}
+
+/** Separately exercise the normal DB projection and its previous-page cursor. */
+export async function measureSqliteHistory(
+  page: Page,
+  timeoutMs: number,
+  profile: string
+): Promise<{ firstScreenMs: number; previousPageMs: number }> {
+  const conversationId = await createSyntheticConversation(page, timeoutMs, SQLITE_FIXTURE_TITLE);
+  await seedSqliteHistory(
+    profile,
+    conversationId,
+    fixtureMessages().map((item) => item.content)
+  );
+  const firstScreenMs = await measureFirstScreen(page, conversationId, timeoutMs);
+  // The last reply outside the initial 50 rows must arrive through pagination.
+  // It need not be visible: prepending should preserve the current scroll anchor.
+  const earlier = assistantMarker(page, 'WorkMate benchmark reply 0475');
+  if (await earlier.count()) throw new Error('SQLite history benchmark: an older row appeared before pagination.');
+  const startedAt = performance.now();
+  await page.getByTestId('message-list-scroller').evaluate((scroller) => {
+    scroller.scrollTop = 0;
+  });
+  await earlier.waitFor({ state: 'attached', timeout: timeoutMs });
+  return { firstScreenMs, previousPageMs: performance.now() - startedAt };
+}
+
+async function measureFirstScreen(page: Page, conversationId: string, timeoutMs: number): Promise<number> {
   // Normalize the history-only viewport across desktop scale and headless smoke runs.
   await page.setViewportSize({ width: 1280, height: 800 });
   const startedAt = performance.now();
   await page.evaluate((id) => {
     window.location.hash = `/conversation/${encodeURIComponent(id)}`;
   }, conversationId);
-  // Markdown may render the text inside a shadow root. Measure its outer
-  // message row in the timeline document, not the nested text node.
-  const marker = page
-    .getByTestId('message-list-scroller')
-    .getByTestId('message-text-left')
-    .filter({ has: page.getByText(LAST_MESSAGE, { exact: true }) });
+  const marker = assistantMarker(page, LAST_MESSAGE);
   const deadline = startedAt + timeoutMs;
   const remaining = () => Math.max(1, Math.ceil(deadline - performance.now()));
   // A mounted row may still be below the fold. Require the final reply to be
