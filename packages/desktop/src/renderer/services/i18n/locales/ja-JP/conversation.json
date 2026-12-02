@@ -1414,6 +1414,8 @@
       "trace": "トレース",
       "traceFileChanged": "変更 {{path}}",
       "traceToolDenied": "拒否 {{tool}}",
+      "traceInterrupted": "実行が中断されました。",
+      "traceInterruptedByRestart": "アプリの再起動により、この実行が中断されました。",
       "traceGeneric": "{{type}}",
       "leaderEval": "Leader 評価"
     },

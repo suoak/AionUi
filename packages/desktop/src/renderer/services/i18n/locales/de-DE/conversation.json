@@ -1414,6 +1414,8 @@
       "trace": "Trace",
       "traceFileChanged": "Geändert {{path}}",
       "traceToolDenied": "Verweigert {{tool}}",
+      "traceInterrupted": "Ausführung unterbrochen.",
+      "traceInterruptedByRestart": "Ein Neustart der App hat diese Ausführung unterbrochen.",
       "traceGeneric": "{{type}}",
       "leaderEval": "Leader-Bewertung"
     },

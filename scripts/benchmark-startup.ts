@@ -22,7 +22,11 @@ import path from 'path';
 import fs from 'fs';
 import { createHash } from 'node:crypto';
 import os from 'os';
-import { measureHistoryFirstScreen, measureSqliteHistory } from './startup-bench/historyScenario';
+import {
+  measureHistoryFirstScreen,
+  measureSqliteHistory,
+  type SqlitePagePhases,
+} from './startup-bench/historyScenario';
 
 // ── CLI args ────────────────────────────────────────────────────────────────
 
@@ -134,6 +138,7 @@ type StartupTiming = {
   historyFirstScreenMs: number | null;
   sqlitePreviousPageMs: number | null;
   sqlitePreviousPageResponseMs: number | null;
+  sqlitePagePhases: SqlitePagePhases | null;
   historyFailureReason: string | null;
   electronVersion: string | null;
   coreSha256: string | null;
@@ -448,6 +453,7 @@ async function runOneIteration(
   let historyFailureReason: string | null = null;
   let sqlitePreviousPageMs: number | null = null;
   let sqlitePreviousPageResponseMs: number | null = null;
+  let sqlitePagePhases: SqlitePagePhases | null = null;
 
   try {
     app = await launchApp(build, profileDir, args);
@@ -502,6 +508,7 @@ async function runOneIteration(
           historyFirstScreenMs = sample.firstScreenMs;
           sqlitePreviousPageMs = sample.previousPageMs;
           sqlitePreviousPageResponseMs = sample.previousPageResponseMs;
+          sqlitePagePhases = sample.phases;
         } else {
           historyFirstScreenMs = await measureHistoryFirstScreen(page, args.interactiveTimeoutMs);
         }
@@ -564,6 +571,7 @@ async function runOneIteration(
     historyFirstScreenMs,
     sqlitePreviousPageMs,
     sqlitePreviousPageResponseMs,
+    sqlitePagePhases,
     historyFailureReason,
     electronVersion,
     coreSha256,

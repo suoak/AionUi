@@ -1414,6 +1414,8 @@
       "trace": "ردیابی",
       "traceFileChanged": "تغییر {{path}}",
       "traceToolDenied": "رد شد {{tool}}",
+      "traceInterrupted": "اجرا متوقف شد.",
+      "traceInterruptedByRestart": "راه‌اندازی مجدد برنامه این اجرا را متوقف کرد.",
       "traceGeneric": "{{type}}",
       "leaderEval": "ارزیابی رهبر"
     },

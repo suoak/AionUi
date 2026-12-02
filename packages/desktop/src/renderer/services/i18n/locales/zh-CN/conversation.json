@@ -1414,6 +1414,8 @@
       "trace": "轨迹",
       "traceFileChanged": "变更 {{path}}",
       "traceToolDenied": "拒绝 {{tool}}",
+      "traceInterrupted": "本次运行已中断。",
+      "traceInterruptedByRestart": "应用重启中断了本次运行。",
       "traceGeneric": "{{type}}",
       "leaderEval": "Leader 评估"
     },

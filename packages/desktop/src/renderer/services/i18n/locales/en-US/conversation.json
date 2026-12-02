@@ -1414,6 +1414,8 @@
       "trace": "Trace",
       "traceFileChanged": "Changed {{path}}",
       "traceToolDenied": "Denied {{tool}}",
+      "traceInterrupted": "Run interrupted.",
+      "traceInterruptedByRestart": "App restart interrupted this run.",
       "traceGeneric": "{{type}}",
       "leaderEval": "Leader evaluation"
     },

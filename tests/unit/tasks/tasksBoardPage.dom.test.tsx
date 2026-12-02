@@ -574,6 +574,41 @@ describe('TasksBoardPage', () => {
     expect(mocks.commentsEdit).toHaveBeenCalledWith({ id: 't', comment_id: 'm', body: 'changed' });
   });
 
+  it('shows a restart at the end of a long run without duplicating overlapping trace events', async () => {
+    mocks.boardGet.mockResolvedValue(board(item('t', 'todo')));
+    mocks.runList.mockResolvedValue([{ id: 'run', started_at: 1 }]);
+    const event = {
+      event_id: 'early',
+      task_id: 't',
+      run_id: 'run',
+      sequence: 6,
+      timestamp: 6,
+      event_type: 'file.changed',
+      payload: { path: 'result.txt' },
+    };
+    const interrupt = {
+      ...event,
+      event_id: 'restart',
+      sequence: 205,
+      timestamp: 205,
+      event_type: 'run.interrupted',
+      payload: { reason: 'application_restart' },
+    };
+    mocks.runReplay
+      .mockResolvedValueOnce({ events: [event], has_more: true, latest_sequence: 205 })
+      .mockResolvedValueOnce({ events: [event, interrupt], has_more: false, latest_sequence: 205 });
+    render(<TasksBoardPage />);
+    fireEvent.click(await screen.findByTestId('task-board-card-t'));
+    expect((await screen.findByTestId('task-board-timeline-trace-restart')).textContent).toContain(
+      'conversation.taskBoard.timeline.traceInterruptedByRestart'
+    );
+    expect(screen.getAllByTestId('task-board-timeline-trace-early')).toHaveLength(1);
+    expect(mocks.runReplay.mock.calls).toEqual([
+      [{ id: 't', run_id: 'run', limit: 200 }],
+      [{ id: 't', run_id: 'run', limit: 200, after_sequence: 5 }],
+    ]);
+  });
+
   it('keeps edited comments and the draft while a reconnect snapshot catches up', async () => {
     const initial = comment('m', { created_at: 10, body: 'old note' });
     const newer = { ...initial, body: 'latest note', edited_at: 20 };

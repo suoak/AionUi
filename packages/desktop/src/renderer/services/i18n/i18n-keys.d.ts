@@ -2161,6 +2161,8 @@ export type I18nKey =
   | 'conversation.taskBoard.timeline.trace'
   | 'conversation.taskBoard.timeline.traceFileChanged'
   | 'conversation.taskBoard.timeline.traceGeneric'
+  | 'conversation.taskBoard.timeline.traceInterrupted'
+  | 'conversation.taskBoard.timeline.traceInterruptedByRestart'
   | 'conversation.taskBoard.timeline.traceToolDenied'
   | 'conversation.taskBoard.timeline.unassigned'
   | 'conversation.taskBoard.title'

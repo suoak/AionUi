@@ -305,18 +305,23 @@ export const parseTimelineEntry = (comment: TaskComment): TimelineEvent => {
 export const BOARD_TIMELINE_TRACE_CAP = 40;
 
 export const isBoardTimelineTraceEvent = (eventType: string): boolean =>
+  eventType === 'run.interrupted' ||
   eventType === 'file.changed' ||
   eventType === 'error' ||
   eventType.endsWith('.denied') ||
   eventType.endsWith('.failed');
 
 export type BoardTraceSummary =
+  | { kind: 'run_interrupted'; restarted: boolean }
   | { kind: 'file_changed'; path: string }
   | { kind: 'tool_denied'; tool: string }
   | { kind: 'generic'; event_type: string };
 
 export const summarizeBoardTraceEvent = (event: TaskTraceEvent): BoardTraceSummary => {
   const payload = event.payload ?? {};
+  if (event.event_type === 'run.interrupted') {
+    return { kind: 'run_interrupted', restarted: payload.reason === 'application_restart' };
+  }
   if (event.event_type === 'file.changed') {
     const path =
       (typeof payload.path === 'string' && payload.path) ||

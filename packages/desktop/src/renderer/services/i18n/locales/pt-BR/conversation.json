@@ -1414,6 +1414,8 @@
       "trace": "Rastro",
       "traceFileChanged": "Alterado {{path}}",
       "traceToolDenied": "Negado {{tool}}",
+      "traceInterrupted": "Execução interrompida.",
+      "traceInterruptedByRestart": "O reinício do aplicativo interrompeu esta execução.",
       "traceGeneric": "{{type}}",
       "leaderEval": "Avaliação do líder"
     },

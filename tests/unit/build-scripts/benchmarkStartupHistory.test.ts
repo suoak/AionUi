@@ -4,8 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { EventEmitter } from 'node:events';
 import { runInThisContext } from 'node:vm';
-import type { Page, Response as PlaywrightResponse } from 'playwright';
+import type { Page, Request, Response as PlaywrightResponse } from 'playwright';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { measureHistoryFirstScreen, measureSqliteHistory } from '../../../scripts/startup-bench/historyScenario';
 import * as sqliteFixture from '../../../scripts/startup-bench/sqliteFixture';
@@ -21,7 +22,8 @@ function setup(port?: number) {
   const olderRow = { count: vi.fn().mockResolvedValue(0), waitFor: vi.fn() };
   const filter = vi.fn().mockReturnValueOnce({ elementHandle: marker }).mockReturnValueOnce(olderRow);
   const scroller = { scrollTop: 100 };
-  const waitForResponse = vi.fn();
+  const events = new EventEmitter();
+  const onScroll = vi.fn();
 
   const getRowByTestId = vi.fn().mockReturnValue({ filter });
   const waitForFunction = vi.fn();
@@ -31,14 +33,18 @@ function setup(port?: number) {
       runInThisContext(`(${String(fn)})`)(arg),
     getByTestId: vi.fn().mockReturnValue({
       getByTestId: getRowByTestId,
-      evaluate: (fn: (el: typeof scroller) => void) => fn(scroller),
+      evaluate: (fn: (el: typeof scroller) => void) => {
+        fn(scroller);
+        onScroll();
+      },
     }),
     getByText,
     setViewportSize: vi.fn(),
     waitForFunction,
-    waitForResponse,
+    on: events.on.bind(events),
+    off: events.off.bind(events),
   } as unknown as Page;
-  return { page, fetch, location, getByText, marker, waitForFunction, waitForResponse, dispose, olderRow, scroller };
+  return { page, fetch, location, getByText, marker, waitForFunction, events, onScroll, dispose, olderRow, scroller };
 }
 
 const created = () => Response.json({ data: { id: 'synthetic/test' } });
@@ -91,13 +97,12 @@ describe('startup history benchmark', () => {
   });
 });
 
-function previousReplyResponse(url: string, status: number, method = 'GET'): PlaywrightResponse {
-  return {
-    url: () => url,
-    ok: () => status === 200,
-    status: () => status,
-    request: () => ({ method: () => method }),
-  } as PlaywrightResponse;
+function mockRequest(url: string, method = 'GET'): Request {
+  return { url: () => url, method: () => method } as Request;
+}
+
+function reply(request: Request, status: number): PlaywrightResponse {
+  return { ok: () => status === 200, status: () => status, request: () => request } as PlaywrightResponse;
 }
 
 const SQLiteHistoryUrl = 'http://127.0.0.1:38123/api/conversations/synthetic%2Ftest/messages';
@@ -108,28 +113,57 @@ describe('ordinary SQLite history timing', () => {
     vi.restoreAllMocks();
   });
 
-  it('times only the previous-page HTTP response and still waits for the older row', async () => {
-    const { page, fetch, waitForResponse, olderRow, scroller } = setup(38123);
+  function sqliteSetup() {
     vi.spyOn(sqliteFixture, 'seedSqliteHistory').mockResolvedValue();
-    fetch.mockResolvedValueOnce(created());
-    waitForResponse.mockImplementation((filter: (response: PlaywrightResponse) => boolean) => {
-      expect(filter(previousReplyResponse(SQLiteHistoryUrl, 200))).toBe(false);
-      expect(filter(previousReplyResponse(SQLiteHistoryUrl + '?before=x', 200, 'POST'))).toBe(false);
-      const response = previousReplyResponse(SQLiteHistoryUrl + '?before=x', 200);
-      expect(filter(response)).toBe(true);
-      return Promise.resolve(response);
+    const harness = setup(38123);
+    harness.fetch.mockResolvedValueOnce(created());
+    return harness;
+  }
+
+  it('correlates phases to the exact cursor request and retains attachment as the finish line', async () => {
+    const { page, onScroll, events, olderRow, scroller } = sqliteSetup();
+    onScroll.mockImplementation(() => {
+      const unrelated = mockRequest(SQLiteHistoryUrl);
+      const post = mockRequest(SQLiteHistoryUrl + '?before=x', 'POST');
+      const previous = mockRequest(SQLiteHistoryUrl + '?before=x');
+      const other = mockRequest(SQLiteHistoryUrl + '?before=x');
+      for (const entry of [unrelated, post, previous, other]) events.emit('request', entry);
+      events.emit('response', reply(unrelated, 503));
+      events.emit('response', reply(other, 404));
+      events.emit('requestfailed', other);
+      events.emit('response', reply(previous, 200));
+      events.emit('requestfinished', previous);
     });
     const result = await measureSqliteHistory(page, 500, '/isolated');
     expect(scroller.scrollTop).toBe(0);
     expect(olderRow.waitFor).toHaveBeenCalledWith({ state: 'attached', timeout: 500 });
-    expect(result.previousPageResponseMs).toBeGreaterThan(0);
+    expect(result.previousPageResponseMs).toBeCloseTo(
+      result.phases.scrollToDispatchMs + result.phases.dispatchToHeadersMs
+    );
+    expect(result.phases.bodyToAttachmentMs).toBeGreaterThanOrEqual(0);
+    expect(events.eventNames()).toEqual([]);
   });
 
-  it('rejects a previous-page HTTP failure even if the older row attaches', async () => {
-    const { page, fetch, waitForResponse } = setup(38123);
-    vi.spyOn(sqliteFixture, 'seedSqliteHistory').mockResolvedValue();
-    fetch.mockResolvedValueOnce(created());
-    waitForResponse.mockResolvedValue(previousReplyResponse(SQLiteHistoryUrl + '?before=x', 503));
-    await expect(measureSqliteHistory(page, 500, '/isolated')).rejects.toThrow('previous page HTTP 503');
+  it.each(['HTTP 503', 'request failed'])('rejects a matching %s and removes listeners', async (error) => {
+    const { page, onScroll, events } = sqliteSetup();
+    onScroll.mockImplementation(() => {
+      const previous = mockRequest(SQLiteHistoryUrl + '?before=x');
+      events.emit('request', previous);
+      if (error === 'HTTP 503') events.emit('response', reply(previous, 503));
+      else events.emit('requestfailed', previous);
+    });
+    await expect(measureSqliteHistory(page, 500, '/isolated')).rejects.toThrow(error);
+    expect(events.eventNames()).toEqual([]);
+  });
+
+  it('reports body-to-attachment as unavailable when the body observer arrives later', async () => {
+    const { page, onScroll, events } = sqliteSetup();
+    onScroll.mockImplementation(() => {
+      const previous = mockRequest(SQLiteHistoryUrl + '?before=x');
+      events.emit('request', previous);
+      events.emit('response', reply(previous, 200));
+      setTimeout(() => events.emit('requestfinished', previous), 10);
+    });
+    expect((await measureSqliteHistory(page, 500, '/isolated')).phases.bodyToAttachmentMs).toBeNull();
   });
 });

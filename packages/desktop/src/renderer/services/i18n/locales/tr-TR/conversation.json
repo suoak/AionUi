@@ -1414,6 +1414,8 @@
       "trace": "İz",
       "traceFileChanged": "Değişti {{path}}",
       "traceToolDenied": "Reddedildi {{tool}}",
+      "traceInterrupted": "Çalıştırma kesintiye uğradı.",
+      "traceInterruptedByRestart": "Uygulama yeniden başlatılınca bu çalıştırma kesintiye uğradı.",
       "traceGeneric": "{{type}}",
       "leaderEval": "Lider değerlendirmesi"
     },

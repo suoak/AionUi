@@ -40,12 +40,23 @@ const loadLatestTrace = async (taskId: string): Promise<TaskTraceEvent[]> => {
     if (!Array.isArray(runs) || runs.length === 0) return [];
     const latest = [...runs].sort((a, b) => b.started_at - a.started_at)[0];
     if (!latest?.id) return [];
-    const page = await ipcBridge.taskSession.run.replay.invoke({
-      id: taskId,
-      run_id: latest.id,
-      limit: 200,
+    const limit = 200;
+    const params = { id: taskId, run_id: latest.id, limit };
+    const first = await ipcBridge.taskSession.run.replay.invoke(params);
+    const events = Array.isArray(first?.events) ? first.events : [];
+    if (!first?.has_more || !Number.isSafeInteger(first.latest_sequence) || first.latest_sequence <= limit) {
+      return events;
+    }
+
+    // The first page is forward-ordered. Fetch a bounded tail, so a restart at
+    // the end of a long run is not hidden. Keep the early events, without overlap.
+    const tail = await ipcBridge.taskSession.run.replay.invoke({
+      ...params,
+      after_sequence: first.latest_sequence - limit,
     });
-    return Array.isArray(page?.events) ? page.events : [];
+    const combined = new Map(events.map((event) => [event.event_id, event]));
+    for (const event of Array.isArray(tail?.events) ? tail.events : []) combined.set(event.event_id, event);
+    return [...combined.values()];
   } catch (error) {
     // 404/405 on older cores — comments-only timeline is still useful.
     console.warn('[TasksBoard] Trace merge skipped:', error);
@@ -221,6 +232,10 @@ const TaskBoardTimeline: React.FC<TaskBoardTimelineProps> = ({ taskId, refreshKe
   const describeTrace = (row: Extract<BoardTimelineRow, { source: 'trace' }>): string => {
     const { summary } = row.trace;
     switch (summary.kind) {
+      case 'run_interrupted':
+        return summary.restarted
+          ? t('conversation.taskBoard.timeline.traceInterruptedByRestart')
+          : t('conversation.taskBoard.timeline.traceInterrupted');
       case 'file_changed':
         return t('conversation.taskBoard.timeline.traceFileChanged', {
           path: summary.path || row.trace.event_type,
