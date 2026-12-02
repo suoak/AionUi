@@ -1065,6 +1065,13 @@
     "review": {
       "openRunReview": "実行履歴と成果物を表示",
       "recordedFiles": {
+        "preview": "記録済み Word 本文をプレビュー",
+        "closePreview": "プレビューを閉じる",
+        "previewNotice": "確認済み本文の読み取り専用の抜粋です。書式や画像は表示されません。",
+        "previewDiffers": "ファイルが変更されたため、記録したバージョンは表示できません。",
+        "previewUnavailable": "記録済み本文をプレビューできませんでした。",
+        "previewTruncated": "本文の一部のみを表示しています。",
+        "previewEmpty": "本文が見つかりませんでした。",
         "check": "現在のファイルを照合",
         "matches": "照合時点で記録と一致",
         "differs": "記録したバージョンと不一致",

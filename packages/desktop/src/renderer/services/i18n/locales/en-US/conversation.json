@@ -1065,6 +1065,13 @@
     "review": {
       "openRunReview": "View runs and artifacts",
       "recordedFiles": {
+        "preview": "Preview recorded Word text",
+        "closePreview": "Close preview",
+        "previewNotice": "Read-only excerpt of verified document text. Formatting and images are not shown.",
+        "previewDiffers": "The file has changed. The recorded version cannot be previewed.",
+        "previewUnavailable": "The recorded text could not be previewed.",
+        "previewTruncated": "Preview shortened.",
+        "previewEmpty": "No main text found.",
         "check": "Check current file",
         "matches": "Matched at check time",
         "differs": "Version differs",

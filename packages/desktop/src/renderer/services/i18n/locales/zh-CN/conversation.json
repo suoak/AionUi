@@ -1065,6 +1065,13 @@
     "review": {
       "openRunReview": "查看运行记录和产物",
       "recordedFiles": {
+        "preview": "预览登记版正文",
+        "closePreview": "关闭预览",
+        "previewNotice": "仅显示核验一致的 Word 正文，不包含排版和图片。",
+        "previewDiffers": "文件已改变，无法预览登记版本。",
+        "previewUnavailable": "无法预览登记版正文。",
+        "previewTruncated": "正文只显示部分内容。",
+        "previewEmpty": "未找到正文。",
         "check": "核对当前文件",
         "matches": "核对时与登记版本一致",
         "differs": "与登记版本不同",
