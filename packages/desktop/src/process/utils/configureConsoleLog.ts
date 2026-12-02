@@ -59,7 +59,11 @@ function resolveMessageDate(message?: LogPathMessage): Date {
 // Daily log file: e.g. 2026/03/12/2026-03-12.log
 log.transports.file.fileName = buildDatedLogFileName();
 log.transports.file.resolvePathFn = (variables, message?: LogPathMessage) => {
-  const filePath = path.join(variables.libraryDefaultDir, buildDatedLogFileName(resolveMessageDate(message)));
+  const directory =
+    process.env.CSBU_WORKMATE_E2E_TEST === '1' && process.env.CSBU_WORKMATE_E2E_USER_DATA_DIR?.trim()
+      ? variables.electronDefaultDir
+      : variables.libraryDefaultDir;
+  const filePath = path.join(directory, buildDatedLogFileName(resolveMessageDate(message)));
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   return filePath;
 };
