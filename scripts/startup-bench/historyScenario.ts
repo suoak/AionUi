@@ -59,6 +59,8 @@ export async function measureHistoryFirstScreen(page: Page, timeoutMs: number): 
   }
   const conversationId = created.id;
 
+  // Normalize the history-only viewport across desktop scale and headless smoke runs.
+  await page.setViewportSize({ width: 1280, height: 800 });
   const startedAt = performance.now();
   await page.evaluate((id) => {
     window.location.hash = `/conversation/${encodeURIComponent(id)}`;
