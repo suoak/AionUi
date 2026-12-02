@@ -225,6 +225,7 @@ const OfficeWatchViewer: React.FC<OfficeWatchViewerProps> = ({ docType, fileRef,
       setError(null);
       try {
         const result = await bridge.start.invoke({ file_path, workspace, file: fileRef });
+        if (cancelled) return;
         const errorCode = normalizeOfficeWatchErrorCode(result.error);
         if (errorCode) {
           setError({
@@ -239,8 +240,9 @@ const OfficeWatchViewer: React.FC<OfficeWatchViewerProps> = ({ docType, fileRef,
         if (!url) {
           throw new Error(t(keys.startFailed));
         }
-        // Small delay to ensure the watch HTTP server is fully ready for the webview
-        await new Promise((r) => setTimeout(r, 300));
+        // Core returns Word/Excel's URL only once the watch port is listening.
+        // Keep the existing PPT timing until its separate flow is benchmarked.
+        if (docType === 'ppt') await new Promise((resolve) => setTimeout(resolve, 300));
         if (!cancelled) {
           const resolvedUrl = resolveOfficeWatchUrl(url, docType);
           setWatchUrl(resolvedUrl);
