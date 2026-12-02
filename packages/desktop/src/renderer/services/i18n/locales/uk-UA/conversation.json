@@ -1432,6 +1432,8 @@
       "trace": "Трасування",
       "traceFileChanged": "Змінено {{path}}",
       "traceToolDenied": "Відхилено {{tool}}",
+      "traceInterrupted": "Виконання перервано.",
+      "traceInterruptedByRestart": "Перезапуск застосунку перервав це виконання.",
       "traceGeneric": "{{type}}",
       "leaderEval": "Оцінка лідера"
     },

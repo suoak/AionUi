@@ -1414,6 +1414,8 @@
       "trace": "추적",
       "traceFileChanged": "변경 {{path}}",
       "traceToolDenied": "거부 {{tool}}",
+      "traceInterrupted": "실행이 중단되었습니다.",
+      "traceInterruptedByRestart": "앱 재시작으로 이 실행이 중단되었습니다.",
       "traceGeneric": "{{type}}",
       "leaderEval": "Leader 평가"
     },

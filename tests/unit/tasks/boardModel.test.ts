@@ -329,6 +329,34 @@ describe('mergeBoardTimeline (E6-6)', () => {
     });
   });
 
+  it('keeps interruptions attached to the originating run and uses a safe fallback for unknown causes', () => {
+    const rows = mergeBoardTimeline(
+      [],
+      [
+        trace('restart', 10, 'run.interrupted', { reason: 'application_restart' }),
+        trace('unknown', 20, 'run.interrupted', { reason: 'unfamiliar_reason' }),
+      ]
+    );
+    expect(rows).toMatchObject([
+      {
+        source: 'trace',
+        trace: {
+          event_id: 'restart',
+          run_id: expect.any(String),
+          summary: { kind: 'run_interrupted', restarted: true },
+        },
+      },
+      {
+        source: 'trace',
+        trace: {
+          event_id: 'unknown',
+          run_id: expect.any(String),
+          summary: { kind: 'run_interrupted', restarted: false },
+        },
+      },
+    ]);
+  });
+
   it('caps trace rows at BOARD_TIMELINE_TRACE_CAP (keeps newest)', () => {
     const many = Array.from({ length: BOARD_TIMELINE_TRACE_CAP + 5 }, (_, i) =>
       trace(`e${i}`, i + 1, 'tool.denied', { tool: `t${i}` }, i + 1)
