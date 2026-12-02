@@ -63,7 +63,12 @@ export async function measureHistoryFirstScreen(page: Page, timeoutMs: number): 
   await page.evaluate((id) => {
     window.location.hash = `/conversation/${encodeURIComponent(id)}`;
   }, conversationId);
-  const marker = page.getByTestId('message-list-scroller').getByText(LAST_MESSAGE, { exact: true });
+  // Markdown may render the text inside a shadow root. Measure its outer
+  // message row in the timeline document, not the nested text node.
+  const marker = page
+    .getByTestId('message-list-scroller')
+    .getByTestId('message-text-left')
+    .filter({ has: page.getByText(LAST_MESSAGE, { exact: true }) });
   const deadline = startedAt + timeoutMs;
   const remaining = () => Math.max(1, Math.ceil(deadline - performance.now()));
   // A mounted row may still be below the fold. Require the final reply to be
