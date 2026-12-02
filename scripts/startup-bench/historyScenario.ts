@@ -9,51 +9,55 @@ import type { Page } from 'playwright';
 const HISTORY_ITEMS = 1_000;
 const LAST_MESSAGE = 'WorkMate benchmark reply 0500';
 
-/** Seed a deterministic transcript, then measure navigation to its newest visible reply. */
-export async function measureHistoryFirstScreen(page: Page, timeoutMs: number): Promise<number> {
-  const conversationId = await page.evaluate(
-    async ({ count, timeout }) => {
+async function postCore<T>(page: Page, route: string, body: unknown, timeoutMs: number): Promise<T | undefined> {
+  return page.evaluate(
+    async ({ apiRoute, requestBody, timeout }) => {
       const port = (window as Window & { __backendPort?: number }).__backendPort;
       if (!Number.isInteger(port) || !port || port < 1 || port > 65_535) {
         throw new Error('History benchmark: launched app has no valid Core port.');
       }
-      const post = async <T>(route: string, body: unknown): Promise<T | undefined> => {
-        const response = await fetch(`http://127.0.0.1:${port}${route}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body),
-          redirect: 'error',
-          signal: AbortSignal.timeout(timeout),
-        });
-        if (!response.ok) throw new Error(`History benchmark: Core setup request failed (HTTP ${response.status}).`);
-        return ((await response.json()) as { data?: T }).data;
-      };
-      const created = await post<{ id?: string }>('/api/conversations', {
-        type: 'aionrs',
-        name: 'WorkMate synthetic history benchmark',
-        extra: {},
+      const response = await fetch(`http://127.0.0.1:${port}${apiRoute}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(requestBody),
+        redirect: 'error',
+        signal: AbortSignal.timeout(timeout),
       });
-      if (!created?.id) throw new Error('History benchmark: Core did not return a conversation ID.');
-
-      const items = Array.from({ length: count }, (_, index) => {
-        const reply = index % 2 === 1;
-        const turn = String(Math.floor(index / 2) + 1).padStart(4, '0');
-        return {
-          transcript_kind: reply ? 'assistant/message' : 'user/message',
-          content: `WorkMate benchmark ${reply ? 'reply' : 'prompt'} ${turn}`,
-        };
-      });
-      const seed = await post<{ event_count: number; model_visible_count: number }>(
-        `/api/conversations/${encodeURIComponent(created.id)}/journal/seed`,
-        { source: 'synthetic-benchmark', items }
-      );
-      if (seed?.event_count !== count || seed.model_visible_count !== count) {
-        throw new Error('History benchmark: Core did not confirm the full synthetic history.');
-      }
-      return created.id;
+      if (!response.ok) throw new Error(`History benchmark: Core setup request failed (HTTP ${response.status}).`);
+      return ((await response.json()) as { data?: T }).data;
     },
-    { count: HISTORY_ITEMS, timeout: timeoutMs }
+    { apiRoute: route, requestBody: body, timeout: timeoutMs }
   );
+}
+
+/** Seed a deterministic transcript, then measure navigation to its newest visible reply. */
+export async function measureHistoryFirstScreen(page: Page, timeoutMs: number): Promise<number> {
+  const created = await postCore<{ id?: string }>(
+    page,
+    '/api/conversations',
+    { type: 'aionrs', name: 'WorkMate synthetic history benchmark', extra: {} },
+    timeoutMs
+  );
+  if (!created?.id) throw new Error('History benchmark: Core did not return a conversation ID.');
+
+  const items = Array.from({ length: HISTORY_ITEMS }, (_, index) => {
+    const reply = index % 2 === 1;
+    const turn = String(Math.floor(index / 2) + 1).padStart(4, '0');
+    return {
+      transcript_kind: reply ? 'assistant/message' : 'user/message',
+      content: `WorkMate benchmark ${reply ? 'reply' : 'prompt'} ${turn}`,
+    };
+  });
+  const seed = await postCore<{ event_count: number; model_visible_count: number }>(
+    page,
+    `/api/conversations/${encodeURIComponent(created.id)}/journal/seed`,
+    { source: 'synthetic-benchmark', items },
+    timeoutMs
+  );
+  if (seed?.event_count !== HISTORY_ITEMS || seed.model_visible_count !== HISTORY_ITEMS) {
+    throw new Error('History benchmark: Core did not confirm the full synthetic history.');
+  }
+  const conversationId = created.id;
 
   const startedAt = performance.now();
   await page.evaluate((id) => {

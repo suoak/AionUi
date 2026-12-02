@@ -1,3 +1,10 @@
+/**
+ * @license
+ * Copyright 2026 AionUi (aionui.com)
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { runInThisContext } from 'node:vm';
 import type { Page } from 'playwright';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { measureHistoryFirstScreen } from '../../../scripts/startup-bench/historyScenario';
@@ -12,7 +19,9 @@ function setup(port?: number) {
   const getByText = vi.fn().mockReturnValue({ elementHandle: marker });
   const waitForFunction = vi.fn();
   const page = {
-    evaluate: (fn: (arg: unknown) => unknown, arg: unknown) => fn(arg),
+    evaluate: (fn: (arg: unknown) => unknown, arg: unknown) =>
+      // Playwright serializes the callback and cannot carry Node closures into the page.
+      runInThisContext(`(${String(fn)})`)(arg),
     getByTestId: vi.fn().mockReturnValue({ getByText }),
     waitForFunction,
   } as unknown as Page;
