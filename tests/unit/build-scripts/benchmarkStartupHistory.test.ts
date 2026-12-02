@@ -16,13 +16,16 @@ function setup(port?: number) {
   vi.stubGlobal('fetch', fetch);
   const dispose = vi.fn();
   const marker = vi.fn().mockResolvedValue({ dispose });
-  const getByText = vi.fn().mockReturnValue({ elementHandle: marker });
+  const getByText = vi.fn();
+  const filter = vi.fn().mockReturnValue({ elementHandle: marker });
+  const getRowByTestId = vi.fn().mockReturnValue({ filter });
   const waitForFunction = vi.fn();
   const page = {
     evaluate: (fn: (arg: unknown) => unknown, arg: unknown) =>
       // Playwright serializes the callback and cannot carry Node closures into the page.
       runInThisContext(`(${String(fn)})`)(arg),
-    getByTestId: vi.fn().mockReturnValue({ getByText }),
+    getByTestId: vi.fn().mockReturnValue({ getByTestId: getRowByTestId }),
+    getByText,
     waitForFunction,
   } as unknown as Page;
   return { page, fetch, location, getByText, marker, waitForFunction, dispose };
