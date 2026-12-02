@@ -14,6 +14,7 @@ const mocks = vi.hoisted(() => ({
   boardListener: null as null | (() => void),
   offBoard: vi.fn(),
   offInbox: vi.fn(),
+  reconnectListener: null as null | (() => void),
   setBadge: vi.fn(),
   desktop: true,
   badgeEnabled: undefined as boolean | undefined,
@@ -22,6 +23,16 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('@/common', () => ({
   ipcBridge: {
+    realtime: {
+      reconnected: {
+        on: (cb: () => void) => {
+          mocks.reconnectListener = cb;
+          return () => {
+            mocks.reconnectListener = null;
+          };
+        },
+      },
+    },
     taskSession: {
       board: {
         get: { invoke: mocks.boardGet },
@@ -124,6 +135,17 @@ describe('needs-you store + Dock badge (3.0 V9)', () => {
     });
     expect(mocks.boardGet).toHaveBeenCalledTimes(2);
     expect(screen.getByTestId('one').textContent).toBe('1');
+  });
+
+  it('refreshes the shared board and inbox immediately on reconnect', async () => {
+    const { unmount } = render(<Count id='one' />);
+    await waitFor(() => expect(screen.getByTestId('one')).toHaveTextContent('2'));
+    mocks.boardGet.mockResolvedValue(boardWith('a'));
+    act(() => mocks.reconnectListener?.());
+    await waitFor(() => expect(screen.getByTestId('one')).toHaveTextContent('1'));
+    expect(mocks.inboxList).toHaveBeenCalledTimes(2);
+    unmount();
+    expect(mocks.reconnectListener).toBeNull();
   });
 
   it('mirrors the count on the app icon, clears it when turned off and on unmount', async () => {

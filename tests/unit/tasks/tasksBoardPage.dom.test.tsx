@@ -52,6 +52,7 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 vi.mock('@/common', () => ({
   ipcBridge: {
     assistants: { list: { invoke: () => Promise.resolve([]) } },
+    realtime: { reconnected: wsEmitter('realtime.reconnected') },
     squads: { list: { invoke: mocks.squadsList } },
     taskSession: {
       list: { invoke: mocks.list },
@@ -218,6 +219,81 @@ describe('TasksBoardPage', () => {
   afterEach(() => {
     cleanup();
     vi.restoreAllMocks();
+  });
+
+  it('refreshes the open task from Core after reconnect without resending mutations', async () => {
+    const original = item('a', 'in_progress', { updated_at: 1 });
+    mocks.searchParams = new URLSearchParams('task=a');
+    mocks.boardGet
+      .mockResolvedValueOnce(board(original))
+      .mockResolvedValueOnce(
+        board({ ...original, title: 'Ready after reconnect', board_status: 'in_review', updated_at: 20 })
+      );
+    render(<TasksBoardPage />);
+    await screen.findByTestId('task-board-card-a');
+    await waitFor(() => expect(mocks.get).toHaveBeenCalledTimes(1));
+
+    push('realtime.reconnected', { timestamp: 30 });
+    await waitFor(() => expect(within(column('in_review')).getByTestId('task-board-card-a')).toBeTruthy());
+    await waitFor(() => expect(mocks.get).toHaveBeenCalledTimes(2));
+    expect(mocks.boardStart).not.toHaveBeenCalled();
+    expect(mocks.boardUpdate).not.toHaveBeenCalled();
+  });
+
+  it('keeps a newer push that arrives during reconnect snapshot loading', async () => {
+    const original = item('a', 'todo', { updated_at: 1 });
+    let completeRead!: (response: TaskBoardResponse) => void;
+    mocks.boardGet.mockResolvedValueOnce(board(original)).mockImplementationOnce(
+      () =>
+        new Promise<TaskBoardResponse>((resolve) => {
+          completeRead = resolve;
+        })
+    );
+    render(<TasksBoardPage />);
+    await screen.findByTestId('task-board-card-a');
+
+    push('realtime.reconnected', { timestamp: 30 });
+    push('task.board.updated', { item: { ...original, board_status: 'in_review', updated_at: 20 } });
+    // Older replay can arrive while the read is still pending.
+    push('task.board.updated', { item: original });
+    await act(async () => completeRead(board(original)));
+    expect(within(column('in_review')).getByTestId('task-board-card-a')).toBeTruthy();
+  });
+
+  it('keeps the last board visible on reconnect error and clears the warning after retry', async () => {
+    mocks.boardGet
+      .mockResolvedValueOnce(board(item('a', 'todo')))
+      .mockRejectedValueOnce(new Error('offline'))
+      .mockResolvedValueOnce(board(item('a', 'done', { updated_at: 20 })));
+    render(<TasksBoardPage />);
+    await screen.findByTestId('task-board-card-a');
+    push('realtime.reconnected', { timestamp: 30 });
+
+    const warning = await screen.findByTestId('tasks-board-sync-failed');
+    expect(within(column('todo')).getByTestId('task-board-card-a')).toBeTruthy();
+    fireEvent.click(within(warning).getByRole('button', { name: 'conversation.taskBoard.retry' }));
+    await waitFor(() => expect(within(column('done')).getByTestId('task-board-card-a')).toBeTruthy());
+    expect(screen.queryByTestId('tasks-board-sync-failed')).toBeNull();
+  });
+
+  it('does not duplicate a Start request while it is pending or on reconnect', async () => {
+    const task = item('a', 'todo', { lane: 'todo', assistant_id: 'a1' });
+    let reply!: (value: unknown) => void;
+    mocks.boardGet.mockResolvedValue(board(task));
+    mocks.boardStart.mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          reply = resolve;
+        })
+    );
+    render(<TasksBoardPage />);
+    const card = await screen.findByTestId('task-board-card-a');
+    const start = within(card).getByTestId('task-board-card-start');
+    fireEvent.click(start);
+    fireEvent.click(start);
+    push('realtime.reconnected', { timestamp: 30 });
+    expect(mocks.boardStart).toHaveBeenCalledExactlyOnceWith({ id: 'a' });
+    await act(async () => reply({ state: 'started', item: { ...task, updated_at: 10, board_status: 'in_progress' } }));
   });
 
   it('renders the board API columns in board_rank order and hides cancelled by default', async () => {
@@ -496,6 +572,33 @@ describe('TasksBoardPage', () => {
     });
     await waitFor(() => expect(error).toHaveBeenCalledWith('conversation.taskBoard.errors.commentEditWindow'));
     expect(mocks.commentsEdit).toHaveBeenCalledWith({ id: 't', comment_id: 'm', body: 'changed' });
+  });
+
+  it('keeps edited comments and the draft while a reconnect snapshot catches up', async () => {
+    const initial = comment('m', { created_at: 10, body: 'old note' });
+    const newer = { ...initial, body: 'latest note', edited_at: 20 };
+    let finish!: (comments: TaskComment[]) => void;
+    mocks.boardGet.mockResolvedValue(board(item('t', 'todo')));
+    mocks.commentsList.mockResolvedValueOnce([initial]).mockImplementationOnce(
+      () =>
+        new Promise<TaskComment[]>((resolve) => {
+          finish = resolve;
+        })
+    );
+    render(<TasksBoardPage />);
+    fireEvent.click(await screen.findByTestId('task-board-card-t'));
+    await screen.findByText('old note');
+    fireEvent.change(screen.getByTestId('task-board-timeline-input'), { target: { value: 'unfinished draft' } });
+
+    push('realtime.reconnected', { timestamp: 30 });
+    await waitFor(() => expect(mocks.commentsList).toHaveBeenCalledTimes(2));
+    push('task.comment.updated', { task_session_id: 't', comment: newer });
+    push('task.comment.updated', { task_session_id: 't', comment: initial });
+    await act(async () => finish([initial]));
+
+    expect(screen.getAllByText('latest note')).toHaveLength(1);
+    expect(screen.queryByText('old note')).toBeNull();
+    expect(screen.getByTestId('task-board-timeline-input')).toHaveValue('unfinished draft');
   });
 
   it('adds pushed timeline entries of the open item once', async () => {
