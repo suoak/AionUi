@@ -10,6 +10,18 @@ import { inboxItemTarget } from '@/renderer/hooks/system/inbox/inboxItemTarget';
 
 export type NeedsYouReason = TaskNeedsYouReason | 'approval' | 'blocked' | 'waiting';
 
+export const NEEDS_YOU_REASON_LABEL: Record<NeedsYouReason, string> = {
+  approval: 'common.commandPalette.needsYou.approval',
+  blocked: 'common.commandPalette.needsYou.blocked',
+  waiting: 'common.commandPalette.needsYou.waiting',
+  plan_approval: 'conversation.taskBoard.needsYou.plan_approval',
+  tool_permission: 'conversation.taskBoard.needsYou.tool_permission',
+  review: 'conversation.taskBoard.needsYou.review',
+  failed: 'conversation.taskBoard.needsYou.failed',
+  merge_conflict: 'conversation.taskBoard.needsYou.merge_conflict',
+  input: 'conversation.taskBoard.needsYou.input',
+};
+
 /** One thing waiting on the user, wherever it came from. */
 export type NeedsYouEntry = {
   /** Identity used to count it once: `task:<id>`, `conversation:<id>` or the deep link. */

@@ -8,6 +8,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import React from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import GuidStarters from '@/renderer/pages/guid/components/GuidStarters';
+import GuidQuickAccess, { selectRecentConversations } from '@/renderer/pages/guid/components/GuidQuickAccess';
 import { orderStarterCards, STARTER_CARDS, starterLock, withStarterSkill } from '@/renderer/pages/guid/starters';
 
 vi.mock('react-i18next', () => ({
@@ -56,7 +57,6 @@ const setup = (props: Partial<React.ComponentProps<typeof GuidStarters>> = {}) =
     onUsePrompt: vi.fn(),
     onPickFolder: vi.fn(),
     onOpenSkills: vi.fn(),
-    onOpenRecent: vi.fn(),
   };
   render(<GuidStarters codeFirst={false} hasFolder={false} availableSkills={ALL_SKILLS} {...handlers} {...props} />);
   return handlers;
@@ -115,15 +115,45 @@ describe('GuidStarters', () => {
     expect(onUsePrompt).toHaveBeenCalledWith('Draft a post');
   });
 
-  it('opens the newest conversation from the continue card', () => {
-    const { onOpenRecent } = setup({ recent: { id: 'c-1', name: 'Q3 deck' } });
-    fireEvent.click(screen.getByTestId('guid-starter-recent'));
-    expect(onOpenRecent).toHaveBeenCalledWith('c-1');
+  it('omits the agent card when it has no examples', () => {
+    setup({ agentPrompts: { name: 'Writer', prompts: [] } });
+    expect(screen.queryByTestId('guid-starter-card-agent')).not.toBeInTheDocument();
+  });
+});
+
+describe('GuidQuickAccess', () => {
+  it('sorts recent sessions without changing the shared history order', () => {
+    const original = [1, 4, 2, 3].map((time) => ({ id: String(time), name: String(time), modified_at: time }));
+    expect(selectRecentConversations(original).map(({ id }) => id)).toEqual(['4', '3', '2']);
+    expect(original.map(({ id }) => id)).toEqual(['1', '4', '2', '3']);
   });
 
-  it('omits empty agent and recent cards', () => {
-    setup({ agentPrompts: { name: 'Writer', prompts: [] }, recent: null });
-    expect(screen.queryByTestId('guid-starter-card-agent')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('guid-starter-recent')).not.toBeInTheDocument();
+  it('opens a recent conversation directly with an encoded ID', () => {
+    const onOpen = vi.fn();
+    render(<GuidQuickAccess recent={[{ id: 'c/1', name: 'Q3 deck', modified_at: 1 }]} needsYou={[]} onOpen={onOpen} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Q3 deck' }));
+    expect(onOpen).toHaveBeenCalledWith('/conversation/c%2F1');
+  });
+
+  it('shows the existing pending reason and opens its original route without taking action', () => {
+    const onOpen = vi.fn();
+    render(
+      <GuidQuickAccess
+        recent={[]}
+        needsYou={[
+          { key: 'task:42', title: 'Review test report', reason: 'review', path: '/tasks?task=42', at: 100 },
+          { key: 'conversation:c1', title: ' ', reason: 'approval', path: '/conversation/c1', at: 90 },
+        ]}
+        onOpen={onOpen}
+      />
+    );
+    expect(screen.getByText('conversation.taskBoard.needsYou.review')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /commandPalette.untitled.*needsYou.approval/ }));
+    expect(onOpen).toHaveBeenCalledExactlyOnceWith('/conversation/c1');
+  });
+
+  it('keeps an empty workbench free of placeholder or misleading zero-count rows', () => {
+    render(<GuidQuickAccess recent={[]} needsYou={[]} onOpen={vi.fn()} />);
+    expect(screen.queryByRole('region')).not.toBeInTheDocument();
   });
 });
