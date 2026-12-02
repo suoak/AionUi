@@ -61,11 +61,20 @@ export function mergeNeedsYou(sources: NeedsYouSources): NeedsYouEntry[] {
     if (!item?.id) continue;
     const key = `task:${item.id}`;
     if (item.conversation_id) taskByConversation.set(item.conversation_id, key);
+    const reason = item.needs_you_reason ?? 'input';
+    const query = new URLSearchParams({ task: item.id });
+    if (
+      reason === 'review' ||
+      reason === 'merge_conflict' ||
+      (!item.needs_you_reason && item.board_status === 'in_review')
+    ) {
+      query.set('tab', 'review');
+    }
     byKey.set(key, {
       key,
       title: item.title ?? '',
-      path: `/tasks?${new URLSearchParams({ task: item.id }).toString()}`,
-      reason: item.needs_you_reason ?? 'input',
+      path: `/tasks?${query.toString()}`,
+      reason,
       at: item.updated_at ?? 0,
     });
   }

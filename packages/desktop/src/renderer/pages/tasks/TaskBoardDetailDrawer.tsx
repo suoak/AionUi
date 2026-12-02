@@ -30,6 +30,7 @@ const PRIORITY_KEYS = ['none', 'low', 'medium', 'high', 'urgent'] as const;
 
 type TaskBoardDetailDrawerProps = {
   task: TaskBoardItem | null;
+  reviewRequested?: boolean;
   /** False on cores without the board API: details only, no editing. */
   interactive?: boolean;
   /** Bumped after board mutations so the timeline refetches. */
@@ -72,6 +73,7 @@ const initialTab = (task: TaskBoardItem | null): TaskDetailTab => {
  */
 const TaskBoardDetailDrawer: React.FC<TaskBoardDetailDrawerProps> = ({
   task,
+  reviewRequested = false,
   interactive = false,
   refreshKey = 0,
   isMobile = false,
@@ -88,14 +90,14 @@ const TaskBoardDetailDrawer: React.FC<TaskBoardDetailDrawerProps> = ({
   const conversationId = task?.conversation_id;
   const taskId = task?.id ?? null;
   const [session, setSession] = useState<TaskSession | null>(null);
-  const [tab, setTab] = useState<TaskDetailTab>(() => initialTab(task));
+  const [tab, setTab] = useState<TaskDetailTab>(() => (reviewRequested ? 'review' : initialTab(task)));
   const { requests: remoteRequests } = useRemoteApprovalRequests(taskId);
 
   useEffect(() => {
-    setTab(initialTab(task));
-    // Only when another task opens; live updates of the same task keep the tab.
+    setTab(reviewRequested ? 'review' : initialTab(task));
+    // Only for another task or an explicit deep-link change; live updates keep the tab.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [taskId]);
+  }, [taskId, reviewRequested]);
 
   useEffect(() => {
     setSession((current) => (current?.id === taskId ? current : null));

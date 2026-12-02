@@ -120,6 +120,7 @@ const TasksBoardPage: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const deepLinkTask = searchParams.get('task');
+  const reviewTabRequested = searchParams.get('tab') === 'review';
   const isMobile = useLayoutContext()?.isMobile ?? false;
   const [columns, setColumns] = useState<BoardItemColumns>(EMPTY_COLUMNS);
   const [source, setSource] = useState<DataSource>('board');
@@ -413,6 +414,7 @@ const TasksBoardPage: React.FC = () => {
         (prev) => {
           const next = new URLSearchParams(prev);
           next.set('task', task.id);
+          next.delete('tab');
           return next;
         },
         { replace: true }
@@ -427,6 +429,7 @@ const TasksBoardPage: React.FC = () => {
         if (!prev.has('task')) return prev;
         const next = new URLSearchParams(prev);
         next.delete('task');
+        next.delete('tab');
         return next;
       },
       { replace: true }
@@ -630,6 +633,7 @@ const TasksBoardPage: React.FC = () => {
       )}
       <TaskBoardDetailDrawer
         task={selectedTask}
+        reviewRequested={Boolean(reviewTabRequested && deepLinkTask && selectedTask?.id === deepLinkTask)}
         interactive={interactive}
         refreshKey={refreshKey}
         isMobile={isMobile}

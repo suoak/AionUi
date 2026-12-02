@@ -33,7 +33,20 @@ describe('mergeNeedsYou (3.0 V9 shared count)', () => {
       now: 100,
     });
     expect(entries.map((e) => e.key)).toEqual(['task:t1']);
-    expect(entries[0]).toMatchObject({ path: '/tasks?task=t1', reason: 'review', title: 'Task t1' });
+    expect(entries[0]).toMatchObject({ path: '/tasks?task=t1&tab=review', reason: 'review', title: 'Task t1' });
+  });
+
+  it('targets the existing Review tab only for review and conflicts; opaque IDs round trip', () => {
+    const entries = mergeNeedsYou({
+      boardItems: [
+        task('repo #1+a', { needs_you_reason: 'merge_conflict' }),
+        task('approval', { needs_you_reason: 'plan_approval', board_status: 'in_review' }),
+      ],
+      inboxItems: [],
+      waitingConversationIds: [],
+    });
+    const decoded = entries.map((entry) => Object.fromEntries(new URLSearchParams(entry.path.split('?')[1])));
+    expect(decoded).toEqual([{ task: 'repo #1+a', tab: 'review' }, { task: 'approval' }]);
   });
 
   it('ignores done, failed and resolved inbox items and items with nowhere to go', () => {
