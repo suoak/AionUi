@@ -14,12 +14,14 @@
  * Usage:
  *   bunx tsx scripts/benchmark-startup.ts [--iterations 5] [--cooldown 2000]
  *   bunx tsx scripts/benchmark-startup.ts --with-memory
+ *   bunx tsx scripts/benchmark-startup.ts --with-history
  */
 import { _electron as electron, type ElectronApplication, type Page } from 'playwright';
 import path from 'path';
 import fs from 'fs';
 import { createHash } from 'node:crypto';
 import os from 'os';
+import { measureHistoryFirstScreen } from './startup-bench/historyScenario';
 
 // ── CLI args ────────────────────────────────────────────────────────────────
 
@@ -30,6 +32,7 @@ type Args = {
   interactiveTimeoutMs: number;
   outputJson: string | null;
   withMemory: boolean;
+  withHistory: boolean;
 };
 
 function parseArgs(): Args {
@@ -41,6 +44,7 @@ function parseArgs(): Args {
     interactiveTimeoutMs: 60_000,
     outputJson: null,
     withMemory: false,
+    withHistory: false,
   };
 
   for (let i = 0; i < argv.length; i++) {
@@ -63,6 +67,8 @@ function parseArgs(): Args {
       i++;
     } else if (flag === '--with-memory') {
       args.withMemory = true;
+    } else if (flag === '--with-history') {
+      args.withHistory = true;
     }
   }
 
@@ -113,6 +119,8 @@ type StartupTiming = {
   wallDomContentLoadedMs: number;
   wallTimeToInteractiveMs: number; // Legacy metric: visible chat input.
   readyBackendMs: number | null;
+  historyFirstScreenMs: number | null;
+  historyFailureReason: string | null;
   electronVersion: string | null;
   wallTotalMs: number;
   // Parsed from [CSBU WorkMate:ready] marks
@@ -374,6 +382,8 @@ async function runOneIteration(iteration: number, args: Args, build: BenchmarkBu
   let wallDomContentLoaded = 0;
   let wallInteractive = 0;
   let wallTotal = 0;
+  let historyFirstScreenMs: number | null = null;
+  let historyFailureReason: string | null = null;
 
   try {
     app = await launchApp(build, profileDir, args);
@@ -416,6 +426,17 @@ async function runOneIteration(iteration: number, args: Args, build: BenchmarkBu
         afterClose,
         ...computeMemoryDeltas(idle, afterConversation, afterClose),
       };
+    }
+    if (args.withHistory) {
+      try {
+        const activeProfile = await app.evaluate(({ app: application }) => application.getPath('userData'));
+        if (fs.realpathSync(activeProfile) !== fs.realpathSync(profileDir)) {
+          throw new Error('History benchmark: refusing to seed outside the temporary profile.');
+        }
+        historyFirstScreenMs = await measureHistoryFirstScreen(page, args.interactiveTimeoutMs);
+      } catch (err) {
+        historyFailureReason = err instanceof Error ? err.message : String(err);
+      }
     }
   } catch (err) {
     failed = true;
@@ -463,6 +484,8 @@ async function runOneIteration(iteration: number, args: Args, build: BenchmarkBu
     wallDomContentLoadedMs: wallDomContentLoaded,
     wallTimeToInteractiveMs: wallInteractive,
     readyBackendMs,
+    historyFirstScreenMs,
+    historyFailureReason,
     electronVersion,
     wallTotalMs: wallTotal,
     readyInitializeProcessMs: marks.ready.get('initializeProcess') ?? 0,
@@ -543,6 +566,7 @@ function formatMb(bytes: number): string {
 function printTerminalReport(results: StartupTiming[]): void {
   const successful = results.filter((r) => !r.failed);
   const failed = results.filter((r) => r.failed);
+  const historyFailures = results.filter((r) => r.historyFailureReason !== null);
 
   console.log('\n' + '='.repeat(80));
   console.log('  Electron Cold Startup Benchmark — Summary');
@@ -554,6 +578,7 @@ function printTerminalReport(results: StartupTiming[]): void {
     ['Wall: first window', computeStats(successful.map((r) => r.wallFirstWindowMs))],
     ['Wall: DOM loaded', computeStats(successful.map((r) => r.wallDomContentLoadedMs))],
     ['Wall: chat input visible', computeStats(successful.map((r) => r.wallTimeToInteractiveMs))],
+    ['History: newest reply visible', computeStats(successful.map((r) => r.historyFirstScreenMs ?? 0))],
     ['Ready: Core healthy', computeStats(successful.map((r) => r.readyBackendMs ?? 0))],
     ['Wall: total', computeStats(successful.map((r) => r.wallTotalMs))],
     ['ready: initializeProcess', computeStats(successful.map((r) => r.readyInitializeProcessMs))],
@@ -565,7 +590,7 @@ function printTerminalReport(results: StartupTiming[]): void {
     ['process: ChannelMgr', computeStats(successful.map((r) => r.processChannelManagerMs))],
   ];
 
-  const pad = 26;
+  const pad = 31;
   console.log(
     `  ${'Phase'.padEnd(pad)} ${'Mean'.padStart(8)} ${'Median'.padStart(8)} ${'P95'.padStart(8)} ${'Min'.padStart(8)} ${'Max'.padStart(8)} ${'N'.padStart(4)}`
   );
@@ -607,6 +632,12 @@ function printTerminalReport(results: StartupTiming[]): void {
     }
   }
 
+  if (historyFailures.length > 0) {
+    console.log('-'.repeat(80));
+    console.log('  Failed history samples (startup measurements retained):');
+    for (const r of historyFailures) console.log(`    #${r.iteration}: ${r.historyFailureReason}`);
+  }
+
   console.log('='.repeat(80) + '\n');
 }
 
@@ -630,8 +661,10 @@ function writeJsonReport(results: StartupTiming[], outputPath: string | null, bu
     iterations: results.length,
     successful: successful.length,
     failed: results.length - successful.length,
+    historyFailed: results.filter((r) => r.historyFailureReason !== null).length,
     stats: {
       wallTimeToInteractive: computeStats(successful.map((r) => r.wallTimeToInteractiveMs)),
+      historyFirstScreen: computeStats(successful.map((r) => r.historyFirstScreenMs ?? 0)),
       readyBackend: computeStats(successful.map((r) => r.readyBackendMs ?? 0)),
       wallTotal: computeStats(successful.map((r) => r.wallTotalMs)),
       readyInitializeProcess: computeStats(successful.map((r) => r.readyInitializeProcessMs)),
@@ -657,7 +690,7 @@ async function main(): Promise<void> {
   const build = resolveBenchmarkBuild();
   console.log(`[bench:startup] entry=${build.mainEntry} sha256=${build.mainEntrySha256}`);
   console.log(
-    `[bench:startup] iterations=${args.iterations} cooldown=${args.cooldownMs}ms launchTimeout=${args.launchTimeoutMs}ms withMemory=${args.withMemory}`
+    `[bench:startup] iterations=${args.iterations} cooldown=${args.cooldownMs}ms launchTimeout=${args.launchTimeoutMs}ms withMemory=${args.withMemory} withHistory=${args.withHistory}`
   );
 
   const results: StartupTiming[] = [];
@@ -690,7 +723,7 @@ async function main(): Promise<void> {
   printTerminalReport(results);
   const reportPath = writeJsonReport(results, args.outputJson, build);
   console.log(`[bench:startup] JSON report: ${reportPath}`);
-  if (results.some((result) => result.failed)) process.exitCode = 1;
+  if (results.some((result) => result.failed || result.historyFailureReason !== null)) process.exitCode = 1;
 }
 
 main().catch((err) => {
