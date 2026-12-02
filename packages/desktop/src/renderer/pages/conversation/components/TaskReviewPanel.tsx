@@ -148,11 +148,12 @@ const ReviewFileCheck: React.FC<{ taskId: string; runId: string; evidenceId: str
   );
 };
 
-const ReviewDocxPreview: React.FC<{ taskId: string; runId: string; evidenceId: string }> = ({
-  taskId,
-  runId,
-  evidenceId,
-}) => {
+const ReviewOfficePreview: React.FC<{
+  taskId: string;
+  runId: string;
+  evidenceId: string;
+  format: 'docx' | 'xlsx';
+}> = ({ taskId, runId, evidenceId, format }) => {
   const { t } = useTranslation();
   const requesting = useRef(false);
   const [loading, setLoading] = useState(false);
@@ -172,9 +173,19 @@ const ReviewDocxPreview: React.FC<{ taskId: string; runId: string; evidenceId: s
         evidence_id: evidenceId,
       });
       if (
-        (response?.status === 'ready' &&
+        (format === 'docx' &&
+          response?.status === 'ready' &&
           typeof response.text === 'string' &&
           typeof response.truncated === 'boolean') ||
+        (format === 'xlsx' &&
+          response?.status === 'table' &&
+          typeof response.sheet === 'string' &&
+          typeof response.truncated === 'boolean' &&
+          Array.isArray(response.rows) &&
+          response.rows.length <= 20 &&
+          response.rows.every(
+            (row) => Array.isArray(row) && row.length <= 10 && row.every((value) => typeof value === 'string')
+          )) ||
         response?.status === 'differs'
       ) {
         setResult(response);
@@ -193,7 +204,9 @@ const ReviewDocxPreview: React.FC<{ taskId: string; runId: string; evidenceId: s
       <Button size='mini' loading={loading} aria-expanded={Boolean(result)} onClick={() => void preview()}>
         {result
           ? t('conversation.taskSession.review.recordedFiles.closePreview')
-          : t('conversation.taskSession.review.recordedFiles.preview')}
+          : format === 'xlsx'
+            ? t('conversation.taskSession.review.recordedFiles.previewSheet')
+            : t('conversation.taskSession.review.recordedFiles.preview')}
       </Button>
       {result?.status === 'ready' ? (
         <div className='w-full min-w-0' data-testid='task-review-docx-preview'>
@@ -216,11 +229,66 @@ const ReviewDocxPreview: React.FC<{ taskId: string; runId: string; evidenceId: s
             <div role='status'>{t('conversation.taskSession.review.recordedFiles.previewTruncated')}</div>
           ) : null}
         </div>
+      ) : result?.status === 'table' ? (
+        <div className='w-full min-w-0' data-testid='task-review-xlsx-preview'>
+          <Typography.Text type='secondary'>
+            {t('conversation.taskSession.review.recordedFiles.sheetNotice')}
+          </Typography.Text>
+          <Typography.Text className='block break-all' dir='auto'>
+            {result.sheet}
+          </Typography.Text>
+          {result.rows.length ? (
+            <div
+              role='region'
+              aria-label={t('conversation.taskSession.review.recordedFiles.previewSheet')}
+              tabIndex={0}
+              className='my-4px max-h-320px overflow-auto border border-solid border-color-border-2 rd-6px'
+            >
+              <table aria-label={result.sheet} className='border-collapse text-12px' dir='ltr'>
+                <thead>
+                  <tr>
+                    <th />
+                    {result.rows[0]?.map((_, index) => (
+                      <th key={index} scope='col' className='px-8px py-4px'>
+                        {String.fromCharCode(65 + index)}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {result.rows.map((row, index) => (
+                    <tr key={index}>
+                      <th scope='row' className='px-8px py-4px'>
+                        {index + 1}
+                      </th>
+                      {row.map((cell, col) => (
+                        <td
+                          key={col}
+                          dir='auto'
+                          className='max-w-240px whitespace-pre-wrap break-words border border-solid border-color-border-2 px-8px py-4px'
+                        >
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <div role='status'>{t('conversation.taskSession.review.recordedFiles.sheetEmpty')}</div>
+          )}
+          {result.truncated ? (
+            <div role='status'>{t('conversation.taskSession.review.recordedFiles.sheetTruncated')}</div>
+          ) : null}
+        </div>
       ) : result ? (
         <div role='status'>
           {result.status === 'differs'
             ? t('conversation.taskSession.review.recordedFiles.previewDiffers')
-            : t('conversation.taskSession.review.recordedFiles.previewUnavailable')}
+            : format === 'xlsx'
+              ? t('conversation.taskSession.review.recordedFiles.sheetUnavailable')
+              : t('conversation.taskSession.review.recordedFiles.previewUnavailable')}
         </div>
       ) : null}
     </div>
@@ -486,7 +554,19 @@ const TaskReviewPanel: React.FC<Props> = ({ visible, taskId, conversationId, rea
                             <ReviewFileCheck taskId={taskId} runId={review.run.id} evidenceId={item.id} />
                           ) : null}
                           {review.review_docx_preview_supported === true && /\.docx$/i.test(item.path) ? (
-                            <ReviewDocxPreview taskId={taskId} runId={review.run.id} evidenceId={item.id} />
+                            <ReviewOfficePreview
+                              taskId={taskId}
+                              runId={review.run.id}
+                              evidenceId={item.id}
+                              format='docx'
+                            />
+                          ) : review.review_xlsx_preview_supported === true && /\.xlsx$/i.test(item.path) ? (
+                            <ReviewOfficePreview
+                              taskId={taskId}
+                              runId={review.run.id}
+                              evidenceId={item.id}
+                              format='xlsx'
+                            />
                           ) : null}
                         </div>
                       </List.Item>

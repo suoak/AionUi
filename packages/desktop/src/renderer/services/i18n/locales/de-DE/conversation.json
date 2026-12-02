@@ -1065,6 +1065,11 @@
     "review": {
       "openRunReview": "Ausführungen und Artefakte anzeigen",
       "recordedFiles": {
+        "previewSheet": "Erfasstes Tabellenblatt ansehen",
+        "sheetNotice": "Erstes sichtbares Tabellenblatt bis A1:J20. Nur gespeicherte Formelergebnisse werden angezeigt, ohne Neuberechnung.",
+        "sheetEmpty": "Keine Zellinhalte im Vorschaubereich gefunden.",
+        "sheetTruncated": "Einige Zeilen, Spalten oder Zelltexte wurden ausgelassen.",
+        "sheetUnavailable": "Das erfasste Tabellenblatt konnte nicht angezeigt werden.",
         "preview": "Erfassten Word-Text ansehen",
         "closePreview": "Vorschau schließen",
         "previewNotice": "Schreibgeschützter Auszug aus dem geprüften Text. Formatierung und Bilder werden nicht angezeigt.",

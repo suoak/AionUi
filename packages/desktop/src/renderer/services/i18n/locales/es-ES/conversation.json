@@ -1065,6 +1065,11 @@
     "review": {
       "openRunReview": "Ver ejecuciones y artefactos",
       "recordedFiles": {
+        "previewSheet": "Vista previa de la hoja registrada",
+        "sheetNotice": "Primera hoja visible, hasta A1:J20. Se muestran los resultados guardados de fórmulas, sin volver a calcular.",
+        "sheetEmpty": "No se encontró contenido de celdas en el área de vista previa.",
+        "sheetTruncated": "Se omitieron algunas filas, columnas o partes del texto.",
+        "sheetUnavailable": "No se pudo previsualizar la hoja registrada.",
         "preview": "Vista previa del texto registrado de Word",
         "closePreview": "Cerrar vista previa",
         "previewNotice": "Extracto verificado de solo lectura. No se muestran el formato ni las imágenes.",

@@ -1065,6 +1065,11 @@
     "review": {
       "openRunReview": "実行履歴と成果物を表示",
       "recordedFiles": {
+        "previewSheet": "記録したワークシートをプレビュー",
+        "sheetNotice": "最初に表示されるワークシートの A1:J20 まで。数式は保存済みの結果のみ表示し、再計算しません。",
+        "sheetEmpty": "プレビュー範囲内にセルの内容がありません。",
+        "sheetTruncated": "一部の行、列、またはセルの文字を省略しました。",
+        "sheetUnavailable": "記録したワークシートをプレビューできません。",
         "preview": "記録済み Word 本文をプレビュー",
         "closePreview": "プレビューを閉じる",
         "previewNotice": "確認済み本文の読み取り専用の抜粋です。書式や画像は表示されません。",

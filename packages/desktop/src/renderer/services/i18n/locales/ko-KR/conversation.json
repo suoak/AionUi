@@ -1065,6 +1065,11 @@
     "review": {
       "openRunReview": "실행 기록 및 산출물 보기",
       "recordedFiles": {
+        "previewSheet": "기록된 워크시트 미리 보기",
+        "sheetNotice": "첫 번째 표시 워크시트의 A1:J20까지 보여 줍니다. 수식 결과는 저장된 값만 표시하며 다시 계산하지 않습니다.",
+        "sheetEmpty": "미리 보기 범위에 셀 내용이 없습니다.",
+        "sheetTruncated": "일부 행, 열 또는 셀 텍스트가 생략되었습니다.",
+        "sheetUnavailable": "기록된 워크시트를 미리 볼 수 없습니다.",
         "preview": "기록된 Word 본문 미리 보기",
         "closePreview": "미리 보기 닫기",
         "previewNotice": "확인된 본문의 읽기 전용 발췌입니다. 서식과 이미지는 표시하지 않습니다.",

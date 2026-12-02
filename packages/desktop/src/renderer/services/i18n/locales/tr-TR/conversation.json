@@ -1065,6 +1065,11 @@
     "review": {
       "openRunReview": "Çalıştırmaları ve çıktıları görüntüle",
       "recordedFiles": {
+        "previewSheet": "Kaydedilen çalışma sayfasını önizle",
+        "sheetNotice": "İlk görünür çalışma sayfası, en fazla A1:J20. Yalnızca dosyada kaydedilen formül sonuçları gösterilir; yeniden hesaplama yapılmaz.",
+        "sheetEmpty": "Önizleme aralığında hücre içeriği bulunamadı.",
+        "sheetTruncated": "Bazı satırlar, sütunlar veya hücre metinleri gösterilmiyor.",
+        "sheetUnavailable": "Kaydedilen çalışma sayfası önizlenemedi.",
         "preview": "Kaydedilen Word metnini önizle",
         "closePreview": "Önizlemeyi kapat",
         "previewNotice": "Doğrulanan belgenin salt okunur metin özeti. Biçim ve görseller gösterilmez.",
