@@ -5,7 +5,7 @@
  */
 
 import { ipcBridge } from '@/common';
-import type { ChatFileRef } from '@/common/types/chatFile';
+import { chatFileRefKey, type ChatFileRef } from '@/common/types/chatFile';
 import { getBaseUrl, isBackendHttpError } from '@/common/adapter/httpBridge';
 import WebviewHost from '@/renderer/components/media/WebviewHost';
 import { openExternalUrl } from '@/renderer/utils/platform';
@@ -154,7 +154,11 @@ export function resolveOfficeErrorActions(
     // give them the server-side command instead.
     showServerInstallGuide: !isElectron && officecliMissing,
     showInstallLink: isElectron && code === 'OFFICECLI_NOT_FOUND',
-    showRetry: officecliMissing || code === 'OFFICECLI_BUNDLED_UNAVAILABLE' || code === 'OFFICECLI_PORT_TIMEOUT',
+    showRetry:
+      officecliMissing ||
+      code === 'OFFICECLI_BUNDLED_UNAVAILABLE' ||
+      code === 'OFFICECLI_PORT_TIMEOUT' ||
+      (isElectron && code === 'OFFICECLI_START_FAILED'),
   };
 }
 
@@ -168,7 +172,21 @@ export function resolveOfficeErrorActions(
  * Used by PptViewer, OfficeDocViewer, and ExcelViewer — each passes its
  * docType to select the correct IPC bridge, proxy path, and i18n keys.
  */
-const OfficeWatchViewer: React.FC<OfficeWatchViewerProps> = ({ docType, fileRef, file_path, workspace, file_name }) => {
+// Core stops by file identity, not by attempt. Let an old instance finish
+// stopping before a newly opened viewer for that same file starts again.
+const pendingStops = new Map<string, Promise<void>>();
+
+function officeWatchIdentity({ docType, fileRef, file_path, workspace }: OfficeWatchViewerProps): string {
+  return JSON.stringify([docType, fileRef ? chatFileRefKey(fileRef) : [workspace, file_path]]);
+}
+
+const OfficeWatchSession: React.FC<OfficeWatchViewerProps> = ({
+  docType,
+  fileRef,
+  file_path,
+  workspace,
+  file_name,
+}) => {
   const { t } = useTranslation();
   const keys = I18N_KEYS[docType];
   const reviewScope = useMemo(
@@ -194,14 +212,10 @@ const OfficeWatchViewer: React.FC<OfficeWatchViewerProps> = ({ docType, fileRef,
   const [loading, setLoading] = useState(true);
   const [status, setStatus] = useState<'starting' | 'installing'>('starting');
   const [error, setError] = useState<OfficeWatchErrorState | null>(null);
-  const [retryKey, setRetryKey] = useState(0);
-  // Mirror both identities for the unmount cleanup; stop prefers the ref.
-  const file_pathRef = useRef(file_path);
-  const fileRefRef = useRef(fileRef);
+  const retry = useRef<(() => void) | null>(null);
+  const identity = officeWatchIdentity({ docType, fileRef, file_path, workspace });
 
   useEffect(() => {
-    file_pathRef.current = file_path;
-    fileRefRef.current = fileRef;
     const bridge = BRIDGE[docType];
 
     // A ChatFileRef alone is enough (explorer office tabs have no device path).
@@ -212,6 +226,10 @@ const OfficeWatchViewer: React.FC<OfficeWatchViewerProps> = ({ docType, fileRef,
     }
 
     let cancelled = false;
+    let inFlight = false;
+    let attempted = false;
+    let pending: Promise<void> | undefined;
+    const priorStop = pendingStops.get(identity);
 
     const unsubStatus = bridge.status.on((evt) => {
       if (cancelled) return;
@@ -222,8 +240,12 @@ const OfficeWatchViewer: React.FC<OfficeWatchViewerProps> = ({ docType, fileRef,
     const start = async () => {
       setLoading(true);
       setStatus('starting');
+      setWatchUrl(null);
       setError(null);
       try {
+        if (priorStop) await priorStop;
+        if (cancelled) return;
+        attempted = true;
         const result = await bridge.start.invoke({ file_path, workspace, file: fileRef });
         if (cancelled) return;
         const errorCode = normalizeOfficeWatchErrorCode(result.error);
@@ -266,18 +288,36 @@ const OfficeWatchViewer: React.FC<OfficeWatchViewerProps> = ({ docType, fileRef,
       }
     };
 
-    void start();
+    const requestStart = () => {
+      if (cancelled || inFlight) return;
+      inFlight = true;
+      pending = start().finally(() => {
+        inFlight = false;
+      });
+    };
+    retry.current = requestStart;
+    requestStart();
 
     return () => {
       cancelled = true;
+      retry.current = null;
       unsubStatus();
-      // Stop the same identity we started (backend prefers `file`), so the watch
-      // session is matched and the officecli subprocess is not leaked.
-      if (fileRefRef.current || file_pathRef.current) {
-        bridge.stop.invoke({ file_path: file_pathRef.current, file: fileRefRef.current }).catch(() => {});
-      }
+      if (!attempted) return;
+      // A start in flight may register its worker after a stop sent now.
+      // Drain it first, and never stop an unrelated tab by reading live refs.
+      const stopped = Promise.resolve(pending)
+        .catch(() => {})
+        .then(() => bridge.stop.invoke({ file_path, file: fileRef }))
+        .then(
+          () => {},
+          () => {}
+        );
+      pendingStops.set(identity, stopped);
+      void stopped.then(() => {
+        if (pendingStops.get(identity) === stopped) pendingStops.delete(identity);
+      });
     };
-  }, [docType, fileRef, file_path, retryKey, t, workspace]);
+  }, [docType, fileRef, file_path, identity, t, workspace]);
 
   const previewSurface = (() => {
     if (loading) {
@@ -322,7 +362,7 @@ const OfficeWatchViewer: React.FC<OfficeWatchViewerProps> = ({ docType, fileRef,
             )}
             {showRetry && (
               <div className='flex justify-center'>
-                <Button size='small' type='primary' onClick={() => setRetryKey((value) => value + 1)}>
+                <Button size='small' type='primary' onClick={() => retry.current?.()}>
                   {t('common.retry', { defaultValue: 'Retry' })}
                 </Button>
               </div>
@@ -360,5 +400,9 @@ const OfficeWatchViewer: React.FC<OfficeWatchViewerProps> = ({ docType, fileRef,
     </div>
   );
 };
+
+const OfficeWatchViewer: React.FC<OfficeWatchViewerProps> = (props) => (
+  <OfficeWatchSession key={officeWatchIdentity(props)} {...props} />
+);
 
 export default OfficeWatchViewer;

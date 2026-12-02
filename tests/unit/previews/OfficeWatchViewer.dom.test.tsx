@@ -154,6 +154,16 @@ describe('resolveOfficeErrorActions', () => {
     });
   });
 
+  it('only desktop start failures gain a manual retry, with no installer action', async () => {
+    const resolveOfficeErrorActions = await loadErrorActions();
+    expect(resolveOfficeErrorActions('OFFICECLI_START_FAILED', true)).toEqual({
+      showServerInstallGuide: false,
+      showInstallLink: false,
+      showRetry: true,
+    });
+    expect(resolveOfficeErrorActions('OFFICECLI_START_FAILED', false).showRetry).toBe(false);
+  });
+
   it('non-recoverable errors offer no actions', async () => {
     const resolveOfficeErrorActions = await loadErrorActions();
     expect(resolveOfficeErrorActions('PATH_OUTSIDE_SANDBOX', false)).toEqual({

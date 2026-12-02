@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import React from 'react';
 import { SWRConfig } from 'swr';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -92,9 +92,9 @@ describe('OfficeWatchViewer review drawer', () => {
     mocks.list.mockResolvedValue([thread()]);
   });
 
-  afterEach(() => {
+  afterEach(async () => {
     (window as Window & { electronAPI?: unknown }).electronAPI = electronApiStub;
-    cleanup();
+    await act(async () => cleanup());
     vi.clearAllMocks();
   });
 
@@ -124,5 +124,57 @@ describe('OfficeWatchViewer review drawer', () => {
     fireEvent.click(screen.getByTestId('office-review-close'));
     await waitFor(() => expect(screen.queryByTestId('office-review-drawer')).toBeNull());
     expect(document.querySelector('iframe')).toBe(iframe);
+  });
+
+  it.each(['word', 'excel'] as const)(
+    'allows one manual %s retry after a failed start without stopping the replacement',
+    async (docType) => {
+      const file = docType === 'word' ? 'word-retry.docx' : 'excel-retry.xlsx';
+      mocks.start
+        .mockResolvedValueOnce({ url: '', error: 'OFFICECLI_START_FAILED' })
+        .mockResolvedValueOnce({ url: '/api/office-watch-proxy/51111' });
+      // Only Electron introduces this recovery affordance.
+      (window as Window & { electronAPI?: unknown }).electronAPI = electronApiStub;
+      render(<OfficeWatchViewer docType={docType} file_path={'/ws/' + file} />);
+      const button = await screen.findByRole('button', { name: /^common.retry/ });
+      expect(mocks.start).toHaveBeenCalledTimes(1);
+      act(() => {
+        button.click();
+        button.click();
+      });
+      expect(await screen.findByTestId('office-webview')).toHaveAttribute('data-url', 'http://127.0.0.1:51111/');
+      expect(mocks.start).toHaveBeenCalledTimes(2);
+      expect(mocks.stop).not.toHaveBeenCalled();
+    }
+  );
+
+  it('ignores a late retry for another file and drains it before starting the same file again', async () => {
+    (window as Window & { electronAPI?: unknown }).electronAPI = electronApiStub;
+    let finishRetry!: (result: { url: string }) => void;
+    let finishStop!: () => void;
+    const retryResult = new Promise<{ url: string }>((r) => (finishRetry = r));
+    const oldStop = new Promise<void>((r) => (finishStop = r));
+    const a = '/ws/switch-a.docx';
+    const b = '/ws/switch-b.docx';
+    mocks.start
+      .mockResolvedValueOnce({ url: '', error: 'OFFICECLI_START_FAILED' })
+      .mockReturnValueOnce(retryResult)
+      .mockResolvedValueOnce({ url: '/api/office-watch-proxy/52222' })
+      .mockResolvedValueOnce({ url: '/api/office-watch-proxy/53333' });
+    mocks.stop.mockImplementation(({ file_path }) => (file_path === a ? oldStop : Promise.resolve()));
+    const { rerender } = render(<OfficeWatchViewer docType='word' file_path={a} />);
+    fireEvent.click(await screen.findByRole('button', { name: /^common.retry/ }));
+    rerender(<OfficeWatchViewer docType='word' file_path={b} />);
+    expect(await screen.findByTestId('office-webview')).toHaveAttribute('data-url', 'http://127.0.0.1:52222/');
+    expect(mocks.stop).not.toHaveBeenCalled();
+    await act(async () => finishRetry({ url: '/api/office-watch-proxy/54444' }));
+    expect(screen.getByTestId('office-webview')).toHaveAttribute('data-url', 'http://127.0.0.1:52222/');
+    expect(mocks.stop).toHaveBeenCalledWith({ file_path: a, file: undefined });
+    rerender(<OfficeWatchViewer docType='word' file_path={a} />);
+    expect(mocks.start).toHaveBeenCalledTimes(3);
+    expect(screen.queryByTestId('office-webview')).toBeNull();
+    await act(async () => finishStop());
+    expect(await screen.findByTestId('office-webview')).toHaveAttribute('data-url', 'http://127.0.0.1:53333/');
+    expect(mocks.start).toHaveBeenCalledTimes(4);
   });
 });
