@@ -5,7 +5,6 @@
  */
 
 import { app } from 'electron';
-import http from 'http';
 import * as fs from 'fs';
 import * as path from 'path';
 import os from 'os';
@@ -24,6 +23,7 @@ const e2eUserDataDir =
 if (e2eUserDataDir && e2eUserDataDir.trim() !== '') {
   fs.mkdirSync(e2eUserDataDir, { recursive: true });
   app.setPath('userData', e2eUserDataDir);
+  app.setAppLogsPath(path.join(e2eUserDataDir, 'logs'));
 }
 
 // ============ Environment Separation ============

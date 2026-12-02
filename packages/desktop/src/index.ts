@@ -990,6 +990,7 @@ const handleAppReady = async (): Promise<void> => {
               await captureBackendStartupFailure(error);
             },
             onReady: (backendPort) => {
+              mark('backendReady');
               markBackendReady(backendPort, 'backendManager.lateReady');
             },
           }
@@ -998,6 +999,7 @@ const handleAppReady = async (): Promise<void> => {
       onStarted: (backendPort) => {
         exposeBackendPort(backendPort);
         if (backendManager.status === 'running') {
+          mark('backendReady');
           markBackendReady(backendPort, 'backendManager.start');
           return;
         }
