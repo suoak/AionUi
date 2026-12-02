@@ -1064,6 +1064,11 @@
     },
     "review": {
       "openRunReview": "Ver execuções e artefatos",
+      "recordedFiles": {
+        "title": "Arquivos registrados",
+        "notice": "As impressões digitais correspondem às versões registradas nos horários exibidos. O WorkMate não salvou cópias dos arquivos.",
+        "details": "Registro: {{time}} · Tamanho: {{size}}"
+      },
       "noArtifacts": "Nenhum plano ou objetivo está vinculado a esta execução",
       "open": "Review",
       "title": "Execution review",

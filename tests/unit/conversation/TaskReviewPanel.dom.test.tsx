@@ -28,7 +28,11 @@ vi.mock('@/renderer/pages/conversation/components/TaskRetryPolicyControl', () =>
 vi.mock('@/renderer/utils/platform', () => ({ openExternalUrl: mocks.openExternalUrl }));
 
 vi.mock('react-i18next', () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
+  useTranslation: () => ({
+    t: (key: string, options?: { time: string; size: string }) =>
+      options?.time ? `${options.time} · ${options.size}` : key,
+    i18n: { language: 'en-US' },
+  }),
 }));
 
 vi.mock('@arco-design/web-react', () => {
@@ -79,9 +83,26 @@ vi.mock('@arco-design/web-react', () => {
     Message: { error: vi.fn() },
     Modal: ({ visible, children }: { visible: boolean; children?: React.ReactNode }) =>
       visible ? <div>{children}</div> : null,
-    Select: Object.assign(({ children }: { children?: React.ReactNode }) => <div>{children}</div>, {
-      Option: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
-    }),
+    Select: Object.assign(
+      ({
+        children,
+        value,
+        onChange,
+      }: {
+        children?: React.ReactNode;
+        value?: string;
+        onChange?: (id: string) => void;
+      }) => (
+        <select aria-label='Run' value={value} onChange={(event) => onChange?.(event.currentTarget.value)}>
+          {children}
+        </select>
+      ),
+      {
+        Option: ({ children, value }: { children?: React.ReactNode; value: string }) => (
+          <option value={value}>{children}</option>
+        ),
+      }
+    ),
     Space: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
     Spin: () => <div>loading</div>,
     Tabs,
@@ -107,6 +128,95 @@ afterEach(() => {
 });
 
 describe('TaskReviewPanel', () => {
+  it('shows only typed file versions for the selected run and never opens a live path', async () => {
+    const taskId = 'file-versions-task';
+    const projectId = 'project-a';
+    const oldRun = {
+      id: 'file-versions-old',
+      task_session_id: taskId,
+      run_kind: 'execution',
+      status: 'completed',
+      started_at: 100,
+    };
+    const nextRun = { ...oldRun, id: 'file-versions-next', started_at: 200 };
+    const legacyRun = { ...oldRun, id: 'file-versions-old-core', started_at: 50 };
+    const planningRun = { ...oldRun, id: 'file-versions-planning', started_at: 300, run_kind: 'planning' };
+    const base = {
+      schema_version: 1,
+      project_id: projectId,
+      folder_id: 'folder-a',
+      file: { kind: 'project', pe_id: 'workspace-a', relative_path: 'reports/<b>report</b>.docx' },
+      sha256: 'a'.repeat(64),
+      size_bytes: 2048,
+    };
+    const item = (id: string, attrs: Record<string, unknown> = {}) => ({
+      id,
+      task_id: taskId,
+      run_id: oldRun.id,
+      kind: 'review_file_version',
+      created_at: 1_782_000_000_000,
+      metadata: base,
+      ...attrs,
+    });
+    const key = 'conversation.taskSession.review.recordedFiles';
+    mocks.listRuns.mockResolvedValue([oldRun, nextRun, legacyRun, planningRun]);
+    mocks.replay.mockResolvedValue(undefined);
+    mocks.getReview.mockImplementation(async ({ run_id }) => ({
+      task: { id: taskId, project_id: projectId },
+      run: [oldRun, nextRun, legacyRun, planningRun].find((run) => run.id === run_id),
+      evidence:
+        run_id === oldRun.id
+          ? [
+              item('good'),
+              item('legacy-diff', { kind: 'diff', reference: '/not/a/preview.docx' }),
+              item('wrong-run', { run_id: nextRun.id }),
+              item('wrong-task', { task_id: 'task-b' }),
+              item('wrong-project', { metadata: { ...base, project_id: 'project-b' } }),
+              item('future-schema', { metadata: { ...base, schema_version: 2 } }),
+              item('local-ref', { metadata: { ...base, file: { kind: 'local', path: '/private/foo.docx' } } }),
+              item('absolute-project-ref', {
+                metadata: { ...base, file: { ...base.file, relative_path: '/private/malformed.xlsx' } },
+              }),
+              item('bad-hash', { metadata: { ...base, sha256: 'invalid-digest' } }),
+              item('bad-size', { metadata: { ...base, size_bytes: -1 } }),
+              item('bad-time', { created_at: 9_000_000_000_000_000 }),
+            ]
+          : run_id === legacyRun.id
+            ? []
+            : [item('new-proof', { run_id, metadata: { ...base, sha256: 'b'.repeat(64) } })],
+      artifacts: [],
+      trace: [],
+      approvals: [],
+      acceptance_criteria: [],
+    }));
+    render(<TaskReviewPanel visible readOnly taskId={taskId} onCancel={vi.fn()} />);
+
+    const path = await screen.findByText(base.file.relative_path);
+    expect(path.querySelector('b, a')).toBeNull();
+    expect(screen.getByText(key + '.notice')).toBeTruthy();
+    expect(screen.getByText(/2 (KB|kB|KiB)/)).toBeTruthy();
+    expect(screen.getAllByText('SHA-256')).toHaveLength(1);
+    expect(screen.getByText(base.sha256)).toBeTruthy();
+    expect(screen.queryByRole('link')).toBeNull();
+    expect(screen.queryByText('/not/a/preview.docx')).toBeNull();
+
+    const select = screen.getByRole('combobox', { name: 'Run' });
+    fireEvent.change(select, { target: { value: nextRun.id } });
+    expect(await screen.findByText('b'.repeat(64))).toBeTruthy();
+    expect(screen.queryByText(base.sha256)).toBeNull();
+
+    const expectNoRecordedFiles = async (run: typeof legacyRun) => {
+      fireEvent.change(select, { target: { value: run.id } });
+      await waitFor(() => expect(mocks.getReview).toHaveBeenCalledWith({ id: taskId, run_id: run.id }));
+      await waitFor(() => expect(screen.getByText('conversation.taskSession.review.overview')).toBeTruthy());
+      expect(screen.queryByText(key + '.title')).toBeNull();
+    };
+    await expectNoRecordedFiles(legacyRun);
+    await expectNoRecordedFiles(planningRun);
+    expect(mocks.getRetainedOutput).not.toHaveBeenCalled();
+    expect(mocks.openExternalUrl).not.toHaveBeenCalled();
+  });
+
   it('shows only run-bound artifacts and reads the diff from the run conversation in read-only mode', async () => {
     const taskId = 'read-only-task';
     const run = {

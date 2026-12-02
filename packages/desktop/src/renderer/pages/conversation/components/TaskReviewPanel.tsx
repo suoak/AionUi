@@ -1,5 +1,6 @@
 import { ipcBridge } from '@/common';
 import type { TaskReview, TaskRun, TaskTraceEvent } from '@/common/types/agent/taskSession';
+import { isChatFileRef } from '@/common/types/chatFile';
 import {
   Alert,
   Button,
@@ -19,6 +20,7 @@ import { BranchOne, FileCode, Plan } from '@icon-park/react';
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
+import { formatByteSize, formatDateTime } from '@/renderer/services/i18n/format';
 import { openExternalUrl } from '@/renderer/utils/platform';
 import { AnnotatableDiff, parseDiffModel } from '../Preview/components/annotate';
 import { CreatePullRequestModal } from '../SourceControl/delivery/CreatePullRequestModal';
@@ -40,6 +42,55 @@ type Props = {
 const value = (input: unknown) => (input === undefined || input === null || input === '' ? '—' : String(input));
 const formatTime = (timestamp?: number) => (timestamp ? new Date(timestamp).toLocaleString() : '—');
 const payloadValue = (event: TaskTraceEvent, key: string) => value(event.payload[key]);
+
+// Sprint 12 adds a versioned evidence kind. A generic change or diff is not a
+// captured version, and none of these records is an address for opening a file.
+const recordedFileVersions = (review: TaskReview | undefined, taskId: string, runId: string | undefined) => {
+  if (
+    !review?.task.project_id ||
+    review.task.id !== taskId ||
+    review.run.task_session_id !== taskId ||
+    review.run.id !== runId ||
+    review.run.run_kind !== 'execution' ||
+    review.run.status !== 'completed'
+  ) {
+    return [];
+  }
+  const versions = [];
+  for (const item of review.evidence) {
+    if (item.kind !== 'review_file_version' || item.task_id !== taskId || item.run_id !== runId) continue;
+    const { schema_version, project_id, folder_id, file, sha256, size_bytes } = item.metadata ?? {};
+    if (
+      schema_version !== 1 ||
+      project_id !== review.task.project_id ||
+      typeof folder_id !== 'string' ||
+      !folder_id ||
+      !isChatFileRef(file) ||
+      file.kind !== 'project' ||
+      !file.pe_id ||
+      /[\p{Cc}\\:]/u.test(file.relative_path) ||
+      file.relative_path.split('/').some((part) => !part || part === '.' || part === '..') ||
+      typeof sha256 !== 'string' ||
+      !/^[a-f0-9]{64}$/.test(sha256) ||
+      typeof size_bytes !== 'number' ||
+      !Number.isSafeInteger(size_bytes) ||
+      size_bytes < 0 ||
+      !Number.isSafeInteger(item.created_at) ||
+      item.created_at <= 0 ||
+      item.created_at > 8.64e15
+    ) {
+      continue;
+    }
+    versions.push({
+      id: item.id,
+      path: file.relative_path,
+      sha256,
+      sizeBytes: size_bytes,
+      recordedAt: item.created_at,
+    });
+  }
+  return versions;
+};
 
 /**
  * A retained (immutable) TaskRun diff, annotatable in the `task_run` scope
@@ -73,7 +124,7 @@ const TaskRunDiff: React.FC<{ patch: string; runId: string; taskId: string; conv
 };
 
 const TaskReviewPanel: React.FC<Props> = ({ visible, taskId, conversationId, readOnly = false, onCancel }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [selectedRunId, setSelectedRunId] = useState<string>();
   const [diffs, setDiffs] = useState<Record<string, string>>({});
   const [loadingDiff, setLoadingDiff] = useState<string>();
@@ -97,6 +148,7 @@ const TaskReviewPanel: React.FC<Props> = ({ visible, taskId, conversationId, rea
   );
   // Older aioncore has no replay endpoint: the tab stays hidden.
   const replayFirstPage = useFirstReplayPage(taskId, runId, visible);
+  const fileVersions = useMemo(() => recordedFileVersions(review, taskId, runId), [review, taskId, runId]);
   const changes = useMemo(() => review?.evidence.filter((item) => item.kind === 'file') ?? [], [review]);
   const artifacts = useMemo(
     () =>
@@ -248,7 +300,7 @@ const TaskReviewPanel: React.FC<Props> = ({ visible, taskId, conversationId, rea
           <EmptyState icon={Plan} size='compact' title={t('conversation.taskSession.review.noRuns')} />
         ) : null}
         {review ? (
-          <Tabs defaultActiveTab='overview'>
+          <Tabs key={review.run.id} defaultActiveTab='overview'>
             <Tabs.TabPane key='overview' title={t('conversation.taskSession.review.overview')}>
               {renderOverview(review)}
             </Tabs.TabPane>
@@ -271,6 +323,37 @@ const TaskReviewPanel: React.FC<Props> = ({ visible, taskId, conversationId, rea
                 <EmptyState icon={Plan} size='compact' title={t('conversation.taskSession.review.noArtifacts')} />
               )}
             </Tabs.TabPane>
+            {fileVersions.length ? (
+              <Tabs.TabPane key='recordedFiles' title={t('conversation.taskSession.review.recordedFiles.title')}>
+                <div className='flex flex-col gap-12px' data-testid='task-run-file-versions'>
+                  <Alert type='info' content={t('conversation.taskSession.review.recordedFiles.notice')} />
+                  <List
+                    dataSource={fileVersions}
+                    render={(item) => (
+                      <List.Item key={item.id}>
+                        <div className='min-w-0 flex flex-col gap-4px'>
+                          <Typography.Text className='break-all' dir='auto'>
+                            {item.path}
+                          </Typography.Text>
+                          <Typography.Text type='secondary'>
+                            {t('conversation.taskSession.review.recordedFiles.details', {
+                              time: formatDateTime(item.recordedAt, i18n?.language),
+                              size: formatByteSize(item.sizeBytes, i18n?.language),
+                            })}
+                          </Typography.Text>
+                          <div className='flex items-baseline flex-wrap gap-x-6px'>
+                            <Typography.Text type='secondary'>SHA-256</Typography.Text>
+                            <Typography.Text code copyable className='break-all' dir='ltr'>
+                              {item.sha256}
+                            </Typography.Text>
+                          </div>
+                        </div>
+                      </List.Item>
+                    )}
+                  />
+                </div>
+              </Tabs.TabPane>
+            ) : null}
             <Tabs.TabPane key='changes' title={t('conversation.taskSession.review.changes')}>
               {changes.length ? (
                 <List

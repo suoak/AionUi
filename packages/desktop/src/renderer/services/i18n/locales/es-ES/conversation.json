@@ -1064,6 +1064,11 @@
     },
     "review": {
       "openRunReview": "Ver ejecuciones y artefactos",
+      "recordedFiles": {
+        "title": "Archivos registrados",
+        "notice": "Las huellas corresponden a las versiones registradas en las fechas indicadas. WorkMate no guardó copias de los archivos.",
+        "details": "Registro: {{time}} · Tamaño: {{size}}"
+      },
       "noArtifacts": "No hay ningún plan u objetivo vinculado a esta ejecución",
       "open": "Review",
       "title": "Execution review",

@@ -1064,6 +1064,11 @@
     },
     "review": {
       "openRunReview": "실행 기록 및 산출물 보기",
+      "recordedFiles": {
+        "title": "기록된 파일",
+        "notice": "지문은 표시된 시점의 파일 버전을 나타냅니다. WorkMate는 파일 사본을 저장하지 않았습니다.",
+        "details": "기록 시간: {{time}} · 크기: {{size}}"
+      },
       "noArtifacts": "이 실행에 연결된 계획이나 목표가 없습니다",
       "open": "Review",
       "title": "Execution review",

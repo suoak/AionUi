@@ -1064,6 +1064,11 @@
     },
     "review": {
       "openRunReview": "Voir les exécutions et les artefacts",
+      "recordedFiles": {
+        "title": "Fichiers enregistrés",
+        "notice": "Les empreintes correspondent aux versions relevées aux dates indiquées. WorkMate n’a pas conservé de copie des fichiers.",
+        "details": "Relevé : {{time}} · Taille : {{size}}"
+      },
       "noArtifacts": "Aucun plan ni objectif n’est associé à cette exécution",
       "open": "Review",
       "title": "Execution review",

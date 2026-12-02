@@ -1064,6 +1064,11 @@
     },
     "review": {
       "openRunReview": "檢視執行紀錄與產出",
+      "recordedFiles": {
+        "title": "已登記檔案",
+        "notice": "指紋對應登記時的檔案版本。WorkMate 未儲存檔案副本。",
+        "details": "登記時間：{{time}} · 大小：{{size}}"
+      },
       "noArtifacts": "本次執行未關聯計畫或目標",
       "open": "Review",
       "title": "Execution review",
