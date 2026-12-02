@@ -1064,6 +1064,11 @@
     },
     "review": {
       "openRunReview": "查看运行记录和产物",
+      "recordedFiles": {
+        "title": "已登记文件",
+        "notice": "指纹对应登记时的文件版本。WorkMate 未保存文件副本。",
+        "details": "登记时间：{{time}} · 大小：{{size}}"
+      },
       "noArtifacts": "本次运行没有关联的计划或目标",
       "open": "复核",
       "title": "执行复核",

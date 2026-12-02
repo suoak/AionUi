@@ -1064,6 +1064,11 @@
     },
     "review": {
       "openRunReview": "実行履歴と成果物を表示",
+      "recordedFiles": {
+        "title": "記録済みファイル",
+        "notice": "指紋は表示された時点のファイルのバージョンを示します。WorkMate はファイルのコピーを保存していません。",
+        "details": "記録日時：{{time}} · サイズ：{{size}}"
+      },
       "noArtifacts": "この実行に関連付けられた計画や目標はありません",
       "open": "Review",
       "title": "Execution review",

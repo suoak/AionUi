@@ -1064,6 +1064,11 @@
     },
     "review": {
       "openRunReview": "Çalıştırmaları ve çıktıları görüntüle",
+      "recordedFiles": {
+        "title": "Kayda alınan dosyalar",
+        "notice": "Parmak izleri, belirtilen zamanda kayda alınan dosya sürümlerini gösterir. WorkMate dosyaların kopyasını saklamadı.",
+        "details": "Kayıt: {{time}} · Boyut: {{size}}"
+      },
       "noArtifacts": "Bu çalıştırmayla bağlantılı plan veya hedef yok",
       "open": "Review",
       "title": "Execution review",

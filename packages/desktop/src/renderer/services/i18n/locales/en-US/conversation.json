@@ -1064,6 +1064,11 @@
     },
     "review": {
       "openRunReview": "View runs and artifacts",
+      "recordedFiles": {
+        "title": "Recorded files",
+        "notice": "These fingerprints describe the versions recorded at the times shown. WorkMate did not save a copy of the files.",
+        "details": "Recorded {{time}} · {{size}}"
+      },
       "noArtifacts": "No plan or goal is linked to this run",
       "open": "Review",
       "title": "Execution review",
