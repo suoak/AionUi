@@ -1,5 +1,11 @@
 import { ipcBridge } from '@/common';
-import type { TaskReview, TaskReviewFileCheck, TaskRun, TaskTraceEvent } from '@/common/types/agent/taskSession';
+import type {
+  TaskReview,
+  TaskReviewFileCheck,
+  TaskReviewFilePreview,
+  TaskRun,
+  TaskTraceEvent,
+} from '@/common/types/agent/taskSession';
 import { isChatFileRef } from '@/common/types/chatFile';
 import {
   Alert,
@@ -139,6 +145,85 @@ const ReviewFileCheck: React.FC<{ taskId: string; runId: string; evidenceId: str
         ) : null}
       </span>
     </Space>
+  );
+};
+
+const ReviewDocxPreview: React.FC<{ taskId: string; runId: string; evidenceId: string }> = ({
+  taskId,
+  runId,
+  evidenceId,
+}) => {
+  const { t } = useTranslation();
+  const requesting = useRef(false);
+  const [loading, setLoading] = useState(false);
+  const [result, setResult] = useState<TaskReviewFilePreview>();
+  const preview = async () => {
+    if (requesting.current) return;
+    if (result) {
+      setResult(undefined);
+      return;
+    }
+    requesting.current = true;
+    setLoading(true);
+    try {
+      const response = await ipcBridge.taskSession.run.previewReviewFile.invoke({
+        id: taskId,
+        run_id: runId,
+        evidence_id: evidenceId,
+      });
+      if (
+        (response?.status === 'ready' &&
+          typeof response.text === 'string' &&
+          typeof response.truncated === 'boolean') ||
+        response?.status === 'differs'
+      ) {
+        setResult(response);
+      } else {
+        setResult({ status: 'unavailable' });
+      }
+    } catch {
+      setResult({ status: 'unavailable' });
+    } finally {
+      requesting.current = false;
+      setLoading(false);
+    }
+  };
+  return (
+    <div className='flex flex-col items-start gap-4px'>
+      <Button size='mini' loading={loading} aria-expanded={Boolean(result)} onClick={() => void preview()}>
+        {result
+          ? t('conversation.taskSession.review.recordedFiles.closePreview')
+          : t('conversation.taskSession.review.recordedFiles.preview')}
+      </Button>
+      {result?.status === 'ready' ? (
+        <div className='w-full min-w-0' data-testid='task-review-docx-preview'>
+          <Typography.Text type='secondary'>
+            {t('conversation.taskSession.review.recordedFiles.previewNotice')}
+          </Typography.Text>
+          {result.text ? (
+            <pre
+              dir='auto'
+              tabIndex={0}
+              aria-label={t('conversation.taskSession.review.recordedFiles.preview')}
+              className='my-4px max-h-320px overflow-auto whitespace-pre-wrap break-words border border-solid border-color-border-2 rd-6px p-8px font-inherit'
+            >
+              {result.text}
+            </pre>
+          ) : (
+            <div role='status'>{t('conversation.taskSession.review.recordedFiles.previewEmpty')}</div>
+          )}
+          {result.truncated ? (
+            <div role='status'>{t('conversation.taskSession.review.recordedFiles.previewTruncated')}</div>
+          ) : null}
+        </div>
+      ) : result ? (
+        <div role='status'>
+          {result.status === 'differs'
+            ? t('conversation.taskSession.review.recordedFiles.previewDiffers')
+            : t('conversation.taskSession.review.recordedFiles.previewUnavailable')}
+        </div>
+      ) : null}
+    </div>
   );
 };
 
@@ -399,6 +484,9 @@ const TaskReviewPanel: React.FC<Props> = ({ visible, taskId, conversationId, rea
                           </div>
                           {review.review_file_check_supported === true ? (
                             <ReviewFileCheck taskId={taskId} runId={review.run.id} evidenceId={item.id} />
+                          ) : null}
+                          {review.review_docx_preview_supported === true && /\.docx$/i.test(item.path) ? (
+                            <ReviewDocxPreview taskId={taskId} runId={review.run.id} evidenceId={item.id} />
                           ) : null}
                         </div>
                       </List.Item>

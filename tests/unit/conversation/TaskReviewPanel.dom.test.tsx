@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
   listRuns: vi.fn(),
   getReview: vi.fn(),
   checkReviewFile: vi.fn(),
+  previewReviewFile: vi.fn(),
   getRetainedOutput: vi.fn(),
   listDeliveries: vi.fn(),
   openExternalUrl: vi.fn(),
@@ -20,6 +21,7 @@ vi.mock('@/common', () => ({
         review: { invoke: mocks.getReview },
         replay: { invoke: mocks.replay },
         checkReviewFile: { invoke: mocks.checkReviewFile },
+        previewReviewFile: { invoke: mocks.previewReviewFile },
       },
     },
     conversation: { getRetainedOutput: { invoke: mocks.getRetainedOutput } },
@@ -345,6 +347,71 @@ describe('TaskReviewPanel', () => {
     expect(await screen.findByText('report.xlsx')).toBeTruthy();
     expect(screen.queryByRole('button', { name: key + '.check' })).toBeNull();
     expect(screen.queryByText(key + '.checkFailed')).toBeNull();
+  });
+
+  it('lazily previews matched DOCX as literal text and never reuses it on reopen', async () => {
+    const taskId = 'preview-task';
+    const run = {
+      id: 'preview-run',
+      task_session_id: taskId,
+      run_kind: 'execution',
+      status: 'completed',
+      started_at: 1,
+    };
+    const oldRun = { ...run, id: 'preview-old-core' };
+    const key = 'conversation.taskSession.review.recordedFiles';
+    mocks.listRuns.mockResolvedValue([run, oldRun]);
+    mocks.replay.mockResolvedValue(undefined);
+    mocks.getReview.mockImplementation(async ({ run_id }) => ({
+      task: { id: taskId, project_id: 'project' },
+      run: run_id === run.id ? run : oldRun,
+      ...(run_id === run.id ? { review_docx_preview_supported: true } : {}),
+      evidence: ['report.DOCX', 'sheet.xlsx'].map((relative_path, idx) => ({
+        id: 'version-' + idx,
+        task_id: taskId,
+        run_id,
+        kind: 'review_file_version',
+        created_at: 1_782_000_000_000,
+        metadata: {
+          schema_version: 1,
+          project_id: 'project',
+          folder_id: 'folder',
+          file: { kind: 'project', pe_id: 'workspace', relative_path },
+          sha256: 'c'.repeat(64),
+          size_bytes: 25,
+        },
+      })),
+      artifacts: [],
+      trace: [],
+      approvals: [],
+      acceptance_criteria: [],
+    }));
+    const mark = '<b>Literal DOCX body, not an HTML element</b>';
+    mocks.previewReviewFile
+      .mockResolvedValueOnce({ status: 'ready', text: mark, truncated: true })
+      .mockResolvedValueOnce({ status: 'differs' });
+    render(<TaskReviewPanel visible readOnly taskId={taskId} onCancel={vi.fn()} />);
+
+    const open = await screen.findByRole('button', { name: key + '.preview' });
+    expect(screen.getAllByRole('button', { name: key + '.preview' })).toHaveLength(1);
+    expect(mocks.previewReviewFile).not.toHaveBeenCalled();
+    fireEvent.click(open);
+    const literal = await screen.findByText(mark);
+    expect(literal).toBeInstanceOf(HTMLPreElement);
+    expect(literal.querySelector('b')).toBeNull();
+    expect(screen.getByText(key + '.previewTruncated')).toBeTruthy();
+    expect(mocks.previewReviewFile).toHaveBeenCalledWith({ id: taskId, run_id: run.id, evidence_id: 'version-0' });
+
+    fireEvent.click(screen.getByRole('button', { name: key + '.closePreview' }));
+    expect(screen.queryByText(mark)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: key + '.preview' }));
+    expect(await screen.findByText(key + '.previewDiffers')).toBeTruthy();
+    expect(screen.queryByText(mark)).toBeNull();
+    expect(mocks.previewReviewFile).toHaveBeenCalledTimes(2);
+    fireEvent.change(screen.getByRole('combobox', { name: 'Run' }), { target: { value: oldRun.id } });
+    await waitFor(() => expect(mocks.getReview).toHaveBeenCalledWith({ id: taskId, run_id: oldRun.id }));
+    expect(await screen.findByText('report.DOCX')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: key + '.preview' })).toBeNull();
   });
 
   it('shows an empty state when no run exists, without requesting run details', async () => {

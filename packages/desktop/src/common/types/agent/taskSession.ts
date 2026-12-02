@@ -424,6 +424,10 @@ export type TaskEvidence = {
 
 export type TaskReviewFileCheck = { status: 'matches' | 'differs' | 'unavailable' };
 
+export type TaskReviewFilePreview =
+  | { status: 'ready'; text: string; truncated: boolean }
+  | { status: 'differs' | 'unavailable' | 'unsupported_format' };
+
 export type TaskReview = {
   task: TaskSession;
   run: TaskRun;
@@ -434,6 +438,7 @@ export type TaskReview = {
   checkpoints: TaskCheckpoint[];
   evidence: TaskEvidence[];
   review_file_check_supported?: boolean;
+  review_docx_preview_supported?: boolean;
   summary: {
     status: TaskRunStatus;
     files_changed: number;

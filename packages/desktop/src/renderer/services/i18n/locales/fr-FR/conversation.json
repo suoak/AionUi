@@ -1065,6 +1065,13 @@
     "review": {
       "openRunReview": "Voir les exécutions et les artefacts",
       "recordedFiles": {
+        "preview": "Aperçu du texte Word relevé",
+        "closePreview": "Fermer l’aperçu",
+        "previewNotice": "Extrait du texte vérifié en lecture seule. La mise en forme et les images ne sont pas affichées.",
+        "previewDiffers": "Le fichier a changé. La version relevée ne peut pas être prévisualisée.",
+        "previewUnavailable": "Le texte relevé n’a pas pu être prévisualisé.",
+        "previewTruncated": "L’aperçu a été raccourci.",
+        "previewEmpty": "Aucun texte principal trouvé.",
         "check": "Vérifier le fichier actuel",
         "matches": "Identique au moment du contrôle",
         "differs": "Version différente",

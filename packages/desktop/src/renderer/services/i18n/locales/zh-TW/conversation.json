@@ -1065,6 +1065,13 @@
     "review": {
       "openRunReview": "檢視執行紀錄與產出",
       "recordedFiles": {
+        "preview": "預覽登記版正文",
+        "closePreview": "關閉預覽",
+        "previewNotice": "僅顯示核對一致的 Word 正文，不包含排版和圖片。",
+        "previewDiffers": "檔案已變更，無法預覽登記版本。",
+        "previewUnavailable": "無法預覽登記版正文。",
+        "previewTruncated": "只顯示部分正文。",
+        "previewEmpty": "找不到正文。",
         "check": "核對目前檔案",
         "matches": "核對時與登記版本一致",
         "differs": "與登記版本不同",

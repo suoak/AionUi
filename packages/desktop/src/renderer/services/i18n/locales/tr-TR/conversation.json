@@ -1065,6 +1065,13 @@
     "review": {
       "openRunReview": "Çalıştırmaları ve çıktıları görüntüle",
       "recordedFiles": {
+        "preview": "Kaydedilen Word metnini önizle",
+        "closePreview": "Önizlemeyi kapat",
+        "previewNotice": "Doğrulanan belgenin salt okunur metin özeti. Biçim ve görseller gösterilmez.",
+        "previewDiffers": "Dosya değişti. Kayıtlı sürüm önizlenemiyor.",
+        "previewUnavailable": "Kayıtlı metin önizlenemedi.",
+        "previewTruncated": "Önizleme kısaltıldı.",
+        "previewEmpty": "Ana metin bulunamadı.",
         "check": "Mevcut dosyayı kontrol et",
         "matches": "Kontrol anında eşleşti",
         "differs": "Sürüm farklı",

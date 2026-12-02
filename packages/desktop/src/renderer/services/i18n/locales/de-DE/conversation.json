@@ -1065,6 +1065,13 @@
     "review": {
       "openRunReview": "Ausführungen und Artefakte anzeigen",
       "recordedFiles": {
+        "preview": "Erfassten Word-Text ansehen",
+        "closePreview": "Vorschau schließen",
+        "previewNotice": "Schreibgeschützter Auszug aus dem geprüften Text. Formatierung und Bilder werden nicht angezeigt.",
+        "previewDiffers": "Die Datei wurde geändert. Die erfasste Version ist nicht als Vorschau verfügbar.",
+        "previewUnavailable": "Der erfasste Text konnte nicht angezeigt werden.",
+        "previewTruncated": "Vorschau gekürzt.",
+        "previewEmpty": "Kein Haupttext gefunden.",
         "check": "Aktuelle Datei prüfen",
         "matches": "Bei der Prüfung identisch",
         "differs": "Version weicht ab",

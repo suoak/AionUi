@@ -1065,6 +1065,13 @@
     "review": {
       "openRunReview": "Ver ejecuciones y artefactos",
       "recordedFiles": {
+        "preview": "Vista previa del texto registrado de Word",
+        "closePreview": "Cerrar vista previa",
+        "previewNotice": "Extracto verificado de solo lectura. No se muestran el formato ni las imágenes.",
+        "previewDiffers": "El archivo ha cambiado. No se puede previsualizar la versión registrada.",
+        "previewUnavailable": "No se pudo previsualizar el texto registrado.",
+        "previewTruncated": "Vista previa acortada.",
+        "previewEmpty": "No se encontró texto principal.",
         "check": "Comprobar el archivo actual",
         "matches": "Coincidía al comprobarlo",
         "differs": "La versión es distinta",
