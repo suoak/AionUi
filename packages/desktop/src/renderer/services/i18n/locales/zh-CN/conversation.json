@@ -1065,6 +1065,11 @@
     "review": {
       "openRunReview": "查看运行记录和产物",
       "recordedFiles": {
+        "previewSheet": "预览登记版表格",
+        "sheetNotice": "仅显示首个可见工作表，最多 A1:J20。公式有已保存的结果才会显示，不重新计算。",
+        "sheetEmpty": "预览范围内没有单元格内容。",
+        "sheetTruncated": "部分行、列或单元格文字未显示。",
+        "sheetUnavailable": "无法预览登记版表格。",
         "preview": "预览登记版正文",
         "closePreview": "关闭预览",
         "previewNotice": "仅显示核验一致的 Word 正文，不包含排版和图片。",

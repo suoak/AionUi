@@ -414,6 +414,75 @@ describe('TaskReviewPanel', () => {
     expect(screen.queryByRole('button', { name: key + '.preview' })).toBeNull();
   });
 
+  it('shows the verified worksheet grid as literal data only and checks again after closing', async () => {
+    const taskId = 'sheet-preview-task';
+    const run = {
+      id: 'sheet-preview-run',
+      task_session_id: taskId,
+      run_kind: 'execution',
+      status: 'completed',
+      started_at: 1,
+    };
+    const key = 'conversation.taskSession.review.recordedFiles';
+    mocks.listRuns.mockResolvedValue([run]);
+    mocks.replay.mockResolvedValue(undefined);
+    mocks.getReview.mockResolvedValue({
+      task: { id: taskId, project_id: 'project' },
+      run,
+      review_xlsx_preview_supported: true,
+      evidence: [
+        {
+          id: 'sheet-proof',
+          task_id: taskId,
+          run_id: run.id,
+          kind: 'review_file_version',
+          created_at: 1_782_000_000_000,
+          metadata: {
+            schema_version: 1,
+            project_id: 'project',
+            folder_id: 'folder',
+            file: { kind: 'project', pe_id: 'workspace', relative_path: 'report.XLSX' },
+            sha256: 'd'.repeat(64),
+            size_bytes: 89,
+          },
+        },
+      ],
+      artifacts: [],
+      trace: [],
+      approvals: [],
+      acceptance_criteria: [],
+    });
+    const literal = '<b>cell</b>';
+    mocks.previewReviewFile
+      .mockResolvedValueOnce({
+        status: 'table',
+        sheet: 'Summary & data',
+        rows: [
+          [literal, '42'],
+          ['', 'C'],
+        ],
+        truncated: true,
+      })
+      .mockResolvedValueOnce({ status: 'differs' });
+    render(<TaskReviewPanel visible readOnly taskId={taskId} onCancel={vi.fn()} />);
+
+    fireEvent.click(await screen.findByRole('button', { name: key + '.previewSheet' }));
+    const table = await screen.findByRole('table', { name: 'Summary & data' });
+    const dataCell = screen.getByRole('cell', { name: literal });
+    expect(dataCell.querySelector('b')).toBeNull();
+    expect(table.querySelectorAll('tbody tr')).toHaveLength(2);
+    expect(screen.getByRole('columnheader', { name: 'B' })).toBeTruthy();
+    expect(screen.getByRole('rowheader', { name: '2' })).toBeTruthy();
+    expect(screen.getByText(key + '.sheetTruncated')).toBeTruthy();
+    expect(mocks.previewReviewFile).toHaveBeenCalledWith({ id: taskId, run_id: run.id, evidence_id: 'sheet-proof' });
+
+    fireEvent.click(screen.getByRole('button', { name: key + '.closePreview' }));
+    fireEvent.click(screen.getByRole('button', { name: key + '.previewSheet' }));
+    expect(await screen.findByText(key + '.previewDiffers')).toBeTruthy();
+    expect(screen.queryByRole('table')).toBeNull();
+    expect(mocks.previewReviewFile).toHaveBeenCalledTimes(2);
+  });
+
   it('shows an empty state when no run exists, without requesting run details', async () => {
     mocks.listRuns.mockResolvedValue([]);
     render(<TaskReviewPanel visible readOnly taskId='empty-task' onCancel={vi.fn()} />);

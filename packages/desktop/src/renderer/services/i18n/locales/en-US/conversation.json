@@ -1065,6 +1065,11 @@
     "review": {
       "openRunReview": "View runs and artifacts",
       "recordedFiles": {
+        "previewSheet": "Preview recorded worksheet",
+        "sheetNotice": "First visible worksheet, up to A1:J20. Formula results shown here were saved in the file; nothing is recalculated.",
+        "sheetEmpty": "No cells found in the preview area.",
+        "sheetTruncated": "Some rows, columns, or cell text were omitted.",
+        "sheetUnavailable": "The recorded worksheet could not be previewed.",
         "preview": "Preview recorded Word text",
         "closePreview": "Close preview",
         "previewNotice": "Read-only excerpt of verified document text. Formatting and images are not shown.",

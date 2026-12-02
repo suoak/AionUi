@@ -1065,6 +1065,11 @@
     "review": {
       "openRunReview": "Ver execuções e artefatos",
       "recordedFiles": {
+        "previewSheet": "Visualizar planilha registrada",
+        "sheetNotice": "Primeira planilha visível, até A1:J20. Fórmulas exibem apenas valores salvos, sem recálculo.",
+        "sheetEmpty": "Não há conteúdo de células na área de visualização.",
+        "sheetTruncated": "Algumas linhas, colunas ou partes do texto foram omitidas.",
+        "sheetUnavailable": "Não foi possível visualizar a planilha registrada.",
         "preview": "Visualizar o texto registrado do Word",
         "closePreview": "Fechar visualização",
         "previewNotice": "Trecho verificado do texto, somente para leitura. Formatação e imagens não são exibidas.",

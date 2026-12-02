@@ -1065,6 +1065,11 @@
     "review": {
       "openRunReview": "檢視執行紀錄與產出",
       "recordedFiles": {
+        "previewSheet": "預覽登記版表格",
+        "sheetNotice": "僅顯示首個可見工作表，最多 A1:J20。公式有已儲存的結果才會顯示，不重新計算。",
+        "sheetEmpty": "預覽範圍內沒有儲存格內容。",
+        "sheetTruncated": "部分列、欄或儲存格文字未顯示。",
+        "sheetUnavailable": "無法預覽登記版表格。",
         "preview": "預覽登記版正文",
         "closePreview": "關閉預覽",
         "previewNotice": "僅顯示核對一致的 Word 正文，不包含排版和圖片。",

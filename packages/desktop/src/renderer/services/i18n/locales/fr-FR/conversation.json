@@ -1065,6 +1065,11 @@
     "review": {
       "openRunReview": "Voir les exécutions et les artefacts",
       "recordedFiles": {
+        "previewSheet": "Aperçu de la feuille enregistrée",
+        "sheetNotice": "Première feuille visible, jusqu’à A1:J20. Les résultats de formules enregistrés sont affichés sans recalcul.",
+        "sheetEmpty": "Aucun contenu de cellule dans la zone d’aperçu.",
+        "sheetTruncated": "Certaines lignes, colonnes ou portions de texte sont omises.",
+        "sheetUnavailable": "La feuille enregistrée n’a pas pu être prévisualisée.",
         "preview": "Aperçu du texte Word relevé",
         "closePreview": "Fermer l’aperçu",
         "previewNotice": "Extrait du texte vérifié en lecture seule. La mise en forme et les images ne sont pas affichées.",
