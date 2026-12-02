@@ -9,6 +9,10 @@ import path from 'node:path';
 
 export const SQLITE_FIXTURE_TITLE = 'WorkMate synthetic SQLite history benchmark';
 
+export function sqliteFixtureMessageId(conversationId: string, index: number): string {
+  return `benchmark-${conversationId}-${String(index).padStart(4, '0')}`;
+}
+
 /** Populate only a new synthetic conversation in the runner's disposable Core database. */
 export async function seedSqliteHistory(
   profile: string,
@@ -37,7 +41,7 @@ export async function seedSqliteHistory(
     );
     const start = Date.now() - messages.length * 1000;
     for (const [index, message] of messages.entries()) {
-      const id = `benchmark-${conversationId}-${String(index).padStart(4, '0')}`;
+      const id = sqliteFixtureMessageId(conversationId, index);
       insert.run(
         id,
         conversationId,

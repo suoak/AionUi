@@ -26,6 +26,8 @@ import {
   measureHistoryFirstScreen,
   measureSqliteHistory,
   type SqlitePagePhases,
+  type HistoryInput,
+  type ScrollTrial,
 } from './startup-bench/historyScenario';
 
 // ── CLI args ────────────────────────────────────────────────────────────────
@@ -40,6 +42,8 @@ type Args = {
   withHistory: boolean;
   withSqliteHistory: boolean;
   verifyLinuxCore: boolean;
+  sqliteInput: HistoryInput | null;
+  requireForeground: boolean;
 };
 
 function parseArgs(): Args {
@@ -54,6 +58,8 @@ function parseArgs(): Args {
     withHistory: false,
     withSqliteHistory: false,
     verifyLinuxCore: false,
+    sqliteInput: null,
+    requireForeground: false,
   };
 
   for (let i = 0; i < argv.length; i++) {
@@ -80,6 +86,14 @@ function parseArgs(): Args {
       args.withHistory = true;
     } else if (flag === '--with-sqlite-history') {
       args.withSqliteHistory = true;
+    } else if (flag === '--sqlite-input') {
+      if (next !== 'script' && next !== 'wheel' && next !== 'manual') {
+        throw new Error('--sqlite-input requires script, wheel, or manual.');
+      }
+      args.sqliteInput = next;
+      i++;
+    } else if (flag === '--require-foreground') {
+      args.requireForeground = true;
     } else if (flag === '--verify-linux-core') {
       args.verifyLinuxCore = true;
     }
@@ -87,6 +101,15 @@ function parseArgs(): Args {
 
   if (args.withHistory && args.withSqliteHistory) {
     throw new Error('Choose one history scenario per run: --with-history or --with-sqlite-history.');
+  }
+  if (args.requireForeground && process.platform === 'linux' && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY) {
+    throw new Error('--require-foreground needs a Linux desktop display.');
+  }
+  if ((args.sqliteInput || args.requireForeground) && !args.withSqliteHistory) {
+    throw new Error('--sqlite-input and --require-foreground require --with-sqlite-history.');
+  }
+  if (args.sqliteInput === 'manual' && !args.requireForeground) {
+    throw new Error('Manual wheel trials require --require-foreground.');
   }
   if (!Number.isFinite(args.iterations) || args.iterations < 1) args.iterations = 5;
   return args;
@@ -139,6 +162,7 @@ type StartupTiming = {
   sqlitePreviousPageMs: number | null;
   sqlitePreviousPageResponseMs: number | null;
   sqlitePagePhases: SqlitePagePhases | null;
+  sqliteScrollTrial: ScrollTrial | null;
   historyFailureReason: string | null;
   electronVersion: string | null;
   coreSha256: string | null;
@@ -427,6 +451,25 @@ async function verifyLinuxCoreChild(electronPid: number, expected: ExpectedLinux
 
 // ── Single iteration ────────────────────────────────────────────────────────
 
+async function verifyForeground(app: ElectronApplication, page: Page) {
+  const nativeForeground = await app.evaluate(({ BrowserWindow, app }, pageUrl) => {
+    // Match the actual window, not document visibility alone or a focused DevTools window.
+    if (app.commandLine.hasSwitch('headless') || app.commandLine.getSwitchValue('ozone-platform') === 'headless') {
+      return false;
+    }
+    const documentUrl = pageUrl.split('#')[0];
+    return BrowserWindow.getAllWindows().some(
+      (window) =>
+        window.isVisible() &&
+        !window.isMinimized() &&
+        window.isFocused() &&
+        window.webContents.getURL().split('#')[0] === documentUrl
+    );
+  }, page.url());
+  const rendererForeground = await page.evaluate(() => document.visibilityState === 'visible' && document.hasFocus());
+  if (!nativeForeground || !rendererForeground) throw new Error('History benchmark: desktop window is not foreground.');
+}
+
 async function runOneIteration(
   iteration: number,
   args: Args,
@@ -454,6 +497,7 @@ async function runOneIteration(
   let sqlitePreviousPageMs: number | null = null;
   let sqlitePreviousPageResponseMs: number | null = null;
   let sqlitePagePhases: SqlitePagePhases | null = null;
+  let sqliteScrollTrial: ScrollTrial | null = null;
 
   try {
     app = await launchApp(build, profileDir, args);
@@ -504,7 +548,15 @@ async function runOneIteration(
           throw new Error('History benchmark: refusing to seed outside the temporary profile.');
         }
         if (args.withSqliteHistory) {
-          const sample = await measureSqliteHistory(page, args.interactiveTimeoutMs, profileDir);
+          if (args.requireForeground) await verifyForeground(app, page);
+          const sample = await measureSqliteHistory(
+            page,
+            args.interactiveTimeoutMs,
+            profileDir,
+            args.sqliteInput ?? undefined
+          );
+          if (args.requireForeground) await verifyForeground(app, page);
+          sqliteScrollTrial = sample.scrollTrial ?? null;
           historyFirstScreenMs = sample.firstScreenMs;
           sqlitePreviousPageMs = sample.previousPageMs;
           sqlitePreviousPageResponseMs = sample.previousPageResponseMs;
@@ -572,6 +624,7 @@ async function runOneIteration(
     sqlitePreviousPageMs,
     sqlitePreviousPageResponseMs,
     sqlitePagePhases,
+    sqliteScrollTrial,
     historyFailureReason,
     electronVersion,
     coreSha256,
@@ -753,6 +806,8 @@ function writeJsonReport(
       osRelease: os.release(),
       profile: 'fresh-per-iteration',
       expectedCoreSha256: expectedCore?.sha256 ?? null,
+      sqliteInput: args.sqliteInput ?? (args.withSqliteHistory ? 'legacy-script' : null),
+      requireForeground: args.requireForeground,
       historyScenario: args.withSqliteHistory ? 'sqlite' : args.withHistory ? 'journal' : null,
     },
     iterations: results.length,

@@ -5,7 +5,7 @@
  */
 
 import type { Page, Request, Response } from 'playwright';
-import { seedSqliteHistory, SQLITE_FIXTURE_TITLE } from './sqliteFixture';
+import { seedSqliteHistory, sqliteFixtureMessageId, SQLITE_FIXTURE_TITLE } from './sqliteFixture';
 
 const HISTORY_ITEMS = 1_000;
 const LAST_MESSAGE = 'WorkMate benchmark reply 0500';
@@ -141,16 +141,146 @@ function observePreviousPage(page: Page, conversationId: string, timeoutMs: numb
   return { result, dispose };
 }
 
+export type HistoryInput = 'script' | 'wheel' | 'manual';
+
+export type ScrollTrial = {
+  startTop: number;
+  qualifyingTop: number;
+  inputToThresholdMs: number;
+  inputToAttachmentMs: number;
+  anchorDriftPx: number | null;
+};
+
+async function prepareScrollTrial(page: Page, input: HistoryInput, olderRowId: string, timeoutMs: number) {
+  const scroller = page.getByTestId('message-list-scroller');
+  // Start beyond the paging cutoff and let the setup scroll event settle before arming.
+  await scroller.evaluate((element) => {
+    element.scrollTop = 176;
+  });
+  await page.waitForFunction(
+    () => {
+      const element = document.querySelector('[data-testid="message-list-scroller"]');
+      return element && element.scrollTop > 160 && element.scrollTop <= 180;
+    },
+    undefined,
+    { timeout: timeoutMs }
+  );
+  if (input === 'wheel') {
+    const box = await scroller.boundingBox();
+    if (!box) throw new Error('History benchmark: wheel target is not visible.');
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  }
+  await scroller.evaluate(
+    (element, { mode, olderRowId }) => {
+      const bounds = element.getBoundingClientRect();
+      const cleanTop = element.scrollTop;
+      element.dataset.wmBenchStartTop = String(cleanTop);
+      const mutation = new MutationObserver(() => {
+        const older = document.getElementById(olderRowId);
+        if (older && element.contains(older) && element.dataset.wmBenchThresholdAt) {
+          element.dataset.wmBenchAttachedAt = String(performance.now());
+          mutation.disconnect();
+        }
+      });
+      mutation.observe(element, { childList: true, subtree: true });
+      element.addEventListener(
+        'wheel',
+        (event) => {
+          if (event.isTrusted && (event as WheelEvent).deltaY < 0 && !element.dataset.wmBenchInputAt) {
+            element.dataset.wmBenchInputAt = String(performance.now());
+          }
+        },
+        { capture: true, passive: true }
+      );
+      element.addEventListener(
+        'scroll',
+        () => {
+          if (element.scrollTop > 160 || element.dataset.wmBenchThresholdAt) return;
+          if (mode !== 'script' && !element.dataset.wmBenchInputAt) return;
+          element.dataset.wmBenchThresholdAt = String(performance.now());
+          element.dataset.wmBenchThresholdTop = String(element.scrollTop);
+          for (const row of element.querySelectorAll<HTMLElement>('[data-message-type][id]')) {
+            const rect = row.getBoundingClientRect();
+            if (rect.bottom <= bounds.top || rect.top >= bounds.bottom) continue;
+            element.dataset.wmBenchAnchor = row.id;
+            element.dataset.wmBenchAnchorOffset = String(rect.top - bounds.top);
+            break;
+          }
+        },
+        { capture: true, passive: true }
+      );
+    },
+    { mode: input, olderRowId }
+  );
+  return {
+    trigger: async () => {
+      if (input === 'script') {
+        await scroller.evaluate((element) => {
+          element.dataset.wmBenchInputAt = String(performance.now());
+          element.scrollTop = 0;
+        });
+      } else if (input === 'wheel') {
+        await page.mouse.wheel(0, -240);
+      } else {
+        console.log('[bench:startup] Move the pointer over the message list and scroll up once now.');
+      }
+    },
+    finish: async (): Promise<ScrollTrial> => {
+      await page.waitForFunction(
+        () => {
+          return document.querySelector<HTMLElement>('[data-testid="message-list-scroller"]')?.dataset
+            .wmBenchAttachedAt;
+        },
+        undefined,
+        { timeout: timeoutMs }
+      );
+      // The app restores the anchor on an animation frame after the fetch.
+      await scroller.evaluate((element) => {
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            element.dataset.wmBenchFramesReady = '1';
+          })
+        );
+      });
+      await page.waitForFunction(
+        () => {
+          return document.querySelector<HTMLElement>('[data-testid="message-list-scroller"]')?.dataset
+            .wmBenchFramesReady;
+        },
+        undefined,
+        { timeout: timeoutMs }
+      );
+      return scroller.evaluate((element) => {
+        const data = element.dataset;
+        const anchor = data.wmBenchAnchor ? document.getElementById(data.wmBenchAnchor) : null;
+        return {
+          startTop: Number(data.wmBenchStartTop),
+          qualifyingTop: Number(data.wmBenchThresholdTop),
+          inputToThresholdMs: Number(data.wmBenchThresholdAt) - Number(data.wmBenchInputAt),
+          inputToAttachmentMs: Number(data.wmBenchAttachedAt) - Number(data.wmBenchInputAt),
+          anchorDriftPx: anchor
+            ? anchor.getBoundingClientRect().top -
+              element.getBoundingClientRect().top -
+              Number(data.wmBenchAnchorOffset)
+            : null,
+        };
+      });
+    },
+  };
+}
+
 /** Separately exercise the normal DB projection and its previous-page cursor. */
 export async function measureSqliteHistory(
   page: Page,
   timeoutMs: number,
-  profile: string
+  profile: string,
+  input?: HistoryInput
 ): Promise<{
   firstScreenMs: number;
   previousPageMs: number;
   previousPageResponseMs: number;
   phases: SqlitePagePhases;
+  scrollTrial?: ScrollTrial;
 }> {
   const conversationId = await createSyntheticConversation(page, timeoutMs, SQLITE_FIXTURE_TITLE);
   await seedSqliteHistory(
@@ -161,14 +291,23 @@ export async function measureSqliteHistory(
   const firstScreenMs = await measureFirstScreen(page, conversationId, timeoutMs);
   // The last reply outside the initial 50 rows must arrive through pagination.
   // It need not be visible: prepending should preserve the current scroll anchor.
-  const earlier = assistantMarker(page, 'WorkMate benchmark reply 0475');
+  const olderReply = 475;
+  const earlier = assistantMarker(page, `WorkMate benchmark reply ${String(olderReply).padStart(4, '0')}`);
   if (await earlier.count()) throw new Error('SQLite history benchmark: an older row appeared before pagination.');
+  const olderRowId = `message-${sqliteFixtureMessageId(conversationId, olderReply * 2 - 1)}`;
+  const trial = input ? await prepareScrollTrial(page, input, olderRowId, timeoutMs) : null;
+  if (trial && (await earlier.count())) {
+    throw new Error('History benchmark: setup triggered an earlier page before the input trial.');
+  }
   const observation = observePreviousPage(page, conversationId, timeoutMs);
   const startedAt = performance.now();
   const scrollAndWaitForRow = async () => {
-    await page.getByTestId('message-list-scroller').evaluate((scroller) => {
-      scroller.scrollTop = 0;
-    });
+    if (trial) await trial.trigger();
+    else {
+      await page.getByTestId('message-list-scroller').evaluate((scroller) => {
+        scroller.scrollTop = 0;
+      });
+    }
     await earlier.waitFor({ state: 'attached', timeout: timeoutMs });
     return performance.now();
   };
@@ -181,6 +320,7 @@ export async function measureSqliteHistory(
       firstScreenMs,
       previousPageMs: attachedAt - startedAt,
       previousPageResponseMs: headersAt - startedAt,
+      ...(trial ? { scrollTrial: await trial.finish() } : {}),
       phases: {
         scrollToDispatchMs: dispatchAt - startedAt,
         dispatchToHeadersMs: headersAt - dispatchAt,

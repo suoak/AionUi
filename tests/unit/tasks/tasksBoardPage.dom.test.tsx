@@ -855,6 +855,22 @@ describe('3.0 task detail page (U3)', () => {
     await waitFor(() => expect(screen.queryByTestId('task-detail-page')).toBeNull());
   });
 
+  it('opens an explicit review link without submitting any review, even if the status has since changed', async () => {
+    mocks.review.mockClear();
+    mocks.boardStart.mockClear();
+    mocks.boardUpdate.mockClear();
+    mocks.searchParams = new URLSearchParams('task=p1&tab=review');
+    mocks.boardGet.mockResolvedValue(board(item('p1', 'done', { title: 'Delivered' })));
+    render(<TasksBoardPage />);
+    const page = await screen.findByTestId('task-detail-page');
+    expect(page.querySelector('.arco-tabs-header-title-active')?.textContent).toBe(
+      'conversation.taskBoard.detail3.tabs.review'
+    );
+    expect(mocks.review).not.toHaveBeenCalled();
+    expect(mocks.boardStart).not.toHaveBeenCalled();
+    expect(mocks.boardUpdate).not.toHaveBeenCalled();
+  });
+
   it('opens a plain task on Overview', async () => {
     mocks.searchParams = new URLSearchParams();
     mocks.boardGet.mockResolvedValue(board(item('p1', 'todo', { lane: 'todo' })));
