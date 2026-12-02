@@ -1063,6 +1063,8 @@
       "imRejected": "Per IM abgelehnt"
     },
     "review": {
+      "openRunReview": "Ausführungen und Artefakte anzeigen",
+      "noArtifacts": "Dieser Ausführung ist kein Plan oder Ziel zugeordnet",
       "open": "Review",
       "title": "Execution review",
       "run": "Run",

@@ -1,5 +1,5 @@
 import { ipcBridge } from '@/common';
-import type { TaskEvidence, TaskReview, TaskRun, TaskTraceEvent } from '@/common/types/agent/taskSession';
+import type { TaskReview, TaskRun, TaskTraceEvent } from '@/common/types/agent/taskSession';
 import {
   Alert,
   Button,
@@ -29,7 +29,13 @@ import TaskRetryPolicyControl from './TaskRetryPolicyControl';
 import TaskRunReplayTimeline, { useFirstReplayPage } from './TaskRunReplayTimeline';
 import { runAttemptLabel } from './taskRetryPolicyModel';
 
-type Props = { visible: boolean; taskId: string; conversationId: string; onCancel: () => void };
+type Props = {
+  visible: boolean;
+  taskId: string;
+  conversationId?: string;
+  readOnly?: boolean;
+  onCancel: () => void;
+};
 
 const value = (input: unknown) => (input === undefined || input === null || input === '' ? '—' : String(input));
 const formatTime = (timestamp?: number) => (timestamp ? new Date(timestamp).toLocaleString() : '—');
@@ -66,7 +72,7 @@ const TaskRunDiff: React.FC<{ patch: string; runId: string; taskId: string; conv
   );
 };
 
-const TaskReviewPanel: React.FC<Props> = ({ visible, taskId, conversationId, onCancel }) => {
+const TaskReviewPanel: React.FC<Props> = ({ visible, taskId, conversationId, readOnly = false, onCancel }) => {
   const { t } = useTranslation();
   const [selectedRunId, setSelectedRunId] = useState<string>();
   const [diffs, setDiffs] = useState<Record<string, string>>({});
@@ -76,7 +82,7 @@ const TaskReviewPanel: React.FC<Props> = ({ visible, taskId, conversationId, onC
   );
   const runId = selectedRunId ?? runs?.[0]?.id;
   const [prOpen, setPrOpen] = useState(false);
-  const deliverySupported = useDeliverySupported();
+  const deliverySupported = useDeliverySupported(visible && !readOnly);
   const scm = useScm();
   const repoOptions = useMemo(
     () => scm.repositories.map((repo) => repoOption(repo, scm.statuses[repo.repo_id])),
@@ -92,6 +98,26 @@ const TaskReviewPanel: React.FC<Props> = ({ visible, taskId, conversationId, onC
   // Older aioncore has no replay endpoint: the tab stays hidden.
   const replayFirstPage = useFirstReplayPage(taskId, runId, visible);
   const changes = useMemo(() => review?.evidence.filter((item) => item.kind === 'file') ?? [], [review]);
+  const artifacts = useMemo(
+    () =>
+      (review?.artifacts ?? []).filter(
+        (item) =>
+          item.task_session_id === taskId &&
+          ((item.kind === 'plan' && item.id === review?.run.plan_artifact_id) ||
+            (item.kind === 'goal' && item.id === review?.run.goal_artifact_id))
+      ),
+    [review, taskId]
+  );
+  const diffByTrace = useMemo(() => {
+    const result = new Map<string, string>();
+    for (const item of review?.evidence ?? []) {
+      if (item.kind === 'diff' && item.trace_event_id && item.reference && !result.has(item.trace_event_id)) {
+        result.set(item.trace_event_id, item.reference);
+      }
+    }
+    return result;
+  }, [review]);
+  const retainedConversationId = review?.run.conversation_id || conversationId;
   const pullRequests = useMemo(() => pullRequestEvidence(review?.evidence ?? []), [review]);
   const tools = useMemo(() => review?.trace.filter((item) => item.event_type.startsWith('tool.')) ?? [], [review]);
   const policy = useMemo(
@@ -99,18 +125,15 @@ const TaskReviewPanel: React.FC<Props> = ({ visible, taskId, conversationId, onC
     [review]
   );
 
-  const loadDiff = async (fileEvidence: TaskEvidence) => {
-    const diff = review?.evidence.find(
-      (item) => item.kind === 'diff' && item.trace_event_id === fileEvidence.trace_event_id
-    );
-    if (!diff?.reference || loadingDiff) return;
-    setLoadingDiff(diff.reference);
+  const loadDiff = async (reference: string, key: string) => {
+    if (!retainedConversationId || loadingDiff) return;
+    setLoadingDiff(key);
     try {
       const retained = await ipcBridge.conversation.getRetainedOutput.invoke({
-        conversation_id: conversationId,
-        reference: diff.reference,
+        conversation_id: retainedConversationId,
+        reference,
       });
-      setDiffs((current) => ({ ...current, [fileEvidence.id]: retained.content }));
+      setDiffs((current) => ({ ...current, [key]: retained.content }));
     } catch (error) {
       console.error('[TaskReview] Failed to load diff:', error);
       Message.error(t('conversation.taskSession.review.loadFailed'));
@@ -198,10 +221,10 @@ const TaskReviewPanel: React.FC<Props> = ({ visible, taskId, conversationId, onC
       footer={null}
       unmountOnExit
       onCancel={onCancel}
-      className='w-920px'
+      className='w-920px max-w-[calc(100vw-32px)]'
     >
       <Space direction='vertical' className='w-full'>
-        <TaskRetryPolicyControl taskId={taskId} visible={visible} />
+        {readOnly ? null : <TaskRetryPolicyControl taskId={taskId} visible={visible} />}
         {runs?.length ? (
           <Select
             value={runId}
@@ -229,45 +252,76 @@ const TaskReviewPanel: React.FC<Props> = ({ visible, taskId, conversationId, onC
             <Tabs.TabPane key='overview' title={t('conversation.taskSession.review.overview')}>
               {renderOverview(review)}
             </Tabs.TabPane>
+            <Tabs.TabPane key='artifacts' title={t('conversation.taskSession.review.artifact')}>
+              {artifacts.length ? (
+                <div className='flex flex-col gap-12px' data-testid='task-run-artifacts'>
+                  {artifacts.map((item) => (
+                    <section key={item.id} className='min-w-0 border border-solid border-color-border-2 rd-6px p-12px'>
+                      <Space wrap>
+                        <Tag>{t(`conversation.taskSession.mode.${item.kind}`)}</Tag>
+                        <Tag>{t('conversation.taskSession.contract.version', { version: item.version })}</Tag>
+                      </Space>
+                      <pre className='m-0 mt-8px max-h-320px overflow-auto whitespace-pre-wrap break-words font-inherit'>
+                        {item.content}
+                      </pre>
+                    </section>
+                  ))}
+                </div>
+              ) : (
+                <EmptyState icon={Plan} size='compact' title={t('conversation.taskSession.review.noArtifacts')} />
+              )}
+            </Tabs.TabPane>
             <Tabs.TabPane key='changes' title={t('conversation.taskSession.review.changes')}>
               {changes.length ? (
                 <List
                   dataSource={changes}
-                  render={(item) => (
-                    <List.Item
-                      key={item.id}
-                      actions={[
-                        <Button
-                          key='diff'
-                          size='mini'
-                          loading={
-                            loadingDiff ===
-                            review.evidence.find((e) => e.kind === 'diff' && e.trace_event_id === item.trace_event_id)
-                              ?.reference
-                          }
-                          onClick={() => void loadDiff(item)}
-                        >
-                          {t('conversation.taskSession.review.viewDiff')}
-                        </Button>,
-                      ]}
-                    >
-                      <Space direction='vertical'>
-                        <Typography.Text>{value(item.metadata.path ?? item.reference)}</Typography.Text>
-                        <Space>
-                          <Tag>{value(item.metadata.change_type)}</Tag>
-                          <Typography.Text type='secondary'>{`+${value(item.metadata.added_lines)} -${value(item.metadata.deleted_lines)}`}</Typography.Text>
+                  render={(item) => {
+                    const reference = item.trace_event_id ? diffByTrace.get(item.trace_event_id) : undefined;
+                    const key = JSON.stringify([review.run.id, item.id, reference]);
+                    const patch = diffs[key];
+                    return (
+                      <List.Item
+                        key={item.id}
+                        actions={
+                          reference && retainedConversationId
+                            ? [
+                                <Button
+                                  key='diff'
+                                  size='mini'
+                                  loading={loadingDiff === key}
+                                  disabled={Boolean(loadingDiff && loadingDiff !== key)}
+                                  onClick={() => void loadDiff(reference, key)}
+                                >
+                                  {t('conversation.taskSession.review.viewDiff')}
+                                </Button>,
+                              ]
+                            : undefined
+                        }
+                      >
+                        <Space direction='vertical'>
+                          <Typography.Text>{value(item.metadata.path ?? item.reference)}</Typography.Text>
+                          <Space>
+                            <Tag>{value(item.metadata.change_type)}</Tag>
+                            <Typography.Text type='secondary'>{`+${value(item.metadata.added_lines)} -${value(item.metadata.deleted_lines)}`}</Typography.Text>
+                          </Space>
+                          {patch && retainedConversationId ? (
+                            readOnly ? (
+                              <pre className='m-0 max-h-480px overflow-auto whitespace-pre-wrap break-words'>
+                                {patch}
+                              </pre>
+                            ) : (
+                              <TaskRunDiff
+                                patch={patch}
+                                runId={review.run.id}
+                                taskId={taskId}
+                                conversationId={retainedConversationId}
+                              />
+                            )
+                          ) : null}
                         </Space>
-                        {diffs[item.id] ? (
-                          <TaskRunDiff
-                            patch={diffs[item.id]}
-                            runId={review.run.id}
-                            taskId={taskId}
-                            conversationId={conversationId}
-                          />
-                        ) : null}
-                      </Space>
-                    </List.Item>
-                  )}
+                      </List.Item>
+                    );
+                  }}
                 />
               ) : (
                 <EmptyState icon={FileCode} size='compact' title={t('conversation.taskSession.review.noChanges')} />
@@ -401,7 +455,7 @@ const TaskReviewPanel: React.FC<Props> = ({ visible, taskId, conversationId, onC
             </Tabs.TabPane>
           </Tabs>
         ) : null}
-        {prOpen && runId ? (
+        {!readOnly && prOpen && runId ? (
           <CreatePullRequestModal
             visible
             repos={repoOptions}

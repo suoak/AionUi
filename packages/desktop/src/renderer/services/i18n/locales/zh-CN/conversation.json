@@ -1063,6 +1063,8 @@
       "imRejected": "已在 IM 拒绝"
     },
     "review": {
+      "openRunReview": "查看运行记录和产物",
+      "noArtifacts": "本次运行没有关联的计划或目标",
       "open": "复核",
       "title": "执行复核",
       "run": "运行记录",

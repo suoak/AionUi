@@ -19,9 +19,9 @@ export const DELIVERY_SUPPORT_KEY = ['scmDeliverySupported'] as const;
  * runs a CLI). `false` until a list call succeeded, so the PR entry points stay
  * hidden on an older Core (404 / 405) and while the backend is unreachable.
  */
-export const useDeliverySupported = (): boolean => {
+export const useDeliverySupported = (enabled = true): boolean => {
   const { data } = useSWR(
-    DELIVERY_SUPPORT_KEY,
+    enabled ? DELIVERY_SUPPORT_KEY : null,
     async () => {
       try {
         await ipcBridge.scmDelivery.list.invoke({ limit: 1 });

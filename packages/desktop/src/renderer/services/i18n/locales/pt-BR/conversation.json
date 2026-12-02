@@ -1063,6 +1063,8 @@
       "imRejected": "Recusado pelo mensageiro"
     },
     "review": {
+      "openRunReview": "Ver execuções e artefatos",
+      "noArtifacts": "Nenhum plano ou objetivo está vinculado a esta execução",
       "open": "Review",
       "title": "Execution review",
       "run": "Run",

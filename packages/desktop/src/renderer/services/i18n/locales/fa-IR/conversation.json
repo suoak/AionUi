@@ -1063,6 +1063,8 @@
       "imRejected": "در پیام‌رسان رد شد"
     },
     "review": {
+      "openRunReview": "مشاهدهٔ اجراها و خروجی‌ها",
+      "noArtifacts": "هیچ طرح یا هدفی به این اجرا پیوند داده نشده است",
       "open": "Review",
       "title": "Execution review",
       "run": "Run",

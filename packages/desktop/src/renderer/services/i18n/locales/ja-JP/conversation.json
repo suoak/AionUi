@@ -1063,6 +1063,8 @@
       "imRejected": "IM で却下"
     },
     "review": {
+      "openRunReview": "実行履歴と成果物を表示",
+      "noArtifacts": "この実行に関連付けられた計画や目標はありません",
       "open": "Review",
       "title": "Execution review",
       "run": "Run",
