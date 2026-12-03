@@ -306,3 +306,133 @@ describe('Windows fast build scripts', () => {
     expect(buildScript).toMatch(/finally\s*{[\s\S]*restorePackageVersionOverride\(\);[\s\S]*}/);
   });
 });
+
+describe('pinned Windows candidate build evidence', () => {
+  const {
+    sha256,
+    verifyCore,
+    writeEvidence,
+  } = require('../../../resources/windows/support/windows-candidate-evidence.cjs');
+
+  function withCandidate(check: (root: string, coreSha256: string) => void, arch = 'x64') {
+    const root = mkdtempSync(resolve(tmpdir(), 'workmate-windows-evidence-'));
+    try {
+      mkdirSync(resolve(root, 'managed-resources'));
+      const executable = Buffer.alloc(80);
+      executable.writeUInt16LE(0x5a4d, 0);
+      executable.writeUInt32LE(64, 60);
+      executable.writeUInt32LE(0x4550, 64);
+      executable.writeUInt16LE(arch === 'arm64' ? 0xaa64 : 0x8664, 68);
+      writeFileSync(resolve(root, 'aioncore.exe'), executable);
+      writeFileSync(
+        resolve(root, 'manifest.json'),
+        JSON.stringify({
+          platform: 'win32',
+          arch,
+          sourceType: 'actions-artifact',
+          source: { runId: '123', artifactName: `aioncore-manual-windows-${arch}` },
+        })
+      );
+      writeFileSync(
+        resolve(root, 'managed-resources', 'manifest.json'),
+        JSON.stringify({
+          schemaVersion: 2,
+          runtimeKey: `win32-${arch}`,
+        })
+      );
+      check(root, sha256(resolve(root, 'aioncore.exe')));
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  }
+
+  it('keeps packaged Core bytes without disabling installer or desktop signing', async () => {
+    const { createRequire } = require('node:module');
+    const builderRequire = createRequire(require.resolve('electron-builder/package.json'));
+    builderRequire('app-builder-lib');
+    const { getConfig } = builderRequire('app-builder-lib/out/util/config/config.js');
+    const { WinPackager } = builderRequire('app-builder-lib/out/winPackager.js');
+    const config = await getConfig(process.cwd(), 'packages/desktop/electron-builder.windows-candidate.yml');
+    expect(config.productName).toBe('CSBU WorkMate');
+    expect(config.win.target).toEqual(['nsis']);
+    const shouldSign = (name: string) =>
+      WinPackager.prototype.shouldSignFile.call({ platformSpecificBuildOptions: config.win }, name, true);
+    expect(shouldSign('resources/bundled-aioncore/win32-x64/aioncore.exe')).toBe(false);
+    expect(shouldSign('CSBU WorkMate.exe')).toBe(true);
+    expect(shouldSign('CSBU-WorkMate-2.0.0-win-x64.exe')).toBe(true);
+  });
+
+  it.each(['x64', 'arm64'])('binds the actual %s bytes, provenance and installer', (arch) => {
+    withCandidate((directory, expectedCoreSha256) => {
+      const core = verifyCore({ directory, arch, runId: '123', expectedCoreSha256 });
+      const outputDir = resolve(directory, 'out');
+      const uiCommit = 'a'.repeat(40);
+      mkdirSync(outputDir);
+      const installer = resolve(outputDir, 'WorkMate candidate.exe');
+      writeFileSync(installer, 'candidate installer');
+      const expected = {
+        schemaVersion: 1,
+        uiCommit,
+        arch,
+        coreRunId: '123',
+        coreArtifact: `aioncore-manual-windows-${arch}`,
+        coreSha256: expectedCoreSha256,
+        installer: 'WorkMate candidate.exe',
+        installerSha256: sha256(installer),
+      };
+      expect(writeEvidence({ outputDir, uiCommit, arch, core })).toEqual(expected);
+      expect(JSON.parse(readFileSync(resolve(outputDir, 'windows-candidate-build.json'), 'utf8'))).toEqual(expected);
+      writeFileSync(resolve(outputDir, 'stale.exe'), 'not this installer');
+      expect(() => writeEvidence({ outputDir, uiCommit, arch, core })).toThrow(/exactly one/);
+    }, arch);
+  });
+
+  it('rejects the wrong run, target, digest or a local-bundle fallback', () => {
+    withCandidate((directory, expectedCoreSha256) => {
+      const options = { directory, arch: 'x64', runId: '123', expectedCoreSha256 };
+      expect(() => verifyCore({ ...options, runId: '124' })).toThrow(/Actions source/);
+      expect(() => verifyCore({ ...options, arch: 'arm64' })).toThrow(/Actions source/);
+      expect(() => verifyCore({ ...options, expectedCoreSha256: 'f'.repeat(64) })).toThrow(/SHA-256 mismatch/);
+      const manifest = resolve(directory, 'manifest.json');
+      const current = JSON.parse(readFileSync(manifest, 'utf8'));
+      writeFileSync(manifest, JSON.stringify({ ...current, sourceType: 'local-bundle' }));
+      expect(() => verifyCore(options)).toThrow(/Actions source/);
+    });
+  });
+
+  it('rejects managed resources from the wrong architecture even when the Core matches', () => {
+    withCandidate((directory, expectedCoreSha256) => {
+      writeFileSync(
+        resolve(directory, 'managed-resources', 'manifest.json'),
+        '{"schemaVersion":2,"runtimeKey":"win32-arm64"}'
+      );
+      expect(() => verifyCore({ directory, arch: 'x64', runId: '123', expectedCoreSha256 })).toThrow(
+        /managed-resources/
+      );
+    });
+  });
+
+  it('rejects an ARM64 Core substituted into an x64 bundle even with a matching digest', () => {
+    withCandidate((directory) => {
+      const file = resolve(directory, 'aioncore.exe');
+      const wrongMachine = readFileSync(file);
+      wrongMachine.writeUInt16LE(0xaa64, 68);
+      writeFileSync(file, wrongMachine);
+      expect(() => verifyCore({ directory, arch: 'x64', runId: '123', expectedCoreSha256: sha256(file) })).toThrow(
+        /PE machine/
+      );
+    });
+  });
+
+  it('fails on missing EXE, invalid commit and empty files', () => {
+    withCandidate((directory, expectedCoreSha256) => {
+      const core = verifyCore({ directory, arch: 'x64', runId: '123', expectedCoreSha256 });
+      const outputDir = resolve(directory, 'out');
+      mkdirSync(outputDir);
+      expect(() => writeEvidence({ outputDir, uiCommit: 'branch', arch: 'x64', core })).toThrow(/full checked-out/);
+      expect(() => writeEvidence({ outputDir, uiCommit: 'b'.repeat(40), arch: 'x64', core })).toThrow(/exactly one/);
+      writeFileSync(resolve(outputDir, 'broken.exe'), '');
+      expect(() => writeEvidence({ outputDir, uiCommit: 'b'.repeat(40), arch: 'x64', core })).toThrow(/empty/);
+    });
+  });
+});
