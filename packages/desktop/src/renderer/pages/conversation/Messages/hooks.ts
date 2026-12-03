@@ -21,6 +21,7 @@ import {
   hydrateConversationMessagesFromJournal,
   isJournalDerivedMessage,
   isLiveJournalUserClone,
+  userTextContent,
 } from '@/renderer/utils/chat/hydrateMessagesFromJournal';
 import {
   DEFAULT_MESSAGE_PAGE_LIMIT,
@@ -806,8 +807,33 @@ const preferPersistedOrLiveMessage = (persisted: TMessage, live: TMessage): TMes
   return persisted;
 };
 
-const findLiveJournalUserClone = (candidates: TMessage[], message: TMessage): TMessage | undefined =>
-  candidates.find((candidate) => isLiveJournalUserClone(candidate, message));
+/**
+ * Index the first user bubble for each exact text and source. The previous
+ * linear lookup found the first bubble from the opposite source, never a
+ * same-source repeat. Build lazily: ordinary overlap resolved by ID/key or
+ * non-user rows must not pay for an index they cannot use.
+ */
+const createJournalUserCloneLookup = (candidates: readonly TMessage[]) => {
+  let live: Map<string, TMessage> | undefined;
+  let journal: Map<string, TMessage> | undefined;
+
+  const indexSource = (fromJournal: boolean) => {
+    const records = new Map<string, TMessage>();
+    for (const candidate of candidates) {
+      if (isJournalDerivedMessage(candidate) !== fromJournal) continue;
+      const candidateText = userTextContent(candidate);
+      if (candidateText !== undefined && !records.has(candidateText)) records.set(candidateText, candidate);
+    }
+    return records;
+  };
+
+  return (message: TMessage): TMessage | undefined => {
+    const text = userTextContent(message);
+    if (text === undefined) return undefined;
+    const opposite = isJournalDerivedMessage(message) ? (live ??= indexSource(false)) : (journal ??= indexSource(true));
+    return opposite.get(text);
+  };
+};
 
 export function mergeLoadedPageWithCurrent(
   conversationId: string,
@@ -823,12 +849,12 @@ export function mergeLoadedPageWithCurrent(
   const currentByKey = new Map(sameConversation.map((message) => [getMessageMergeKey(message), message]));
   const loadedIds = new Set(messages.map((message) => message.id));
   const loadedKeys = new Set(messages.map(getMessageMergeKey));
+  const findCurrentClone = createJournalUserCloneLookup(sameConversation);
+  const findLoadedClone = createJournalUserCloneLookup(messages);
 
   const mergedMessages = messages.map((message) => {
     const live =
-      currentById.get(message.id) ??
-      currentByKey.get(getMessageMergeKey(message)) ??
-      findLiveJournalUserClone(sameConversation, message);
+      currentById.get(message.id) ?? currentByKey.get(getMessageMergeKey(message)) ?? findCurrentClone(message);
     if (!live) return message;
     // Prefer the server/live identity so a later userCreated frame can
     // still match. Journal reconstruction only supplies the text.
@@ -838,10 +864,7 @@ export function mergeLoadedPageWithCurrent(
     return preferPersistedOrLiveMessage(message, live);
   });
   const liveOnly = sameConversation.filter(
-    (message) =>
-      !loadedIds.has(message.id) &&
-      !loadedKeys.has(getMessageMergeKey(message)) &&
-      !findLiveJournalUserClone(messages, message)
+    (message) => !loadedIds.has(message.id) && !loadedKeys.has(getMessageMergeKey(message)) && !findLoadedClone(message)
   );
 
   // Fold after the concat, not before: the live card and the persisted rows of
@@ -856,11 +879,10 @@ export function prependHistoryMessages(currentList: TMessage[], messages: TMessa
 
   const currentIds = new Set(currentList.map((message) => message.id));
   const currentKeys = new Set(currentList.map(getMessageMergeKey));
+  const findCurrentClone = createJournalUserCloneLookup(currentList);
   const uniqueHistory = messages.filter(
     (message) =>
-      !currentIds.has(message.id) &&
-      !currentKeys.has(getMessageMergeKey(message)) &&
-      !findLiveJournalUserClone(currentList, message)
+      !currentIds.has(message.id) && !currentKeys.has(getMessageMergeKey(message)) && !findCurrentClone(message)
   );
   // Folding the combined list (not the page alone) also covers a retry run whose
   // attempts straddle a page boundary.
