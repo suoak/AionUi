@@ -5,7 +5,9 @@
  */
 
 import path from 'path';
-import { rmSync } from 'fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'fs';
+import { tmpdir } from 'os';
+import { createRequire } from 'node:module';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -19,6 +21,7 @@ const autoUpdaterMock = vi.hoisted(() => ({
   channel: undefined as string | undefined,
   currentVersion: { version: '2.1.13' },
   installDirectory: undefined as string | undefined,
+  installerPath: null as string | null,
   setFeedURL: vi.fn(),
   on: vi.fn(),
   removeListener: vi.fn(),
@@ -76,6 +79,8 @@ const setPlatform = (platform: NodeJS.Platform): void => {
 
 describe('AutoUpdaterService', () => {
   const originalPlatform = process.platform;
+  const originalCwd = process.cwd();
+  const updaterTempDirs: string[] = [];
 
   beforeEach(() => {
     vi.resetModules();
@@ -89,6 +94,7 @@ describe('AutoUpdaterService', () => {
     autoUpdaterMock.allowDowngrade = false;
     autoUpdaterMock.channel = undefined;
     autoUpdaterMock.installDirectory = undefined;
+    autoUpdaterMock.installerPath = null;
     appMock.getPath.mockImplementation(() => '/tmp/csbu-workmate-test');
     delete (autoUpdaterMock as { updateInfoAndProvider?: unknown }).updateInfoAndProvider;
     appMock.isPackaged = false;
@@ -110,6 +116,8 @@ describe('AutoUpdaterService', () => {
     vi.clearAllTimers();
     vi.useRealTimers();
     setPlatform(originalPlatform);
+    process.chdir(originalCwd);
+    for (const directory of updaterTempDirs.splice(0)) rmSync(directory, { recursive: true, force: true });
   });
 
   it('resolves optional and required policies from signed update metadata', async () => {
@@ -289,10 +297,10 @@ describe('AutoUpdaterService', () => {
     return entry[1] as (error: Error) => void;
   };
 
-  const getUpdateDownloadedHandler = (): ((info: { version: string }) => void) => {
+  const getUpdateDownloadedHandler = (): ((info: { version: string; downloadedFile?: string }) => void) => {
     const entry = autoUpdaterMock.on.mock.calls.find(([event]) => event === 'update-downloaded');
     if (!entry) throw new Error('update-downloaded handler not registered');
-    return entry[1] as (info: { version: string }) => void;
+    return entry[1] as (info: { version: string; downloadedFile?: string }) => void;
   };
 
   const getNativeUpdateDownloadedHandler = (): (() => void) => {
@@ -848,6 +856,16 @@ describe('AutoUpdaterService', () => {
     });
   });
 
+  const stageWindowsInstaller = (version = '2.1.14', announce = true) => {
+    const directory = mkdtempSync(path.join(tmpdir(), 'workmate-test-installer-'));
+    updaterTempDirs.push(directory);
+    const installer = path.join(directory, 'candidate.exe');
+    writeFileSync(installer, 'synthetic installer');
+    autoUpdaterMock.installerPath = installer;
+    if (announce) getUpdateDownloadedHandler()({ version, downloadedFile: installer });
+    return installer;
+  };
+
   it('keeps non-macOS quitAndInstall behavior immediate', async () => {
     setPlatform('win32');
     const cleanup = vi.fn();
@@ -855,6 +873,7 @@ describe('AutoUpdaterService', () => {
 
     autoUpdaterService.initialize();
     autoUpdaterService.setBeforeQuitAndInstall(cleanup);
+    stageWindowsInstaller();
 
     await autoUpdaterService.quitAndInstall();
 
@@ -870,12 +889,148 @@ describe('AutoUpdaterService', () => {
 
     autoUpdaterService.initialize();
     autoUpdaterService.setBeforeQuitAndInstall(cleanup);
+    stageWindowsInstaller();
 
     await autoUpdaterService.quitAndInstall();
 
     expect(cleanup).toHaveBeenCalledTimes(1);
     expect(autoUpdaterMock.autoInstallOnAppQuit).toBe(false);
     expect(autoUpdaterMock.quitAndInstall).toHaveBeenCalledWith(false, true);
+  });
+
+  it('does not stop Core or force exit when Windows has not staged an installer', async () => {
+    setPlatform('win32');
+    vi.useFakeTimers();
+    const cleanup = vi.fn();
+    const { autoUpdaterService } = await import('@/process/services/autoUpdaterService');
+    autoUpdaterService.initialize();
+    autoUpdaterService.setBeforeQuitAndInstall(cleanup);
+
+    await expect(autoUpdaterService.quitAndInstall()).rejects.toThrow('update.errors.prepareInstallFailed');
+    await vi.runAllTimersAsync();
+    expect(cleanup).not.toHaveBeenCalled();
+    expect(autoUpdaterMock.quitAndInstall).not.toHaveBeenCalled();
+    expect(appMock.exit).not.toHaveBeenCalled();
+  });
+
+  it('blocks an installer removed after download before stopping Core', async () => {
+    setPlatform('win32');
+    const cleanup = vi.fn();
+    const { autoUpdaterService } = await import('@/process/services/autoUpdaterService');
+    autoUpdaterService.initialize();
+    autoUpdaterService.setBeforeQuitAndInstall(cleanup);
+    rmSync(stageWindowsInstaller());
+
+    await expect(autoUpdaterService.quitAndInstall()).rejects.toThrow('update.errors.prepareInstallFailed');
+    expect(cleanup).not.toHaveBeenCalled();
+    expect(autoUpdaterMock.quitAndInstall).not.toHaveBeenCalled();
+  });
+
+  it('only hands off once when requests overlap and does not force exit on Windows', async () => {
+    setPlatform('win32');
+    vi.useFakeTimers();
+    let finish!: () => void;
+    const cleanup = vi.fn(
+      () =>
+        new Promise<void>((resolve) => {
+          finish = resolve;
+        })
+    );
+    const { autoUpdaterService } = await import('@/process/services/autoUpdaterService');
+    autoUpdaterService.initialize();
+    autoUpdaterService.setBeforeQuitAndInstall(cleanup);
+    stageWindowsInstaller();
+    const first = autoUpdaterService.quitAndInstall();
+    const second = autoUpdaterService.quitAndInstall();
+    expect(second).toBe(first);
+    await vi.waitFor(() => expect(cleanup).toHaveBeenCalledTimes(1));
+    expect(autoUpdaterMock.quitAndInstall).not.toHaveBeenCalled();
+    finish();
+    await Promise.all([first, second]);
+    await autoUpdaterService.quitAndInstall();
+    expect(autoUpdaterMock.quitAndInstall).toHaveBeenCalledExactlyOnceWith(false, true);
+    await vi.runAllTimersAsync();
+    expect(appMock.exit).not.toHaveBeenCalled();
+    expect(autoUpdaterMock.autoInstallOnAppQuit).toBe(false);
+  });
+
+  it('rejects a Windows handoff that emits error instead of throwing, and permits retry', async () => {
+    setPlatform('win32');
+    vi.useFakeTimers();
+    const { autoUpdaterService } = await import('@/process/services/autoUpdaterService');
+    autoUpdaterService.initialize();
+    stageWindowsInstaller();
+    // Run the installed upstream BaseUpdater refusal branch without spawning NSIS.
+    const requireUpdater = createRequire(require.resolve('electron-updater/package.json'));
+    const { BaseUpdater } = requireUpdater('./out/BaseUpdater.js');
+    autoUpdaterMock.quitAndInstall.mockImplementationOnce((silent, forceRun) => {
+      const base = {
+        _logger: { info: vi.fn(), warn: vi.fn() },
+        quitAndInstallCalled: false,
+        downloadedUpdateHelper: null,
+        installerPath: null,
+        dispatchError: getErrorHandler(),
+        install: BaseUpdater.prototype.install,
+      };
+      BaseUpdater.prototype.quitAndInstall.call(base, silent, forceRun);
+    });
+
+    await expect(autoUpdaterService.quitAndInstall()).rejects.toThrow('update.errors.prepareInstallFailed');
+    await vi.runAllTimersAsync();
+    expect(appMock.exit).not.toHaveBeenCalled();
+    await expect(autoUpdaterService.quitAndInstall()).resolves.toBeUndefined();
+    expect(autoUpdaterMock.quitAndInstall).toHaveBeenCalledTimes(2);
+  });
+
+  it('restores a cached Windows installer without handing it off until explicit restart', async () => {
+    setPlatform('win32');
+    vi.useFakeTimers();
+    const { autoUpdaterService } = await import('@/process/services/autoUpdaterService');
+    autoUpdaterService.initialize();
+    const installer = stageWindowsInstaller('2.1.14', false);
+    const info = { version: '2.1.14' };
+    const fileInfo = {
+      url: new URL('https://fixture.invalid/candidate.exe'),
+      info: { url: 'candidate.exe', sha512: 'fixture' },
+    };
+    autoUpdaterMock.checkForUpdates.mockImplementation(async () => {
+      getUpdateAvailableHandler()(info);
+      (autoUpdaterMock as { updateInfoAndProvider?: unknown }).updateInfoAndProvider = {
+        info,
+        provider: { resolveFiles: () => [fileInfo] },
+      };
+      return { isUpdateAvailable: true, updateInfo: info };
+    });
+    autoUpdaterMock.getOrCreateDownloadHelper.mockResolvedValue({
+      cacheDirForPendingUpdate: path.dirname(installer),
+      validateDownloadedPath: vi.fn().mockResolvedValue(installer),
+    });
+    autoUpdaterMock.downloadUpdate.mockImplementation(async () => {
+      getUpdateDownloadedHandler()({ ...info, downloadedFile: installer });
+    });
+
+    await expect(autoUpdaterService.restoreDownloadedUpdateIfAvailable()).resolves.toMatchObject({
+      success: true,
+      data: { ready: true, version: info.version, filePath: installer },
+    });
+    expect(autoUpdaterMock.quitAndInstall).not.toHaveBeenCalled();
+    expect(autoUpdaterMock.autoInstallOnAppQuit).toBe(false);
+    await vi.runAllTimersAsync();
+    expect(appMock.exit).not.toHaveBeenCalled();
+    await autoUpdaterService.quitAndInstall();
+    expect(autoUpdaterMock.quitAndInstall).toHaveBeenCalledExactlyOnceWith(false, true);
+  });
+
+  it('does not hand off a newer installer that replaced the chosen download during cleanup', async () => {
+    setPlatform('win32');
+    const { autoUpdaterService } = await import('@/process/services/autoUpdaterService');
+    autoUpdaterService.initialize();
+    stageWindowsInstaller();
+    autoUpdaterService.setBeforeQuitAndInstall(() => {
+      stageWindowsInstaller('2.1.15');
+    });
+    await expect(autoUpdaterService.quitAndInstall()).rejects.toThrow('update.errors.prepareInstallFailed');
+    expect(autoUpdaterMock.quitAndInstall).not.toHaveBeenCalled();
   });
 
   it('moves the process cwd to temp before the Windows updater handoff', async () => {
@@ -888,6 +1043,7 @@ describe('AutoUpdaterService', () => {
     try {
       const { autoUpdaterService } = await import('@/process/services/autoUpdaterService');
       autoUpdaterService.initialize();
+      stageWindowsInstaller();
 
       await autoUpdaterService.quitAndInstall();
 
