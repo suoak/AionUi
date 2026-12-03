@@ -173,7 +173,16 @@ const GenericToolCall: React.FC<{ message: IMessageToolCall }> = ({ message }) =
 };
 
 const MessageToolCall: React.FC<{ message: IMessageToolCall }> = ({ message }) => {
-  const { name } = message.content;
+  const { t } = useTranslation();
+  const { name, status, recovery_outcome } = message.content;
+  if (status === 'canceled' && recovery_outcome === 'unconfirmed') {
+    return (
+      <div className='flex flex-col gap-4px text-t-secondary'>
+        <span className='font-medium'>{name}</span>
+        <span data-testid='tool-recovery-unconfirmed'>{t('messages.toolOutcomeUnconfirmed')}</span>
+      </div>
+    );
+  }
   if (name === 'replace' || name === 'Edit') {
     return <ReplacePreview message={message} />;
   }

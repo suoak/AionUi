@@ -5,6 +5,7 @@
   "fileChangesCount_other": "{{count}} Dateiänderungen",
   "conversationInProgress": "Ein Gespräch ist derzeit im Gange...",
   "confirm": "Bestätigen",
+  "toolOutcomeUnconfirmed": "Ergebnis des Tool-Aufrufs nicht bestätigt. Prüfen Sie vor einem erneuten Versuch, was passiert ist.",
   "canceledExecution": "Ausführung abgebrochen",
   "openLinkFailed": "Link konnte nicht geöffnet werden",
   "imageGenerationModelDetected": "Bildmodell erkannt, Bildtool wurde automatisch aktiviert. Standardmodell: {{platform}}:{{model}}",

@@ -493,6 +493,21 @@ const MessageToolGroup: React.FC<IMessageToolGroupProps> = ({ message }) => {
     <div>
       {message.content.map((content, index) => {
         const { status, call_id, name, description, result_display, confirmationDetails } = content;
+        if (status === 'Canceled' && content.recovery_outcome === 'unconfirmed') {
+          return (
+            <Alert
+              key={call_id}
+              type='warning'
+              className={ALERT_CLASSES}
+              content={
+                <div>
+                  <Tag className='me-4px'>{name}</Tag>
+                  <span data-testid='tool-recovery-unconfirmed'>{t('messages.toolOutcomeUnconfirmed')}</span>
+                </div>
+              }
+            />
+          );
+        }
         const isLoading = status !== 'Success' && status !== 'Error' && status !== 'Canceled';
         const squadRouteOnly = status === 'Error' ? parseSquadRouteOnlyRejection(result_display, description) : null;
         // status === "Confirming" &&

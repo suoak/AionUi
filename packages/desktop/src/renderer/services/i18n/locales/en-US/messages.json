@@ -5,6 +5,7 @@
   "fileChangesCount_other": "{{count}} File Changes",
   "conversationInProgress": "A conversation is currently in progress...",
   "confirm": "Confirm",
+  "toolOutcomeUnconfirmed": "Tool outcome unconfirmed. Check what happened before retrying.",
   "canceledExecution": "Execution canceled",
   "openLinkFailed": "Failed to open link",
   "imageGenerationModelDetected": "Image model detected, image tool has been automatically enabled. Default model: {{platform}}:{{model}}",

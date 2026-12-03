@@ -7,6 +7,7 @@
   "fileChangesCount_many": "Зміни у файлах: {{count}}",
   "conversationInProgress": "Наразі триває діалог...",
   "confirm": "Підтвердити",
+  "toolOutcomeUnconfirmed": "Результат дії не підтверджено. Перш ніж повторити спробу, перевірте, що сталося.",
   "canceledExecution": "Виконання скасовано",
   "openLinkFailed": "Не вдалося відкрити посилання",
   "imageGenerationModelDetected": "Виявлено модель зображень, інструмент зображень було автоматично ввімкнено. Модель за замовчуванням: {{platform}}:{{model}}",
