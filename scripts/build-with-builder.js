@@ -842,6 +842,7 @@ try {
       runId: process.env.CSBU_WORKMATE_BACKEND_RUN_ID,
       expectedCoreSha256: process.env.CSBU_WORKMATE_EXPECTED_CORE_SHA256,
       repository: process.env.CSBU_WORKMATE_BACKEND_ACTIONS_REPOSITORY,
+      expectedCoreCommit: process.env.CSBU_WORKMATE_EXPECTED_CORE_COMMIT,
     });
   } else {
     const { prepareAioncore } = require('../packages/shared-scripts/src/prepare-aioncore.js');

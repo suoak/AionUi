@@ -25,12 +25,13 @@ function sha256(file) {
   }
 }
 
-function verifyCore({ directory, arch, runId, expectedCoreSha256, repository }) {
+function verifyCore({ directory, arch, runId, expectedCoreSha256, repository, expectedCoreCommit }) {
   const coreRepository = normalizeActionsRepository(repository || undefined);
   if (!['x64', 'arm64'].includes(arch) || !/^[1-9][0-9]*$/.test(runId ?? '')) {
     throw new Error('A candidate requires one Windows architecture and a numeric AionCore run ID');
   }
   if (!/^[a-f0-9]{64}$/i.test(expectedCoreSha256 ?? '')) throw new Error('Invalid expected AionCore SHA-256');
+  if (!/^[a-f0-9]{40}$/.test(expectedCoreCommit ?? '')) throw new Error('Expected the full AionCore commit');
   const manifest = JSON.parse(fs.readFileSync(path.join(directory, 'manifest.json'), 'utf8'));
   const artifact = `aioncore-manual-windows-${arch}`;
   if (
@@ -39,6 +40,9 @@ function verifyCore({ directory, arch, runId, expectedCoreSha256, repository }) 
     manifest.sourceType !== 'actions-artifact' ||
     manifest.source?.runId !== runId ||
     manifest.source?.repository !== coreRepository ||
+    manifest.source?.commit !== expectedCoreCommit ||
+    !/^[1-9][0-9]*$/.test(manifest.source?.runAttempt ?? '') ||
+    !/^[a-f0-9]{64}$/.test(manifest.source?.archiveSha256 ?? '') ||
     manifest.source?.artifactName !== artifact
   ) {
     throw new Error('Prepared AionCore does not match the requested Actions source');
@@ -53,7 +57,15 @@ function verifyCore({ directory, arch, runId, expectedCoreSha256, repository }) 
   }
   const coreSha256 = sha256(corePath);
   if (expectedCoreSha256.toLowerCase() !== coreSha256) throw new Error('Prepared AionCore SHA-256 mismatch');
-  return { coreRepository, coreRunId: runId, coreArtifact: artifact, coreSha256 };
+  return {
+    coreRepository,
+    coreRunId: runId,
+    coreRunAttempt: manifest.source.runAttempt,
+    coreCommit: expectedCoreCommit,
+    coreArchiveSha256: manifest.source.archiveSha256,
+    coreArtifact: artifact,
+    coreSha256,
+  };
 }
 
 function writeEvidence({ outputDir, uiCommit, arch, core }) {
@@ -85,6 +97,7 @@ if (require.main === module) {
       runId: process.env.CSBU_WORKMATE_BACKEND_RUN_ID,
       expectedCoreSha256: process.env.CSBU_WORKMATE_EXPECTED_CORE_SHA256,
       repository: process.env.CSBU_WORKMATE_BACKEND_ACTIONS_REPOSITORY,
+      expectedCoreCommit: process.env.CSBU_WORKMATE_EXPECTED_CORE_COMMIT,
     });
     if (mode === 'record') writeEvidence({ outputDir: 'out', uiCommit, arch, core });
     console.log(`Windows candidate Core verified: ${core.coreArtifact} ${core.coreSha256}`);

@@ -45,6 +45,11 @@ on:
         required: false
         type: string
         default: ''
+      aioncore_commit:
+        description: 'Full checked-out AionCore commit from the Core build receipt. Required for Windows candidates.'
+        required: false
+        type: string
+        default: ''
       windows_candidate_core_sha256:
         description: 'Optional SHA-256 of aioncore.exe extracted from the selected run. Enables signed installed-runtime gate for one Windows target.'
         required: false
@@ -74,6 +79,7 @@ jobs:
           CORE_RUN_ID: ${{ inputs.aioncore_run_id }}
           EXPECTED_SHA: ${{ inputs.windows_candidate_core_sha256 }}
           CORE_REPOSITORY: ${{ inputs.aioncore_repository }}
+          CORE_COMMIT: ${{ inputs.aioncore_commit }}
         run: |
           set -euo pipefail
           if [[ -n "$CORE_REPOSITORY" ]]; then
@@ -82,9 +88,13 @@ jobs:
               exit 1
             fi
           fi
+          if [[ -n "$CORE_COMMIT" && -z "$EXPECTED_SHA" ]]; then
+            echo "A Core commit pin is only for a verified Windows candidate."
+            exit 1
+          fi
           if [[ -n "$EXPECTED_SHA" ]]; then
-            if [[ "$SKIP_QUALITY" == "true" || ! "$UI_REF" =~ ^[a-f0-9]{40}$ || ! "$PLATFORM" =~ ^windows-(x64|arm64)$ || ! "$CORE_RUN_ID" =~ ^[1-9][0-9]*$ || ! "$EXPECTED_SHA" =~ ^[a-fA-F0-9]{64}$ ]]; then
-              echo "Windows candidate requires a full UI commit, one Windows platform, numeric AionCore run ID, its EXE SHA-256, and code quality checks."
+            if [[ "$SKIP_QUALITY" == "true" || ! "$CORE_COMMIT" =~ ^[a-f0-9]{40}$ || ! "$UI_REF" =~ ^[a-f0-9]{40}$ || ! "$PLATFORM" =~ ^windows-(x64|arm64)$ || ! "$CORE_RUN_ID" =~ ^[1-9][0-9]*$ || ! "$EXPECTED_SHA" =~ ^[a-fA-F0-9]{64}$ ]]; then
+              echo "Windows candidate requires full UI and Core commits, one Windows platform, numeric AionCore run ID, its EXE SHA-256, and code quality checks."
               exit 1
             fi
           fi
@@ -139,6 +149,7 @@ jobs:
       skip_code_quality: ${{ inputs.skip_code_quality }}
       aioncore_run_id: ${{ inputs.aioncore_run_id }}
       aioncore_repository: ${{ inputs.aioncore_repository }}
+      aioncore_commit: ${{ inputs.aioncore_commit }}
       windows_candidate_core_sha256: ${{ inputs.windows_candidate_core_sha256 }}
       append_commit_hash: true
       upload_installers_only: true

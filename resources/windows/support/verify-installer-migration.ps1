@@ -21,6 +21,8 @@ param(
 
   [string]$CandidateCoreRepository,
 
+  [string]$CandidateCoreCommit,
+
   [string]$TemporaryDirectory = $env:RUNNER_TEMP
 )
 
@@ -260,7 +262,7 @@ function Clear-SmokeState {
   }
 }
 
-if ($CandidateCoreSha256 -or $CandidateCoreRunId -or $CandidateCoreRepository) {
+if ($CandidateCoreSha256 -or $CandidateCoreRunId -or $CandidateCoreRepository -or $CandidateCoreCommit) {
   if ($Mode -ne 'fresh' -or $env:GITHUB_ACTIONS -ne 'true') {
     throw 'Windows candidate installation verification is restricted to the isolated CI fresh smoke'
   }
