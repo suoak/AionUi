@@ -1415,6 +1415,8 @@
       "traceFileChanged": "Cambiado {{path}}",
       "traceToolDenied": "Denegado {{tool}}",
       "traceInterrupted": "Ejecución interrumpida.",
+      "traceOpenInterruptedConversation": "Abrir la conversación de la ejecución interrumpida",
+      "traceReviewBeforeResubmitting": "Este botón solo abre la conversación. Comprueba qué acciones se completaron antes de enviar una nueva instrucción.",
       "traceInterruptedByRestart": "El reinicio de la aplicación interrumpió esta ejecución.",
       "traceGeneric": "{{type}}",
       "leaderEval": "Evaluación del líder"

@@ -1415,6 +1415,8 @@
       "traceFileChanged": "변경 {{path}}",
       "traceToolDenied": "거부 {{tool}}",
       "traceInterrupted": "실행이 중단되었습니다.",
+      "traceOpenInterruptedConversation": "중단된 실행의 대화 열기",
+      "traceReviewBeforeResubmitting": "이 버튼은 대화만 엽니다. 새 지시를 보내기 전에 어떤 작업이 완료되었는지 확인하세요.",
       "traceInterruptedByRestart": "앱 재시작으로 이 실행이 중단되었습니다.",
       "traceGeneric": "{{type}}",
       "leaderEval": "Leader 평가"

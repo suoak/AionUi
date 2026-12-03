@@ -3,6 +3,8 @@ import type {
   TaskBoardItem,
   TaskBoardStatus,
   TaskComment,
+  TaskRun,
+  TaskTraceEvent,
   TaskSession,
   TaskSessionStatus,
 } from '@/common/types/agent/taskSession';
@@ -17,6 +19,7 @@ import {
   canUserMoveBoardItem,
   columnsFromBoardResponse,
   isBoardApiUnavailable,
+  interruptedRunConversation,
   isBoardItemStale,
   mergeBoardTimeline,
   moveItemInColumns,
@@ -365,5 +368,59 @@ describe('mergeBoardTimeline (E6-6)', () => {
     expect(rows).toHaveLength(BOARD_TIMELINE_TRACE_CAP);
     expect(rows[0].id).toBe(`t:e5`);
     expect(rows[rows.length - 1].id).toBe(`t:e${BOARD_TIMELINE_TRACE_CAP + 4}`);
+  });
+});
+
+describe('interruptedRunConversation', () => {
+  const run: TaskRun = {
+    id: 'run-a',
+    task_session_id: 'task-a',
+    conversation_id: 'conversation-from-run',
+    run_kind: 'execution',
+    status: 'paused',
+    started_at: 1,
+  };
+  const event: TaskTraceEvent = {
+    event_id: 'restart-a',
+    task_id: 'task-a',
+    run_id: 'run-a',
+    sequence: 7,
+    timestamp: 2,
+    event_type: 'run.interrupted',
+    payload: { reason: 'application_restart', conversation_id: 'ignore-payload-binding' },
+  };
+
+  it('returns only the paused run’s exact conversation and latest matching restart event', () => {
+    expect(
+      interruptedRunConversation('task-a', run, [
+        { ...event, sequence: 8, event_id: 'foreign-restart', task_id: 'task-b' },
+        { ...event, sequence: 6, event_id: 'earlier-restart' },
+        event,
+      ])
+    ).toEqual({ eventId: 'restart-a', conversationId: 'conversation-from-run' });
+  });
+
+  it.each([
+    { status: 'running' },
+    { status: 'completed' },
+    { conversation_id: '' },
+    { conversation_id: '  ' },
+    { task_session_id: 'task-b' },
+  ] satisfies Partial<TaskRun>[])('does not create a target from run metadata %j', (change) => {
+    expect(interruptedRunConversation('task-a', { ...run, ...change }, [event])).toBeNull();
+  });
+
+  it.each([
+    { run_id: 'run-b' },
+    { task_id: 'task-b' },
+    { event_type: 'tool.failed' },
+    { payload: { reason: 'user_pause' } },
+    { payload: {} },
+  ] satisfies Partial<TaskTraceEvent>[])('does not infer a target from event metadata %j', (change) => {
+    expect(interruptedRunConversation('task-a', run, [{ ...event, ...change }])).toBeNull();
+  });
+
+  it('does not create a target on older Core without interruption trace', () => {
+    expect(interruptedRunConversation('task-a', run, [])).toBeNull();
   });
 });

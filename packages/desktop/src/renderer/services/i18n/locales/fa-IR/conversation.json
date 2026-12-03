@@ -1415,6 +1415,8 @@
       "traceFileChanged": "تغییر {{path}}",
       "traceToolDenied": "رد شد {{tool}}",
       "traceInterrupted": "اجرا متوقف شد.",
+      "traceOpenInterruptedConversation": "باز کردن گفت‌وگوی اجرای متوقف‌شده",
+      "traceReviewBeforeResubmitting": "این دکمه فقط گفت‌وگو را باز می‌کند. پیش از ارسال دستور جدید، بررسی کنید کدام کارها انجام شده‌اند.",
       "traceInterruptedByRestart": "راه‌اندازی مجدد برنامه این اجرا را متوقف کرد.",
       "traceGeneric": "{{type}}",
       "leaderEval": "ارزیابی رهبر"

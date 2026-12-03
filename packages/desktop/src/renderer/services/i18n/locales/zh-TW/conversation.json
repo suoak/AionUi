@@ -1415,6 +1415,8 @@
       "traceFileChanged": "變更 {{path}}",
       "traceToolDenied": "拒絕 {{tool}}",
       "traceInterrupted": "本次執行已中斷。",
+      "traceOpenInterruptedConversation": "開啟中斷執行的對話",
+      "traceReviewBeforeResubmitting": "此按鈕只開啟對話。傳送新指令前，請先確認哪些操作已完成。",
       "traceInterruptedByRestart": "應用程式重新啟動中斷了本次執行。",
       "traceGeneric": "{{type}}",
       "leaderEval": "Leader 評估"

@@ -440,7 +440,7 @@ const TasksBoardPage: React.FC = () => {
     (conversationId: string) => {
       setSelectedId(null);
       clearTaskQuery();
-      navigate(`/conversation/${conversationId}`);
+      navigate(`/conversation/${encodeURIComponent(conversationId)}`);
     },
     [clearTaskQuery, navigate]
   );

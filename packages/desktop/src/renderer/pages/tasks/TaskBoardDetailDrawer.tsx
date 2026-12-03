@@ -377,7 +377,12 @@ const TaskBoardDetailDrawer: React.FC<TaskBoardDetailDrawerProps> = ({
             </Tabs.TabPane>
             <Tabs.TabPane key='activity' title={t('conversation.taskBoard.detail3.tabs.activity')}>
               {interactive ? (
-                <TaskBoardTimeline key={task.id} taskId={task.id} refreshKey={refreshKey} />
+                <TaskBoardTimeline
+                  key={task.id}
+                  taskId={task.id}
+                  refreshKey={refreshKey}
+                  onOpenConversation={onOpenConversation}
+                />
               ) : (
                 <div className='text-13px text-t-secondary'>{t('conversation.taskBoard.detail.none')}</div>
               )}
