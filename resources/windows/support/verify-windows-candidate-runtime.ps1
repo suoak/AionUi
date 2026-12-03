@@ -7,7 +7,8 @@ function Write-WindowsCandidateEvidence {
 }
 
 function Assert-WindowsCandidateInstaller {
-  if ($CandidateCoreSha256 -notmatch '^[a-fA-F0-9]{64}$' -or $CandidateCoreRunId -notmatch '^[1-9][0-9]*$') {
+  if ($CandidateCoreSha256 -notmatch '^[a-fA-F0-9]{64}$' -or $CandidateCoreRunId -notmatch '^[1-9][0-9]*$' -or
+      $CandidateCoreCommit -cnotmatch '^[a-f0-9]{40}$') {
     throw 'Invalid Windows candidate inputs'
   }
   $expectedCoreRepository = if ($CandidateCoreRepository) { $CandidateCoreRepository.ToLowerInvariant() } else { 'suoak/aioncore' }
@@ -23,6 +24,8 @@ function Assert-WindowsCandidateInstaller {
   if ($LASTEXITCODE -ne 0 -or $receipt.schemaVersion -ne 1 -or $receipt.uiCommit -ne $uiCommit -or
       $receipt.arch -ne $Arch -or $receipt.coreRunId -ne $CandidateCoreRunId -or
       $receipt.coreRepository -ne $expectedCoreRepository -or
+      $receipt.coreCommit -cne $CandidateCoreCommit -or $receipt.coreRunAttempt -notmatch '^[1-9][0-9]*$' -or
+      $receipt.coreArchiveSha256 -cnotmatch '^[a-f0-9]{64}$' -or
       $receipt.coreArtifact -ne "aioncore-manual-windows-$Arch" -or $receipt.coreSha256 -ne $CandidateCoreSha256 -or
       $receipt.installer -ne $installers[0].Name) {
     throw 'Windows candidate receipt does not match the pinned build inputs'
@@ -35,6 +38,9 @@ function Assert-WindowsCandidateInstaller {
     uiCommit = $uiCommit
     coreRunId = $CandidateCoreRunId
     coreRepository = $expectedCoreRepository
+    coreCommit = $CandidateCoreCommit
+    coreRunAttempt = $receipt.coreRunAttempt
+    coreArchiveSha256 = $receipt.coreArchiveSha256
     arch = $Arch
     windowsVersion = [Environment]::OSVersion.Version.ToString()
     installerSha256 = $installerHash

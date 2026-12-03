@@ -220,6 +220,7 @@ describe('Windows candidate Actions source', () => {
   const candidate = {
     CSBU_WORKMATE_BACKEND_RUN_ID: '123',
     CSBU_WORKMATE_EXPECTED_CORE_SHA256: 'a'.repeat(64),
+    CSBU_WORKMATE_EXPECTED_CORE_COMMIT: 'c'.repeat(40),
     CSBU_WORKMATE_BACKEND_ACTIONS_REPOSITORY: 'Private/Core',
     AIONCORE_ARTIFACT_READ_TOKEN: 'fixture_read_token',
   };
@@ -294,11 +295,19 @@ describe('Windows candidate Actions source', () => {
     expect(() => select([{ ...entry, id: '83/zip' }])).toThrow(/does not match/);
   });
 
-  it.each(['success', 'wrong-digest', 'wrong-machine', 'denied', 'local-fallback'] as const)(
-    'gates the real preparation entry point: %s',
-    (variant) => {
-      const root = createRoot();
-      const runner = `
+  it.each([
+    'success',
+    'wrong-digest',
+    'wrong-machine',
+    'denied',
+    'local-fallback',
+    'missing-receipt',
+    'wrong-commit',
+    'wrong-archive-digest',
+    'wrong-receipt-run',
+  ] as const)('gates the real preparation entry point: %s', (variant) => {
+    const root = createRoot();
+    const runner = `
         const assert = require('node:assert/strict');
         const fs = require('node:fs');
         const path = require('node:path');
@@ -311,11 +320,15 @@ describe('Windows candidate Actions source', () => {
         binary.writeUInt32LE(0x4550, 64);
         binary.writeUInt16LE(variant === 'wrong-machine' ? 0xaa64 : 0x8664, 68);
         const sha256 = crypto.createHash('sha256').update(binary).digest('hex');
+        const archiveBody = 'inner archive';
+        const archiveSha = crypto.createHash('sha256').update(archiveBody).digest('hex');
+        const expectedCoreCommit = 'c'.repeat(40);
         const token = 'fixture-read-only-token';
         const calls = [];
         let coreInvocations = 0;
         process.env.CSBU_WORKMATE_BACKEND_RUN_ID = '123';
         process.env.CSBU_WORKMATE_BACKEND_ACTIONS_REPOSITORY = 'Private/WorkMate-Core';
+        process.env.CSBU_WORKMATE_EXPECTED_CORE_COMMIT = expectedCoreCommit;
         process.env.CSBU_WORKMATE_EXPECTED_CORE_SHA256 = variant === 'wrong-digest' ? 'f'.repeat(64) : sha256;
         process.env.AIONCORE_ARTIFACT_READ_TOKEN = token;
         process.env.GH_TOKEN = 'fixture-not-preferred';
@@ -346,8 +359,18 @@ describe('Windows candidate Actions source', () => {
           }
           if (command === 'tar') {
             const dest = args[3];
-            if (path.basename(dest) === 'artifact') fs.writeFileSync(path.join(dest, 'aioncore-test.zip'), 'inner archive');
-            else fs.writeFileSync(path.join(dest, 'aioncore.exe'), binary);
+            if (path.basename(dest) === 'artifact') {
+              const target = 'x86_64-pc-windows-msvc';
+              const name = 'aioncore-ccccccc-' + target + '.zip';
+              fs.writeFileSync(path.join(dest, name), archiveBody);
+              if (variant !== 'missing-receipt') fs.writeFileSync(path.join(dest, 'aioncore-build.json'), JSON.stringify({
+                schemaVersion: 1, repository: 'private/workmate-core',
+                runId: variant === 'wrong-receipt-run' ? '456' : '123', runAttempt: '2',
+                commit: variant === 'wrong-commit' ? 'd'.repeat(40) : expectedCoreCommit, target,
+                archive: { name, sha256: variant === 'wrong-archive-digest' ? 'e'.repeat(64) : archiveSha },
+                binary: { name: 'aioncore.exe', sha256: process.env.CSBU_WORKMATE_EXPECTED_CORE_SHA256 },
+              }));
+            } else fs.writeFileSync(path.join(dest, 'aioncore.exe'), binary);
             return '';
           }
           assert(command.endsWith('aioncore.exe'), command);
@@ -371,6 +394,10 @@ describe('Windows candidate Actions source', () => {
           'wrong-machine': /PE machine/,
           denied: /Could not read the selected GitHub Actions artifact/,
           'local-fallback': /Local bundle override/,
+          'missing-receipt': /Missing or invalid AionCore build receipt/,
+          'wrong-commit': /receipt does not match/,
+          'wrong-receipt-run': /receipt does not match/,
+          'wrong-archive-digest': /checksum mismatch/,
         }[variant];
         const prepare = () => prepareAioncore({ projectRoot: root, platform: 'win32', arch: 'x64' });
         if (variant === 'success') {
@@ -383,10 +410,10 @@ describe('Windows candidate Actions source', () => {
           const { verifyCore } = require(path.resolve('resources/windows/support/windows-candidate-evidence.cjs'));
           assert.deepEqual(verifyCore({
             directory: prepared.dir, arch: 'x64', runId: '123',
-            expectedCoreSha256: sha256, repository: 'Private/WorkMate-Core',
+            expectedCoreSha256: sha256, expectedCoreCommit, repository: 'Private/WorkMate-Core',
           }), {
             coreRepository: 'private/workmate-core', coreArtifact: 'aioncore-manual-windows-x64',
-            coreRunId: '123', coreSha256: sha256,
+            coreRunId: '123', coreCommit: expectedCoreCommit, coreRunAttempt: '2', coreArchiveSha256: archiveSha, coreSha256: sha256,
           });
         } else {
           assert.throws(prepare, (err) => {
@@ -403,13 +430,12 @@ describe('Windows candidate Actions source', () => {
           ...(variant === 'denied' ? [] : [base + '/artifacts/83/zip']),
         ]);
       `;
-      expect(() =>
-        execFileSync(
-          process.execPath,
-          ['-e', runner, root, variant, path.resolve('packages/shared-scripts/src/prepare-aioncore.js')],
-          { env: { ...process.env, TMPDIR: root, TEMP: root, TMP: root }, stdio: 'pipe' }
-        )
-      ).not.toThrow();
-    }
-  );
+    expect(() =>
+      execFileSync(
+        process.execPath,
+        ['-e', runner, root, variant, path.resolve('packages/shared-scripts/src/prepare-aioncore.js')],
+        { env: { ...process.env, TMPDIR: root, TEMP: root, TMP: root }, stdio: 'pipe' }
+      )
+    ).not.toThrow();
+  });
 });

@@ -308,6 +308,8 @@ describe('Windows fast build scripts', () => {
 });
 
 describe('pinned Windows candidate build evidence', () => {
+  const expectedCoreCommit = 'c'.repeat(40);
+  const coreArchiveSha256 = 'd'.repeat(64);
   const {
     sha256,
     verifyCore,
@@ -330,7 +332,14 @@ describe('pinned Windows candidate build evidence', () => {
           platform: 'win32',
           arch,
           sourceType: 'actions-artifact',
-          source: { runId: '123', repository: 'suoak/aioncore', artifactName: `aioncore-manual-windows-${arch}` },
+          source: {
+            runId: '123',
+            repository: 'suoak/aioncore',
+            commit: expectedCoreCommit,
+            runAttempt: '2',
+            archiveSha256: coreArchiveSha256,
+            artifactName: `aioncore-manual-windows-${arch}`,
+          },
         })
       );
       writeFileSync(
@@ -364,7 +373,7 @@ describe('pinned Windows candidate build evidence', () => {
 
   it.each(['x64', 'arm64'])('binds the actual %s bytes, provenance and installer', (arch) => {
     withCandidate((directory, expectedCoreSha256) => {
-      const core = verifyCore({ directory, arch, runId: '123', expectedCoreSha256 });
+      const core = verifyCore({ directory, arch, runId: '123', expectedCoreCommit, expectedCoreSha256 });
       const outputDir = resolve(directory, 'out');
       const uiCommit = 'a'.repeat(40);
       mkdirSync(outputDir);
@@ -376,6 +385,9 @@ describe('pinned Windows candidate build evidence', () => {
         arch,
         coreRepository: 'suoak/aioncore',
         coreRunId: '123',
+        coreCommit: expectedCoreCommit,
+        coreRunAttempt: '2',
+        coreArchiveSha256,
         coreArtifact: `aioncore-manual-windows-${arch}`,
         coreSha256: expectedCoreSha256,
         installer: 'WorkMate candidate.exe',
@@ -390,8 +402,9 @@ describe('pinned Windows candidate build evidence', () => {
 
   it('rejects the wrong run, target, digest or a local-bundle fallback', () => {
     withCandidate((directory, expectedCoreSha256) => {
-      const options = { directory, arch: 'x64', runId: '123', expectedCoreSha256 };
+      const options = { directory, arch: 'x64', runId: '123', expectedCoreCommit, expectedCoreSha256 };
       expect(() => verifyCore({ ...options, runId: '124' })).toThrow(/Actions source/);
+      expect(() => verifyCore({ ...options, expectedCoreCommit: 'e'.repeat(40) })).toThrow(/Actions source/);
       expect(() => verifyCore({ ...options, arch: 'arm64' })).toThrow(/Actions source/);
       expect(() => verifyCore({ ...options, expectedCoreSha256: 'f'.repeat(64) })).toThrow(/SHA-256 mismatch/);
       const manifest = resolve(directory, 'manifest.json');
@@ -403,7 +416,7 @@ describe('pinned Windows candidate build evidence', () => {
 
   it('binds the repository even when run ID and binary digest match', () => {
     withCandidate((directory, expectedCoreSha256) => {
-      const options = { directory, arch: 'x64', runId: '123', expectedCoreSha256 };
+      const options = { directory, arch: 'x64', runId: '123', expectedCoreCommit, expectedCoreSha256 };
       expect(() => verifyCore({ ...options, repository: 'private/workmate-core' })).toThrow(/Actions source/);
       const manifest = resolve(directory, 'manifest.json');
       const current = JSON.parse(readFileSync(manifest, 'utf8'));
@@ -421,9 +434,9 @@ describe('pinned Windows candidate build evidence', () => {
         resolve(directory, 'managed-resources', 'manifest.json'),
         '{"schemaVersion":2,"runtimeKey":"win32-arm64"}'
       );
-      expect(() => verifyCore({ directory, arch: 'x64', runId: '123', expectedCoreSha256 })).toThrow(
-        /managed-resources/
-      );
+      expect(() =>
+        verifyCore({ directory, arch: 'x64', runId: '123', expectedCoreCommit, expectedCoreSha256 })
+      ).toThrow(/managed-resources/);
     });
   });
 
@@ -433,15 +446,15 @@ describe('pinned Windows candidate build evidence', () => {
       const wrongMachine = readFileSync(file);
       wrongMachine.writeUInt16LE(0xaa64, 68);
       writeFileSync(file, wrongMachine);
-      expect(() => verifyCore({ directory, arch: 'x64', runId: '123', expectedCoreSha256: sha256(file) })).toThrow(
-        /PE machine/
-      );
+      expect(() =>
+        verifyCore({ directory, arch: 'x64', runId: '123', expectedCoreCommit, expectedCoreSha256: sha256(file) })
+      ).toThrow(/PE machine/);
     });
   });
 
   it('fails on missing EXE, invalid commit and empty files', () => {
     withCandidate((directory, expectedCoreSha256) => {
-      const core = verifyCore({ directory, arch: 'x64', runId: '123', expectedCoreSha256 });
+      const core = verifyCore({ directory, arch: 'x64', runId: '123', expectedCoreCommit, expectedCoreSha256 });
       const outputDir = resolve(directory, 'out');
       mkdirSync(outputDir);
       expect(() => writeEvidence({ outputDir, uiCommit: 'branch', arch: 'x64', core })).toThrow(/full checked-out/);

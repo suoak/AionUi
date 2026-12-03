@@ -39,8 +39,13 @@ function normalizeActionsRepository(value = DEFAULT_ACTIONS_REPOSITORY) {
 function resolveActionsSource({ platform, arch, env }) {
   const runId = (env.CSBU_WORKMATE_BACKEND_RUN_ID || '').trim();
   const expectedDigest = (env.CSBU_WORKMATE_EXPECTED_CORE_SHA256 || '').trim().toLowerCase();
+  const expectedCommit = env.CSBU_WORKMATE_EXPECTED_CORE_COMMIT || '';
   const explicitRepo = env.CSBU_WORKMATE_BACKEND_ACTIONS_REPOSITORY || '';
   const candidate = Boolean(expectedDigest);
+  if (expectedCommit && !candidate) throw new Error('AionCore commit pin is only for verified Windows candidates');
+  if (candidate && !/^[a-f0-9]{40}$/.test(expectedCommit)) {
+    throw new Error('Windows candidate requires the full expected AionCore commit');
+  }
   if (explicitRepo && !candidate)
     throw new Error('AionCore repository override is only for verified Windows candidates');
   if (
@@ -55,7 +60,7 @@ function resolveActionsSource({ platform, arch, env }) {
     if (repository !== normalizeActionsRepository() && !env.AIONCORE_ARTIFACT_READ_TOKEN?.trim()) {
       throw new Error('A different AionCore repository requires an explicit Actions-read credential in CI');
     }
-    return { runId, repository, expectedDigest, candidate };
+    return { runId, repository, expectedDigest, expectedCommit, candidate };
   }
   return null;
 }
@@ -513,6 +518,47 @@ function selectActionsArtifact({ source, platform, arch, list }) {
   return { artifactName: expectedArtifactName, apiPath: `${base}/artifacts/${artifact.id}/zip` };
 }
 
+function readWindowsCoreReceipt(directory, arch, source) {
+  const receiptPath = path.join(directory, 'aioncore-build.json');
+  let receipt;
+  try {
+    const stat = fs.lstatSync(receiptPath);
+    if (!stat.isFile() || stat.size > 4096) throw new Error('Invalid receipt file');
+    receipt = JSON.parse(fs.readFileSync(receiptPath, 'utf8'));
+  } catch {
+    throw new Error('Missing or invalid AionCore build receipt; rebuild Core with the current Manual Build workflow');
+  }
+  const target = arch === 'arm64' ? 'aarch64-pc-windows-msvc' : 'x86_64-pc-windows-msvc';
+  if (
+    receipt?.schemaVersion !== 1 ||
+    receipt.repository !== source.repository ||
+    receipt.runId !== source.runId ||
+    !/^[1-9][0-9]*$/.test(receipt.runAttempt ?? '') ||
+    receipt.commit !== source.expectedCommit ||
+    receipt.target !== target ||
+    receipt.binary?.name !== 'aioncore.exe' ||
+    receipt.binary.sha256 !== source.expectedDigest
+  ) {
+    throw new Error('AionCore build receipt does not match the pinned repository, run, commit, target or EXE SHA-256');
+  }
+  // Whitelist the archive filename before joining it to a local path.
+  const match = /^aioncore-([a-f0-9]{7,40})-(.+)\.zip$/.exec(receipt.archive?.name ?? '');
+  if (
+    !match ||
+    !source.expectedCommit.startsWith(match[1]) ||
+    match[2] !== target ||
+    !/^[a-f0-9]{64}$/.test(receipt.archive?.sha256 ?? '')
+  ) {
+    throw new Error('AionCore build receipt has an invalid archive identity');
+  }
+  const archivePath = path.join(directory, receipt.archive.name);
+  if (!fs.lstatSync(archivePath, { throwIfNoEntry: false })?.isFile()) {
+    throw new Error('AionCore build receipt archive must be a regular file');
+  }
+  verifyAioncoreChecksum(archivePath, receipt.archive.sha256);
+  return { archivePath, commit: receipt.commit, runAttempt: receipt.runAttempt, archiveSha256: receipt.archive.sha256 };
+}
+
 function downloadAndExtractActionsArtifact(platform, arch, source) {
   const list = source.candidate
     ? (apiPath) => {
@@ -536,21 +582,25 @@ function downloadAndExtractActionsArtifact(platform, arch, source) {
     else downloadFileWithAuth(url, artifactZipPath);
     extractArchive(artifactZipPath, artifactExtractDir, platform);
 
-    const archivePath = findAioncoreArchiveInDir(artifactExtractDir);
+    const receipt = source.candidate ? readWindowsCoreReceipt(artifactExtractDir, arch, source) : null;
+    const archivePath = receipt?.archivePath ?? findAioncoreArchiveInDir(artifactExtractDir);
     if (!archivePath) throw new Error(`AionCore artifact ${artifactName} does not contain an aioncore archive`);
     extractArchive(archivePath, binaryExtractDir, platform);
 
     const binaryName = getBinaryName(platform);
-    const binaryPath = findBinaryInDir(binaryExtractDir, binaryName);
+    const binaryPath = source.candidate
+      ? path.join(binaryExtractDir, binaryName)
+      : findBinaryInDir(binaryExtractDir, binaryName);
     if (!binaryPath) throw new Error(`Binary ${binaryName} not found in AionCore artifact ${artifactName}`);
     if (source.candidate) {
-      if (!fs.lstatSync(binaryPath).isFile()) throw new Error('AionCore candidate executable must be a regular file');
+      if (!fs.lstatSync(binaryPath, { throwIfNoEntry: false })?.isFile())
+        throw new Error('AionCore candidate executable must be a regular file');
       verifyAioncoreChecksum(binaryPath, source.expectedDigest);
       if (windowsMachine(binaryPath) !== (arch === 'arm64' ? 0xaa64 : 0x8664)) {
         throw new Error('AionCore Windows PE machine does not match the requested architecture');
       }
     }
-    return { binaryPath, tempDir, artifactName, archivePath, url };
+    return { binaryPath, tempDir, artifactName, receipt, url };
   } catch (error) {
     removeDirectorySafe(tempDir);
     throw error;
@@ -685,6 +735,11 @@ function prepareAioncore(options) {
       repository: actionsSource.repository,
       artifactName: result.artifactName,
       url: result.url,
+      ...(result.receipt && {
+        commit: result.receipt.commit,
+        runAttempt: result.receipt.runAttempt,
+        archiveSha256: result.receipt.archiveSha256,
+      }),
     };
     console.log(`  Downloaded from GitHub Actions artifact`);
   }
