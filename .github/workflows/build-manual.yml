@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       branch:
-        description: 'Branch to build from'
+        description: 'Branch, tag, or commit to build from (full commit required for Windows candidate)'
         required: true
         default: 'main'
         type: string
@@ -40,6 +40,11 @@ on:
         required: false
         type: string
         default: ''
+      windows_candidate_core_sha256:
+        description: 'Optional SHA-256 of aioncore.exe extracted from the selected run. Enables signed installed-runtime gate for one Windows target.'
+        required: false
+        type: string
+        default: ''
 
 env:
   BUN_INSTALL_REGISTRY: 'https://registry.npmjs.org/'
@@ -57,8 +62,20 @@ jobs:
       - name: Generate build matrix
         id: set-matrix
         shell: bash
+        env:
+          PLATFORM: ${{ inputs.platform }}
+          UI_REF: ${{ inputs.branch }}
+          SKIP_QUALITY: ${{ inputs.skip_code_quality }}
+          CORE_RUN_ID: ${{ inputs.aioncore_run_id }}
+          EXPECTED_SHA: ${{ inputs.windows_candidate_core_sha256 }}
         run: |
-          PLATFORM="${{ inputs.platform }}"
+          set -euo pipefail
+          if [[ -n "$EXPECTED_SHA" ]]; then
+            if [[ "$SKIP_QUALITY" == "true" || ! "$UI_REF" =~ ^[a-f0-9]{40}$ || ! "$PLATFORM" =~ ^windows-(x64|arm64)$ || ! "$CORE_RUN_ID" =~ ^[1-9][0-9]*$ || ! "$EXPECTED_SHA" =~ ^[a-fA-F0-9]{64}$ ]]; then
+              echo "Windows candidate requires a full UI commit, one Windows platform, numeric AionCore run ID, its EXE SHA-256, and code quality checks."
+              exit 1
+            fi
+          fi
 
           MACOS_ARM64='{"platform":"macos-arm64","os":"macos-26","command":"node scripts/build-with-builder.js arm64 --mac --arm64","artifact-name":"macos-build-arm64","arch":"arm64"}'
           MACOS_X64='{"platform":"macos-x64","os":"macos-15-intel","command":"node scripts/build-with-builder.js x64 --mac --x64","artifact-name":"macos-build-x64","arch":"x64"}'
@@ -109,6 +126,7 @@ jobs:
       version: ${{ inputs.version }}
       skip_code_quality: ${{ inputs.skip_code_quality }}
       aioncore_run_id: ${{ inputs.aioncore_run_id }}
+      windows_candidate_core_sha256: ${{ inputs.windows_candidate_core_sha256 }}
       append_commit_hash: true
       upload_installers_only: true
       run_windows_installer_smoke: ${{ fromJSON(needs.prepare-matrix.outputs.run_windows_installer_smoke) }}

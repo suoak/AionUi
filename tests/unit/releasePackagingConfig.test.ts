@@ -294,7 +294,10 @@ describe('release packaging configuration', () => {
     expect(config).toContain('owner: suoak');
     expect(config).toContain('repo: AionUi');
     expect(config).not.toContain('publisherName:');
-    expect(reusableWorkflow).not.toContain('WIN_CSC_LINK');
+    expect(reusableWorkflow).toContain(
+      "WIN_CSC_LINK: ${{ inputs.windows_candidate_core_sha256 != '' && secrets.WIN_CSC_LINK || '' }}"
+    );
+    expect(reusableWorkflow).toContain('if ($env:CANDIDATE_CORE_SHA) {');
     expect(reusableWorkflow).not.toContain('Authenticode');
     expect(reusableWorkflow).toContain('UPDATE_MANIFEST_ED25519_PUBLIC_KEY');
   });

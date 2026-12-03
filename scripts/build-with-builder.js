@@ -957,7 +957,11 @@ try {
     cleanupWindowsPackOutput();
   }
 
-  const builderCommand = `bunx electron-builder --config packages/desktop/electron-builder.yml ${builderArgs} ${archFlag} ${nsisInclude} ${publishArg}`;
+  const builderConfig =
+    isWindowsBuild && process.env.CSBU_WORKMATE_EXPECTED_CORE_SHA256
+      ? 'packages/desktop/electron-builder.windows-candidate.yml'
+      : 'packages/desktop/electron-builder.yml';
+  const builderCommand = `bunx electron-builder --config ${builderConfig} ${builderArgs} ${archFlag} ${nsisInclude} ${publishArg}`;
   try {
     buildWithTransientWindowsUnpackRetry(builderCommand, targetArch);
   } catch (error) {

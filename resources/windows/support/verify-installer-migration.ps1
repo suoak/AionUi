@@ -15,6 +15,10 @@ param(
   [ValidateSet('fresh', 'migration-prepare', 'migration-upgrade')]
   [string]$Mode,
 
+  [string]$CandidateCoreSha256,
+
+  [string]$CandidateCoreRunId,
+
   [string]$TemporaryDirectory = $env:RUNNER_TEMP
 )
 
@@ -229,7 +233,7 @@ function Save-DiagnosticsSnapshot {
     $processSnapshot = @(Get-CimInstance Win32_Process | Where-Object {
         $_.Name -match 'CSBU|Uninstall|nsis|^Un_' -or
         ([string]$_.CommandLine).Contains($migrationInstallDirectory, [StringComparison]::OrdinalIgnoreCase)
-      } | Select-Object ProcessId, ParentProcessId, Name, ExecutablePath, CommandLine)
+      } | Select-Object ProcessId, ParentProcessId, Name, ExecutablePath)
     ConvertTo-Json -InputObject $processSnapshot -Depth 4 -AsArray |
       Set-Content -LiteralPath (Join-Path $snapshotDirectory 'processes.json')
   } catch {
@@ -254,6 +258,14 @@ function Clear-SmokeState {
   }
 }
 
+if ($CandidateCoreSha256 -or $CandidateCoreRunId) {
+  if ($Mode -ne 'fresh' -or $env:GITHUB_ACTIONS -ne 'true') {
+    throw 'Windows candidate installation verification is restricted to the isolated CI fresh smoke'
+  }
+  . (Join-Path $PSScriptRoot 'verify-windows-candidate-runtime.ps1')
+  Assert-WindowsCandidateInstaller
+}
+
 $shouldCleanBefore = $Mode -in @('fresh', 'migration-prepare')
 $shouldCleanAfter = $Mode -in @('fresh', 'migration-upgrade')
 if ($shouldCleanBefore) {
@@ -266,6 +278,9 @@ try {
     $freshTargets = Get-InstalledTargets -InstallDirectory $freshInstallDirectory
     Assert-Registration -ExpectedInstallDirectory $freshInstallDirectory
     Assert-Metadata -Targets $freshTargets
+    if ($CandidateCoreSha256) {
+      Test-InstalledWindowsCandidate -Application $freshTargets[0].FullName
+    }
     Invoke-BoundedProcess -Phase 'fresh-uninstall' -FilePath $freshTargets[1].FullName -ArgumentList @('/S', "--installer-log=$freshLog") -ProgressLogPath $freshLog
     Wait-ForUninstallCompletion -Phase 'fresh-uninstall' -InstallDirectory $freshInstallDirectory
   } elseif ($Mode -eq 'migration-prepare') {
