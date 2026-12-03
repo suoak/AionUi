@@ -5,6 +5,7 @@
   "fileChangesCount_other": "{{count}} cambios en archivos",
   "conversationInProgress": "Hay una conversación en progreso...",
   "confirm": "Confirmar",
+  "toolOutcomeUnconfirmed": "Resultado de la herramienta sin confirmar. Comprueba qué pasó antes de volver a intentarlo.",
   "canceledExecution": "Ejecución cancelada",
   "openLinkFailed": "Error al abrir el enlace",
   "imageGenerationModelDetected": "Modelo de imagen detectado, la herramienta de imagen se activó automáticamente. Modelo predeterminado: {{platform}}:{{model}}",

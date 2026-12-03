@@ -17,6 +17,7 @@ export interface NormalizedToolCall {
   imagePath?: string;
   /** Present when AionCore spilled the full tool body to retained storage. */
   retainedOutput?: RetainedToolOutput;
+  outcomeUnconfirmed?: true;
 }
 
 const TOOL_PREVIEW_FIELD_LIMIT = 8 * 1024;
@@ -63,31 +64,34 @@ const getResultDisplayText = (
 
 export function normalizeToolGroup(message: IMessageToolGroup): NormalizedToolCall[] {
   if (!Array.isArray(message.content)) return [];
-  return message.content.map(({ name, call_id, description, confirmationDetails, status, result_display }) => {
-    let desc = typeof description === 'string' ? description.slice(0, 100) : '';
-    const type = confirmationDetails?.type;
-    if (type === 'edit') desc = confirmationDetails.file_name;
-    if (type === 'exec') desc = confirmationDetails.command;
-    if (type === 'info') desc = confirmationDetails.urls?.join(';') || confirmationDetails.title;
-    if (type === 'mcp') desc = confirmationDetails.server_name + ':' + confirmationDetails.tool_name;
+  return message.content.map(
+    ({ name, call_id, description, confirmationDetails, status, result_display, recovery_outcome }) => {
+      let desc = typeof description === 'string' ? description.slice(0, 100) : '';
+      const type = confirmationDetails?.type;
+      if (type === 'edit') desc = confirmationDetails.file_name;
+      if (type === 'exec') desc = confirmationDetails.command;
+      if (type === 'info') desc = confirmationDetails.urls?.join(';') || confirmationDetails.title;
+      if (type === 'mcp') desc = confirmationDetails.server_name + ':' + confirmationDetails.tool_name;
 
-    let input: string | undefined;
-    if (confirmationDetails) {
-      const { title: _title, type: _type, ...rest } = confirmationDetails;
-      if (Object.keys(rest).length) input = formatValue(rest);
-    } else if (description) {
-      input = description;
+      let input: string | undefined;
+      if (confirmationDetails) {
+        const { title: _title, type: _type, ...rest } = confirmationDetails;
+        if (Object.keys(rest).length) input = formatValue(rest);
+      } else if (description) {
+        input = description;
+      }
+
+      return {
+        key: call_id,
+        name,
+        status: normalizeToolGroupStatus(status),
+        ...(status === 'Canceled' && recovery_outcome === 'unconfirmed' && { outcomeUnconfirmed: true as const }),
+        description: desc,
+        input,
+        output: getResultDisplayText(result_display),
+      };
     }
-
-    return {
-      key: call_id,
-      name,
-      status: normalizeToolGroupStatus(status),
-      description: desc,
-      input,
-      output: getResultDisplayText(result_display),
-    };
-  });
+  );
 }
 
 // ===== acp_tool_call → NormalizedToolCall =====
@@ -244,6 +248,7 @@ export function normalizeToolCall(message: IMessageToolCall): NormalizedToolCall
     key: call_id,
     name,
     status: normalizeToolCallStatus(status),
+    ...(status === 'canceled' && message.content.recovery_outcome === 'unconfirmed' && { outcomeUnconfirmed: true }),
     description: description || undefined,
     input: displayInput,
     output: displayOutput,
