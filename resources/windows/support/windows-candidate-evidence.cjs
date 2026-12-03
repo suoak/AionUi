@@ -3,6 +3,10 @@
 const { createHash } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
+const {
+  normalizeActionsRepository,
+  windowsMachine,
+} = require('../../../packages/shared-scripts/src/prepare-aioncore.js');
 
 function sha256(file) {
   const fd = fs.openSync(file, 'r');
@@ -21,29 +25,8 @@ function sha256(file) {
   }
 }
 
-function windowsMachine(file) {
-  const fd = fs.openSync(file, 'r');
-  try {
-    const dos = Buffer.alloc(64);
-    if (fs.readSync(fd, dos, 0, dos.length, 0) !== dos.length || dos.readUInt16LE(0) !== 0x5a4d) {
-      throw new Error('Expected a Windows PE executable (missing DOS header)');
-    }
-    const offset = dos.readUInt32LE(60);
-    const pe = Buffer.alloc(6);
-    if (
-      offset < dos.length ||
-      fs.readSync(fd, pe, 0, pe.length, offset) !== pe.length ||
-      pe.readUInt32LE(0) !== 0x4550
-    ) {
-      throw new Error('Expected a Windows PE executable (missing PE header)');
-    }
-    return pe.readUInt16LE(4);
-  } finally {
-    fs.closeSync(fd);
-  }
-}
-
-function verifyCore({ directory, arch, runId, expectedCoreSha256 }) {
+function verifyCore({ directory, arch, runId, expectedCoreSha256, repository }) {
+  const coreRepository = normalizeActionsRepository(repository || undefined);
   if (!['x64', 'arm64'].includes(arch) || !/^[1-9][0-9]*$/.test(runId ?? '')) {
     throw new Error('A candidate requires one Windows architecture and a numeric AionCore run ID');
   }
@@ -55,6 +38,7 @@ function verifyCore({ directory, arch, runId, expectedCoreSha256 }) {
     manifest.arch !== arch ||
     manifest.sourceType !== 'actions-artifact' ||
     manifest.source?.runId !== runId ||
+    manifest.source?.repository !== coreRepository ||
     manifest.source?.artifactName !== artifact
   ) {
     throw new Error('Prepared AionCore does not match the requested Actions source');
@@ -69,7 +53,7 @@ function verifyCore({ directory, arch, runId, expectedCoreSha256 }) {
   }
   const coreSha256 = sha256(corePath);
   if (expectedCoreSha256.toLowerCase() !== coreSha256) throw new Error('Prepared AionCore SHA-256 mismatch');
-  return { coreRunId: runId, coreArtifact: artifact, coreSha256 };
+  return { coreRepository, coreRunId: runId, coreArtifact: artifact, coreSha256 };
 }
 
 function writeEvidence({ outputDir, uiCommit, arch, core }) {
@@ -100,6 +84,7 @@ if (require.main === module) {
       arch,
       runId: process.env.CSBU_WORKMATE_BACKEND_RUN_ID,
       expectedCoreSha256: process.env.CSBU_WORKMATE_EXPECTED_CORE_SHA256,
+      repository: process.env.CSBU_WORKMATE_BACKEND_ACTIONS_REPOSITORY,
     });
     if (mode === 'record') writeEvidence({ outputDir: 'out', uiCommit, arch, core });
     console.log(`Windows candidate Core verified: ${core.coreArtifact} ${core.coreSha256}`);

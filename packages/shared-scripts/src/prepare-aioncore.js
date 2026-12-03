@@ -25,6 +25,40 @@ const { verifyBundledAioncoreResources } = require('./verify-bundled-aioncore-re
 
 const GITHUB_OWNER = 'suoak';
 const GITHUB_REPO = 'AionCore';
+const DEFAULT_ACTIONS_REPOSITORY = `${GITHUB_OWNER}/${GITHUB_REPO}`;
+
+function normalizeActionsRepository(value = DEFAULT_ACTIONS_REPOSITORY) {
+  if (typeof value !== 'string' || !/^[a-z0-9][a-z0-9-]{0,38}\/[a-z0-9_.-]{1,100}$/i.test(value)) {
+    throw new Error('AionCore Actions repository must be a GitHub owner/repository slug');
+  }
+  const [, repo] = value.split('/');
+  if (repo === '.' || repo === '..') throw new Error('Invalid AionCore Actions repository name');
+  return value.toLowerCase();
+}
+
+function resolveActionsSource({ platform, arch, env }) {
+  const runId = (env.CSBU_WORKMATE_BACKEND_RUN_ID || '').trim();
+  const expectedDigest = (env.CSBU_WORKMATE_EXPECTED_CORE_SHA256 || '').trim().toLowerCase();
+  const explicitRepo = env.CSBU_WORKMATE_BACKEND_ACTIONS_REPOSITORY || '';
+  const candidate = Boolean(expectedDigest);
+  if (explicitRepo && !candidate)
+    throw new Error('AionCore repository override is only for verified Windows candidates');
+  if (
+    candidate &&
+    (platform !== 'win32' || !['x64', 'arm64'].includes(arch) || !/^[a-f0-9]{64}$/.test(expectedDigest))
+  ) {
+    throw new Error('AionCore candidate requires one Windows architecture and a valid expected SHA-256');
+  }
+  if (candidate || runId) {
+    if (!/^[1-9][0-9]*$/.test(runId)) throw new Error('AionCore Actions run ID must be a positive number');
+    const repository = normalizeActionsRepository(explicitRepo || undefined);
+    if (repository !== normalizeActionsRepository() && !env.AIONCORE_ARTIFACT_READ_TOKEN?.trim()) {
+      throw new Error('A different AionCore repository requires an explicit Actions-read credential in CI');
+    }
+    return { runId, repository, expectedDigest, candidate };
+  }
+  return null;
+}
 
 class AioncoreIntegrityError extends Error {
   constructor(message, options) {
@@ -123,7 +157,7 @@ function getActionsArtifactMissingMessage({ runId, platform, arch, expectedArtif
   ].join(' ');
 }
 
-function prepareManagedResources(binaryPath, targetDir) {
+function prepareManagedResources(binaryPath, targetDir, candidate = false) {
   const bundleOut = path.join(targetDir, 'managed-resources');
   const dataDir = path.join(targetDir, '.prepare-data');
 
@@ -133,12 +167,15 @@ function prepareManagedResources(binaryPath, targetDir) {
   ensureDirectory(dataDir);
 
   console.log(`  Preparing managed resources under ${path.relative(process.cwd(), bundleOut)}`);
+  const env = { ...process.env, AIONUI_BUNDLED_MANAGED_RESOURCES: '' };
+  delete env.AIONCORE_ARTIFACT_READ_TOKEN;
+  if (candidate) {
+    delete env.GH_TOKEN;
+    delete env.GITHUB_TOKEN;
+  }
   execFileSync(binaryPath, ['--data-dir', dataDir, 'prepare-managed-resources', '--bundle-out', bundleOut], {
     stdio: 'inherit',
-    env: {
-      ...process.env,
-      AIONUI_BUNDLED_MANAGED_RESOURCES: '',
-    },
+    env,
   });
 
   removeDirectorySafe(dataDir);
@@ -225,6 +262,28 @@ function parseAioncoreChecksum(checksums, assetName) {
     if (match?.[2] === assetName) return match[1].toLowerCase();
   }
   throw new Error(`Checksum entry not found for ${assetName}`);
+}
+
+function windowsMachine(file) {
+  const fd = fs.openSync(file, 'r');
+  try {
+    const dos = Buffer.alloc(64);
+    if (fs.readSync(fd, dos, 0, dos.length, 0) !== dos.length || dos.readUInt16LE(0) !== 0x5a4d) {
+      throw new Error('Expected a Windows PE executable (missing DOS header)');
+    }
+    const offset = dos.readUInt32LE(60);
+    const pe = Buffer.alloc(6);
+    if (
+      offset < dos.length ||
+      fs.readSync(fd, pe, 0, pe.length, offset) !== pe.length ||
+      pe.readUInt32LE(0) !== 0x4550
+    ) {
+      throw new Error('Expected a Windows PE executable (missing PE header)');
+    }
+    return pe.readUInt16LE(4);
+  } finally {
+    fs.closeSync(fd);
+  }
 }
 
 function sha256File(filePath) {
@@ -372,72 +431,130 @@ function downloadFileWithAuth(url, outputPath) {
   });
 }
 
-function listActionsArtifacts(runId) {
-  const response = githubApiGetJson(
-    `repos/${GITHUB_OWNER}/${GITHUB_REPO}/actions/runs/${runId}/artifacts?per_page=100`
-  );
-  return Array.isArray(response?.artifacts) ? response.artifacts : [];
+function candidateApiRequest(apiPath, outputPath, env = process.env) {
+  const token = (env.AIONCORE_ARTIFACT_READ_TOKEN || env.GH_TOKEN || env.GITHUB_TOKEN || '').trim();
+  if (token && !/^[a-zA-Z0-9_.-]+$/.test(token)) throw new Error('Invalid AionCore artifact credential format');
+  // Do not put the token in process arguments. curl does not forward Authorization
+  // to another origin on redirects unless --location-trusted is enabled.
+  const config =
+    'header = "Accept: application/vnd.github+json"\n' + (token ? `header = "Authorization: Bearer ${token}"\n` : '');
+  const args = [
+    '--disable',
+    '--silent',
+    '--show-error',
+    '--fail',
+    '--location',
+    '--max-redirs',
+    '3',
+    '--proto',
+    '=https',
+    '--proto-redir',
+    '=https',
+    '--config',
+    '-',
+  ];
+  if (outputPath) args.push('--output', outputPath);
+  args.push(`https://api.github.com/${apiPath}`);
+  const childEnv = { ...env };
+  delete childEnv.AIONCORE_ARTIFACT_READ_TOKEN;
+  delete childEnv.GH_TOKEN;
+  delete childEnv.GITHUB_TOKEN;
+  try {
+    return execFileSync('curl', args, {
+      input: config,
+      env: childEnv,
+      encoding: 'utf8',
+      timeout: outputPath ? 120000 : 15000,
+      windowsHide: true,
+    });
+  } catch {
+    // The existence of a private run and any redirect URL/credentials are not diagnostic output.
+    throw new Error(
+      'Could not read the selected GitHub Actions artifact. Check the repository, run ID, Actions-read access, and artifact retention.'
+    );
+  }
 }
 
-function downloadAndExtractActionsArtifact(platform, arch, runId) {
+function selectActionsArtifact({ source, platform, arch, list }) {
   const expectedArtifactName = getActionsArtifactName(platform, arch);
-  if (!expectedArtifactName) {
-    throw new Error(`Unsupported AionCore Actions artifact target: ${platform}-${arch}`);
+  if (!expectedArtifactName) throw new Error(`Unsupported AionCore Actions artifact target: ${platform}-${arch}`);
+  const base = `repos/${source.repository}/actions`;
+  const response = list(`${base}/runs/${source.runId}/artifacts?per_page=100`);
+  const artifacts = Array.isArray(response?.artifacts) ? response.artifacts : [];
+  if (source.candidate && response?.total_count > artifacts.length) {
+    throw new Error('AionCore candidate run returned an incomplete artifact list');
   }
-
-  const artifacts = listActionsArtifacts(runId);
-  const availableArtifactNames = artifacts
-    .map((artifact) => artifact.name)
-    .filter(Boolean)
-    .toSorted();
-  const artifact = artifacts.find((candidate) => candidate.name === expectedArtifactName);
-  if (!artifact) {
+  const matches = artifacts.filter((artifact) => artifact?.name === expectedArtifactName && !artifact.expired);
+  if (matches.length === 0) {
     throw new Error(
       getActionsArtifactMissingMessage({
-        runId,
+        runId: `${source.repository}#${source.runId}`,
         platform,
         arch,
         expectedArtifactName,
-        availableArtifactNames,
+        availableArtifactNames: artifacts
+          .map((artifact) => artifact?.name)
+          .filter(Boolean)
+          .toSorted(),
       })
     );
   }
+  if (matches.length !== 1)
+    throw new Error('AionCore run has multiple active artifacts for the requested architecture');
+  const artifact = matches[0];
+  if (
+    !Number.isSafeInteger(artifact.id) ||
+    artifact.id < 1 ||
+    (artifact.workflow_run?.id != null && String(artifact.workflow_run.id) !== source.runId)
+  ) {
+    throw new Error('AionCore artifact identity does not match the requested run');
+  }
+  // Use the same repository for list and download. Do not trust a response URL as a credential destination.
+  return { artifactName: expectedArtifactName, apiPath: `${base}/artifacts/${artifact.id}/zip` };
+}
 
-  const tempDir = path.join(os.tmpdir(), 'aioncore-prepare-actions', runId, `${platform}-${arch}`);
-  const artifactZipPath = path.join(tempDir, `${expectedArtifactName}.zip`);
+function downloadAndExtractActionsArtifact(platform, arch, source) {
+  const list = source.candidate
+    ? (apiPath) => {
+        const body = candidateApiRequest(apiPath);
+        try {
+          return JSON.parse(body);
+        } catch {
+          throw new Error('Invalid artifact listing returned by GitHub Actions');
+        }
+      }
+    : githubApiGetJson;
+  const { artifactName, apiPath } = selectActionsArtifact({ source, platform, arch, list });
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'aioncore-actions-'));
+  const artifactZipPath = path.join(tempDir, `${artifactName}.zip`);
   const artifactExtractDir = path.join(tempDir, 'artifact');
   const binaryExtractDir = path.join(tempDir, 'binary');
+  const url = `https://api.github.com/${apiPath}`;
+  try {
+    console.log(`  Downloading aioncore from ${source.repository} run ${source.runId} artifact ${artifactName}`);
+    if (source.candidate) candidateApiRequest(apiPath, artifactZipPath);
+    else downloadFileWithAuth(url, artifactZipPath);
+    extractArchive(artifactZipPath, artifactExtractDir, platform);
 
-  removeDirectorySafe(tempDir);
-  ensureDirectory(tempDir);
+    const archivePath = findAioncoreArchiveInDir(artifactExtractDir);
+    if (!archivePath) throw new Error(`AionCore artifact ${artifactName} does not contain an aioncore archive`);
+    extractArchive(archivePath, binaryExtractDir, platform);
 
-  const downloadUrl =
-    artifact.archive_download_url ||
-    `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/actions/artifacts/${artifact.id}/zip`;
-  console.log(`  Downloading aioncore from AionCore run ${runId} artifact ${expectedArtifactName}`);
-  downloadFileWithAuth(downloadUrl, artifactZipPath);
-  extractArchive(artifactZipPath, artifactExtractDir, platform);
-
-  const archivePath = findAioncoreArchiveInDir(artifactExtractDir);
-  if (!archivePath) {
-    throw new Error(`AionCore artifact ${expectedArtifactName} from run ${runId} does not contain an aioncore archive`);
+    const binaryName = getBinaryName(platform);
+    const binaryPath = findBinaryInDir(binaryExtractDir, binaryName);
+    if (!binaryPath) throw new Error(`Binary ${binaryName} not found in AionCore artifact ${artifactName}`);
+    if (source.candidate) {
+      if (!fs.lstatSync(binaryPath).isFile()) throw new Error('AionCore candidate executable must be a regular file');
+      verifyAioncoreChecksum(binaryPath, source.expectedDigest);
+      if (windowsMachine(binaryPath) !== (arch === 'arm64' ? 0xaa64 : 0x8664)) {
+        throw new Error('AionCore Windows PE machine does not match the requested architecture');
+      }
+    }
+    return { binaryPath, tempDir, artifactName, archivePath, url };
+  } catch (error) {
+    removeDirectorySafe(tempDir);
+    throw error;
   }
-
-  extractArchive(archivePath, binaryExtractDir, platform);
-
-  const binaryName = getBinaryName(platform);
-  const binaryPath = findBinaryInDir(binaryExtractDir, binaryName);
-  if (!binaryPath) {
-    throw new Error(`Binary ${binaryName} not found in AionCore artifact ${expectedArtifactName} from run ${runId}`);
-  }
-
-  return {
-    binaryPath,
-    tempDir,
-    artifactName: expectedArtifactName,
-    archivePath,
-    url: downloadUrl,
-  };
 }
 
 function downloadAndExtract(platform, arch, tag) {
@@ -490,7 +607,8 @@ function downloadAndExtract(platform, arch, tag) {
 function prepareAioncore(options) {
   const { projectRoot, platform, arch, version = 'latest', downloadRelease = downloadAndExtract } = options;
   const runtimeKey = `${platform}-${arch}`;
-  const actionsRunId = (process.env.CSBU_WORKMATE_BACKEND_RUN_ID || '').trim();
+  const actionsSource = resolveActionsSource({ platform, arch, env: process.env });
+  const actionsRunId = actionsSource?.runId;
 
   let tag = null;
   if (!actionsRunId) {
@@ -515,10 +633,13 @@ function prepareAioncore(options) {
     `Preparing aioncore for ${runtimeKey} (${actionsRunId ? `actions run: ${actionsRunId}` : `version: ${tag}`})`
   );
 
+  const localBundleDir = (process.env.CSBU_WORKMATE_BACKEND_LOCAL_BUNDLE_DIR || '').trim();
+  if (localBundleDir && actionsSource?.candidate) {
+    throw new Error('Local bundle override cannot replace a pinned Windows Actions candidate');
+  }
   removeDirectorySafe(targetDir);
   ensureDirectory(targetDir);
 
-  const localBundleDir = (process.env.CSBU_WORKMATE_BACKEND_LOCAL_BUNDLE_DIR || '').trim();
   if (localBundleDir) {
     const resolvedLocalBundleDir = path.resolve(localBundleDir);
     const localBinaryPath = path.join(resolvedLocalBundleDir, binaryName);
@@ -554,13 +675,14 @@ function prepareAioncore(options) {
   let tempDir = null;
 
   // 1. Download from GitHub Actions artifacts when manual build run id is provided.
-  if (actionsRunId) {
-    const result = downloadAndExtractActionsArtifact(platform, arch, actionsRunId);
+  if (actionsSource) {
+    const result = downloadAndExtractActionsArtifact(platform, arch, actionsSource);
     sourcePath = result.binaryPath;
     tempDir = result.tempDir;
     sourceType = 'actions-artifact';
     sourceDetail = {
       runId: actionsRunId,
+      repository: actionsSource.repository,
       artifactName: result.artifactName,
       url: result.url,
     };
@@ -600,32 +722,35 @@ function prepareAioncore(options) {
 
   // Write result
   if (sourcePath) {
-    copyFileSafe(sourcePath, targetBinaryPath);
-    ensureExecutableMode(targetBinaryPath);
-    const bundledManagedResourcesDir = prepareManagedResources(targetBinaryPath, targetDir);
+    try {
+      copyFileSafe(sourcePath, targetBinaryPath);
+      ensureExecutableMode(targetBinaryPath);
+      const bundledManagedResourcesDir = prepareManagedResources(targetBinaryPath, targetDir, actionsSource?.candidate);
 
-    // The release tag is the authoritative version — the aioncore
-    // binary does not expose a --version flag (it has --app-version which
-    // takes a value, not a self-report).
-    const manifest = {
-      platform,
-      arch,
-      version: tag || `actions-run-${actionsRunId}`,
-      generatedAt: new Date().toISOString(),
-      sourceType,
-      source: sourceDetail,
-      files: [binaryName, 'managed-resources/'],
-    };
+      // The release tag is the authoritative version — the aioncore
+      // binary does not expose a --version flag (it has --app-version which
+      // takes a value, not a self-report).
+      const manifest = {
+        platform,
+        arch,
+        version: tag || `actions-run-${actionsRunId}`,
+        generatedAt: new Date().toISOString(),
+        sourceType,
+        source: sourceDetail,
+        files: [binaryName, 'managed-resources/'],
+      };
 
-    writeJson(path.join(targetDir, 'manifest.json'), manifest);
-    verifyPreparedAioncoreBundle(projectRoot, platform, arch);
-    console.log(
-      `  Bundled aioncore prepared: resources/bundled-aioncore/${runtimeKey}/${binaryName} [source=${sourceType}]`
-    );
-    console.log(`  Bundled managed resources prepared: ${bundledManagedResourcesDir}`);
+      writeJson(path.join(targetDir, 'manifest.json'), manifest);
+      verifyPreparedAioncoreBundle(projectRoot, platform, arch);
+      console.log(
+        `  Bundled aioncore prepared: resources/bundled-aioncore/${runtimeKey}/${binaryName} [source=${sourceType}]`
+      );
+      console.log(`  Bundled managed resources prepared: ${bundledManagedResourcesDir}`);
 
-    if (tempDir) removeDirectorySafe(tempDir);
-    return { prepared: true, dir: targetDir, sourceType };
+      return { prepared: true, dir: targetDir, sourceType };
+    } finally {
+      if (tempDir) removeDirectorySafe(tempDir);
+    }
   }
 
   throw new Error(`aioncore binary not found for ${runtimeKey} (tag: ${tag})`);
@@ -637,9 +762,13 @@ module.exports = {
   getActionsArtifactMissingMessage,
   getActionsArtifactName,
   getAssetName,
+  normalizeActionsRepository,
+  resolveActionsSource,
+  selectActionsArtifact,
   parseAioncoreChecksum,
   prepareAioncore,
   verifyAioncoreChecksum,
   verifyDownloadedAioncoreRelease,
+  windowsMachine,
   verifyPreparedAioncoreBundle,
 };

@@ -10,6 +10,9 @@ function Assert-WindowsCandidateInstaller {
   if ($CandidateCoreSha256 -notmatch '^[a-fA-F0-9]{64}$' -or $CandidateCoreRunId -notmatch '^[1-9][0-9]*$') {
     throw 'Invalid Windows candidate inputs'
   }
+  $expectedCoreRepository = if ($CandidateCoreRepository) { $CandidateCoreRepository.ToLowerInvariant() } else { 'suoak/aioncore' }
+  if ($expectedCoreRepository -notmatch '^[a-z0-9][a-z0-9-]{0,38}/[a-z0-9_.-]{1,100}$' -or
+      ($expectedCoreRepository.Split('/')[1] -in @('.', '..'))) { throw 'Invalid Core repository for candidate verification' }
   $nativeArch = [Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString().ToLowerInvariant()
   if ($nativeArch -ne $Arch) { throw 'The Windows runner architecture is different from the candidate target' }
   $artifactDir = Split-Path -Parent $CurrentInstaller
@@ -19,6 +22,7 @@ function Assert-WindowsCandidateInstaller {
   $uiCommit = git rev-parse HEAD
   if ($LASTEXITCODE -ne 0 -or $receipt.schemaVersion -ne 1 -or $receipt.uiCommit -ne $uiCommit -or
       $receipt.arch -ne $Arch -or $receipt.coreRunId -ne $CandidateCoreRunId -or
+      $receipt.coreRepository -ne $expectedCoreRepository -or
       $receipt.coreArtifact -ne "aioncore-manual-windows-$Arch" -or $receipt.coreSha256 -ne $CandidateCoreSha256 -or
       $receipt.installer -ne $installers[0].Name) {
     throw 'Windows candidate receipt does not match the pinned build inputs'
@@ -30,6 +34,7 @@ function Assert-WindowsCandidateInstaller {
     schemaVersion = 1
     uiCommit = $uiCommit
     coreRunId = $CandidateCoreRunId
+    coreRepository = $expectedCoreRepository
     arch = $Arch
     windowsVersion = [Environment]::OSVersion.Version.ToString()
     installerSha256 = $installerHash
