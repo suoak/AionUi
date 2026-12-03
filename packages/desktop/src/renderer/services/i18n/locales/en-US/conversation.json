@@ -1451,6 +1451,8 @@
       "traceFileChanged": "Changed {{path}}",
       "traceToolDenied": "Denied {{tool}}",
       "traceInterrupted": "Run interrupted.",
+      "traceOpenInterruptedConversation": "Open interrupted run’s conversation",
+      "traceReviewBeforeResubmitting": "This button only opens the conversation. Check which actions completed before sending a new instruction.",
       "traceInterruptedByRestart": "App restart interrupted this run.",
       "traceGeneric": "{{type}}",
       "leaderEval": "Leader evaluation"

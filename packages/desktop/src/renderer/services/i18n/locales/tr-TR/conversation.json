@@ -1451,6 +1451,8 @@
       "traceFileChanged": "Değişti {{path}}",
       "traceToolDenied": "Reddedildi {{tool}}",
       "traceInterrupted": "Çalıştırma kesintiye uğradı.",
+      "traceOpenInterruptedConversation": "Kesintiye uğrayan çalıştırmanın sohbetini aç",
+      "traceReviewBeforeResubmitting": "Bu düğme yalnızca sohbeti açar. Yeni bir talimat göndermeden önce hangi işlemlerin tamamlandığını kontrol edin.",
       "traceInterruptedByRestart": "Uygulama yeniden başlatılınca bu çalıştırma kesintiye uğradı.",
       "traceGeneric": "{{type}}",
       "leaderEval": "Lider değerlendirmesi"

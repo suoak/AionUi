@@ -1451,6 +1451,8 @@
       "traceFileChanged": "Geändert {{path}}",
       "traceToolDenied": "Verweigert {{tool}}",
       "traceInterrupted": "Ausführung unterbrochen.",
+      "traceOpenInterruptedConversation": "Unterhaltung des unterbrochenen Laufs öffnen",
+      "traceReviewBeforeResubmitting": "Diese Schaltfläche öffnet nur die Unterhaltung. Prüfen Sie vor einer neuen Anweisung, welche Aktionen bereits abgeschlossen wurden.",
       "traceInterruptedByRestart": "Ein Neustart der App hat diese Ausführung unterbrochen.",
       "traceGeneric": "{{type}}",
       "leaderEval": "Leader-Bewertung"

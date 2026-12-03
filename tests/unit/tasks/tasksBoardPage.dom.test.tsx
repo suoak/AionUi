@@ -603,10 +603,49 @@ describe('TasksBoardPage', () => {
       'conversation.taskBoard.timeline.traceInterruptedByRestart'
     );
     expect(screen.getAllByTestId('task-board-timeline-trace-early')).toHaveLength(1);
+    expect(screen.queryByTestId('task-board-open-interrupted-conversation')).toBeNull();
     expect(mocks.runReplay.mock.calls).toEqual([
       [{ id: 't', run_id: 'run', limit: 200 }],
       [{ id: 't', run_id: 'run', limit: 200, after_sequence: 5 }],
     ]);
+  });
+
+  it('navigates only to the paused run binding and removes stale actions on a new trace read', async () => {
+    const latest = {
+      id: 'run-paused',
+      task_session_id: 't',
+      conversation_id: 'from-run',
+      status: 'paused',
+      started_at: 10,
+    };
+    const restart = {
+      event_id: 'restart',
+      task_id: 't',
+      run_id: latest.id,
+      sequence: 1,
+      timestamp: 20,
+      event_type: 'run.interrupted',
+      payload: { reason: 'application_restart' },
+    };
+    mocks.boardGet.mockResolvedValue(board(item('t', 'in_progress', { conversation_id: 'from-current-task' })));
+    mocks.runList.mockResolvedValue([latest]);
+    mocks.runReplay.mockResolvedValue({ events: [restart], has_more: false, latest_sequence: 1 });
+    render(<TasksBoardPage />);
+    fireEvent.click(await screen.findByTestId('task-board-card-t'));
+    const name = 'task-board-open-interrupted-conversation';
+    await screen.findByTestId(name);
+
+    mocks.runList.mockRejectedValueOnce(new Error('temporary read outage'));
+    push('task.trace.appended', { task_session_id: 't' });
+    await waitFor(() => expect(screen.queryByTestId(name)).not.toBeInTheDocument());
+    expect(screen.getByTestId('task-board-timeline-trace-restart')).toBeInTheDocument();
+
+    push('task.trace.appended', { task_session_id: 't' });
+    fireEvent.click(await screen.findByTestId(name));
+    expect(mocks.navigate).toHaveBeenCalledWith('/conversation/from-run');
+    expect(mocks.boardStart).not.toHaveBeenCalled();
+    expect(mocks.boardUpdate).not.toHaveBeenCalled();
+    expect(mocks.commentsCreate).not.toHaveBeenCalled();
   });
 
   it('keeps edited comments and the draft while a reconnect snapshot catches up', async () => {

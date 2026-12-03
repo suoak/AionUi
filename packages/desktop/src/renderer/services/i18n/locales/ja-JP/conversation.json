@@ -1451,6 +1451,8 @@
       "traceFileChanged": "変更 {{path}}",
       "traceToolDenied": "拒否 {{tool}}",
       "traceInterrupted": "実行が中断されました。",
+      "traceOpenInterruptedConversation": "中断した実行の会話を開く",
+      "traceReviewBeforeResubmitting": "このボタンは会話を開くだけです。新しい指示を送る前に、どの操作が完了したか確認してください。",
       "traceInterruptedByRestart": "アプリの再起動により、この実行が中断されました。",
       "traceGeneric": "{{type}}",
       "leaderEval": "Leader 評価"

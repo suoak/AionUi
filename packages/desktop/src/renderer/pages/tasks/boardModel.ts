@@ -12,6 +12,7 @@ import {
   type TaskBoardResponse,
   type TaskBoardStatus,
   type TaskComment,
+  type TaskRun,
   type TaskSession,
   type TaskSessionStatus,
   type TaskTraceEvent,
@@ -339,6 +340,37 @@ export const summarizeBoardTraceEvent = (event: TaskTraceEvent): BoardTraceSumma
     if (event.event_type.endsWith('.denied')) return { kind: 'tool_denied', tool };
   }
   return { kind: 'generic', event_type: event.event_type };
+};
+
+export type InterruptedRunConversation = { eventId: string; conversationId: string };
+
+/** A navigation target, never permission to resume or replay. Trust only the paused run's own binding. */
+export const interruptedRunConversation = (
+  taskId: string,
+  run: TaskRun,
+  events: TaskTraceEvent[]
+): InterruptedRunConversation | null => {
+  if (
+    run.task_session_id !== taskId ||
+    run.status !== 'paused' ||
+    typeof run.conversation_id !== 'string' ||
+    !run.conversation_id.trim()
+  )
+    return null;
+
+  let restart: TaskTraceEvent | undefined;
+  for (const event of events) {
+    if (
+      event.task_id === taskId &&
+      event.run_id === run.id &&
+      event.event_type === 'run.interrupted' &&
+      event.payload?.reason === 'application_restart' &&
+      (!restart || event.sequence > restart.sequence)
+    ) {
+      restart = event;
+    }
+  }
+  return restart ? { eventId: restart.event_id, conversationId: run.conversation_id } : null;
 };
 
 export type BoardTimelineTraceRef = {
