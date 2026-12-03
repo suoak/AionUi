@@ -839,7 +839,10 @@ const MessageList: React.FC<{ className?: string; emptySlot?: React.ReactNode }>
 
       <SelectionReplyButton messages={list} />
 
-      <MessageAnchorRail />
+      <MessageAnchorRail
+        key={conversationContext?.conversation_id}
+        hasUnloadedHistory={!isMessageListLoading && (pagination.hasMoreBefore || pagination.hasMoreAfter)}
+      />
     </div>
   );
 };

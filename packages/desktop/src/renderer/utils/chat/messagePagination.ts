@@ -55,21 +55,26 @@ export function loadConversationAnchorWindow(
 
 export async function loadAllConversationMessagesPaged(
   conversationId: string,
-  options: Pick<LoadConversationMessagePageOptions, 'limit' | 'contentMode'> = {}
+  options: Pick<LoadConversationMessagePageOptions, 'limit' | 'contentMode'> & { signal?: AbortSignal } = {}
 ): Promise<TMessage[]> {
   const limit = options.limit ?? MAX_MESSAGE_PAGE_LIMIT;
   const contentMode = options.contentMode ?? 'full';
+  options.signal?.throwIfAborted();
   const latest = await loadConversationMessagePage(conversationId, { limit, contentMode });
+  options.signal?.throwIfAborted();
   const pages: TMessage[][] = [latest.items];
   let before = latest.oldest_cursor ?? undefined;
   let hasMoreBefore = latest.has_more_before;
 
   while (hasMoreBefore && before) {
+    // Each page supplies the cursor for the next one.
+    // oxlint-disable-next-line eslint/no-await-in-loop
     const page = await loadConversationMessagePage(conversationId, {
       limit,
       before,
       contentMode,
     });
+    options.signal?.throwIfAborted();
     pages.unshift(page.items);
     before = page.oldest_cursor ?? undefined;
     hasMoreBefore = page.has_more_before;

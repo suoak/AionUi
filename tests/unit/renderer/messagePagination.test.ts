@@ -80,6 +80,37 @@ describe('message pagination helpers', () => {
     });
   });
 
+  it('does not request another page after a pending read is cancelled', async () => {
+    const controller = new AbortController();
+    invoke.mockImplementationOnce(async () => {
+      controller.abort();
+      return {
+        items: [{ id: 'm3' }],
+        oldest_cursor: 'c3',
+        newest_cursor: 'c3',
+        has_more_before: true,
+        has_more_after: false,
+      };
+    });
+    await expect(
+      loadAllConversationMessagesPaged('conversation-1', { signal: controller.signal })
+    ).rejects.toMatchObject({
+      name: 'AbortError',
+    });
+    expect(invoke).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not start a read if already cancelled', async () => {
+    const controller = new AbortController();
+    controller.abort();
+    await expect(
+      loadAllConversationMessagesPaged('conversation-1', { signal: controller.signal })
+    ).rejects.toMatchObject({
+      name: 'AbortError',
+    });
+    expect(invoke).not.toHaveBeenCalled();
+  });
+
   it('loads an anchor window by message id', async () => {
     invoke.mockResolvedValue({
       items: [{ id: 'target' }],
