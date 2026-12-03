@@ -330,7 +330,7 @@ describe('pinned Windows candidate build evidence', () => {
           platform: 'win32',
           arch,
           sourceType: 'actions-artifact',
-          source: { runId: '123', artifactName: `aioncore-manual-windows-${arch}` },
+          source: { runId: '123', repository: 'suoak/aioncore', artifactName: `aioncore-manual-windows-${arch}` },
         })
       );
       writeFileSync(
@@ -374,6 +374,7 @@ describe('pinned Windows candidate build evidence', () => {
         schemaVersion: 1,
         uiCommit,
         arch,
+        coreRepository: 'suoak/aioncore',
         coreRunId: '123',
         coreArtifact: `aioncore-manual-windows-${arch}`,
         coreSha256: expectedCoreSha256,
@@ -397,6 +398,20 @@ describe('pinned Windows candidate build evidence', () => {
       const current = JSON.parse(readFileSync(manifest, 'utf8'));
       writeFileSync(manifest, JSON.stringify({ ...current, sourceType: 'local-bundle' }));
       expect(() => verifyCore(options)).toThrow(/Actions source/);
+    });
+  });
+
+  it('binds the repository even when run ID and binary digest match', () => {
+    withCandidate((directory, expectedCoreSha256) => {
+      const options = { directory, arch: 'x64', runId: '123', expectedCoreSha256 };
+      expect(() => verifyCore({ ...options, repository: 'private/workmate-core' })).toThrow(/Actions source/);
+      const manifest = resolve(directory, 'manifest.json');
+      const current = JSON.parse(readFileSync(manifest, 'utf8'));
+      current.source.repository = 'private/workmate-core';
+      writeFileSync(manifest, JSON.stringify(current));
+      expect(verifyCore({ ...options, repository: 'Private/WorkMate-Core' }).coreRepository).toBe(
+        'private/workmate-core'
+      );
     });
   });
 

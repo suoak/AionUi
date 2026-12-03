@@ -31,6 +31,10 @@ on:
         description: 'Optional AionCore Manual Build workflow run id to bundle instead of the pinned release'
         type: string
         default: ''
+      aioncore_repository:
+        description: 'Core Actions artifact repository override, for verified Windows candidates only'
+        type: string
+        default: ''
       windows_candidate_core_sha256:
         description: 'Expected AionCore executable SHA-256 for the opt-in Windows candidate gate'
         type: string
@@ -421,6 +425,9 @@ jobs:
           # Version is pinned in repo-root package.json (aioncoreVersion).
           # Set CSBU_WORKMATE_BACKEND_VERSION here only to override for ad-hoc builds.
           CSBU_WORKMATE_BACKEND_RUN_ID: ${{ inputs.aioncore_run_id }}
+          CSBU_WORKMATE_EXPECTED_CORE_SHA256: ${{ inputs.windows_candidate_core_sha256 }}
+          CSBU_WORKMATE_BACKEND_ACTIONS_REPOSITORY: ${{ inputs.aioncore_repository }}
+          AIONCORE_ARTIFACT_READ_TOKEN: ${{ inputs.windows_candidate_core_sha256 != '' && secrets.AIONCORE_ARTIFACT_READ_TOKEN || '' }}
           CSBU_WORKMATE_BACKEND_ARCH: ${{ matrix.arch }}
           GH_TOKEN: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -432,6 +439,7 @@ jobs:
           CANDIDATE_ARCH: ${{ matrix.arch }}
           CSBU_WORKMATE_BACKEND_RUN_ID: ${{ inputs.aioncore_run_id }}
           CSBU_WORKMATE_EXPECTED_CORE_SHA256: ${{ inputs.windows_candidate_core_sha256 }}
+          CSBU_WORKMATE_BACKEND_ACTIONS_REPOSITORY: ${{ inputs.aioncore_repository }}
         run: node resources/windows/support/windows-candidate-evidence.cjs prepare $env:CANDIDATE_ARCH
 
       - name: Require the update verification key for stable Windows releases
@@ -477,6 +485,7 @@ jobs:
         env:
           WINDOWS_BUILD_COMMAND: ${{ matrix.command }}
           CSBU_WORKMATE_EXPECTED_CORE_SHA256: ${{ inputs.windows_candidate_core_sha256 }}
+          CSBU_WORKMATE_BACKEND_ACTIONS_REPOSITORY: ${{ inputs.aioncore_repository }}
           WIN_CSC_LINK: ${{ inputs.windows_candidate_core_sha256 != '' && secrets.WIN_CSC_LINK || '' }}
           WIN_CSC_KEY_PASSWORD: ${{ inputs.windows_candidate_core_sha256 != '' && secrets.WIN_CSC_KEY_PASSWORD || '' }}
           CSBU_WORKMATE_BACKEND_RUN_ID: ${{ inputs.aioncore_run_id }}
@@ -593,6 +602,7 @@ jobs:
           CANDIDATE_ARCH: ${{ matrix.arch }}
           CSBU_WORKMATE_BACKEND_RUN_ID: ${{ inputs.aioncore_run_id }}
           CSBU_WORKMATE_EXPECTED_CORE_SHA256: ${{ inputs.windows_candidate_core_sha256 }}
+          CSBU_WORKMATE_BACKEND_ACTIONS_REPOSITORY: ${{ inputs.aioncore_repository }}
         run: |
           $commit = git rev-parse HEAD
           if ($LASTEXITCODE -ne 0) { throw 'Could not read the checked-out UI commit' }
@@ -1229,6 +1239,7 @@ jobs:
         env:
           CANDIDATE_CORE_SHA: ${{ inputs.windows_candidate_core_sha256 }}
           CANDIDATE_RUN_ID: ${{ inputs.aioncore_run_id }}
+          CANDIDATE_CORE_REPOSITORY: ${{ inputs.aioncore_repository }}
         run: |
           $ErrorActionPreference = 'Stop'
           $currentInstaller = Get-ChildItem -LiteralPath (Join-Path $env:RUNNER_TEMP 'current-installer') -File -Filter '*.exe' |
@@ -1246,6 +1257,7 @@ jobs:
           if ($env:CANDIDATE_CORE_SHA) {
             $smokeArguments['CandidateCoreSha256'] = $env:CANDIDATE_CORE_SHA
             $smokeArguments['CandidateCoreRunId'] = $env:CANDIDATE_RUN_ID
+            $smokeArguments['CandidateCoreRepository'] = $env:CANDIDATE_CORE_REPOSITORY
           }
           & 'resources/windows/support/verify-installer-migration.ps1' @smokeArguments
 

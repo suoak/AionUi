@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -10,6 +11,8 @@ const {
   getAssetName,
   parseAioncoreChecksum,
   prepareAioncore,
+  resolveActionsSource,
+  selectActionsArtifact,
   verifyAioncoreChecksum,
   verifyDownloadedAioncoreRelease,
 } = require('../../../packages/shared-scripts/src/prepare-aioncore.js');
@@ -211,4 +214,202 @@ describe('AionCore archive extraction', () => {
 
     expect(calls).toEqual([{ command: 'tar', args: ['-xzf', archive, '-C', outputDir] }]);
   });
+});
+
+describe('Windows candidate Actions source', () => {
+  const candidate = {
+    CSBU_WORKMATE_BACKEND_RUN_ID: '123',
+    CSBU_WORKMATE_EXPECTED_CORE_SHA256: 'a'.repeat(64),
+    CSBU_WORKMATE_BACKEND_ACTIONS_REPOSITORY: 'Private/Core',
+    AIONCORE_ARTIFACT_READ_TOKEN: 'fixture_read_token',
+  };
+  const resolveCandidate = (env = candidate, platform = 'win32') =>
+    resolveActionsSource({ platform, arch: 'x64', env });
+
+  it('keeps the existing default and requires explicit scoped credentials for alternate repositories', () => {
+    expect(
+      resolveCandidate({ ...candidate, CSBU_WORKMATE_BACKEND_ACTIONS_REPOSITORY: '', AIONCORE_ARTIFACT_READ_TOKEN: '' })
+    ).toMatchObject({ repository: 'suoak/aioncore', candidate: true });
+    expect(resolveCandidate()).toMatchObject({ repository: 'private/core', candidate: true });
+    expect(() => resolveCandidate({ ...candidate, AIONCORE_ARTIFACT_READ_TOKEN: '' })).toThrow(/Actions-read/);
+    expect(() => resolveCandidate({ ...candidate, CSBU_WORKMATE_EXPECTED_CORE_SHA256: '' })).toThrow(
+      /only for verified/
+    );
+    expect(() => resolveCandidate({ ...candidate, CSBU_WORKMATE_BACKEND_RUN_ID: '' })).toThrow(/positive number/);
+    expect(() => resolveCandidate(candidate, 'linux')).toThrow(/Windows architecture/);
+    expect(resolveActionsSource({ platform: 'linux', arch: 'arm64', env: {} })).toBeNull();
+  });
+
+  it.each([
+    'https://host/Core',
+    'Private/..',
+    'Private/Core?x=1',
+    'Private/%2e%2e',
+    'Private/Core/other',
+    'Private/Core\n',
+  ])('rejects a non-slug repository %j', (slug) =>
+    expect(() => resolveCandidate({ ...candidate, CSBU_WORKMATE_BACKEND_ACTIONS_REPOSITORY: slug })).toThrow(
+      /slug|repository name/
+    )
+  );
+
+  it('uses one repository for both calls and ignores an untrusted archive URL', () => {
+    const calls: string[] = [];
+    const result = selectActionsArtifact({
+      source: resolveCandidate(),
+      platform: 'win32',
+      arch: 'x64',
+      list: (endpoint: string) => {
+        calls.push(endpoint);
+        return {
+          total_count: 1,
+          artifacts: [
+            {
+              id: 83,
+              name: 'aioncore-manual-windows-x64',
+              expired: false,
+              workflow_run: { id: 123 },
+              archive_download_url: 'https://not-github.invalid/test',
+            },
+          ],
+        };
+      },
+    });
+    expect(calls).toEqual(['repos/private/core/actions/runs/123/artifacts?per_page=100']);
+    expect(result.apiPath).toBe('repos/private/core/actions/artifacts/83/zip');
+  });
+
+  it('rejects an expired, ambiguous or mismatched artifact rather than picking another', () => {
+    const entry = { id: 83, name: 'aioncore-manual-windows-x64', expired: false, workflow_run: { id: 123 } };
+    const select = (artifacts: unknown[]) =>
+      selectActionsArtifact({
+        source: resolveCandidate(),
+        platform: 'win32',
+        arch: 'x64',
+        list: () => ({ artifacts }),
+      });
+    expect(() => select([{ ...entry, expired: true }])).toThrow(/does not contain artifact/);
+    expect(() => select([entry, { ...entry, id: 84 }])).toThrow(/multiple/);
+    expect(() => select([{ ...entry, workflow_run: { id: 999 } }])).toThrow(/does not match/);
+    expect(() => select([{ ...entry, id: '83/zip' }])).toThrow(/does not match/);
+  });
+
+  it.each(['success', 'wrong-digest', 'wrong-machine', 'denied', 'local-fallback'] as const)(
+    'gates the real preparation entry point: %s',
+    (variant) => {
+      const root = createRoot();
+      const runner = `
+        const assert = require('node:assert/strict');
+        const fs = require('node:fs');
+        const path = require('node:path');
+        const crypto = require('node:crypto');
+        const cp = require('node:child_process');
+        const [root, variant, resolver] = process.argv.slice(1);
+        const binary = Buffer.alloc(80);
+        binary.writeUInt16LE(0x5a4d, 0);
+        binary.writeUInt32LE(64, 60);
+        binary.writeUInt32LE(0x4550, 64);
+        binary.writeUInt16LE(variant === 'wrong-machine' ? 0xaa64 : 0x8664, 68);
+        const sha256 = crypto.createHash('sha256').update(binary).digest('hex');
+        const token = 'fixture-read-only-token';
+        const calls = [];
+        let coreInvocations = 0;
+        process.env.CSBU_WORKMATE_BACKEND_RUN_ID = '123';
+        process.env.CSBU_WORKMATE_BACKEND_ACTIONS_REPOSITORY = 'Private/WorkMate-Core';
+        process.env.CSBU_WORKMATE_EXPECTED_CORE_SHA256 = variant === 'wrong-digest' ? 'f'.repeat(64) : sha256;
+        process.env.AIONCORE_ARTIFACT_READ_TOKEN = token;
+        process.env.GH_TOKEN = 'fixture-not-preferred';
+        process.env.GITHUB_TOKEN = 'fixture-not-preferred';
+        if (variant === 'local-fallback') process.env.CSBU_WORKMATE_BACKEND_LOCAL_BUNDLE_DIR = root;
+        else delete process.env.CSBU_WORKMATE_BACKEND_LOCAL_BUNDLE_DIR;
+        cp.execFileSync = (command, args, opts) => {
+          if (command === 'curl') {
+            assert.equal(args[0], '--disable');
+            assert(!args.includes('--location-trusted'));
+            assert(!args.join(' ').includes(token));
+            assert(opts.input.includes('Authorization: Bearer ' + token));
+            assert(!opts.input.includes('fixture-not-preferred'));
+            assert(!('AIONCORE_ARTIFACT_READ_TOKEN' in opts.env));
+            assert(!('GH_TOKEN' in opts.env));
+            assert(!('GITHUB_TOKEN' in opts.env));
+            const url = args.at(-1);
+            calls.push(url);
+            if (variant === 'denied') throw new Error('internal fake failure ' + token);
+            if (args.includes('--output')) {
+              fs.writeFileSync(args[args.indexOf('--output') + 1], 'outer archive');
+              return '';
+            }
+            return JSON.stringify({ total_count: 1, artifacts: [{
+              id: 83, name: 'aioncore-manual-windows-x64', expired: false, workflow_run: { id: 123 },
+              archive_download_url: 'https://not-github.invalid/fake',
+            }] });
+          }
+          if (command === 'tar') {
+            const dest = args[3];
+            if (path.basename(dest) === 'artifact') fs.writeFileSync(path.join(dest, 'aioncore-test.zip'), 'inner archive');
+            else fs.writeFileSync(path.join(dest, 'aioncore.exe'), binary);
+            return '';
+          }
+          assert(command.endsWith('aioncore.exe'), command);
+          assert(!('AIONCORE_ARTIFACT_READ_TOKEN' in opts.env));
+          assert(!('GH_TOKEN' in opts.env));
+          assert(!('GITHUB_TOKEN' in opts.env));
+          coreInvocations++;
+          // Simulate only the verified PE's managed-resource subprocess on Linux.
+          const managed = args[args.indexOf('--bundle-out') + 1];
+          fs.mkdirSync(path.join(managed, 'node'));
+          fs.writeFileSync(path.join(managed, 'node', 'node.exe'), 'fake node');
+          fs.writeFileSync(path.join(managed, 'manifest.json'), JSON.stringify({
+            schemaVersion: 2, runtimeKey: 'win32-x64',
+            node: { version: 'test', root: 'node', executable: 'node.exe' }, clis: [],
+          }));
+          return '';
+        };
+        const { prepareAioncore } = require(resolver);
+        const expected = {
+          'wrong-digest': /checksum mismatch/,
+          'wrong-machine': /PE machine/,
+          denied: /Could not read the selected GitHub Actions artifact/,
+          'local-fallback': /Local bundle override/,
+        }[variant];
+        const prepare = () => prepareAioncore({ projectRoot: root, platform: 'win32', arch: 'x64' });
+        if (variant === 'success') {
+          const prepared = prepare();
+          const manifest = JSON.parse(fs.readFileSync(path.join(prepared.dir, 'manifest.json'), 'utf8'));
+          assert.equal(manifest.source.repository, 'private/workmate-core');
+          assert.equal(manifest.source.runId, '123');
+          assert.deepEqual(fs.readFileSync(path.join(prepared.dir, 'aioncore.exe')), binary);
+          assert(!JSON.stringify(manifest).includes(token));
+          const { verifyCore } = require(path.resolve('resources/windows/support/windows-candidate-evidence.cjs'));
+          assert.deepEqual(verifyCore({
+            directory: prepared.dir, arch: 'x64', runId: '123',
+            expectedCoreSha256: sha256, repository: 'Private/WorkMate-Core',
+          }), {
+            coreRepository: 'private/workmate-core', coreArtifact: 'aioncore-manual-windows-x64',
+            coreRunId: '123', coreSha256: sha256,
+          });
+        } else {
+          assert.throws(prepare, (err) => {
+            assert.match(err.message, expected);
+            assert(!err.message.includes(token));
+            return true;
+          });
+        }
+        assert.equal(coreInvocations, variant === 'success' ? 1 : 0);
+        assert(!fs.readdirSync(root).some((entry) => entry.startsWith('aioncore-actions-')));
+        const base = 'https://api.github.com/repos/private/workmate-core/actions';
+        assert.deepEqual(calls, variant === 'local-fallback' ? [] : [
+          base + '/runs/123/artifacts?per_page=100',
+          ...(variant === 'denied' ? [] : [base + '/artifacts/83/zip']),
+        ]);
+      `;
+      expect(() =>
+        execFileSync(
+          process.execPath,
+          ['-e', runner, root, variant, path.resolve('packages/shared-scripts/src/prepare-aioncore.js')],
+          { env: { ...process.env, TMPDIR: root, TEMP: root, TMP: root }, stdio: 'pipe' }
+        )
+      ).not.toThrow();
+    }
+  );
 });
