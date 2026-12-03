@@ -63,3 +63,36 @@ and renderer focus before and after the sample; it does not silently
 substitute headless. On Linux `--verify-linux-core` can also pin the actual
 Core child. On other systems record the exact binary and its SHA-256
 separately when collecting comparison data.
+
+## Relaunch with persisted messages, then actually send
+
+On Linux with Node 24, a prebuilt Electron app, local dependencies, and a matching
+AionCore executable, run:
+
+```sh
+scripts/startup-bench/runLinuxLoopback.sh node scripts/startup-bench/persistedStartup.mjs /absolute/path/to/aioncore 5 > cold-start.json
+```
+
+The runner requires a fresh loopback-only network namespace and creates a fresh
+disposable profile for **each sample**. Both cohorts have identical synthetic
+provider and conversation setup; one has zero message rows, the other has
+1,000 ordinary SQLite rows committed **after the preparation processes exit and
+before the measured Electron process starts**. Order alternates per pair.
+A process-cold launch here does not mean a fresh OS file cache or a factory
+profile with no settings. The benchmark opens the saved conversation from the
+home screen at a fixed viewport; it does not measure automatic session reopen.
+
+The report separates app launch to observed Core health and visible home input,
+conversation navigation to visible conversation input and the latest saved row
+actually in view, and the first Enter submission to a successful Core HTTP 202
+with message and turn IDs. It observes the real UI request, a single matching
+request to the local fake Chat Completions server, and the fake reply visible
+in the chat. It does not manufacture the response inside the renderer.
+The top-level launch-to-ACK metric includes automated navigation, typing and
+any dismissal of an unpacked-build managed Node notice (recorded per sample);
+it is a workflow observation, not an intrinsic engine readiness timestamp.
+The reply is loopback-only and says nothing about live provider latency.
+
+Failures remain in the JSON and cause a nonzero exit. Five pairs are a smoke
+baseline, not a p95 comparison. A real Windows install, managed runtime,
+foreground input and normal updater still need separate validation.
