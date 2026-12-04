@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { Page } from 'playwright';
+import type { Page, Request, Response } from 'playwright';
 import { seedSqliteHistory, SQLITE_FIXTURE_TITLE } from './sqliteFixture';
 
 const HISTORY_ITEMS = 1_000;
@@ -79,12 +79,79 @@ function assistantMarker(page: Page, text: string) {
     });
 }
 
+export type SqlitePagePhases = {
+  scrollToDispatchMs: number;
+  dispatchToHeadersMs: number;
+  headersToBodyMs: number;
+  bodyToAttachmentMs: number | null;
+};
+
+function observePreviousPage(page: Page, conversationId: string, timeoutMs: number) {
+  const pathname = `/api/conversations/${encodeURIComponent(conversationId)}/messages`;
+  let request: Request | undefined;
+  let dispatchAt = 0;
+  let headersAt: number | undefined;
+  let complete!: (sample: { dispatchAt: number; headersAt: number; bodyAt: number }) => void;
+  let fail!: (error: Error) => void;
+  const result = new Promise<{ dispatchAt: number; headersAt: number; bodyAt: number }>((resolve, reject) => {
+    complete = resolve;
+    fail = reject;
+  });
+  const onRequest = (candidate: Request) => {
+    if (request || candidate.method() !== 'GET') return;
+    const url = new URL(candidate.url());
+    if (url.hostname !== '127.0.0.1' || url.pathname !== pathname || !url.searchParams.get('before')) return;
+    request = candidate;
+    dispatchAt = performance.now();
+  };
+  const onResponse = (response: Response) => {
+    if (response.request() !== request) return;
+    if (!response.ok()) {
+      fail(new Error(`SQLite history benchmark: previous page HTTP ${response.status()}.`));
+    } else {
+      headersAt = performance.now();
+    }
+  };
+  const onFinished = (candidate: Request) => {
+    if (candidate !== request) return;
+    if (headersAt === undefined) {
+      fail(new Error('SQLite history benchmark: previous page finished without response headers.'));
+      return;
+    }
+    complete({ dispatchAt, headersAt, bodyAt: performance.now() });
+  };
+  const onFailed = (candidate: Request) => {
+    if (candidate === request) fail(new Error('SQLite history benchmark: previous page request failed.'));
+  };
+  const timer = setTimeout(
+    () => fail(new Error('SQLite history benchmark: previous page request timed out.')),
+    timeoutMs
+  );
+  page.on('request', onRequest);
+  page.on('response', onResponse);
+  page.on('requestfinished', onFinished);
+  page.on('requestfailed', onFailed);
+  const dispose = () => {
+    clearTimeout(timer);
+    page.off('request', onRequest);
+    page.off('response', onResponse);
+    page.off('requestfinished', onFinished);
+    page.off('requestfailed', onFailed);
+  };
+  return { result, dispose };
+}
+
 /** Separately exercise the normal DB projection and its previous-page cursor. */
 export async function measureSqliteHistory(
   page: Page,
   timeoutMs: number,
   profile: string
-): Promise<{ firstScreenMs: number; previousPageMs: number; previousPageResponseMs: number }> {
+): Promise<{
+  firstScreenMs: number;
+  previousPageMs: number;
+  previousPageResponseMs: number;
+  phases: SqlitePagePhases;
+}> {
   const conversationId = await createSyntheticConversation(page, timeoutMs, SQLITE_FIXTURE_TITLE);
   await seedSqliteHistory(
     profile,
@@ -96,34 +163,35 @@ export async function measureSqliteHistory(
   // It need not be visible: prepending should preserve the current scroll anchor.
   const earlier = assistantMarker(page, 'WorkMate benchmark reply 0475');
   if (await earlier.count()) throw new Error('SQLite history benchmark: an older row appeared before pagination.');
+  const observation = observePreviousPage(page, conversationId, timeoutMs);
   const startedAt = performance.now();
-  const previousPath = `/api/conversations/${encodeURIComponent(conversationId)}/messages`;
-  const response = page
-    .waitForResponse(
-      (result) => {
-        const url = new URL(result.url());
-        return (
-          url.hostname === '127.0.0.1' &&
-          url.pathname === previousPath &&
-          url.searchParams.has('before') &&
-          result.request().method() === 'GET'
-        );
-      },
-      { timeout: timeoutMs }
-    )
-    .then((result) => {
-      if (!result.ok()) throw new Error(`SQLite history benchmark: previous page HTTP ${result.status()}.`);
-      return performance.now() - startedAt;
-    });
   const scrollAndWaitForRow = async () => {
     await page.getByTestId('message-list-scroller').evaluate((scroller) => {
       scroller.scrollTop = 0;
     });
     await earlier.waitFor({ state: 'attached', timeout: timeoutMs });
-    return performance.now() - startedAt;
+    return performance.now();
   };
-  const [previousPageResponseMs, previousPageMs] = await Promise.all([response, scrollAndWaitForRow()]);
-  return { firstScreenMs, previousPageMs, previousPageResponseMs };
+  try {
+    const [{ dispatchAt, headersAt, bodyAt }, attachedAt] = await Promise.all([
+      observation.result,
+      scrollAndWaitForRow(),
+    ]);
+    return {
+      firstScreenMs,
+      previousPageMs: attachedAt - startedAt,
+      previousPageResponseMs: headersAt - startedAt,
+      phases: {
+        scrollToDispatchMs: dispatchAt - startedAt,
+        dispatchToHeadersMs: headersAt - dispatchAt,
+        headersToBodyMs: bodyAt - headersAt,
+        // These are Playwright observer events. Don't misreport reordered notifications as negative render time.
+        bodyToAttachmentMs: attachedAt >= bodyAt ? attachedAt - bodyAt : null,
+      },
+    };
+  } finally {
+    observation.dispose();
+  }
 }
 
 async function measureFirstScreen(page: Page, conversationId: string, timeoutMs: number): Promise<number> {

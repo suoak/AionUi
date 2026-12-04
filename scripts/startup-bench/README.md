@@ -31,3 +31,9 @@ The SQLite response milestone is measured from the scroll to the matching
 successful `GET /api/conversations/:id/messages?before=…` response headers.
 It includes scheduling and loopback transport, not just SQL. The full page
 milestone waits for the older message to attach in the renderer.
+
+Per-sample `sqlitePagePhases` separates scroll-to-request dispatch,
+dispatch-to-headers, headers-to-body, and body-to-old-row attachment. All phases
+share Playwright's monotonic observer clock and match the same GET request.
+They include driver/observer overhead and are not direct SQL or paint timings.
+A reordered attachment observation is reported as `null`, not a negative interval.
