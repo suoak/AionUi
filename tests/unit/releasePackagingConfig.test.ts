@@ -313,9 +313,7 @@ describe('release packaging configuration', () => {
     expect(reusable).toContain("github.event_name == 'workflow_dispatch' && github.workflow_ref");
     expect(reusable).toContain('/.github/workflows/build-manual.yml@');
     expect(release).not.toContain('windows_candidate_allow_unsigned_installer');
-    expect(runtime).toContain(
-      "$CandidateAllowUnsignedInstaller -and $signature.Status -eq 'NotSigned'"
-    );
+    expect(runtime).toContain("$CandidateAllowUnsignedInstaller -and $signature.Status -eq 'NotSigned'");
     expect(runtime).toContain("if ($signature.Status -eq 'Valid') { return }");
     expect(runtime).toContain('throw "Candidate installer signature is not valid:');
     expect(runtime).toContain('Candidate installer SHA-256 mismatch');
