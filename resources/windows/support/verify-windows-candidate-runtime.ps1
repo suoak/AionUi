@@ -45,6 +45,7 @@ function Assert-WindowsCandidateInstaller {
     windowsVersion = [Environment]::OSVersion.Version.ToString()
     installerSha256 = $installerHash
     signature = $signature.Status.ToString()
+    signaturePolicy = $(if ($CandidateAllowUnsignedInstaller) { 'allow-unsigned-ci' } else { 'require-valid' })
     signerThumbprint = $signature.SignerCertificate.Thumbprint
     expectedCoreSha256 = $CandidateCoreSha256.ToLowerInvariant()
     observedCoreSha256 = $null
@@ -55,7 +56,12 @@ function Assert-WindowsCandidateInstaller {
     runtime = 'not-started'
   }
   Write-WindowsCandidateEvidence
-  if ($signature.Status -ne 'Valid') { throw "Candidate installer signature is not valid: $($signature.Status)" }
+  if ($signature.Status -eq 'Valid') { return }
+  if ($CandidateAllowUnsignedInstaller -and $signature.Status -eq 'NotSigned') {
+    Write-Warning 'Installer is unsigned; running isolated CI install/runtime checks only.'
+    return
+  }
+  throw "Candidate installer signature is not valid: $($signature.Status)"
 }
 
 function Test-InstalledWindowsCandidate {
