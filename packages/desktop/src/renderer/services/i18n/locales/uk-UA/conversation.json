@@ -1432,6 +1432,10 @@
       "trace": "Трасування",
       "traceFileChanged": "Змінено {{path}}",
       "traceToolDenied": "Відхилено {{tool}}",
+      "traceInterrupted": "Виконання перервано.",
+      "traceOpenInterruptedConversation": "Відкрити розмову перерваного запуску",
+      "traceReviewBeforeResubmitting": "Ця кнопка лише відкриває розмову. Перш ніж надіслати нову вказівку, перевірте, які дії вже завершено.",
+      "traceInterruptedByRestart": "Перезапуск застосунку перервав це виконання.",
       "traceGeneric": "{{type}}",
       "leaderEval": "Оцінка лідера"
     },

@@ -1414,6 +1414,10 @@
       "trace": "Trace",
       "traceFileChanged": "Modifié {{path}}",
       "traceToolDenied": "Refusé {{tool}}",
+      "traceInterrupted": "Exécution interrompue.",
+      "traceOpenInterruptedConversation": "Ouvrir la conversation de l’exécution interrompue",
+      "traceReviewBeforeResubmitting": "Ce bouton ouvre seulement la conversation. Avant d’envoyer une nouvelle instruction, vérifiez quelles actions sont terminées.",
+      "traceInterruptedByRestart": "Le redémarrage de l’application a interrompu cette exécution.",
       "traceGeneric": "{{type}}",
       "leaderEval": "Évaluation du leader"
     },

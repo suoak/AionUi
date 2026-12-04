@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, Input, Message, Spin, Tag } from '@arco-design/web-react';
 import { ipcBridge } from '@/common';
@@ -12,10 +12,12 @@ import type { TaskComment, TaskCommentEvent, TaskTraceEvent } from '@/common/typ
 import { isBackendHttpError } from '@/common/adapter/httpBridge';
 import {
   canEditComment,
+  interruptedRunConversation,
   mergeBoardTimeline,
   parseTimelineEntry,
   upsertComment,
   type BoardTimelineRow,
+  type InterruptedRunConversation,
 } from './boardModel';
 import { isLeaderEvalComment, isWorktreeKeptComment } from './workItemWorktreeModel';
 
@@ -23,6 +25,7 @@ type TaskBoardTimelineProps = {
   taskId: string;
   /** Bumped by the parent to reload (realtime fallback, stale conflict). */
   refreshKey: number;
+  onOpenConversation: (conversationId: string) => void;
 };
 
 const formatTime = (ms: number, locale: string): string => {
@@ -33,23 +36,42 @@ const formatTime = (ms: number, locale: string): string => {
   }
 };
 
-/** Load the latest run's replay page; older cores / empty runs → []. */
-const loadLatestTrace = async (taskId: string): Promise<TaskTraceEvent[]> => {
+type LatestTrace = { events: TaskTraceEvent[]; interruptedConversation: InterruptedRunConversation | null };
+const EMPTY_TRACE: LatestTrace = { events: [], interruptedConversation: null };
+
+/** Load the latest run's replay page; older cores degrade to comments only. */
+const loadLatestTrace = async (taskId: string): Promise<LatestTrace> => {
   try {
     const runs = await ipcBridge.taskSession.run.list.invoke({ id: taskId });
-    if (!Array.isArray(runs) || runs.length === 0) return [];
+    if (!Array.isArray(runs) || runs.length === 0) return EMPTY_TRACE;
     const latest = [...runs].sort((a, b) => b.started_at - a.started_at)[0];
-    if (!latest?.id) return [];
-    const page = await ipcBridge.taskSession.run.replay.invoke({
-      id: taskId,
-      run_id: latest.id,
-      limit: 200,
+    if (!latest?.id) return EMPTY_TRACE;
+    const result = (events: TaskTraceEvent[]): LatestTrace => ({
+      events,
+      interruptedConversation: interruptedRunConversation(taskId, latest, events),
     });
-    return Array.isArray(page?.events) ? page.events : [];
+    const limit = 200;
+    const params = { id: taskId, run_id: latest.id, limit };
+    const first = await ipcBridge.taskSession.run.replay.invoke(params);
+    const events = Array.isArray(first?.events) ? first.events : [];
+    if (!first?.has_more || !Number.isSafeInteger(first.latest_sequence) || first.latest_sequence <= limit) {
+      return result(events);
+    }
+
+    // The first page is forward-ordered. Fetch a bounded tail, so a restart at
+    // the end of a long run is not hidden. Keep the early events, without overlap.
+    const tail = await ipcBridge.taskSession.run.replay.invoke({
+      ...params,
+      after_sequence: first.latest_sequence - limit,
+    });
+    const combined = new Map(events.map((event) => [event.event_id, event]));
+    for (const event of Array.isArray(tail?.events) ? tail.events : []) combined.set(event.event_id, event);
+    return result([...combined.values()]);
   } catch (error) {
     // 404/405 on older cores — comments-only timeline is still useful.
     console.warn('[TasksBoard] Trace merge skipped:', error);
-    return [];
+    if (isBackendHttpError(error) && (error.status === 404 || error.status === 405)) return EMPTY_TRACE;
+    throw error;
   }
 };
 
@@ -57,38 +79,73 @@ const loadLatestTrace = async (taskId: string): Promise<TaskTraceEvent[]> => {
  * E6-6: comments + status/assignment/review events + high-signal trace from the
  * latest run, oldest first, with a comment box.
  */
-const TaskBoardTimeline: React.FC<TaskBoardTimelineProps> = ({ taskId, refreshKey }) => {
+const TaskBoardTimeline: React.FC<TaskBoardTimelineProps> = ({ taskId, refreshKey, onOpenConversation }) => {
   const { t, i18n } = useTranslation();
   const locale = i18n?.language ?? 'en-US';
   const [entries, setEntries] = useState<TaskComment[]>([]);
-  const [traces, setTraces] = useState<TaskTraceEvent[]>([]);
+  const [{ events: traces, interruptedConversation }, setTrace] = useState<LatestTrace>(EMPTY_TRACE);
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading');
   const [draft, setDraft] = useState('');
   const [posting, setPosting] = useState(false);
   const [editing, setEditing] = useState<{ id: string; body: string } | null>(null);
   const [savingEdit, setSavingEdit] = useState(false);
 
+  const commentRead = useRef(0);
+  const traceRead = useRef(0);
+  const commentsDuringRead = useRef<Map<string, TaskComment> | null>(null);
+  const applyComment = useCallback((comment: TaskComment) => {
+    const pending = commentsDuringRead.current;
+    const current = pending?.get(comment.id);
+    if (!current || (comment.edited_at ?? comment.created_at) >= (current.edited_at ?? current.created_at)) {
+      pending?.set(comment.id, comment);
+    }
+    setEntries((prev) => upsertComment(prev, comment));
+  }, []);
+  const refreshTrace = useCallback(() => {
+    const read = ++traceRead.current;
+    // Keep history visible, but a stale or failed read is not a current navigation binding.
+    setTrace((previous) =>
+      previous.interruptedConversation ? { ...previous, interruptedConversation: null } : previous
+    );
+    void loadLatestTrace(taskId)
+      .then((next) => {
+        if (read === traceRead.current) setTrace(next);
+      })
+      .catch(() => {
+        // A reconnect or older response must not blank out already shown trace.
+      });
+  }, [taskId]);
   const load = useCallback(() => {
+    const read = ++commentRead.current;
+    const liveComments = new Map(commentsDuringRead.current ?? []);
+    commentsDuringRead.current = liveComments;
     setState('loading');
-    Promise.all([
-      ipcBridge.taskSession.board.comments.list
-        .invoke({ id: taskId })
-        .then((list) => (Array.isArray(list) ? list : [])),
-      loadLatestTrace(taskId),
-    ])
-      .then(([list, nextTraces]) => {
-        setEntries(list);
-        setTraces(nextTraces);
+    refreshTrace();
+    ipcBridge.taskSession.board.comments.list
+      .invoke({ id: taskId })
+      .then((list) => {
+        if (read !== commentRead.current) return;
+        commentsDuringRead.current = null;
+        let next = Array.isArray(list) ? list : [];
+        for (const comment of liveComments.values()) next = upsertComment(next, comment);
+        setEntries(next);
         setState('ready');
       })
       .catch((error) => {
+        if (read !== commentRead.current) return;
+        commentsDuringRead.current = null;
         console.error('[TasksBoard] Failed to load comments:', error);
         setState('failed');
       });
-  }, [taskId]);
+  }, [refreshTrace, taskId]);
 
   useEffect(() => {
     load();
+    return () => {
+      commentRead.current += 1;
+      traceRead.current += 1;
+      // Do not drop pushes received during a read about to be replaced.
+    };
   }, [load, refreshKey]);
 
   // Realtime: comments and timeline events of this item (deduped by id).
@@ -96,7 +153,7 @@ const TaskBoardTimeline: React.FC<TaskBoardTimelineProps> = ({ taskId, refreshKe
     const apply = (event: TaskCommentEvent) => {
       const comment = event?.comment;
       if (!comment?.id || (event.task_session_id ?? comment.task_session_id) !== taskId) return;
-      setEntries((prev) => upsertComment(prev, comment));
+      applyComment(comment);
     };
     const offCreated = ipcBridge.taskSession.board.comments.created.on(apply);
     const offUpdated = ipcBridge.taskSession.board.comments.updated.on(apply);
@@ -104,18 +161,16 @@ const TaskBoardTimeline: React.FC<TaskBoardTimelineProps> = ({ taskId, refreshKe
       offCreated();
       offUpdated();
     };
-  }, [taskId]);
+  }, [applyComment, taskId]);
 
   // Realtime: metadata-only push → refetch the latest run slice.
-  useEffect(() => {
-    const dispose = ipcBridge.taskTrace?.appended?.on?.((event) => {
-      if (event?.task_session_id !== taskId) return;
-      void loadLatestTrace(taskId).then(setTraces);
-    });
-    return () => {
-      dispose?.();
-    };
-  }, [taskId]);
+  useEffect(
+    () =>
+      ipcBridge.taskTrace?.appended?.on?.((event) => {
+        if (event?.task_session_id === taskId) refreshTrace();
+      }),
+    [refreshTrace, taskId]
+  );
 
   const rows: BoardTimelineRow[] = useMemo(() => mergeBoardTimeline(entries, traces), [entries, traces]);
 
@@ -127,7 +182,7 @@ const TaskBoardTimeline: React.FC<TaskBoardTimelineProps> = ({ taskId, refreshKe
       .invoke({ id: taskId, body })
       .then((created) => {
         setDraft('');
-        setEntries((prev) => upsertComment(prev, created));
+        applyComment(created);
       })
       .catch((error) => {
         console.error('[TasksBoard] Failed to post comment:', error);
@@ -145,7 +200,7 @@ const TaskBoardTimeline: React.FC<TaskBoardTimelineProps> = ({ taskId, refreshKe
       .invoke({ id: taskId, comment_id: editing.id, body })
       .then((updated) => {
         setEditing(null);
-        setEntries((prev) => upsertComment(prev, updated));
+        applyComment(updated);
       })
       .catch((error) => {
         console.error('[TasksBoard] Failed to edit comment:', error);
@@ -191,6 +246,10 @@ const TaskBoardTimeline: React.FC<TaskBoardTimelineProps> = ({ taskId, refreshKe
   const describeTrace = (row: Extract<BoardTimelineRow, { source: 'trace' }>): string => {
     const { summary } = row.trace;
     switch (summary.kind) {
+      case 'run_interrupted':
+        return summary.restarted
+          ? t('conversation.taskBoard.timeline.traceInterruptedByRestart')
+          : t('conversation.taskBoard.timeline.traceInterrupted');
       case 'file_changed':
         return t('conversation.taskBoard.timeline.traceFileChanged', {
           path: summary.path || row.trace.event_type,
@@ -211,18 +270,19 @@ const TaskBoardTimeline: React.FC<TaskBoardTimelineProps> = ({ taskId, refreshKe
   return (
     <section className='flex flex-col gap-8px' data-testid='task-board-timeline'>
       <div className='text-13px font-medium text-t-primary'>{t('conversation.taskBoard.timeline.title')}</div>
-      {state === 'loading' && entries.length === 0 && traces.length === 0 ? (
-        <Spin size={16} />
-      ) : state === 'failed' ? (
-        <div className='flex items-center gap-8px text-12px text-t-secondary'>
+      {state === 'failed' && (
+        <div className='flex items-center gap-8px text-12px text-t-secondary' role='status'>
           {t('conversation.taskBoard.timeline.loadFailed')}
           <Button size='mini' onClick={load}>
             {t('conversation.taskBoard.retry')}
           </Button>
         </div>
-      ) : rows.length === 0 ? (
+      )}
+      {rows.length === 0 && state === 'loading' && <Spin size={16} />}
+      {rows.length === 0 && state === 'ready' && (
         <div className='text-12px text-t-tertiary'>{t('conversation.taskBoard.timeline.empty')}</div>
-      ) : (
+      )}
+      {rows.length > 0 && (
         <ol className='m-0 p-0 list-none flex flex-col gap-8px'>
           {rows.map((row) =>
             row.source === 'comment' ? (
@@ -315,6 +375,19 @@ const TaskBoardTimeline: React.FC<TaskBoardTimelineProps> = ({ taskId, refreshKe
                   </span>
                 </div>
                 <div className='break-words'>{describeTrace(row)}</div>
+                {interruptedConversation && row.trace.event_id === interruptedConversation.eventId ? (
+                  <div className='flex flex-col items-start gap-4px'>
+                    <div>{t('conversation.taskBoard.timeline.traceReviewBeforeResubmitting')}</div>
+                    <Button
+                      size='mini'
+                      type='secondary'
+                      data-testid='task-board-open-interrupted-conversation'
+                      onClick={() => onOpenConversation(interruptedConversation.conversationId)}
+                    >
+                      {t('conversation.taskBoard.timeline.traceOpenInterruptedConversation')}
+                    </Button>
+                  </div>
+                ) : null}
               </li>
             )
           )}

@@ -6,7 +6,7 @@
 
 import WmIcon from '@/renderer/components/design/WmIcon';
 import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
-import { Code, FileSearch, History, Lock, Notes, Right, Robot } from '@icon-park/react';
+import { Code, FileSearch, Lock, Notes, Right, Robot } from '@icon-park/react';
 import type { Icon } from '@icon-park/react/es/runtime';
 import classNames from 'classnames';
 import React, { useState } from 'react';
@@ -22,12 +22,9 @@ export type GuidStartersProps = {
   availableSkills: ReadonlySet<string>;
   /** The selected agent's own example prompts, shown as the first card. */
   agentPrompts?: { name: string; prompts: string[] } | null;
-  /** Newest conversation, for the "Continue" card. */
-  recent?: { id: string; name: string } | null;
   onUsePrompt: (prompt: string, skill?: string) => void;
   onPickFolder: () => void;
   onOpenSkills: () => void;
-  onOpenRecent: (id: string) => void;
 };
 
 type OpenCard = StarterCardId | 'agent' | null;
@@ -42,11 +39,9 @@ const GuidStarters: React.FC<GuidStartersProps> = ({
   hasFolder,
   availableSkills,
   agentPrompts,
-  recent,
   onUsePrompt,
   onPickFolder,
   onOpenSkills,
-  onOpenRecent,
 }) => {
   const { t } = useTranslation();
   // Line up with the composer, which bleeds 14px each side on mobile.
@@ -148,18 +143,6 @@ const GuidStarters: React.FC<GuidStartersProps> = ({
       <div className='grid gap-8px' style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))' }}>
         {showAgent ? cardButton('agent', Robot, agentPrompts!.name) : null}
         {cards.map((card) => cardButton(card.id, CARD_ICON[card.id], t(`guid.starters.cards.${card.id}`)))}
-        {recent ? (
-          <button
-            type='button'
-            data-testid='guid-starter-recent'
-            onClick={() => onOpenRecent(recent.id)}
-            title={recent.name}
-            className='min-w-0 flex items-center gap-8px px-12px py-10px rd-[var(--wm-radius-card)] border border-solid border-wm-border-default bg-wm-raised text-wm-text-secondary hover:text-wm-text-primary hover:border-wm-border-strong cursor-pointer text-start text-13px transition-colors duration-120'
-          >
-            <WmIcon icon={History} className='shrink-0' />
-            <span className='min-w-0 truncate'>{t('guid.starters.continue', { name: recent.name })}</span>
-          </button>
-        ) : null}
       </div>
       {open ? (
         <div

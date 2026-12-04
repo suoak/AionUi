@@ -56,6 +56,9 @@ describe('sider Tasks entry needs-you badge (3.0 U2)', () => {
     });
     render(<SiderTasksBoardEntry {...props} />);
     await waitFor(() => expect(screen.getByTestId('sider-tasks-needs-you').textContent).toBe('2'));
+    expect(
+      screen.getByRole('button', { name: 'common.primaryNav.tasks · conversation.taskBoard.flow.needsYouCount:2' })
+    ).toBeInTheDocument();
   });
 
   it('shows no badge when the board API is missing or nothing needs you', async () => {

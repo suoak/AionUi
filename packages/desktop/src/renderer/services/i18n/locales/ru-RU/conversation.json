@@ -1432,6 +1432,10 @@
       "trace": "Трассировка",
       "traceFileChanged": "Изменён {{path}}",
       "traceToolDenied": "Отклонён {{tool}}",
+      "traceInterrupted": "Выполнение прервано.",
+      "traceOpenInterruptedConversation": "Открыть диалог прерванного запуска",
+      "traceReviewBeforeResubmitting": "Эта кнопка только открывает диалог. Перед отправкой новой инструкции проверьте, какие действия уже выполнены.",
+      "traceInterruptedByRestart": "Перезапуск приложения прервал это выполнение.",
       "traceGeneric": "{{type}}",
       "leaderEval": "Оценка лидера"
     },

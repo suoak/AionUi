@@ -1414,6 +1414,10 @@
       "trace": "轨迹",
       "traceFileChanged": "变更 {{path}}",
       "traceToolDenied": "拒绝 {{tool}}",
+      "traceInterrupted": "本次运行已中断。",
+      "traceOpenInterruptedConversation": "打开中断运行的会话",
+      "traceReviewBeforeResubmitting": "此按钮只打开会话。发送新指令前，请先核对哪些操作已经完成。",
+      "traceInterruptedByRestart": "应用重启中断了本次运行。",
       "traceGeneric": "{{type}}",
       "leaderEval": "Leader 评估"
     },

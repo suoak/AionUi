@@ -7,7 +7,7 @@
 import { ipcBridge } from '@/common';
 import type { TaskBoardItem } from '@/common/types/agent/taskSession';
 import { laneForItem, needsYouReasonForItem } from '@/renderer/pages/tasks/laneModel';
-import type { NeedsYouReason } from '@/renderer/hooks/system/needsYou/needsYouModel';
+import { NEEDS_YOU_REASON_LABEL } from '@/renderer/hooks/system/needsYou/needsYouModel';
 import { getNeedsYouState, refreshNeedsYou } from '@/renderer/hooks/system/needsYou/needsYouStore';
 import { NEEDS_YOU_LIMIT, type PaletteCommand } from './commandRegistry';
 
@@ -230,24 +230,12 @@ export async function loadNeedsYouCommands(): Promise<PaletteCommand[]> {
         title: clean(entry.title),
         group: 'needsYou',
         path: entry.path,
-        subtitleKey: NEEDS_YOU_SUBTITLE[entry.reason],
+        subtitleKey: NEEDS_YOU_REASON_LABEL[entry.reason],
         keywords: ['needs you', 'inbox'],
         recency: entry.at,
       })
     );
 }
-
-const NEEDS_YOU_SUBTITLE: Record<NeedsYouReason, string> = {
-  approval: 'common.commandPalette.needsYou.approval',
-  blocked: 'common.commandPalette.needsYou.blocked',
-  waiting: 'common.commandPalette.needsYou.waiting',
-  plan_approval: 'conversation.taskBoard.needsYou.plan_approval',
-  tool_permission: 'conversation.taskBoard.needsYou.tool_permission',
-  review: 'conversation.taskBoard.needsYou.review',
-  failed: 'conversation.taskBoard.needsYou.failed',
-  merge_conflict: 'conversation.taskBoard.needsYou.merge_conflict',
-  input: 'conversation.taskBoard.needsYou.input',
-};
 
 export const DYNAMIC_LOADERS: Record<DynamicSourceKey, (ctx?: DynamicLoaderContext) => Promise<PaletteCommand[]>> = {
   needsYou: () => loadNeedsYouCommands(),

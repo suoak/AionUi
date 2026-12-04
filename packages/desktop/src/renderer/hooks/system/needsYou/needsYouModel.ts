@@ -10,6 +10,18 @@ import { inboxItemTarget } from '@/renderer/hooks/system/inbox/inboxItemTarget';
 
 export type NeedsYouReason = TaskNeedsYouReason | 'approval' | 'blocked' | 'waiting';
 
+export const NEEDS_YOU_REASON_LABEL: Record<NeedsYouReason, string> = {
+  approval: 'common.commandPalette.needsYou.approval',
+  blocked: 'common.commandPalette.needsYou.blocked',
+  waiting: 'common.commandPalette.needsYou.waiting',
+  plan_approval: 'conversation.taskBoard.needsYou.plan_approval',
+  tool_permission: 'conversation.taskBoard.needsYou.tool_permission',
+  review: 'conversation.taskBoard.needsYou.review',
+  failed: 'conversation.taskBoard.needsYou.failed',
+  merge_conflict: 'conversation.taskBoard.needsYou.merge_conflict',
+  input: 'conversation.taskBoard.needsYou.input',
+};
+
 /** One thing waiting on the user, wherever it came from. */
 export type NeedsYouEntry = {
   /** Identity used to count it once: `task:<id>`, `conversation:<id>` or the deep link. */
@@ -49,11 +61,20 @@ export function mergeNeedsYou(sources: NeedsYouSources): NeedsYouEntry[] {
     if (!item?.id) continue;
     const key = `task:${item.id}`;
     if (item.conversation_id) taskByConversation.set(item.conversation_id, key);
+    const reason = item.needs_you_reason ?? 'input';
+    const query = new URLSearchParams({ task: item.id });
+    if (
+      reason === 'review' ||
+      reason === 'merge_conflict' ||
+      (!item.needs_you_reason && item.board_status === 'in_review')
+    ) {
+      query.set('tab', 'review');
+    }
     byKey.set(key, {
       key,
       title: item.title ?? '',
-      path: `/tasks?${new URLSearchParams({ task: item.id }).toString()}`,
-      reason: item.needs_you_reason ?? 'input',
+      path: `/tasks?${query.toString()}`,
+      reason,
       at: item.updated_at ?? 0,
     });
   }

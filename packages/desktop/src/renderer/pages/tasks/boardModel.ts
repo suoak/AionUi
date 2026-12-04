@@ -12,6 +12,7 @@ import {
   type TaskBoardResponse,
   type TaskBoardStatus,
   type TaskComment,
+  type TaskRun,
   type TaskSession,
   type TaskSessionStatus,
   type TaskTraceEvent,
@@ -238,7 +239,9 @@ export const REALTIME_FALLBACK_MS = 1500;
 
 /** Insert or replace a timeline entry by id, keeping oldest-first order. */
 export const upsertComment = (entries: TaskComment[], comment: TaskComment): TaskComment[] => {
-  if (entries.some((entry) => entry.id === comment.id)) {
+  const current = entries.find((entry) => entry.id === comment.id);
+  if (current) {
+    if ((current.edited_at ?? current.created_at) > (comment.edited_at ?? comment.created_at)) return entries;
     return entries.map((entry) => (entry.id === comment.id ? comment : entry));
   }
   const next = [...entries, comment];
@@ -303,18 +306,23 @@ export const parseTimelineEntry = (comment: TaskComment): TimelineEvent => {
 export const BOARD_TIMELINE_TRACE_CAP = 40;
 
 export const isBoardTimelineTraceEvent = (eventType: string): boolean =>
+  eventType === 'run.interrupted' ||
   eventType === 'file.changed' ||
   eventType === 'error' ||
   eventType.endsWith('.denied') ||
   eventType.endsWith('.failed');
 
 export type BoardTraceSummary =
+  | { kind: 'run_interrupted'; restarted: boolean }
   | { kind: 'file_changed'; path: string }
   | { kind: 'tool_denied'; tool: string }
   | { kind: 'generic'; event_type: string };
 
 export const summarizeBoardTraceEvent = (event: TaskTraceEvent): BoardTraceSummary => {
   const payload = event.payload ?? {};
+  if (event.event_type === 'run.interrupted') {
+    return { kind: 'run_interrupted', restarted: payload.reason === 'application_restart' };
+  }
   if (event.event_type === 'file.changed') {
     const path =
       (typeof payload.path === 'string' && payload.path) ||
@@ -332,6 +340,37 @@ export const summarizeBoardTraceEvent = (event: TaskTraceEvent): BoardTraceSumma
     if (event.event_type.endsWith('.denied')) return { kind: 'tool_denied', tool };
   }
   return { kind: 'generic', event_type: event.event_type };
+};
+
+export type InterruptedRunConversation = { eventId: string; conversationId: string };
+
+/** A navigation target, never permission to resume or replay. Trust only the paused run's own binding. */
+export const interruptedRunConversation = (
+  taskId: string,
+  run: TaskRun,
+  events: TaskTraceEvent[]
+): InterruptedRunConversation | null => {
+  if (
+    run.task_session_id !== taskId ||
+    run.status !== 'paused' ||
+    typeof run.conversation_id !== 'string' ||
+    !run.conversation_id.trim()
+  )
+    return null;
+
+  let restart: TaskTraceEvent | undefined;
+  for (const event of events) {
+    if (
+      event.task_id === taskId &&
+      event.run_id === run.id &&
+      event.event_type === 'run.interrupted' &&
+      event.payload?.reason === 'application_restart' &&
+      (!restart || event.sequence > restart.sequence)
+    ) {
+      restart = event;
+    }
+  }
+  return restart ? { eventId: restart.event_id, conversationId: run.conversation_id } : null;
 };
 
 export type BoardTimelineTraceRef = {
