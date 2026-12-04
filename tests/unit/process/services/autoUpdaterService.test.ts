@@ -618,6 +618,8 @@ describe('AutoUpdaterService', () => {
   });
 
   it('restores a completed cached auto-update when the downloaded package validates', async () => {
+    // A macOS package restore; Windows restores require the staged installer and are covered separately.
+    setPlatform('darwin');
     const updateInfo = {
       version: '2.1.14',
       files: [{ url: 'CSBU-WorkMate-2.1.14-mac.zip', sha512: 'sha512-value' }],
