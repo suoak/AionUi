@@ -66,7 +66,7 @@ interface MessageIndex {
 }
 
 function getMessageIndexKey(message: TMessage): string | undefined {
-  if (!message.msg_id) return undefined;
+  if (!message.msg_id || message.type === 'acp_permission') return undefined;
   // Every frame of a turn shares one msg_id, so any type that needs its own
   // slot in the shared msgIdIndex must namespace its key. Without this, a plan
   // update resolves to whatever frame was appended last and rewrites it.
@@ -275,6 +275,30 @@ export function composeMessageWithIndex(
     const msgIndexKey = getMessageIndexKey(message);
     if (msgIndexKey) index.msgIdIndex.set(msgIndexKey, newIdx);
     return list.concat(sanitizeMessageForList(message));
+  }
+
+  // ACP frames share the turn's msg_id with ordinary chat content, but each
+  // tool approval has its own call ID and may already be restored from REST.
+  if (message.type === 'acp_permission') {
+    const callId = message.content?.tool_call?.tool_call_id;
+    if (!callId) return list;
+    const existingIdx = list.findIndex((item) => {
+      if (item.conversation_id !== message.conversation_id) return false;
+      if (item.type === 'acp_permission') return item.content?.tool_call?.tool_call_id === callId;
+      if (item.type === 'permission') return item.content?.call_id === callId;
+      if (item.type === 'ask') return item.content?.request_id === callId;
+      return false;
+    });
+    if (existingIdx < 0) return list.concat(message);
+    const existing = list[existingIdx];
+    if (existing.type === 'ask') return list;
+    const next = list.slice();
+    next[existingIdx] = { ...message, id: existing.id };
+    if (existing.type === 'permission') {
+      index.permission_call_idIndex.delete(callId);
+      if (existing.msg_id) index.msgIdIndex.delete(existing.msg_id);
+    }
+    return next;
   }
 
   // permission: use call_id for recovery/live stream dedupe.
@@ -505,6 +529,12 @@ export const useMergeLiveMessage = () => {
         return;
       }
       pendingRef.current.push({ message, add });
+      // An ordered confirmation.remove must not overtake a queued approval.
+      if (message.type === 'acp_permission' || message.type === 'permission' || message.type === 'ask') {
+        if (rafRef.current !== null) clearTimeout(rafRef.current);
+        flush();
+        return;
+      }
       if (rafRef.current === null) {
         rafRef.current = setTimeout(flush);
       }

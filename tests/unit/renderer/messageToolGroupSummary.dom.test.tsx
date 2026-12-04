@@ -17,6 +17,24 @@ vi.mock('@/common', () => ({
 }));
 
 describe('MessageToolGroupSummary', () => {
+  it('shows startup uncertainty even when the recovered tool group is collapsed', () => {
+    const canceled = {
+      id: 'm1',
+      conversation_id: 'c1',
+      type: 'tool_call',
+      content: { name: 'Write', call_id: 'one', status: 'canceled', recovery_outcome: 'unconfirmed' },
+    } as ToolMessage;
+    const { rerender } = render(<MessageToolGroupSummary messages={[canceled]} />);
+    expect(screen.getByTestId('tool-recovery-unconfirmed')).toBeVisible();
+    expect(screen.queryByText('Write')).not.toBeInTheDocument();
+    const ordinary = {
+      ...canceled,
+      content: { name: 'Write', call_id: 'one', status: 'canceled' },
+    } as ToolMessage;
+    rerender(<MessageToolGroupSummary messages={[ordinary]} />);
+    expect(screen.queryByTestId('tool-recovery-unconfirmed')).not.toBeInTheDocument();
+  });
+
   it('loads full tool content when expanding a compact history item', async () => {
     const invoke = vi.mocked(ipcBridge.database.getConversationMessage.invoke);
     invoke.mockResolvedValue({

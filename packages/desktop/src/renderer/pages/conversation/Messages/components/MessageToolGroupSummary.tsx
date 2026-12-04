@@ -143,6 +143,7 @@ const ToolItemDetail: React.FC<{ item: NormalizedToolCall }> = ({ item }) => {
 };
 
 const MessageToolGroupSummary: React.FC<{ messages: ToolMessage[] }> = ({ messages }) => {
+  const { t } = useTranslation();
   const hasRunning = hasRunningToolMessages(messages);
   const [showMore, setShowMore] = useState(hasRunning);
 
@@ -163,6 +164,11 @@ const MessageToolGroupSummary: React.FC<{ messages: ToolMessage[] }> = ({ messag
           <Right theme='outline' size='12' />
         </span>
       </div>
+      {tools.some((tool) => tool.outcomeUnconfirmed) && (
+        <div className='text-12px text-t-secondary break-words' data-testid='tool-recovery-unconfirmed'>
+          {t('messages.toolOutcomeUnconfirmed')}
+        </div>
+      )}
       {showMore && (
         <div className='tool-group-summary__body'>
           {tools.map((item) => (

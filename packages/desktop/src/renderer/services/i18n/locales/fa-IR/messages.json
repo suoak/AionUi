@@ -5,6 +5,7 @@
   "fileChangesCount_other": "{{count}} تغییر فایل",
   "conversationInProgress": "در حال حاضر گفتگویی در جریان است...",
   "confirm": "تأیید",
+  "toolOutcomeUnconfirmed": "نتیجه اجرای ابزار تأیید نشده است. پیش از تلاش دوباره، بررسی کنید چه اتفاقی افتاده است.",
   "canceledExecution": "اجرا لغو شد",
   "openLinkFailed": "باز کردن لینک ناموفق بود",
   "imageGenerationModelDetected": "مدل تصویر شناسایی شد، ابزار تصویر به‌صورت خودکار فعال شد. مدل پیش‌فرض: {{platform}}:{{model}}",
