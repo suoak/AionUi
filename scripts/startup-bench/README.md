@@ -37,3 +37,29 @@ dispatch-to-headers, headers-to-body, and body-to-old-row attachment. All phases
 share Playwright's monotonic observer clock and match the same GET request.
 They include driver/observer overhead and are not direct SQL or paint timings.
 A reordered attachment observation is reported as `null`, not a negative interval.
+
+### Foreground SQLite input comparison
+
+In a real desktop session, use the **same built app and Core**, a fresh profile
+per trial, and no headless wrapper:
+
+```sh
+node --import tsx scripts/benchmark-startup.ts --iterations 5 --with-sqlite-history --require-foreground --sqlite-input script --output sqlite-script.json
+node --import tsx scripts/benchmark-startup.ts --iterations 5 --with-sqlite-history --require-foreground --sqlite-input wheel --output sqlite-wheel.json
+node --import tsx scripts/benchmark-startup.ts --iterations 5 --with-sqlite-history --require-foreground --sqlite-input manual --output sqlite-manual.json
+```
+
+Only `manual` uses a physical wheel; keep the test window focused, place the
+pointer in the message list and scroll upward once at the prompt. The wait for
+a human is included in the Node observer's wall timings, **not** in the
+renderer input-to-threshold or input-to-attachment durations. `wheel` is Playwright synthetic wheel
+input and `script` sets the scroll position. Each trial starts just beyond
+the 160 px boundary and records the first qualifying scroll that led to
+pagination, the older row attachment on the same renderer clock, and an existing message's offset change after the older row
+attaches and two animation frames. Signed offset changes are observational,
+not pass/fail tolerances (manual wheel momentum and layout can still move
+the anchor). The foreground guard checks native window visibility and focus
+and renderer focus before and after the sample; it does not silently
+substitute headless. On Linux `--verify-linux-core` can also pin the actual
+Core child. On other systems record the exact binary and its SHA-256
+separately when collecting comparison data.
