@@ -65,7 +65,7 @@ import { isLegacyReadOnlyConversationType } from '../utils/conversationRuntime';
 import { resolveConversationBackend } from '../utils/conversationAssistantIdentity';
 import LegacyReadOnlyConversation from '../platforms/legacy/LegacyReadOnlyConversation';
 import SingleChatEmptyState from './SingleChatEmptyState';
-import TaskReviewPanel from './TaskReviewPanel';
+import TaskReviewPanel from './taskReview/TaskReviewPanel';
 import ConversationTaskPill from './ConversationTaskPill';
 import NewTaskDialog from '@/renderer/pages/tasks/NewTaskDialog';
 import { remoteRunOwnsApproval } from '@/renderer/pages/tasks/remoteApprovalModel';

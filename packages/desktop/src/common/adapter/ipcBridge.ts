@@ -109,6 +109,9 @@ import type {
   TaskRun,
   TaskSession,
   TaskReview,
+  TaskEvidence,
+  TaskReviewFileCheck,
+  TaskReviewFilePreview,
   TaskRunReplayPage,
   TaskRetryPolicyInput,
   UpdateTaskSessionInput,
@@ -1485,6 +1488,19 @@ export const taskSession = {
     review: httpGet<TaskReview, { id: string; run_id: string }>(
       (params) => `/api/task-sessions/${encodeURIComponent(params.id)}/runs/${encodeURIComponent(params.run_id)}/review`
     ),
+    recordReviewFile: httpPost<TaskEvidence, { id: string; run_id: string; file: ChatFileRef }>(
+      ({ id, run_id }) =>
+        `/api/task-sessions/${encodeURIComponent(id)}/runs/${encodeURIComponent(run_id)}/review/files`,
+      ({ file }) => ({ file })
+    ),
+    checkReviewFile: httpGet<TaskReviewFileCheck, { id: string; run_id: string; evidence_id: string }>(
+      ({ id, run_id, evidence_id }) =>
+        `/api/task-sessions/${encodeURIComponent(id)}/runs/${encodeURIComponent(run_id)}/review/files/${encodeURIComponent(evidence_id)}/check`
+    ),
+    previewReviewFile: httpGet<TaskReviewFilePreview, { id: string; run_id: string; evidence_id: string }>(
+      ({ id, run_id, evidence_id }) =>
+        `/api/task-sessions/${encodeURIComponent(id)}/runs/${encodeURIComponent(run_id)}/review/files/${encodeURIComponent(evidence_id)}/preview`
+    ),
     /** Paged run replay (aioncore ≥ M7 E5-2); older cores answer 404. */
     replay: httpGet<TaskRunReplayPage, { id: string; run_id: string; after_sequence?: number; limit?: number }>(
       (params) => {
@@ -2624,12 +2640,14 @@ export const pptPreview = {
 export const wordPreview = {
   start: httpPost<{ url: string; error?: string }, OfficeStartParams>('/api/word-preview/start', officeStartBody),
   stop: httpPost<void, OfficeStopParams>('/api/word-preview/stop', officeStopBody),
+  refresh: httpPost<{ ok: boolean; error?: string }, OfficeStartParams>('/api/word-preview/refresh', officeStartBody),
   status: wsEmitter<{ state: 'starting' | 'installing' | 'ready' | 'error'; message?: string }>('word-preview.status'),
 };
 
 export const excelPreview = {
   start: httpPost<{ url: string; error?: string }, OfficeStartParams>('/api/excel-preview/start', officeStartBody),
   stop: httpPost<void, OfficeStopParams>('/api/excel-preview/stop', officeStopBody),
+  refresh: httpPost<{ ok: boolean; error?: string }, OfficeStartParams>('/api/excel-preview/refresh', officeStartBody),
   status: wsEmitter<{ state: 'starting' | 'installing' | 'ready' | 'error'; message?: string }>('excel-preview.status'),
 };
 

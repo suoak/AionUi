@@ -8,6 +8,7 @@ import { ipcBridge } from '@/common';
 import { isBackendHttpError } from '@/common/adapter/httpBridge';
 import type { StartTaskResult, TaskBoardItem } from '@/common/types/agent/taskSession';
 import type { FanoutGroup } from '@/common/types/fanout';
+import TaskReviewPanel from '@/renderer/pages/conversation/components/taskReview/TaskReviewPanel';
 import AdoptDialog from '@/renderer/pages/conversation/fanout/AdoptDialog';
 import FanoutCompareView from '@/renderer/pages/conversation/fanout/FanoutCompareView';
 import { Alert, Button, Checkbox, Input, Message, Modal, Spin } from '@arco-design/web-react';
@@ -37,6 +38,7 @@ const errorText = (error: unknown): string => {
 const TaskReviewTab: React.FC<Props> = ({ item, interactive, refreshKey = 0, onItemUpdated, onChanged }) => {
   const { t } = useTranslation();
   const [groups, setGroups] = useState<FanoutGroup[] | null>(null);
+  const [runReviewOpen, setRunReviewOpen] = useState(false);
   const [adoptOpen, setAdoptOpen] = useState(false);
   const [prOpen, setPrOpen] = useState(false);
   const [prTitle, setPrTitle] = useState('');
@@ -186,6 +188,21 @@ const TaskReviewTab: React.FC<Props> = ({ item, interactive, refreshKey = 0, onI
 
       {interactive && item.board_status === 'in_review' ? (
         <TaskBoardReviewPanel item={item} onReviewed={(next) => onItemUpdated?.(next)} />
+      ) : null}
+
+      <div>
+        <Button size='small' data-testid='task-board-run-review' onClick={() => setRunReviewOpen(true)}>
+          {t('conversation.taskSession.review.openRunReview')}
+        </Button>
+      </div>
+      {runReviewOpen ? (
+        <TaskReviewPanel
+          visible
+          readOnly
+          taskId={item.id}
+          conversationId={item.conversation_id ?? undefined}
+          onCancel={() => setRunReviewOpen(false)}
+        />
       ) : null}
 
       {groups === null ? (

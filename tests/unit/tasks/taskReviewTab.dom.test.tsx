@@ -15,6 +15,7 @@ const mocks = vi.hoisted(() => ({
   fanoutList: vi.fn(),
   deliver: vi.fn(),
   followUp: vi.fn(),
+  runReview: vi.fn(),
   adoptProps: [] as Array<{ visible: boolean; slot: string | null; defaultStrategy?: string }>,
 }));
 
@@ -32,6 +33,12 @@ vi.mock('@/common', () => ({
 }));
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'en-US' } }),
+}));
+vi.mock('@/renderer/pages/conversation/components/taskReview/TaskReviewPanel', () => ({
+  default: (props: { onCancel: () => void }) => {
+    mocks.runReview(props);
+    return <button onClick={props.onCancel}>Close run review</button>;
+  },
 }));
 vi.mock('@/renderer/pages/conversation/fanout/FanoutCompareView', () => ({
   default: ({ group }: { group: FanoutGroup }) => <div data-testid='compare-stub'>{group.id}</div>,
@@ -147,6 +154,20 @@ describe('taskDetailModel', () => {
 });
 
 describe('TaskReviewTab', () => {
+  it('opens the current task run review on demand without enabling mutations', async () => {
+    render(<TaskReviewTab item={item({ id: 'review-only', conversation_id: null })} interactive={false} />);
+    await screen.findByTestId('compare-stub');
+    expect(mocks.runReview).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByTestId('task-board-run-review'));
+    expect(mocks.runReview).toHaveBeenLastCalledWith(
+      expect.objectContaining({ taskId: 'review-only', conversationId: undefined, readOnly: true })
+    );
+    fireEvent.click(screen.getByText('Close run review'));
+    expect(screen.queryByText('Close run review')).toBeNull();
+    expect(mocks.deliver).not.toHaveBeenCalled();
+    expect(mocks.followUp).not.toHaveBeenCalled();
+  });
+
   it('shows the diff and Adopt opens the adopt dialog on squash (D4)', async () => {
     render(<TaskReviewTab item={item()} interactive />);
     expect(await screen.findByTestId('compare-stub')).toBeTruthy();

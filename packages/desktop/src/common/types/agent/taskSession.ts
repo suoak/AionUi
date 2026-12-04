@@ -422,6 +422,13 @@ export type TaskEvidence = {
   created_at: number;
 };
 
+export type TaskReviewFileCheck = { status: 'matches' | 'differs' | 'unavailable' };
+
+export type TaskReviewFilePreview =
+  | { status: 'ready'; text: string; truncated: boolean }
+  | { status: 'table'; sheet: string; rows: string[][]; truncated: boolean }
+  | { status: 'differs' | 'unavailable' | 'unsupported_format' };
+
 export type TaskReview = {
   task: TaskSession;
   run: TaskRun;
@@ -431,6 +438,10 @@ export type TaskReview = {
   trace: TaskTraceEvent[];
   checkpoints: TaskCheckpoint[];
   evidence: TaskEvidence[];
+  review_file_check_supported?: boolean;
+  review_file_capture_workspace_pe_id?: string;
+  review_docx_preview_supported?: boolean;
+  review_xlsx_preview_supported?: boolean;
   summary: {
     status: TaskRunStatus;
     files_changed: number;
