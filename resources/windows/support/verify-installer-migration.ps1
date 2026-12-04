@@ -23,6 +23,8 @@ param(
 
   [string]$CandidateCoreCommit,
 
+  [switch]$CandidateAllowUnsignedInstaller,
+
   [string]$TemporaryDirectory = $env:RUNNER_TEMP
 )
 

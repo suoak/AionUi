@@ -302,6 +302,26 @@ describe('release packaging configuration', () => {
     expect(reusableWorkflow).toContain('UPDATE_MANIFEST_ED25519_PUBLIC_KEY');
   });
 
+  it('isolates unsigned Windows runtime testing from the release workflow', () => {
+    const manual = readProjectFile('.github/workflows/build-manual.yml');
+    const reusable = readProjectFile('.github/workflows/_build-reusable.yml');
+    const release = readProjectFile('.github/workflows/build-and-release.yml');
+    const runtime = readProjectFile('resources/windows/support/verify-windows-candidate-runtime.ps1');
+
+    expect(manual).toMatch(/windows_candidate_allow_unsigned_installer:[\s\S]*?default: false/);
+    expect(manual).toContain('Unsigned runtime testing requires a fully pinned Windows candidate.');
+    expect(reusable).toContain("github.event_name == 'workflow_dispatch' && github.workflow_ref");
+    expect(reusable).toContain('/.github/workflows/build-manual.yml@');
+    expect(release).not.toContain('windows_candidate_allow_unsigned_installer');
+    expect(runtime).toContain(
+      "$CandidateAllowUnsignedInstaller -and $signature.Status -eq 'NotSigned'"
+    );
+    expect(runtime).toContain("if ($signature.Status -eq 'Valid') { return }");
+    expect(runtime).toContain('throw "Candidate installer signature is not valid:');
+    expect(runtime).toContain('Candidate installer SHA-256 mismatch');
+    expect(runtime).toContain('Installed AionCore SHA-256 mismatch');
+  });
+
   it('runs push checks for every branch and cancels stale branch runs', () => {
     const workflow = readProjectFile('.github/workflows/push-checks.yml');
 

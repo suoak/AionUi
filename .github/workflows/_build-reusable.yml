@@ -43,6 +43,10 @@ on:
         description: 'Expected AionCore executable SHA-256 for the opt-in Windows candidate gate'
         type: string
         default: ''
+      windows_candidate_allow_unsigned_installer:
+        description: 'Permit NotSigned only in isolated manual Windows candidate smoke'
+        type: boolean
+        default: false
       run_windows_installer_smoke:
         description: 'Run Windows installer smoke tests in clean downstream runners'
         type: boolean
@@ -1249,6 +1253,7 @@ jobs:
           CANDIDATE_RUN_ID: ${{ inputs.aioncore_run_id }}
           CANDIDATE_CORE_REPOSITORY: ${{ inputs.aioncore_repository }}
           CANDIDATE_CORE_COMMIT: ${{ inputs.aioncore_commit }}
+          CANDIDATE_ALLOW_UNSIGNED: ${{ github.event_name == 'workflow_dispatch' && github.workflow_ref == format('{0}/.github/workflows/build-manual.yml@{1}', github.repository, github.ref) && inputs.windows_candidate_allow_unsigned_installer }}
         run: |
           $ErrorActionPreference = 'Stop'
           $currentInstaller = Get-ChildItem -LiteralPath (Join-Path $env:RUNNER_TEMP 'current-installer') -File -Filter '*.exe' |
@@ -1268,6 +1273,7 @@ jobs:
             $smokeArguments['CandidateCoreRunId'] = $env:CANDIDATE_RUN_ID
             $smokeArguments['CandidateCoreRepository'] = $env:CANDIDATE_CORE_REPOSITORY
             $smokeArguments['CandidateCoreCommit'] = $env:CANDIDATE_CORE_COMMIT
+            $smokeArguments['CandidateAllowUnsignedInstaller'] = $env:CANDIDATE_ALLOW_UNSIGNED -eq 'true'
           }
           & 'resources/windows/support/verify-installer-migration.ps1' @smokeArguments
 
