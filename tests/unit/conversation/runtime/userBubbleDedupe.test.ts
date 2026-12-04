@@ -10,6 +10,7 @@ import {
   buildMessageIndex,
   composeMessageWithIndex,
   mergeLoadedPageWithCurrent,
+  prependHistoryMessages,
 } from '@/renderer/pages/conversation/Messages/hooks';
 
 const liveUser = (id: string, content: string): TMessage =>
@@ -76,5 +77,41 @@ describe('new-conversation user bubble dedupe', () => {
       [liveUser('u1', '你好'), assistant('a-live', 'working')]
     );
     expect(merged.map((message) => message.id)).toEqual(['u1', 'a-live']);
+  });
+
+  it('keeps identical same-source prompts, while selecting the first opposite-source match for a journal row', () => {
+    const first = liveUser('live-first', 'repeat');
+    const second = liveUser('live-second', 'repeat');
+    const current = [first, second];
+    expect(mergeLoadedPageWithCurrent('conv-1', [journalUser('recovered', 'repeat')], current)).toEqual([first]);
+    expect(prependHistoryMessages([second], [first])).toEqual([first, second]);
+  });
+
+  it('prefers an exact journal ID over an earlier opposite-source text match', () => {
+    const persisted = journalUser('same-id', 'exact');
+    const current = [liveUser('also-same-text', 'exact'), persisted];
+    const merged = mergeLoadedPageWithCurrent('conv-1', [persisted], current);
+    expect(merged.map(({ id }) => id)).toEqual(['journal:same-id']);
+  });
+
+  it('never dedupes an assistant reply by matching user text, and preserves exact-text handling', () => {
+    const previous = [journalUser('outside', ' same '), assistant('same-as-user', 'same')];
+    const current = [liveUser('live', 'same')];
+    expect(prependHistoryMessages(current, previous)).toEqual([...previous, ...current]);
+  });
+
+  it('does not select a clone from another conversation when opening a history window', () => {
+    const wrong = { ...liveUser('wrong-id', 'repeat'), conversation_id: 'other-conv' };
+    const recovered = journalUser('target', 'repeat');
+    expect(mergeLoadedPageWithCurrent('conv-1', [recovered], [wrong])).toEqual([recovered]);
+  });
+
+  it('preserves exact-key duplicates across a long ordinary history boundary without dropping adjacent rows', () => {
+    const messages = Array.from({ length: 1000 }, (_, index) =>
+      index % 2 === 0 ? liveUser(`prompt-${index}`, 'same text') : assistant(`reply-${index}`, 'same text')
+    );
+    const loaded = messages.slice(50);
+    expect(prependHistoryMessages(loaded, messages.slice(0, 52))).toEqual(messages);
+    expect(prependHistoryMessages(loaded, messages.slice(50, 100))).toBe(loaded);
   });
 });

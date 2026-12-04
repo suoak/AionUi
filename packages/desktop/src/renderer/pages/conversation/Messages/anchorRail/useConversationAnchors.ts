@@ -6,67 +6,66 @@
 
 import type { TMessage } from '@/common/chat/chatLib';
 import { loadAllConversationMessagesPaged } from '@/renderer/utils/chat/messagePagination';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { buildMessageAnchors, type MessageAnchorItem } from './anchors';
 
+export const ANCHOR_HISTORY_DEFER_MS = 500;
+
+type AnchorHistory = { conversationId: string; anchors: MessageAnchorItem[] };
+
 /**
- * Anchors for a conversation's *whole* history, not just the pages currently held
- * in memory.
- *
- * The chat area loads messages lazily, so reopening an old conversation starts
- * with only the newest page. Deriving ticks from that alone made the rail claim a
- * long conversation was short: earlier turns simply had no anchor until the user
- * scrolled up far enough to page them in — which defeats the point of a jump
- * target. So the rail reads the full turn list once, the same way the search
- * panel and conversation export do.
- *
- * The fetched list seeds the rail; the in-memory list then takes over whenever it
- * covers more turns, which is what keeps new messages appearing live without
- * re-reading history on every send.
+ * Keep navigation responsive with the visible chat window first. Only a visible
+ * rail with incomplete timeline data needs its own full history read, after a
+ * short grace period for first paint, quick switches and user input.
  */
 export const useConversationAnchors = (
   conversationId: string | undefined,
-  liveMessages: TMessage[]
+  liveMessages: TMessage[],
+  shouldReadHistory: boolean
 ): MessageAnchorItem[] => {
-  const [historyAnchors, setHistoryAnchors] = useState<MessageAnchorItem[]>([]);
-  // Guards against a stale conversation's response landing after a switch.
-  const requestedIdRef = useRef<string | undefined>(undefined);
+  const [history, setHistory] = useState<AnchorHistory | null>(null);
 
   useEffect(() => {
-    requestedIdRef.current = conversationId;
-    if (!conversationId) {
-      setHistoryAnchors([]);
-      return;
-    }
+    if (!conversationId || !shouldReadHistory || history?.conversationId === conversationId) return;
 
-    let cancelled = false;
-    // Drop the previous conversation's ticks immediately, so the rail never shows
-    // one conversation's anchors while another is open.
-    setHistoryAnchors([]);
-
-    // `compact` is enough: ticks only need the preview text, not whole message
-    // bodies, and a long history would otherwise pull a lot of unused content.
-    loadAllConversationMessagesPaged(conversationId, { contentMode: 'compact' })
-      .then((messages) => {
-        if (cancelled || requestedIdRef.current !== conversationId) return;
-        setHistoryAnchors(buildMessageAnchors(messages));
-      })
-      .catch(() => {
-        // Best-effort: the rail still works off the in-memory list, it just starts
-        // at whatever the chat area has paged in.
-        if (cancelled || requestedIdRef.current !== conversationId) return;
-        setHistoryAnchors([]);
-      });
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      void loadAllConversationMessagesPaged(conversationId, { contentMode: 'compact', signal: controller.signal })
+        .then((messages) => {
+          if (!controller.signal.aborted) setHistory({ conversationId, anchors: buildMessageAnchors(messages) });
+        })
+        .catch(() => {
+          // Best effort: the timeline anchors and header search stay available.
+        });
+    }, ANCHOR_HISTORY_DEFER_MS);
 
     return () => {
-      cancelled = true;
+      clearTimeout(timer);
+      controller.abort();
     };
-  }, [conversationId]);
+  }, [conversationId, shouldReadHistory, history?.conversationId]);
 
-  const liveAnchors = useMemo(() => buildMessageAnchors(liveMessages), [liveMessages]);
-
-  return useMemo(
-    () => (liveAnchors.length >= historyAnchors.length ? liveAnchors : historyAnchors),
-    [liveAnchors, historyAnchors]
+  const liveAnchors = useMemo(
+    () => (conversationId ? buildMessageAnchors(liveMessages.filter((m) => m.conversation_id === conversationId)) : []),
+    [conversationId, liveMessages]
   );
+
+  return useMemo(() => {
+    const saved = history?.conversationId === conversationId && history !== null ? history.anchors : [];
+    if (!saved.length || !shouldReadHistory) return liveAnchors;
+    const newest = saved[saved.length - 1];
+    // Stored history is an ordered snapshot. When its newest tick is also in
+    // the timeline window, keep the older prefix and use the live suffix so
+    // recent prompts appear immediately even on a partially loaded timeline.
+    const overlap = liveAnchors.findIndex((anchor) => anchor.messageId === newest.messageId);
+    if (overlap < 0) return liveAnchors.length >= saved.length ? liveAnchors : saved;
+    const answer = liveAnchors[overlap].answer || newest.answer;
+    if (answer === newest.answer && overlap === liveAnchors.length - 1) return saved;
+    const merged = saved.slice();
+    if (answer !== newest.answer) merged[merged.length - 1] = { ...newest, answer };
+    for (const anchor of liveAnchors.slice(overlap + 1)) {
+      merged.push({ ...anchor, index: merged.length + 1 });
+    }
+    return merged;
+  }, [conversationId, history, liveAnchors, shouldReadHistory]);
 };

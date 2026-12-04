@@ -8,7 +8,7 @@ import { useConversationContextSafe } from '@/renderer/hooks/context/Conversatio
 import { dispatchChatMessageJump, dispatchChatSearchPanelOpen } from '@/renderer/utils/chat/chatMinimapEvents';
 import { IconSearch } from '@arco-design/web-react/icon';
 import classNames from 'classnames';
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useMessageList } from '../hooks';
 import type { MessageAnchorItem } from './anchors';
@@ -58,26 +58,23 @@ const tickToneFor = (distance: number): string | undefined => {
  * than compressing. Keyword search stays in the conversation title's panel; the
  * rail only offers a shortcut to it.
  */
-const MessageAnchorRail: React.FC = () => {
+const MessageAnchorRail: React.FC<{ hasUnloadedHistory: boolean }> = ({ hasUnloadedHistory }) => {
   const { t } = useTranslation();
   const messages = useMessageList();
   const conversationContext = useConversationContextSafe();
   const conversationId = conversationContext?.conversation_id;
 
-  // Covers the whole conversation, not just the pages the chat area has loaded, so
-  // reopening an old conversation shows every turn without scrolling up first.
-  const anchors = useConversationAnchors(conversationId, messages);
-
-  // A callback ref, not a plain one: the rail is not rendered until a second
-  // anchor arrives, so a mount-only effect would run while there is no element to
-  // measure and never look again — leaving the tick stack stuck at the top.
-  // Keying the observer on the node makes it attach the moment the rail appears.
   const [railNode, setRailNode] = useState<HTMLDivElement | null>(null);
+  const [railVisible, setRailVisible] = useState(false);
+  const anchors = useConversationAnchors(conversationId, messages, hasUnloadedHistory && railVisible);
+
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const cardRef = useRef<HTMLDivElement | null>(null);
   const [railHeight, setRailHeight] = useState(0);
   const [cardHeight, setCardHeight] = useState(FALLBACK_CARD_HEIGHT);
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const selectedIndex = activeId === null ? -1 : anchors.findIndex((anchor) => anchor.messageId === activeId);
+  const activeIndex = selectedIndex < 0 ? null : selectedIndex;
   // Mirrors the viewport's scrollTop. Hover maths runs against the *stack*, so it
   // has to add back however far the viewport has been scrolled.
   const [scrollTop, setScrollTop] = useState(0);
@@ -89,26 +86,25 @@ const MessageAnchorRail: React.FC = () => {
   // outside the rail needs to know when the container query hides it.
   useEffect(() => {
     const host = railNode?.parentElement;
-    if (!railNode || !host || typeof ResizeObserver === 'undefined') return;
+    if (!railNode || !host) return;
 
-    const measure = () => setRailHeight(host.getBoundingClientRect().height);
+    const measure = () => {
+      const rect = railNode.getBoundingClientRect();
+      setRailVisible(rect.width > 0 && rect.height > 0);
+      setRailHeight(rect.height);
+    };
 
-    const observer = new ResizeObserver(measure);
-    observer.observe(host);
     measure();
+    if (typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(railNode);
     return () => observer.disconnect();
   }, [railNode]);
 
   useLayoutEffect(() => {
     const card = cardRef.current;
     if (card) setCardHeight(card.getBoundingClientRect().height);
-  }, [activeIndex]);
-
-  // Anchors shrink when a conversation is trimmed or switched; drop a stale
-  // selection so the preview card can't point at a message that no longer exists.
-  useEffect(() => {
-    setActiveIndex((current) => (current !== null && current >= anchors.length ? null : current));
-  }, [anchors.length]);
+  }, [activeId, activeIndex]);
 
   const jumpToAnchor = useCallback(
     (anchor: MessageAnchorItem | undefined) => {
@@ -164,8 +160,9 @@ const MessageAnchorRail: React.FC = () => {
     // Measure against the viewport (not the rail) and add the scroll offset, so
     // the magnet still picks the tick actually under the pointer once scrolled.
     const offsetY = pointerY + viewport.scrollTop;
-    setActiveIndex(resolveTickIndexAtOffset(offsetY, anchors.length));
-  }, [anchors.length]);
+    const index = resolveTickIndexAtOffset(offsetY, anchors.length);
+    setActiveId(index === null ? null : (anchors[index]?.messageId ?? null));
+  }, [anchors]);
 
   const handlePointerMove = useCallback(
     (event: React.PointerEvent<HTMLDivElement>) => {
@@ -199,7 +196,17 @@ const MessageAnchorRail: React.FC = () => {
 
   // A single anchor carries no navigational value — the whole turn is already on
   // screen — so the rail stays hidden until there is somewhere to jump to.
-  if (anchors.length < 2) return null;
+  if (anchors.length < 2) {
+    // The empty probe has no role or focus targets. It uses the exact CSS
+    // container query of the real rail to detect whether history will be useful.
+    return hasUnloadedHistory ? (
+      <div
+        ref={setRailNode}
+        className={classNames(styles.rail, 'absolute start-0 top-0 bottom-0')}
+        aria-hidden='true'
+      />
+    ) : null;
+  }
 
   const activeAnchor = activeIndex === null ? undefined : anchors[activeIndex];
   // The card is positioned against the rail, so the tick's offset within the
@@ -239,7 +246,7 @@ const MessageAnchorRail: React.FC = () => {
         onPointerMove={handlePointerMove}
         onPointerLeave={() => {
           pointerYRef.current = null;
-          setActiveIndex(null);
+          setActiveId(null);
         }}
         onClick={() => jumpToAnchor(activeAnchor)}
       >
@@ -258,10 +265,10 @@ const MessageAnchorRail: React.FC = () => {
                 activeIndex === null ? undefined : tickToneFor(Math.abs(index - activeIndex))
               )}
               onFocus={() => {
-                setActiveIndex(index);
+                setActiveId(anchor.messageId);
                 revealIndex(index);
               }}
-              onBlur={() => setActiveIndex((current) => (current === index ? null : current))}
+              onBlur={() => setActiveId((current) => (current === anchor.messageId ? null : current))}
               onKeyDown={(event) => {
                 if (event.key === 'Enter' || event.key === ' ') {
                   event.preventDefault();

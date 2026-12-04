@@ -13,7 +13,7 @@ import { getChatSurfaceWidthClass } from '@/renderer/pages/conversation/utils/ch
 import { iconColors } from '@/renderer/styles/colors';
 import { CHAT_MESSAGE_JUMP_EVENT, type ChatMessageJumpDetail } from '@/renderer/utils/chat/chatMinimapEvents';
 import { collectAiCopyRows, type TurnCopyItem } from '@/renderer/utils/chat/turnCopy';
-import { Image } from '@arco-design/web-react';
+import { Button, Image } from '@arco-design/web-react';
 import { Down } from '@icon-park/react';
 import MessageAcpPermission from '@renderer/pages/conversation/Messages/acp/MessageAcpPermission';
 import MessageQuestion from './MessageQuestion';
@@ -369,14 +369,26 @@ const MessageList: React.FC<{ className?: string; emptySlot?: React.ReactNode }>
   // Snapshot aliases at each text message so repeated names such as images/1.jpg
   // resolve to the artifact from the correct turn rather than a later one.
   const localFileAliasesByMessageId = useMemo(() => {
-    const aliases: Record<string, string> = {};
-    const result: Record<string, Readonly<Record<string, string>>> = {};
+    const aliases = new Map<string, string>();
+    const result = new Map<string, Readonly<Record<string, string>>>();
+    let snapshot: Readonly<Record<string, string>> = {};
+    let snapshotStale = false;
     for (const message of list) {
       if (message.type === 'acp_tool_call' && message.content?.update) {
-        Object.assign(aliases, getAcpArtifactPathAliases(message.content.update));
+        for (const [name, absolutePath] of Object.entries(getAcpArtifactPathAliases(message.content.update))) {
+          if (aliases.get(name) === absolutePath) continue;
+          aliases.set(name, absolutePath);
+          snapshotStale = true;
+        }
       }
       if (message.type === 'text') {
-        result[message.id] = { ...aliases };
+        // Consecutive replies usually use the same paths. Share the snapshot
+        // instead of copying every accumulated alias for every text message.
+        if (snapshotStale) {
+          snapshot = Object.fromEntries(aliases);
+          snapshotStale = false;
+        }
+        result.set(message.id, snapshot);
       }
     }
     return result;
@@ -699,6 +711,8 @@ const MessageList: React.FC<{ className?: string; emptySlot?: React.ReactNode }>
 
   // Click scroll button
   const handleScrollButtonClick = () => {
+    // The button disappears at the bottom. Keep keyboard focus in the timeline.
+    scrollerElementRef.current?.focus({ preventScroll: true });
     hideScrollButton();
     scrollToBottom('smooth');
   };
@@ -746,7 +760,7 @@ const MessageList: React.FC<{ className?: string; emptySlot?: React.ReactNode }>
         highlighted={highlighted}
         rowWidthClass={rowWidthClass}
         showCopyRow={showCopyRow}
-        localFileAliases={message.type === 'text' ? localFileAliasesByMessageId[message.id] : undefined}
+        localFileAliases={message.type === 'text' ? localFileAliasesByMessageId.get(message.id) : undefined}
         isLastMessage={message.id === lastMessageId}
         streaming={
           isProcessing && message.type === 'text' && message.position === 'left' && message.id === lastMessageId
@@ -773,6 +787,7 @@ const MessageList: React.FC<{ className?: string; emptySlot?: React.ReactNode }>
           <div
             ref={setScrollerRef}
             data-testid='message-list-scroller'
+            tabIndex={-1}
             // Break out of the parent's 20px horizontal padding so the scrollbar hugs the
             // window edge, while re-applying that padding inside to keep message content inset.
             className='flex-1 h-full overflow-y-auto pb-10px box-border -mx-20px px-20px'
@@ -809,21 +824,25 @@ const MessageList: React.FC<{ className?: string; emptySlot?: React.ReactNode }>
           <div className='absolute bottom-0 start-0 end-0 h-100px pointer-events-none' />
           {/* Scroll button */}
           <div className='absolute bottom-20px left-50% transform -translate-x-50% z-100'>
-            <div
-              className='flex items-center justify-center w-40px h-40px rd-full bg-base shadow-lg cursor-pointer hover:bg-1 transition-all hover:scale-110 border-1 border-solid border-3'
+            <Button
+              type='secondary'
+              shape='circle'
+              className='w-40px h-40px shadow-lg bg-base border-1 border-solid border-3'
               onClick={handleScrollButtonClick}
+              aria-label={t('messages.scrollToBottom')}
               title={t('messages.scrollToBottom')}
-              style={{ lineHeight: 0 }}
-            >
-              <Down theme='filled' size='20' fill={iconColors.secondary} style={{ display: 'block' }} />
-            </div>
+              icon={<Down theme='filled' size='20' fill={iconColors.secondary} style={{ display: 'block' }} />}
+            />
           </div>
         </>
       )}
 
       <SelectionReplyButton messages={list} />
 
-      <MessageAnchorRail />
+      <MessageAnchorRail
+        key={conversationContext?.conversation_id}
+        hasUnloadedHistory={!isMessageListLoading && (pagination.hasMoreBefore || pagination.hasMoreAfter)}
+      />
     </div>
   );
 };

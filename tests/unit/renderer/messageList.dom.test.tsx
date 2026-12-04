@@ -17,10 +17,15 @@ import {
 } from '@/renderer/pages/conversation/Messages/hooks';
 import MessageList from '@/renderer/pages/conversation/Messages/MessageList';
 
-const { parseDiffMock, useTeamPermissionMock } = vi.hoisted(() => ({
-  parseDiffMock: vi.fn(),
-  useTeamPermissionMock: vi.fn(),
-}));
+const { parseDiffMock, useTeamPermissionMock, renderTextMock, scrollToBottomMock, hideScrollButtonMock } = vi.hoisted(
+  () => ({
+    parseDiffMock: vi.fn(),
+    renderTextMock: vi.fn(),
+    scrollToBottomMock: vi.fn(),
+    hideScrollButtonMock: vi.fn(),
+    useTeamPermissionMock: vi.fn(),
+  })
+);
 
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
@@ -35,7 +40,8 @@ vi.mock('react-router-dom', () => ({
   }),
 }));
 
-vi.mock('@arco-design/web-react', () => ({
+vi.mock('@arco-design/web-react', async (importOriginal) => ({
+  Button: (await importOriginal<typeof import('@arco-design/web-react')>()).Button,
   Image: {
     PreviewGroup: ({ children }: PropsWithChildren) => <>{children}</>,
   },
@@ -58,6 +64,7 @@ vi.mock('@/renderer/pages/conversation/Messages/artifacts', () => ({
   useConversationArtifacts: () => [],
 }));
 
+let mockShowScrollButton = false;
 vi.mock('@/renderer/pages/conversation/Messages/useAutoScroll', () => ({
   useAutoScroll: () => ({
     handleScrollerRef: () => {},
@@ -65,19 +72,30 @@ vi.mock('@/renderer/pages/conversation/Messages/useAutoScroll', () => ({
     handleScroll: () => {},
     handleWheel: () => {},
     handlePointerDown: () => {},
-    showScrollButton: false,
-    scrollToBottom: () => {},
+    showScrollButton: mockShowScrollButton,
+    scrollToBottom: scrollToBottomMock,
     scrollElementIntoView: () => {},
-    hideScrollButton: () => {},
+    hideScrollButton: hideScrollButtonMock,
   }),
 }));
 
 vi.mock('@/renderer/pages/conversation/Messages/components/MessageText', () => ({
-  default: ({ message, showCopyRow }: { message: IMessageText; showCopyRow?: boolean }) => (
-    <div data-testid={`msgtext-${message.id}`} data-copy-row={String(showCopyRow ?? true)}>
-      {message.content.content}
-    </div>
-  ),
+  default: ({
+    message,
+    showCopyRow,
+    localFileAliases,
+  }: {
+    message: IMessageText;
+    showCopyRow?: boolean;
+    localFileAliases?: Readonly<Record<string, string>>;
+  }) => {
+    renderTextMock(message.id, localFileAliases);
+    return (
+      <div data-testid={`msgtext-${message.id}`} data-copy-row={String(showCopyRow ?? true)}>
+        {message.content.content}
+      </div>
+    );
+  },
 }));
 
 vi.mock('@/renderer/pages/conversation/Messages/components/MessageTips', () => ({
@@ -253,7 +271,11 @@ function ReplaceMessagesButton({ messages }: { messages: TMessage[] }): JSX.Elem
 describe('MessageList', () => {
   beforeEach(() => {
     mockIsProcessing = false;
+    mockShowScrollButton = false;
+    scrollToBottomMock.mockClear();
+    hideScrollButtonMock.mockClear();
     parseDiffMock.mockReset();
+    renderTextMock.mockClear();
     parseDiffMock.mockReturnValue({
       file_name: 'file.ts',
       fullPath: '/workspace/file.ts',
@@ -262,6 +284,48 @@ describe('MessageList', () => {
       diff: 'diff',
     });
     useTeamPermissionMock.mockReturnValue(null);
+  });
+
+  it('moves keyboard focus to the timeline when jumping to the bottom', () => {
+    mockShowScrollButton = true;
+    render(
+      <Wrapper>
+        <MessageList />
+      </Wrapper>
+    );
+    const button = screen.getByRole('button', { name: 'messages.scrollToBottom' });
+    button.focus();
+    fireEvent.click(button, { detail: 0 });
+    expect(screen.getByTestId('message-list-scroller')).toHaveFocus();
+    expect(scrollToBottomMock).toHaveBeenCalledWith('smooth');
+    expect(hideScrollButtonMock).toHaveBeenCalledOnce();
+  });
+
+  it('shares unchanged artifact aliases but preserves earlier replies when a name is reused', () => {
+    const text = (id: string) => ({ ...createTextMessage(), id, msg_id: id });
+    const artifact = (id: string, absolutePath: string) => {
+      const message = createAcpToolCall({ id });
+      message.content.update.rawOutput = { path: absolutePath };
+      return message;
+    };
+    render(
+      <Wrapper
+        messages={[
+          artifact('artifact-a', '/first/images/1.jpg'),
+          text('reply-a'),
+          artifact('artifact-no-change', '/first/images/1.jpg'),
+          text('reply-b'),
+          artifact('artifact-b', '/second/images/1.jpg'),
+          text('reply-c'),
+        ]}
+      >
+        <MessageList />
+      </Wrapper>
+    );
+    const aliasesById = new Map(renderTextMock.mock.calls);
+    expect(aliasesById.get('reply-a')?.['images/1.jpg']).toBe('/first/images/1.jpg');
+    expect(aliasesById.get('reply-b')).toBe(aliasesById.get('reply-a'));
+    expect(aliasesById.get('reply-c')?.['images/1.jpg']).toBe('/second/images/1.jpg');
   });
 
   it('never renders a plan as a stream row (it belongs to ConversationPlanBar)', () => {

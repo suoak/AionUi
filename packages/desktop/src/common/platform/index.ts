@@ -39,7 +39,9 @@ export function getPlatformServices(): IPlatformServices {
         // Dev isolation: set app name before any getPath('userData') call.
         // Rollup may load this chunk before configureChromium.ts runs, so we
         // must apply the dev name here as a safety net.
-        if (!app.isPackaged) {
+        const hasE2eProfile =
+          process.env.CSBU_WORKMATE_E2E_TEST === '1' && Boolean(process.env.CSBU_WORKMATE_E2E_USER_DATA_DIR?.trim());
+        if (!app.isPackaged && !hasE2eProfile) {
           const devAppName = getDevAppName();
           app.setName(devAppName);
           app.setPath('userData', path.join(path.dirname(app.getPath('userData')), devAppName));
