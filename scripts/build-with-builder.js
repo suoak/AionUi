@@ -830,16 +830,30 @@ try {
   }
 
   // 5. Prepare aioncore binary (for packaged runtime usage)
-  const { prepareAioncore } = require('../packages/shared-scripts/src/prepare-aioncore.js');
-  const { resolveAioncoreVersion } = require('./resolveAioncoreVersion.js');
   const projectRoot = path.resolve(__dirname, '..');
   writeGeneratedSentryDsnInclude(projectRoot);
-  prepareAioncore({
-    projectRoot,
-    platform: process.platform,
-    arch: targetArch,
-    version: resolveAioncoreVersion(projectRoot),
-  });
+  if (process.platform === 'win32' && process.env.CSBU_WORKMATE_EXPECTED_CORE_SHA256) {
+    // Candidate CI prepares this in the read-only artifact step. Reuse the
+    // verified bytes so packaging/signing never receives the artifact credential.
+    const { verifyCore } = require('../resources/windows/support/windows-candidate-evidence.cjs');
+    verifyCore({
+      directory: path.join(projectRoot, 'resources', 'bundled-aioncore', `win32-${targetArch}`),
+      arch: targetArch,
+      runId: process.env.CSBU_WORKMATE_BACKEND_RUN_ID,
+      expectedCoreSha256: process.env.CSBU_WORKMATE_EXPECTED_CORE_SHA256,
+      repository: process.env.CSBU_WORKMATE_BACKEND_ACTIONS_REPOSITORY,
+      expectedCoreCommit: process.env.CSBU_WORKMATE_EXPECTED_CORE_COMMIT,
+    });
+  } else {
+    const { prepareAioncore } = require('../packages/shared-scripts/src/prepare-aioncore.js');
+    const { resolveAioncoreVersion } = require('./resolveAioncoreVersion.js');
+    prepareAioncore({
+      projectRoot,
+      platform: process.platform,
+      arch: targetArch,
+      version: resolveAioncoreVersion(projectRoot),
+    });
+  }
 
   const { prepareLarkCli } = require('../packages/shared-scripts/src/prepare-lark-cli.js');
   prepareLarkCli({
@@ -957,7 +971,11 @@ try {
     cleanupWindowsPackOutput();
   }
 
-  const builderCommand = `bunx electron-builder --config packages/desktop/electron-builder.yml ${builderArgs} ${archFlag} ${nsisInclude} ${publishArg}`;
+  const builderConfig =
+    isWindowsBuild && process.env.CSBU_WORKMATE_EXPECTED_CORE_SHA256
+      ? 'packages/desktop/electron-builder.windows-candidate.yml'
+      : 'packages/desktop/electron-builder.yml';
+  const builderCommand = `bunx electron-builder --config ${builderConfig} ${builderArgs} ${archFlag} ${nsisInclude} ${publishArg}`;
   try {
     buildWithTransientWindowsUnpackRetry(builderCommand, targetArch);
   } catch (error) {

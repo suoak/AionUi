@@ -280,7 +280,7 @@ describe('autoUpdate quitAndInstall lifecycle', () => {
     vi.resetModules();
     vi.clearAllMocks();
     vi.useFakeTimers();
-    setPlatform('win32');
+    setPlatform('linux');
   });
 
   afterEach(() => {
@@ -343,6 +343,18 @@ describe('autoUpdate quitAndInstall lifecycle', () => {
     await handlerPromise;
 
     expect(handlerSettled).toBe(true);
+  });
+
+  it('rejects Windows IPC before Core cleanup when no installer was staged', async () => {
+    setPlatform('win32');
+    const { autoUpdaterService } = await import('@process/services/autoUpdaterService');
+    autoUpdaterService.resetForTest();
+    autoUpdaterService.initialize();
+    const cleanup = vi.fn();
+    autoUpdaterService.setBeforeQuitAndInstall(cleanup);
+    const handler = await getAutoUpdateQuitAndInstallHandler();
+    await expect(handler()).rejects.toThrow();
+    expect(cleanup).not.toHaveBeenCalled();
   });
 
   it('propagates quitAndInstall failures through IPC', async () => {

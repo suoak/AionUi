@@ -11,6 +11,10 @@
  *
  * Environment variables:
  *  - CSBU_WORKMATE_BACKEND_RUN_ID: AionCore Manual Build workflow run id
+ *  - CSBU_WORKMATE_BACKEND_ACTIONS_REPOSITORY: optional owner/repository in verified Windows candidate mode
+ *  - CSBU_WORKMATE_EXPECTED_CORE_COMMIT: full Core checkout SHA for a Windows candidate
+ *  - CSBU_WORKMATE_EXPECTED_CORE_SHA256: independently calculated Windows candidate EXE digest
+ *  - AIONCORE_ARTIFACT_READ_TOKEN: scoped Actions-read credential for an alternate/private repository
  *  - CSBU_WORKMATE_BACKEND_VERSION: override the pinned version
  *  - CSBU_WORKMATE_BACKEND_ARCH: target architecture (default: process.arch)
  *  - GH_TOKEN / GITHUB_TOKEN: GitHub API token (for rate limiting)

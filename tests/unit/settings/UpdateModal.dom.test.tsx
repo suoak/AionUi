@@ -14,6 +14,7 @@ const mocks = vi.hoisted(() => ({
   manualProgressHandler: null as ((evt: UpdateDownloadProgressEvent) => void) | null,
   autoStatusHandler: null as ((evt: AutoUpdateStatus) => void) | null,
   autoUpdateCheckMock: vi.fn(),
+  quitAndInstallMock: vi.fn(),
   autoUpdateRestoreDownloadedMock: vi.fn(),
   updateCheckMock: vi.fn(),
   updateDownloadMock: vi.fn(),
@@ -38,7 +39,7 @@ vi.mock('@/common', () => ({
       check: { invoke: mocks.autoUpdateCheckMock },
       restoreDownloaded: { invoke: mocks.autoUpdateRestoreDownloadedMock },
       download: { invoke: vi.fn() },
-      quitAndInstall: { invoke: vi.fn() },
+      quitAndInstall: { invoke: mocks.quitAndInstallMock },
       status: {
         on: vi.fn((handler: (evt: AutoUpdateStatus) => void) => {
           mocks.autoStatusHandler = handler;
@@ -74,6 +75,7 @@ describe('UpdateModal manual install fallback', () => {
     mocks.manualProgressHandler = null;
     mocks.autoStatusHandler = null;
     mocks.autoUpdateCheckMock.mockResolvedValue({ success: true });
+    mocks.quitAndInstallMock.mockResolvedValue(undefined);
     mocks.autoUpdateRestoreDownloadedMock.mockResolvedValue({ success: true, data: { ready: false } });
     mocks.updateCheckMock.mockResolvedValue({
       success: true,
@@ -144,6 +146,33 @@ describe('UpdateModal manual install fallback', () => {
       file_name: 'CSBU-WorkMate-2.1.14-mac-arm64.dmg',
     });
     expect(screen.queryByText('update.manualInstall')).not.toBeInTheDocument();
+  });
+
+  it('keeps a background Windows update pending through Later and only hands it off on explicit restart', async () => {
+    const user = userEvent.setup();
+    render(<UpdateModal />);
+    await waitFor(() => expect(mocks.autoUpdateRestoreDownloadedMock).toHaveBeenCalled());
+    act(() => {
+      mocks.autoStatusHandler?.({
+        status: 'available',
+        version: '2.1.14',
+        currentVersion: '2.1.13',
+        updatePolicy: { mode: 'optional' },
+        backgroundDownload: true,
+      });
+      mocks.autoStatusHandler?.({ status: 'downloading', backgroundDownload: true });
+      mocks.autoStatusHandler?.({ status: 'downloaded', version: '2.1.14', backgroundDownload: true });
+    });
+
+    await user.click(await screen.findByText('update.later'));
+    expect(mocks.quitAndInstallMock).not.toHaveBeenCalled();
+    expect(screen.queryByText('update.restartNow')).not.toBeInTheDocument();
+
+    act(() => {
+      window.dispatchEvent(new Event('csbu-workmate-open-update-modal'));
+    });
+    await user.click(await screen.findByText('update.restartNow'));
+    expect(mocks.quitAndInstallMock).toHaveBeenCalledTimes(1);
   });
 
   it('loads release notes when auto-update status opens the modal', async () => {

@@ -7,6 +7,7 @@
 import { autoUpdater } from 'electron-updater';
 import type { ProgressInfo, ResolvedUpdateFileInfo, UpdateCheckResult, UpdateInfo } from 'electron-updater';
 import type { UpdateInfoAndProvider } from 'electron-updater/out/AppUpdater';
+import type { UpdateDownloadedEvent } from 'electron-updater/out/types';
 import type { DownloadedUpdateHelper } from 'electron-updater/out/DownloadedUpdateHelper';
 import { findFile } from 'electron-updater/out/providers/Provider';
 import { CancellationError, CancellationToken } from 'builder-util-runtime';
@@ -160,6 +161,9 @@ class AutoUpdaterService extends EventEmitter {
     timer: ReturnType<typeof setTimeout>;
   } | null = null;
   private _downloadedUpdateVersion: string | undefined;
+  private _windowsDownloadedInstaller: { version: string; filePath: string } | null = null;
+  private _windowsInstallPromise: Promise<void> | null = null;
+  private _windowsHandoff: { error?: Error } | null = null;
   private _updateSource: UpdateSourceConfig = {
     kind: 'github',
     owner: GITHUB_UPDATE_OWNER,
@@ -355,6 +359,9 @@ class AutoUpdaterService extends EventEmitter {
     this.clearNativeInstallReadyWait();
     this._nativeInstallReady = process.platform !== 'darwin';
     this._downloadedUpdateVersion = undefined;
+    this._windowsDownloadedInstaller = null;
+    this._windowsInstallPromise = null;
+    this._windowsHandoff = null;
   }
 
   /**
@@ -378,6 +385,9 @@ class AutoUpdaterService extends EventEmitter {
     this.clearNativeInstallReadyWait();
     this._nativeInstallReady = process.platform !== 'darwin';
     this._downloadedUpdateVersion = undefined;
+    this._windowsDownloadedInstaller = null;
+    this._windowsInstallPromise = null;
+    this._windowsHandoff = null;
     // Remove listeners from this EventEmitter instance
     this.removeAllListeners();
     // Remove each registered handler from autoUpdater to prevent
@@ -465,6 +475,9 @@ class AutoUpdaterService extends EventEmitter {
     register('update-available', (info: UpdateInfo) => {
       log.info(`Update available: ${info.version}`);
       this.resetNativeInstallReady(info.version);
+      if (this._windowsDownloadedInstaller?.version !== info.version) {
+        this._windowsDownloadedInstaller = null;
+      }
       const currentVersion = autoUpdater.currentVersion?.version || app.getVersion();
       const updatePolicy = resolveUpdatePolicy(info, currentVersion);
       this.broadcastStatus({
@@ -485,6 +498,7 @@ class AutoUpdaterService extends EventEmitter {
 
     register('update-not-available', () => {
       log.info('Application is up to date');
+      this._windowsDownloadedInstaller = null;
       this.broadcastStatus({ status: 'not-available' });
     });
 
@@ -506,13 +520,18 @@ class AutoUpdaterService extends EventEmitter {
       });
     });
 
-    register('update-downloaded', (info: UpdateInfo) => {
+    register('update-downloaded', (info: UpdateDownloadedEvent) => {
       if (this._ignoreActiveDownloadEvents) {
         log.debug('[auto-update] Ignoring update-downloaded after cancellation');
         return;
       }
       log.info('Update downloaded');
       this._downloadedUpdateVersion = info.version;
+      if (process.platform === 'win32') {
+        this._windowsDownloadedInstaller = info.downloadedFile
+          ? { version: info.version, filePath: info.downloadedFile }
+          : null;
+      }
       if (process.platform === 'darwin' && !this._nativeInstallReady) {
         log.debug('[auto-update] macOS service-level update-downloaded received before native install readiness', {
           version: info.version,
@@ -537,6 +556,7 @@ class AutoUpdaterService extends EventEmitter {
     });
 
     register('error', (error: Error) => {
+      if (this._windowsHandoff) this._windowsHandoff.error = error;
       if (this._ignoreActiveDownloadEvents) {
         log.debug('[auto-update] Ignoring error after cancellation');
         return;
@@ -811,6 +831,13 @@ class AutoUpdaterService extends EventEmitter {
         };
       }
 
+      if (process.platform === 'win32') {
+        const prepared = await this.preparedWindowsInstaller();
+        if (prepared.version !== checkResult.updateInfo.version || prepared.filePath !== cachedUpdate.filePath) {
+          return { success: true, data: { ready: false } };
+        }
+      }
+
       const data: AutoUpdateReadyResult = {
         ready: true,
         version: checkResult.updateInfo.version,
@@ -918,6 +945,7 @@ class AutoUpdaterService extends EventEmitter {
       return this._activeDownloadPromise;
     }
 
+    this._windowsDownloadedInstaller = null;
     const cancellationToken = new CancellationToken();
     this._activeDownloadCancellationToken = cancellationToken;
     this._activeDownloadIsBackground = options.background === true;
@@ -968,6 +996,7 @@ class AutoUpdaterService extends EventEmitter {
     }
 
     log.info('[auto-update] Cancelling active auto-update download');
+    this._windowsDownloadedInstaller = null;
     this._downloadCancellationPending = true;
     this._downloadCancellationGeneration += 1;
     this._activeDownloadCancellationToken?.cancel();
@@ -978,7 +1007,43 @@ class AutoUpdaterService extends EventEmitter {
     return { success: true };
   }
 
-  async quitAndInstall(): Promise<void> {
+  quitAndInstall(): Promise<void> {
+    if (process.platform !== 'win32') return this.startInstall();
+    if (this._windowsInstallPromise) return this._windowsInstallPromise;
+
+    const request = this.startInstall();
+    this._windowsInstallPromise = request;
+    // A successful request belongs to the OS installer and normal Electron
+    // shutdown; a failed request can be retried after the app is ready again.
+    void request.catch(() => {
+      if (this._windowsInstallPromise === request) this._windowsInstallPromise = null;
+    });
+    return request;
+  }
+
+  private async preparedWindowsInstaller() {
+    const prepared = this._windowsDownloadedInstaller;
+    // electron-updater BaseUpdater exposes installerPath only for its staged file.
+    const installerPath = (autoUpdater as typeof autoUpdater & { installerPath?: string | null }).installerPath;
+    let fileReady = false;
+    if (this._isInitialized && prepared && prepared.filePath === installerPath) {
+      try {
+        const stat = fs.statSync(prepared.filePath, { throwIfNoEntry: false });
+        fileReady = Boolean(stat?.isFile() && stat.size > 0);
+      } catch {
+        // Access errors are treated the same as a missing installer.
+      }
+    }
+    if (!prepared || !fileReady) {
+      const { default: i18n } = await import('./i18n');
+      throw new Error(i18n.t('update.errors.prepareInstallFailed'));
+    }
+    return prepared;
+  }
+
+  private async startInstall(): Promise<void> {
+    const windows = process.platform === 'win32';
+    const prepared = windows ? await this.preparedWindowsInstaller() : null;
     await this.waitForNativeInstallReady();
 
     if (this._beforeQuitAndInstallCallback) {
@@ -1005,10 +1070,26 @@ class AutoUpdaterService extends EventEmitter {
 
     log.info('Quitting and installing update...');
     try {
+      if (prepared && (await this.preparedWindowsInstaller()) !== prepared) {
+        throw new Error('Windows update changed during pre-install cleanup');
+      }
       this.moveCwdOutOfInstallDirForWindowsHandoff();
       // The first argument maps to electron-updater's silent installer flag.
       // User-clicked "install now" should show NSIS progress/completion pages.
-      autoUpdater.quitAndInstall(false, true);
+      if (windows) {
+        // BaseUpdater can synchronously emit error and return void rather than
+        // throw. Do not treat that as accepted or force the running app to exit.
+        const handoff: { error?: Error } = {};
+        this._windowsHandoff = handoff;
+        try {
+          autoUpdater.quitAndInstall(false, true);
+          if (handoff.error) throw handoff.error;
+        } finally {
+          this._windowsHandoff = null;
+        }
+      } else {
+        autoUpdater.quitAndInstall(false, true);
+      }
       recordAutoUpdateQuitAndInstall(this.getAutoUpdateDiagnosticOptions());
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
@@ -1029,10 +1110,13 @@ class AutoUpdaterService extends EventEmitter {
     // 'window-all-closed' handler does NOT call app.quit() (standard macOS
     // behavior + close-to-tray). This leaves the process alive and Squirrel
     // cannot finish replacing the app bundle. Force-exit after a short delay
-    // to let Squirrel receive the install signal.
-    setTimeout(() => {
-      app.exit(0);
-    }, 1000);
+    // to let Squirrel receive the install signal. For Windows, BaseUpdater
+    // requests a normal app quit only after accepting the handoff.
+    if (!windows) {
+      setTimeout(() => {
+        app.exit(0);
+      }, 1000);
+    }
   }
 
   /**

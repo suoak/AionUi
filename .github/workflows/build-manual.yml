@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       branch:
-        description: 'Branch to build from'
+        description: 'Branch, tag, or commit to build from (full commit required for Windows candidate)'
         required: true
         default: 'main'
         type: string
@@ -40,6 +40,26 @@ on:
         required: false
         type: string
         default: ''
+      aioncore_repository:
+        description: 'Optional owner/repository for the Core Actions artifact. Only for verified Windows candidates.'
+        required: false
+        type: string
+        default: ''
+      aioncore_commit:
+        description: 'Full checked-out AionCore commit from the Core build receipt. Required for Windows candidates.'
+        required: false
+        type: string
+        default: ''
+      windows_candidate_core_sha256:
+        description: 'Optional SHA-256 of aioncore.exe extracted from the selected run. Enables installed-runtime verification for one Windows target.'
+        required: false
+        type: string
+        default: ''
+      windows_candidate_allow_unsigned_installer:
+        description: 'Allow an unsigned installer only for isolated Windows runtime testing; never publishes a release'
+        type: boolean
+        required: false
+        default: false
 
 env:
   BUN_INSTALL_REGISTRY: 'https://registry.npmjs.org/'
@@ -57,8 +77,37 @@ jobs:
       - name: Generate build matrix
         id: set-matrix
         shell: bash
+        env:
+          PLATFORM: ${{ inputs.platform }}
+          UI_REF: ${{ inputs.branch }}
+          SKIP_QUALITY: ${{ inputs.skip_code_quality }}
+          CORE_RUN_ID: ${{ inputs.aioncore_run_id }}
+          EXPECTED_SHA: ${{ inputs.windows_candidate_core_sha256 }}
+          CORE_REPOSITORY: ${{ inputs.aioncore_repository }}
+          CORE_COMMIT: ${{ inputs.aioncore_commit }}
+          ALLOW_UNSIGNED_INSTALLER: ${{ inputs.windows_candidate_allow_unsigned_installer }}
         run: |
-          PLATFORM="${{ inputs.platform }}"
+          set -euo pipefail
+          if [[ -n "$CORE_REPOSITORY" ]]; then
+            if [[ -z "$EXPECTED_SHA" || ! "$CORE_REPOSITORY" =~ ^[a-zA-Z0-9][a-zA-Z0-9-]{0,38}/[a-zA-Z0-9_.-]{1,100}$ || "${CORE_REPOSITORY#*/}" == "." || "${CORE_REPOSITORY#*/}" == ".." ]]; then
+              echo "A Core repository override requires a verified Windows candidate and an owner/repository slug."
+              exit 1
+            fi
+          fi
+          if [[ -n "$CORE_COMMIT" && -z "$EXPECTED_SHA" ]]; then
+            echo "A Core commit pin is only for a verified Windows candidate."
+            exit 1
+          fi
+          if [[ "$ALLOW_UNSIGNED_INSTALLER" == "true" && -z "$EXPECTED_SHA" ]]; then
+            echo "Unsigned runtime testing requires a fully pinned Windows candidate."
+            exit 1
+          fi
+          if [[ -n "$EXPECTED_SHA" ]]; then
+            if [[ "$SKIP_QUALITY" == "true" || ! "$CORE_COMMIT" =~ ^[a-f0-9]{40}$ || ! "$UI_REF" =~ ^[a-f0-9]{40}$ || ! "$PLATFORM" =~ ^windows-(x64|arm64)$ || ! "$CORE_RUN_ID" =~ ^[1-9][0-9]*$ || ! "$EXPECTED_SHA" =~ ^[a-fA-F0-9]{64}$ ]]; then
+              echo "Windows candidate requires full UI and Core commits, one Windows platform, numeric AionCore run ID, its EXE SHA-256, and code quality checks."
+              exit 1
+            fi
+          fi
 
           MACOS_ARM64='{"platform":"macos-arm64","os":"macos-26","command":"node scripts/build-with-builder.js arm64 --mac --arm64","artifact-name":"macos-build-arm64","arch":"arm64"}'
           MACOS_X64='{"platform":"macos-x64","os":"macos-15-intel","command":"node scripts/build-with-builder.js x64 --mac --x64","artifact-name":"macos-build-x64","arch":"x64"}'
@@ -109,6 +158,10 @@ jobs:
       version: ${{ inputs.version }}
       skip_code_quality: ${{ inputs.skip_code_quality }}
       aioncore_run_id: ${{ inputs.aioncore_run_id }}
+      aioncore_repository: ${{ inputs.aioncore_repository }}
+      aioncore_commit: ${{ inputs.aioncore_commit }}
+      windows_candidate_core_sha256: ${{ inputs.windows_candidate_core_sha256 }}
+      windows_candidate_allow_unsigned_installer: ${{ inputs.windows_candidate_allow_unsigned_installer }}
       append_commit_hash: true
       upload_installers_only: true
       run_windows_installer_smoke: ${{ fromJSON(needs.prepare-matrix.outputs.run_windows_installer_smoke) }}

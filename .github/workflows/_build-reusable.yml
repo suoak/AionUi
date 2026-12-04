@@ -31,6 +31,22 @@ on:
         description: 'Optional AionCore Manual Build workflow run id to bundle instead of the pinned release'
         type: string
         default: ''
+      aioncore_repository:
+        description: 'Core Actions artifact repository override, for verified Windows candidates only'
+        type: string
+        default: ''
+      aioncore_commit:
+        description: 'Full AionCore source commit expected in the Windows candidate receipt'
+        type: string
+        default: ''
+      windows_candidate_core_sha256:
+        description: 'Expected AionCore executable SHA-256 for the opt-in Windows candidate gate'
+        type: string
+        default: ''
+      windows_candidate_allow_unsigned_installer:
+        description: 'Permit NotSigned only in isolated manual Windows candidate smoke'
+        type: boolean
+        default: false
       run_windows_installer_smoke:
         description: 'Run Windows installer smoke tests in clean downstream runners'
         type: boolean
@@ -417,9 +433,24 @@ jobs:
           # Version is pinned in repo-root package.json (aioncoreVersion).
           # Set CSBU_WORKMATE_BACKEND_VERSION here only to override for ad-hoc builds.
           CSBU_WORKMATE_BACKEND_RUN_ID: ${{ inputs.aioncore_run_id }}
+          CSBU_WORKMATE_EXPECTED_CORE_SHA256: ${{ inputs.windows_candidate_core_sha256 }}
+          CSBU_WORKMATE_EXPECTED_CORE_COMMIT: ${{ inputs.aioncore_commit }}
+          CSBU_WORKMATE_BACKEND_ACTIONS_REPOSITORY: ${{ inputs.aioncore_repository }}
+          AIONCORE_ARTIFACT_READ_TOKEN: ${{ inputs.windows_candidate_core_sha256 != '' && secrets.AIONCORE_ARTIFACT_READ_TOKEN || '' }}
           CSBU_WORKMATE_BACKEND_ARCH: ${{ matrix.arch }}
           GH_TOKEN: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify selected Windows candidate Core before packaging
+        if: startsWith(matrix.platform, 'windows') && inputs.windows_candidate_core_sha256 != ''
+        shell: pwsh
+        env:
+          CANDIDATE_ARCH: ${{ matrix.arch }}
+          CSBU_WORKMATE_BACKEND_RUN_ID: ${{ inputs.aioncore_run_id }}
+          CSBU_WORKMATE_EXPECTED_CORE_SHA256: ${{ inputs.windows_candidate_core_sha256 }}
+          CSBU_WORKMATE_EXPECTED_CORE_COMMIT: ${{ inputs.aioncore_commit }}
+          CSBU_WORKMATE_BACKEND_ACTIONS_REPOSITORY: ${{ inputs.aioncore_repository }}
+        run: node resources/windows/support/windows-candidate-evidence.cjs prepare $env:CANDIDATE_ARCH
 
       - name: Require the update verification key for stable Windows releases
         if: startsWith(matrix.platform, 'windows')
@@ -446,6 +477,9 @@ jobs:
           try {
             Write-Host "Running Windows build command: $Command"
             iex $Command
+            if ($env:CSBU_WORKMATE_EXPECTED_CORE_SHA256 -and $LASTEXITCODE -ne 0) {
+              throw "Windows candidate build exited with code $LASTEXITCODE"
+            }
             Write-Host "Windows build completed successfully"
           } catch {
             $BuildFailed = $true
@@ -460,6 +494,11 @@ jobs:
           }
         env:
           WINDOWS_BUILD_COMMAND: ${{ matrix.command }}
+          CSBU_WORKMATE_EXPECTED_CORE_SHA256: ${{ inputs.windows_candidate_core_sha256 }}
+          CSBU_WORKMATE_EXPECTED_CORE_COMMIT: ${{ inputs.aioncore_commit }}
+          CSBU_WORKMATE_BACKEND_ACTIONS_REPOSITORY: ${{ inputs.aioncore_repository }}
+          WIN_CSC_LINK: ${{ inputs.windows_candidate_core_sha256 != '' && secrets.WIN_CSC_LINK || '' }}
+          WIN_CSC_KEY_PASSWORD: ${{ inputs.windows_candidate_core_sha256 != '' && secrets.WIN_CSC_KEY_PASSWORD || '' }}
           CSBU_WORKMATE_BACKEND_RUN_ID: ${{ inputs.aioncore_run_id }}
           # Node.js memory limit for vite bundling (prevents OOM during build)
           # Node.js 内存限制，防止 vite 打包时内存不足
@@ -565,6 +604,22 @@ jobs:
           echo "Remaining artifacts:"
           ls -lh out/ || true
 
+      - name: Record Windows candidate build evidence
+        if: >-
+          startsWith(matrix.platform, 'windows') && inputs.windows_candidate_core_sha256 != '' &&
+          steps.windows-build.outputs.result == 'success'
+        shell: pwsh
+        env:
+          CANDIDATE_ARCH: ${{ matrix.arch }}
+          CSBU_WORKMATE_BACKEND_RUN_ID: ${{ inputs.aioncore_run_id }}
+          CSBU_WORKMATE_EXPECTED_CORE_SHA256: ${{ inputs.windows_candidate_core_sha256 }}
+          CSBU_WORKMATE_EXPECTED_CORE_COMMIT: ${{ inputs.aioncore_commit }}
+          CSBU_WORKMATE_BACKEND_ACTIONS_REPOSITORY: ${{ inputs.aioncore_repository }}
+        run: |
+          $commit = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0) { throw 'Could not read the checked-out UI commit' }
+          node resources/windows/support/windows-candidate-evidence.cjs record $env:CANDIDATE_ARCH $commit
+
       # Preserve a successful Windows build before installer smoke tests. A smoke
       # failure must not discard the installer and updater manifests needed for diagnosis.
       - name: Upload Windows build artifacts before installer smoke tests
@@ -578,6 +633,7 @@ jobs:
             out/*.exe
             out/*.msi
             out/*.yml
+            out/windows-candidate-build.json
           if-no-files-found: error
           retention-days: 7
 
@@ -1192,6 +1248,12 @@ jobs:
       - name: Verify fresh Windows installation
         if: matrix.scenario == 'fresh'
         shell: pwsh
+        env:
+          CANDIDATE_CORE_SHA: ${{ inputs.windows_candidate_core_sha256 }}
+          CANDIDATE_RUN_ID: ${{ inputs.aioncore_run_id }}
+          CANDIDATE_CORE_REPOSITORY: ${{ inputs.aioncore_repository }}
+          CANDIDATE_CORE_COMMIT: ${{ inputs.aioncore_commit }}
+          CANDIDATE_ALLOW_UNSIGNED: ${{ github.event_name == 'workflow_dispatch' && github.workflow_ref == format('{0}/.github/workflows/build-manual.yml@{1}', github.repository, github.ref) && inputs.windows_candidate_allow_unsigned_installer }}
         run: |
           $ErrorActionPreference = 'Stop'
           $currentInstaller = Get-ChildItem -LiteralPath (Join-Path $env:RUNNER_TEMP 'current-installer') -File -Filter '*.exe' |
@@ -1205,6 +1267,13 @@ jobs:
             Arch = '${{ matrix.target.arch }}'
             DiagnosticsDirectory = (Join-Path $env:RUNNER_TEMP 'installer-diagnostics')
             Mode = 'fresh'
+          }
+          if ($env:CANDIDATE_CORE_SHA) {
+            $smokeArguments['CandidateCoreSha256'] = $env:CANDIDATE_CORE_SHA
+            $smokeArguments['CandidateCoreRunId'] = $env:CANDIDATE_RUN_ID
+            $smokeArguments['CandidateCoreRepository'] = $env:CANDIDATE_CORE_REPOSITORY
+            $smokeArguments['CandidateCoreCommit'] = $env:CANDIDATE_CORE_COMMIT
+            $smokeArguments['CandidateAllowUnsignedInstaller'] = $env:CANDIDATE_ALLOW_UNSIGNED -eq 'true'
           }
           & 'resources/windows/support/verify-installer-migration.ps1' @smokeArguments
 

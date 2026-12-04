@@ -1,0 +1,7 @@
+extends: ./packages/desktop/electron-builder.yml
+
+win:
+  # The signed installer must contain the unchanged, independently pinned Core.
+  # Preserve an existing Core signature rather than re-signing the extra resource.
+  signExts:
+    - '!aioncore.exe'
