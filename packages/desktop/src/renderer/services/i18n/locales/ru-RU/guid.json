@@ -1,10 +1,7 @@
 {
-  "selectAssistantHint": "Выберите ассистента, чтобы начать задачу",
   "workspace": {
     "workInProject": "Работать в проекте",
-    "optional": "Необязательно",
     "clearWorkspace": "Очистить",
-    "specifyWorkspace": "Выбрать папку проекта",
     "searchPlaceholder": "Поиск проектов…",
     "noProject": "Без проекта"
   },
@@ -27,7 +24,6 @@
       "code": "Код",
       "research": "Исследования и анализ"
     },
-    "continue": "Продолжить: {{name}}",
     "lock": {
       "folder": "Сначала выберите папку проекта",
       "skill": "Нужен навык {{skill}} — открыть библиотеку навыков"

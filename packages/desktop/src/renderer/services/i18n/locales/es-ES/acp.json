@@ -1,11 +1,6 @@
 {
   "auth": {
-    "failed": "Error de autenticación en {{backend}}:\n\n{{error}}\n\nVerifica el estado de autenticación de tu herramienta CLI local",
-    "console_error": "Detalles del error de autenticación ACP:",
-    "failed_confirm": "Error de autenticación ACP en {{backend}}:\n\n{{error}}\n\n¿Deseas ir a la página de configuración ahora?"
-  },
-  "send": {
-    "failed": "Error al enviar mensaje: {{error}}"
+    "failed": "Error de autenticación en {{backend}}:\n\n{{error}}\n\nVerifica el estado de autenticación de tu herramienta CLI local"
   },
   "sendbox": {
     "placeholder": "Enviar mensaje a {{backend}}..."
@@ -26,7 +21,6 @@
     "unknown": "Estado desconocido"
   },
   "config": {
-    "reasoning_effort": "Esfuerzo de razonamiento",
-    "default": "Predeterminado"
+    "reasoning_effort": "Esfuerzo de razonamiento"
   }
 }

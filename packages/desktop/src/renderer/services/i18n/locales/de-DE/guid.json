@@ -1,10 +1,7 @@
 {
-  "selectAssistantHint": "Wähle einen Assistenten, um eine Aufgabe zu starten",
   "workspace": {
     "workInProject": "In einem Projekt arbeiten",
-    "optional": "Optional",
     "clearWorkspace": "Löschen",
-    "specifyWorkspace": "Projektordner wählen",
     "searchPlaceholder": "Projekte suchen…",
     "noProject": "Kein Projekt"
   },
@@ -27,7 +24,6 @@
       "code": "Code",
       "research": "Recherche & Analyse"
     },
-    "continue": "Fortsetzen: {{name}}",
     "lock": {
       "folder": "Zum Verwenden zuerst einen Projektordner wählen",
       "skill": "Benötigt den Skill {{skill}} – Skill-Bibliothek öffnen"

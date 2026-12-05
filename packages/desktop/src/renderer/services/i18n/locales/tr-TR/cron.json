@@ -1,13 +1,8 @@
 {
   "scheduledTasks": "Scheduled Tasks",
-  "taskCount": "{{count}} task(s)",
-  "schedule": "Schedule",
   "nextRun": "Next run",
-  "lastRun": "Last run",
   "lastError": "Error",
   "lastErrorWithDetail": "Son hata: {{error}}",
-  "message": "Message",
-  "goToConversation": "Go to conversation",
   "status": {
     "active": "Active",
     "paused": "Paused",
@@ -16,25 +11,15 @@
     "unconfigured": "No scheduled task",
     "defaultPrompt": "Every day at 10am, search for the latest AI news, summarize and output an insight report. (CSBU WorkMate'de zamanlanmış bir görev oluşturmak için lütfen /cron becerisini kullan.)"
   },
-  "actions": {
-    "goTo": "View Chat",
-    "pause": "Pause",
-    "resume": "Resume",
-    "delete": "Delete"
-  },
   "confirmDeleteWithConversations": "Bu zamanlanmış görevi silmek istediğinizden emin misiniz? Bu görevdeki tüm konuşmalar da silinecektir.",
   "deleteSuccess": "Task deleted",
   "pauseSuccess": "Task paused",
   "resumeSuccess": "Task resumed",
-  "message.badge": "Scheduled",
-  "allScheduledTasks": "Tüm zamanlanmış görevler",
   "noTasks": "Zamanlanmış görev yok",
   "runNowSuccess": "Görev çalıştırma tetiklendi",
   "detail": {
     "backToAll": "Tüm zamanlanmış görevler",
     "runNow": "Şimdi çalıştır",
-    "description": "Açıklama",
-    "agent": "Asistan",
     "assistant": "Asistan",
     "instructions": "Talimatlar",
     "repeats": "Tekrarlar",
@@ -43,12 +28,6 @@
     "notFound": "Görev bulunamadı",
     "executionModeDescriptionNew": "Her çalıştırma yeni bir konuşma başlatır; önceki bağlam sonraki çalıştırmaya taşınmaz. Bağımsız kalması gereken düzenli raporlar ve kontrol görevleri için uygundur.",
     "executionModeDescriptionExisting": "Her çalıştırma aynı konuşmada devam eder; önceki bağlam ve sonuçlar korunur. Önceki çalıştırmaların üzerine eklenen takip işleri için uygundur."
-  },
-  "notification": {
-    "taskComplete": "Görev Tamamlandı",
-    "scheduledTask": "Zamanlanmış Görev",
-    "scheduledTaskComplete": "{{title}} - Zamanlanmış görev tamamlandı",
-    "taskDone": "Görev bitti"
   },
   "page": {
     "newTask": "Yeni görev",
@@ -62,8 +41,6 @@
     "editTask": "Zamanlanmış Görevi Düzenle",
     "createSuccess": "Görev başarıyla oluşturuldu",
     "updateSuccess": "Görev başarıyla güncellendi",
-    "scheduleHint": "Zamanlanmış görevler sunucu performansı için birkaç dakikalık rastgele gecikme kullanır.",
-    "customCronWarning": "Bu görev burada düzenlenemeyen özel bir zamanlama kullanıyor. Sıklığı değiştirmek mevcut zamanlamayı değiştirir.",
     "weekday": {
       "monday": "Pazartesi",
       "tuesday": "Salı",
@@ -87,26 +64,16 @@
       "frequency": "Sıklık",
       "cronExpr": "Cron İfadesi",
       "cronExprRequired": "Cron ifadesi gereklidir",
-      "scheduleDesc": "Zamanlama Açıklaması",
-      "scheduleDescRequired": "Zamanlama açıklaması gereklidir",
-      "scheduleDescPlaceholder": "Örn: Her Pazartesi saat 09:00",
-      "agent": "Asistan",
       "assistant": "Asistan",
-      "agentRequired": "Lütfen bir asistan seçin",
       "assistantRequired": "Lütfen bir asistan seçin",
-      "agentPlaceholder": "Bu görevi yürütecek asistanı seçin",
       "assistantPlaceholder": "Bu görevi yürütecek asistanı seçin",
       "executionMode": "Çalıştırma Modu",
       "newConversation": "Yeni konuşma",
       "existingConversation": "Aynı konuşma",
-      "newConversationHint": "Her çalıştırma yeni bir başlangıç yapar",
-      "existingConversationHint": "Aynı konuşmada devam eder",
       "executionModeEditHint": "Oluşturulduktan sonra çalıştırma modu değiştirilemez. Mod değiştirmek için görevi silip yeniden oluşturun.",
       "advancedSettings": "Gelişmiş Ayarlar",
       "workspace": "Proje",
-      "workspaceHint": "İsteğe bağlı: Dosya işlemleri için proje klasörü ayarlayın",
       "selectFolder": "Klasör Seç",
-      "clearFolder": "Temizle",
       "model": "Model",
       "aionrsModelRequired": "CSBU WorkMate için bir model seçin",
       "aionrsNoProvider": "Kullanılabilir model yok",
@@ -171,14 +138,6 @@
     "preview": "Skill içeriğini önizle",
     "saveSuccess": "Skill kaydedildi — sonraki çalıştırmalar bu Skill'i kullanacak",
     "saveFailed": "Skill kaydedilemedi"
-  },
-  "error": {
-    "alreadyExists": "Bu oturumda zaten \"{{name}}\" (ID: {{id}}) adlı zamanlanmış bir görev var. Yeni oluşturmak yerine mevcut görevi değiştirin.",
-    "missedJob": "⏰ \"{{name}}\" zamanlanmış görevi sistem uykusu sırasında çalışmadı.\nPlanlanan saat: {{time}}\nZamanlayıcı yeniden başlatıldı, bir sonraki planlanan saatte çalışacak.",
-    "jobNotFound": "Betik bulunamadı: {{id}}",
-    "conversationNotFound": "Konuşma bulunamadı",
-    "scheduledTimePassed": "Zamanlanmış saat geçti",
-    "conversationBusy": "Konuşma meşgul, {{count}} denemeden sonra atlandı"
   },
   "autopilot": {
     "title": "Autopilot",

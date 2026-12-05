@@ -1,11 +1,6 @@
 {
   "auth": {
-    "failed": "A autenticação de {{backend}} falhou:\n\n{{error}}\n\nPor favor, verifique o status de autenticação da sua ferramenta CLI local",
-    "console_error": "Detalhes do erro de autenticação ACP:",
-    "failed_confirm": "A autenticação de {{backend}} via ACP falhou:\n\n{{error}}\n\nDeseja ir para a página de configurações para configurar agora?"
-  },
-  "send": {
-    "failed": "Falha ao enviar mensagem: {{error}}"
+    "failed": "A autenticação de {{backend}} falhou:\n\n{{error}}\n\nPor favor, verifique o status de autenticação da sua ferramenta CLI local"
   },
   "sendbox": {
     "placeholder": "Enviar mensagem para {{backend}}..."
@@ -19,8 +14,7 @@
     "unknown": "Status desconhecido"
   },
   "config": {
-    "reasoning_effort": "Esforço de Raciocínio",
-    "default": "Padrão"
+    "reasoning_effort": "Esforço de Raciocínio"
   },
   "image": {
     "download": "Baixar",

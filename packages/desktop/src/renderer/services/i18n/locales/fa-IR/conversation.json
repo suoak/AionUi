@@ -79,33 +79,6 @@
     "tooltip": "مشاهده مسیر گفتگو",
     "empty": "هنوز رویدادی در ژورنال نیست",
     "loadFailed": "بارگذاری مسیر گفتگو ممکن نشد",
-    "notReconstructible": "این نوبت از ژورنال قابل بازسازی نیست",
-    "modelVisible": "نمایش‌داده‌شده به مدل",
-    "hostOnly": "فقط میزبان",
-    "compacted": "فشرده‌شده",
-    "surfaceTokens": "{{count}} توکن سطحی",
-    "itemCount": "{{count}} رویداد",
-    "pairingBalanced": "فراخوانی ابزارها جفت شده‌اند",
-    "pairingOpen": "یک فراخوانی ابزار هنوز باز است",
-    "toolEnforcement": {
-      "native": "بومی",
-      "approvalGate": "دروازه تأیید",
-      "observeOnly": "فقط مشاهده"
-    },
-    "lock": {
-      "none": "در حال فشرده‌سازی نیست",
-      "open": "فشرده‌سازی در جریان است",
-      "closed": "فشرده‌سازی تمام شد"
-    },
-    "kind": {
-      "assistant": "دستیار",
-      "user": "شما",
-      "tool": "ابزار",
-      "turnStart": "نوبت شروع شد",
-      "turnEnd": "نوبت تمام شد",
-      "turnError": "خطا",
-      "hostNotice": "رویداد میزبان"
-    },
     "policy": {
       "approvalLabel": "سیاست تأیید",
       "approvalAsk": "هر بار بپرس",
@@ -115,79 +88,55 @@
       "saveFailed": "ذخیره سیاست میزبان ممکن نشد"
     }
   },
-  "dropdown": {
-    "presetAssistants": "دستیارهای پیش‌تنظیم",
-    "cliAgents": "عامل‌های CLI"
-  },
   "notFound": "مکالمه یافت نشد یا حذف شده است",
   "history": {
     "renameTitle": "تغییر نام چت",
     "markAsRead": "علامت‌گذاری به عنوان خوانده‌شده",
     "deleteFailed": "حذف ناموفق بود",
     "deleteTitle": "حذف",
-    "exporting": "در حال خروجی...",
-    "exportSuccess": "خروجی با موفقیت انجام شد",
     "newConversationInProject": "چت جدید در این پروژه",
     "createCronTask": "ایجاد کار زمان‌بندی‌شده",
     "deleteConfirm": "آیا مطمئن هستید که می‌خواهید این چت را حذف کنید؟",
     "deleteConfirmContent": "این عمل قابل بازگشت نیست.",
     "activeTaskDeleteBlocked": "این گفتگو هنوز یک وظیفهٔ فعال دارد. پیش از حذف، وظیفه را متوقف کنید.",
-    "exportTargetFolder": "خروجی به پوشه",
-    "removeProject": "حذف پروژه",
-    "exportFailed": "خروجی ناموفق بود",
     "markAsUnread": "علامت‌گذاری به عنوان خوانده‌نشده",
-    "exportDialogTitle": "خروجی موضوعات",
-    "exportDialogBatchDescription": "سابقه مکالمه {{count}} موضوع انتخاب‌شده (JSON + Markdown) و فایل‌های پروژه را در یک بسته ZIP خروجی بگیرید.",
     "reorderPinned": "برای تغییر ترتیب گفتگوی سنجاق‌شده بکشید",
     "projectsSection": "پروژه‌ها",
     "batchManage": "مدیریت گروهی",
     "pin": "سنجاق",
     "renamePlaceholder": "لطفاً نام جدیدی وارد کنید",
     "forkedConversation": "گفتگوی منشعب",
-    "batchExportConfirm": "{{count}} موضوع انتخاب‌شده خروجی گرفته شود؟",
     "batchDeleteConfirm": "{{count}} موضوع انتخاب‌شده حذف شود؟",
     "batchNoSelection": "لطفاً ابتدا موضوعات را انتخاب کنید",
-    "exportCanceled": "خروجی لغو شد",
     "renameFailed": "تغییر نام ناموفق بود",
-    "exportDialogSingleDescription": "سابقه مکالمه موضوع فعلی (JSON + Markdown) و فایل‌های پروژه را در یک بسته ZIP خروجی بگیرید.",
     "unpin": "برداشتن سنجاق",
     "selectedCount": "{{count}} مورد انتخاب شد",
     "yesterday": "دیروز",
     "selectAll": "انتخاب همه",
     "batchDeleteSuccess": "{{count}} موضوع حذف شد",
-    "removeProjectConfirm": "پروژه «{{name}}» حذف شود؟ {{count}} مکالمه مرتبط نیز حذف خواهند شد.",
     "cancelEdit": "لغو",
-    "deleting": "در حال حذف...",
     "batchModeExit": "خروج از حالت گروهی",
     "confirmDelete": "حذف",
     "cancelDelete": "لغو",
     "saveName": "ذخیره",
-    "editName": "ویرایش نام",
     "noHistory": "تاریخچه چتی وجود ندارد",
     "forkedFrom": "انشعاب از «{{name}}»",
     "earlier": "قدیمی‌تر",
     "recent7Days": "۷ روز اخیر",
-    "removeProjectTitle": "حذف پروژه",
     "pinFailed": "عملیات سنجاق ناموفق بود",
-    "batchExport": "خروجی گروهی",
     "renameSuccess": "نام با موفقیت تغییر کرد",
-    "exportSelectFolder": "لطفاً یک پوشه خروجی انتخاب کنید",
     "recents": "اخیر",
     "batchDelete": "حذف گروهی",
     "conversationsSection": "مکالمات",
     "export": "خروجی",
     "rename": "تغییر نام",
-    "pinned": "سنجاق‌شده",
     "today": "امروز",
     "pinnedSection": "سنجاق‌شده",
     "deleteSuccess": "با موفقیت حذف شد",
-    "exportDialogHint": "انتخاب پوشه مانند تعویض پروژه است.",
     "batchDeleteConfirm_one": "{{count}} موضوع انتخاب‌شده حذف شود؟",
     "batchDeleteConfirm_other": "{{count}} موضوع انتخاب‌شده حذف شود؟",
     "batchDeleteSuccess_one": "{{count}} موضوع حذف شد",
     "batchDeleteSuccess_other": "{{count}} موضوع حذف شد",
-    "removeProjectConfirm_one": "پروژه «{{name}}» حذف شود؟ {{count}} مکالمه مرتبط نیز حذف خواهند شد.",
-    "removeProjectConfirm_other": "پروژه «{{name}}» حذف شود؟ {{count}} مکالمه مرتبط نیز حذف خواهند شد.",
     "archive": "بایگانی",
     "archiveSuccess": "بایگانی شد",
     "archiveFailed": "بایگانی ناموفق بود",
@@ -200,7 +149,6 @@
     "archiving": "Archiving...",
     "evolveSkill": "تبدیل به مهارت"
   },
-  "noAgentsAvailable": "ایجنتی در دسترس نیست",
   "agentError": {
     "fallbackTitle": "ایجنت نتوانست پاسخ دهد",
     "notRetryable": "نیاز به پیکربندی",
@@ -450,18 +398,14 @@
   },
   "commandQueue": {
     "title": "پیش‌نویس‌ها",
-    "saveEdit": "ذخیره",
     "helpIntro": "پیام‌هایی که هنگام پاسخ هوش مصنوعی می‌فرستید اینجا منتظر می‌مانند.",
     "emptyInput": "دستورات صف‌شده نمی‌توانند خالی باشند.",
     "clearConfirmTitle": "صندوق پیش‌نویس ارسال پاک شود؟",
     "files": "{{count}} فایل",
-    "cancelEdit": "لغو",
     "inputTooLong": "این دستور صف‌شده بسیار طولانی است. قبل از ارسال کوتاه‌تر کنید.",
     "queueFull": "صف پر است. قبل از افزودن بیشتر، یک دستور حذف کنید.",
     "reorder": "برای ترتیب‌دهی مجدد دستور صف‌شده بکشید",
     "edit": "ویرایش",
-    "editing": "در حال ویرایش",
-    "editPlaceholder": "دستور صف‌شده را قبل از اجرا به‌روزرسانی کنید.",
     "remove": "حذف",
     "tooManyFiles": "فایل‌های زیادی به این دستور صف‌شده پیوست شده‌اند.",
     "pausedAfterFailure": "دستور صف‌شده بعدی نتوانست شروع شود. برای ادامه، آن را ویرایش، ترتیب‌دهی یا حذف کنید.",
@@ -470,7 +414,6 @@
     "helpAuto": "：پس از پایان هر پاسخ، به‌طور خودکار یکی‌یکی ارسال می‌شوند.",
     "moreActions": "عملیات بیشتر",
     "helpManual": "：بدون ارسال اینجا نگه داشته می‌شوند؛ هرکدام را با «ارسال فوری» بفرستید.",
-    "help": "راهنما",
     "modeToggle": "تغییر حالت ارسال",
     "clear": "پاک کردن پیش‌نویس‌ها",
     "retry": "Retry",
@@ -498,7 +441,6 @@
     "addToQueueShortcut": "⌘ + Enter / Ctrl + Enter",
     "midturnBlocked": "وقتی این عامل در حال پاسخ‌دهی است، مداخله پشتیبانی نمی‌شود. در عوض از «افزودن به جعبه پیش‌نویس» استفاده کنید.",
     "enterShortcut": "Enter",
-    "actionMode": "روش ارسال را انتخاب کنید",
     "midturnBlockedSendHint": "This agent is still working, so the message can’t be sent directly. Save it to Draft box and send it later.",
     "addToQueueBusyHint": "Save to Draft box and send it later."
   },
@@ -556,7 +498,6 @@
       "unsupported": "پشتیبانی نمی‌شود",
       "loaded": "لود شده"
     },
-    "loaded": "MCP لود شد",
     "selected": "MCP انتخاب‌شده"
   },
   "contextUsage": {
@@ -588,9 +529,6 @@
     }
   },
   "noModelConfigured": "مدلی پیکربندی نشده است. لطفاً در تنظیمات پیکربندی کنید.",
-  "runtimePreparing": {
-    "sendboxHint": "در حال آماده‌سازی محیط اجرا. اولین راه‌اندازی ممکن است کمی بیشتر طول بکشد."
-  },
   "skill_generator": {
     "title": "ساخت مهارت/قانون",
     "description": "تاریخچه مکالمه را تحلیل کنید و بسازید:",
@@ -636,11 +574,6 @@
   },
   "chat": {
     "noModelSelected": "مدلی برای جلسه فعلی انتخاب نشده، امکان ارسال پیام وجود ندارد",
-    "quotaSwitched": "به {{model}} تغییر یافت.",
-    "quotaExceededBody": "سهمیه مدل فعلی تمام شده است. برای ادامه به {{model}} تغییر دهید؟",
-    "quotaExceededTitle": "سهمیه مدل تمام شد",
-    "switchAgentFailed": "تغییر ایجنت ناموفق بود",
-    "apiErrorNoCli": "خطای API رخ داد. ایجنت CLI برای جایگزینی در دسترس نیست.",
     "processing": "در حال پردازش...",
     "speech": {
       "notConfigured": "تبدیل گفتار به متن هنوز پیکربندی نشده است",
@@ -651,23 +584,14 @@
       "permissionDenied": "دسترسی میکروفون رد شد",
       "stopTooltip": "توقف ضبط",
       "fileTooLarge": "فایل صوتی بسیار بزرگ است",
-      "transcribingShort": "...",
       "processing": "در حال رونویسی صوت...",
       "pickFileTooltip": "انتخاب فایل صوتی",
-      "startShort": "میکروفون",
-      "stopShort": "توقف",
       "emptyTranscript": "صدایی شناسایی نشد",
       "unsupported": "ورودی صوتی در این محیط در دسترس نیست",
       "genericError": "ورودی صوتی ناموفق بود. لطفاً دوباره تلاش کنید",
       "transcriptionFailed": "رونویسی صوت ناموفق بود",
       "recordTooltipWithShortcut": "ورودی صوتی cmd+M"
-    },
-    "confirmationLoadError": "بارگذاری دیالوگ تأیید ناموفق بود",
-    "apiErrorSwitched": "خطای API، خودکار به CLI {{cli}} تغییر یافت",
-    "quotaExceededNoFallback": "سهمیه مدل تمام شد. لطفاً به مدل موجود دیگری تغییر دهید.",
-    "sendMessageTo": "ارسال پیام به {{model}}",
-    "apiErrorSwitchFailed": "ایجاد مکالمه جایگزین ناموفق بود.",
-    "tryAnotherAgent": "ایجنت دیگری امتحان کنید:"
+    }
   },
   "historySearch": {
     "title": "جستجوی محتوای مکالمه",
@@ -682,14 +606,10 @@
   },
   "workspace": {
     "title": "پروژه",
-    "searchPlaceholder": "جستجوی فایل‌ها...",
     "createNewConversation": "ایجاد چت جدید در پروژه فعلی",
     "search.empty": "نتیجه جستجو خالی است",
     "addFile": "افزودن فایل",
-    "dragOverlayHint": "نکته: هر جا رها کنید تا در پوشه انتخاب‌شده وارد شود.",
-    "pasteConfirm_paste": "جای‌گذاری",
     "openWorkspace": "باز کردن پوشه پروژه",
-    "dragOverlayTitle": "رها کنید برای وارد کردن",
     "preview": {
       "errors": {
         "timeout": "مهلت خواندن فایل تمام شد. لطفاً دوباره تلاش کنید.",
@@ -700,61 +620,11 @@
       }
     },
     "refresh": "بازخوانی",
-    "pasteConfirm_cancel": "لغو",
     "dragFailed": "وارد کردن فایل‌های رهاشده ناموفق بود.",
-    "pasteConfirm_multipleFiles": "{{count}} فایل",
-    "pasteConfirm_message": "آیا مطمئن هستید که می‌خواهید «{{name}}» را در پوشه انتخاب‌شده ({{target}}) جای‌گذاری کنید؟",
-    "pasteConfirm_title": "جای‌گذاری فایل‌ها",
-    "pasteConfirm_targetFolder": "پوشه مقصد",
-    "empty": "خالی است",
-    "pasteConfirm_fileName": "نام فایل",
-    "changes": {
-      "noStaged": "تغییر آماده ثبت‌شده‌ای وجود ندارد",
-      "tab": "تغییرات",
-      "stageAll": "آماده ثبت کردن همه تغییرات",
-      "filesTab": "فایل‌ها",
-      "noUnstaged": "تغییر آماده‌نشده‌ای وجود ندارد",
-      "deletions": "-{{count}} حذف",
-      "insertions": "+{{count}} افزودن",
-      "staged": "تغییرات آماده ثبت",
-      "unstageAll": "خارج کردن همه تغییرات از آماده ثبت",
-      "unstaged": "تغییرات آماده‌نشده",
-      "stage": "آماده ثبت کردن",
-      "refresh": "بازخوانی",
-      "changedFiles": "فایل‌های تغییریافته",
-      "reset": "بازگرداندن تغییرات",
-      "empty": "هنوز تغییری وجود ندارد",
-      "discard": "لغو تغییرات",
-      "emptyDescription": "تغییرات فایل زمانی که هوش مصنوعی فایل‌ها را تغییر دهد در اینجا نمایش داده می‌شود",
-      "currentBranchLabel": "شاخه فعلی",
-      "unstage": "خارج کردن از آماده ثبت",
-      "summary": "{{count}} فایل تغییر کرد"
-    },
-    "dragNoFiles": "فایل معتبری شناسایی نشد. لطفاً از Finder/Explorer بکشید.",
     "temporarySpace": "فضای موقت",
-    "emptyDescription": "فایل‌ها پس از آپلود یا باز کردن پوشه در اینجا نمایش داده می‌شوند",
     "contextMenu": {
-      "renameTitle": "تغییر نام",
       "previewFailed": "پیش‌نمایش ناموفق بود",
-      "openFailed": "باز کردن ناموفق بود",
-      "deleteFailed": "حذف ناموفق بود",
-      "renameEmpty": "نام نمی‌تواند خالی باشد",
-      "addToChat": "افزودن به چت",
-      "deleteTitle": "حذف فایل",
-      "download": "دانلود",
-      "deleteConfirm": "این فایل از سیستم شما حذف خواهد شد. ادامه می‌دهید؟",
-      "addedToChat": "به چت اضافه شد",
-      "preview": "پیش‌نمایش",
-      "renameSuccess": "نام با موفقیت تغییر کرد",
-      "downloadSuccess": "دانلود موفق بود",
-      "open": "باز کردن",
-      "renamePlaceholder": "نام جدید را وارد کنید",
       "openLocation": "نمایش در پوشه",
-      "downloadFailed": "دانلود ناموفق بود",
-      "rename": "تغییر نام",
-      "renameTimeout": "مهلت درخواست تغییر نام تمام شد، لطفاً دوباره تلاش کنید",
-      "renameFailed": "تغییر نام ناموفق بود",
-      "deleteSuccess": "با موفقیت حذف شد",
       "revealFailed": "باز کردن پوشه حاوی ناموفق بود"
     },
     "openWith": {
@@ -763,8 +633,6 @@
       "vscode": "VS Code",
       "explorer": "فایل اکسپلورر"
     },
-    "dragOverlayDesc": "فایل‌ها یا پوشه‌ها را اینجا بکشید تا در این پروژه کپی شوند.",
-    "pasteConfirm_noAsk": "دیگر نپرس",
     "rail": "نماهای فضای کاری"
   },
   "explorer": {
@@ -833,12 +701,8 @@
       "truncated": "تغییرات بیش از حد زیاد است — تنها بخش نخست نمایش داده می‌شود",
       "collapseWorktrees": "پنهان کردن درخت‌کاری‌ها",
       "diff": {
-        "truncated": "تفاوت‌ها کوتاه شد (پرونده بزرگ)",
         "binary": "پرونده دودویی — تفاوت متنی ندارد",
-        "failed": "بارگیری تفاوت‌ها ممکن نشد",
-        "loading": "در حال بارگیری تفاوت‌ها…",
-        "empty": "تغییر متنی وجود ندارد",
-        "close": "بستن تفاوت‌ها"
+        "empty": "تغییر متنی وجود ندارد"
       },
       "noChanges": "تغییری وجود ندارد",
       "loading": "در حال بارگیری تغییرات…",
@@ -975,27 +839,13 @@
     "label": "در حال فکر کردن..."
   },
   "welcome": {
-    "linkFolder": "باز کردن پوشه",
     "title": "سلام، برنامه‌تان برای امروز چیست؟",
     "selectModel": "انتخاب مدل",
     "quickActionFeedback": "گزارش مشکل",
-    "clearWorkspace": "حذف پروژه",
-    "skillsMarketDetails": "مشاهده بیشتر >>",
-    "quickActionStar": "خوشتان آمد؟ به ما ستاره بدهید!",
     "useCliModel": "انتخاب مدل",
     "modelSwitchNotSupported": "لیست مدل‌ها پس از اولین اتصال در دسترس خواهد بود. برای اتصال و بارگذاری مدل‌های موجود، پیامی بفرستید.",
-    "currentWorkspace": "پروژه فعلی",
     "placeholder": "پیام بفرستید، فایل آپلود کنید، پوشه باز کنید، کار زمان‌بندی‌شده ایجاد کنید یا برای دستورات / را تایپ کنید...",
-    "openFolder": "باز کردن پوشه",
-    "specifyWorkspace": "چت در پروژه",
-    "skillsMarketDesc": "مهارت‌های جامعه را جستجو و فعال کنید. یک‌بار پیکربندی کنید، برای همه ایجنت‌ها در دسترس باشد.",
-    "skillsMarket": "بازار مهارت‌های CSBU WorkMate",
-    "none": "هیچ",
-    "quickActionsTitle": "CSBU WorkMate چه کارهایی می‌تواند انجام دهد؟",
     "newConversation": "چت جدید"
-  },
-  "officePreview": {
-    "fileWatchUnavailable": "پایش زندهٔ فایل‌ها در دسترس نیست؛ ممکن است دستگیره‌های پایش فایل در سیستم تمام شده باشند. پیش‌نمایش خودکار فایل‌های جدید Office غیرفعال شد. محدودیت سیستم را افزایش دهید یا برنامه‌هایی را که پایش‌های زیادی استفاده می‌کنند ببندید."
   },
   "retainedOutput": {
     "loadFull": "Load full output ({{size}})",
@@ -1040,7 +890,6 @@
       "failed": "ناموفق",
       "cancelled": "لغوشده"
     },
-    "saveError": "ذخیره حالت وظیفه ناموفق بود",
     "contract": {
       "open": "طرح آماده است",
       "title": "طرح و تأیید",
@@ -1359,10 +1208,8 @@
   "taskBoard": {
     "title": "کارها",
     "description": "جلسه‌های کار بر اساس مرحله گردش کار",
-    "refresh": "بازخوانی",
     "loadFailed": "بارگذاری کارها ناموفق بود",
     "retry": "تلاش دوباره",
-    "emptyColumn": "موردی نیست",
     "showCancelled": "نمایش لغوشده‌ها",
     "noConversation": "این مورد گفتگوی مرتبطی ندارد",
     "columns": {

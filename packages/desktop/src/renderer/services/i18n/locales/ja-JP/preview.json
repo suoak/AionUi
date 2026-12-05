@@ -11,8 +11,6 @@
     "installHint": "suoak/OfficeCLI releases ページから OfficeCLI をインストールしてください",
     "loading": "PPTプレビューを起動中..."
   },
-  "pathLabel": "パス",
-  "pptTitle": "PowerPoint プレゼンテーション",
   "closeOthers": "他を閉じる",
   "office": {
     "serverInstall": {
@@ -35,11 +33,9 @@
     "tabLimitReached": "タブ数の上限（{{count}}）に達したため、最も古いタブを再利用しました。",
     "agentFirstUseContent": "このパネル内でページを開き、クリックや内容の読み取りができます。ログイン状態は保持されます。",
     "newTab": "新しいタブ",
-    "agentFirstUseAction": "設定を開く",
     "agentActiveTooltip": "エージェントがこのタブを操作しています"
   },
   "closeTabsTitle": "タブを閉じる",
-  "pptOpenFile": "ファイルを開く",
   "oversized": {
     "title": "ファイルが大きすぎてプレビューできません",
     "downloadUnavailable": "このファイルは大きすぎてここではダウンロードできません。「システムで開く」をご利用ください。",
@@ -53,7 +49,6 @@
   },
   "source": "ソース",
   "loading": "読み込み中...",
-  "unsavedChangesMessage": "現在の変更はまだ保存されていません。編集を終了してもよろしいですか？",
   "saveAndClose": "保存して閉じる",
   "openSplitScreen": "分割画面を開く",
   "openInSystemSuccess": "システム既定のアプリで開きました",
@@ -74,32 +69,20 @@
   },
   "collapsePanel": "パネルを閉じる",
   "code": "Code",
-  "closePreview": "プレビューを閉じる",
   "mermaidTitle": "Mermaid 図",
   "excel": {
-    "title": "Excel スプレッドシート",
-    "loadFailed": "Excel ファイルの読み込みに失敗しました",
-    "convertFailed": "Excel の変換に失敗しました",
-    "invalid": "有効な Excel ファイルか確認してください",
-    "emptySheet": "このワークシートにはデータがありません",
-    "sheetCount": "{{count}} 件のワークシート",
     "watch": {
       "startFailed": "Excel プレビューの起動に失敗しました",
       "installing": "officecli をインストール中...",
       "installHint": "officecli が必要です。自動的にインストールされます。",
       "loading": "Excel ファイルを読み込み中..."
-    },
-    "noSheets": "この Excel ファイルにはワークシートがありません",
-    "emptySheetHint": "ワークシートにデータまたは画像が含まれているか確認してください",
-    "loading": "Excel ファイルを読み込み中..."
+    }
   },
   "closeWithoutSave": "保存しない",
   "errors": {
     "openWithoutPath": "ファイルパスがないため開けません",
-    "conversionFailed": "変換に失敗しました",
     "missingFilePath": "ファイルパスが指定されていません"
   },
-  "downloadCode": "{{language}} ファイルをダウンロード",
   "closeAll": "すべて閉じる",
   "unsupported": {
     "title": "この形式はプレビューに対応していません",
@@ -124,20 +107,15 @@
     "inspectorTooltip": "プレビュー内の要素をクリックして HTML を確認します"
   },
   "openInSystemApp": "システム既定のアプリで開く",
-  "confirmExit": "終了する",
   "editor": "エディタ",
-  "pptSystemAppHint": "PowerPoint、Keynote、または WPS などのシステムデフォルトアプリで開きます",
-  "downloadMarkdown": "Markdown ファイルをダウンロード",
   "closeRight": "右側を閉じる",
   "closeSplitScreen": "分割画面を閉じる",
-  "exitEdit": "編集を終了",
   "addToChat": "チャットに追加",
   "openInPanelTooltip": "プレビューパネルで表示",
   "save": {
     "tooltip": "変更を保存（Ctrl/Cmd+S）",
     "clean": "未保存の変更はありません"
   },
-  "edit": "編集",
   "downloadFile": "ファイルをダウンロード",
   "closeTabMessage": "現在の内容はまだ保存されていません。保存してから閉じますか？",
   "word": {
@@ -146,23 +124,14 @@
       "installing": "officecli をインストール中...",
       "installHint": "officecli が必要です。自動的にインストールされます。",
       "loading": "Word ドキュメントを読み込み中..."
-    },
-    "title": "Word ドキュメント",
-    "loadFailed": "Word ドキュメントの読み込みに失敗しました",
-    "invalid": "有効な Word ドキュメントか確認してください",
-    "loading": "Word ドキュメントを読み込み中..."
+    }
   },
-  "pptShowLocation": "場所を表示",
   "persistQuotaExceeded": "ローカルストレージが満杯のため、このプロジェクトで開いているタブを記憶できません。タブを閉じるか、サイトデータを消去してください。",
-  "pptOpenHint": "下のボタンをクリックして、システムアプリで開いて完全なコンテンツを表示します",
   "readOnlyLabel": "閲覧専用",
-  "openWithApp": "{{app}} で開く",
-  "previewEffect": "プレビュー",
   "missingFile": {
     "openInNewTab": "新しいタブで開いてみる",
     "title": "ファイルが見つかりません"
   },
-  "continueEdit": "編集を続ける",
   "unsavedChangesTitle": "未保存の変更",
   "closeTabTitle": "タブを閉じる",
   "closeTabsMessage": "未保存のタブが {{count}} 件あります。保存してから閉じますか？",
@@ -172,7 +141,6 @@
   "restorePanel": "元に戻す",
   "closeTabsMessage_one": "未保存のタブが {{count}} 件あります。保存してから閉じますか？",
   "closeTabsMessage_other": "未保存のタブが {{count}} 件あります。保存してから閉じますか？",
-  "mermaidZoomHint": "スクロールでズーム • ドラッグで移動 • ESC で閉じる",
   "close": "閉じる",
   "closeUnmodified": "未変更を閉じる",
   "copyPath": "パスをコピー",

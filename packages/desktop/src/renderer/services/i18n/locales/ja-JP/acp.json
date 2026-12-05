@@ -1,11 +1,6 @@
 {
   "auth": {
-    "failed": "{{backend}} 認証が失敗しました：\n\n{{error}}\n\nローカルCLIツールの認証状態を確認してください",
-    "console_error": "ACP認証エラー詳細:",
-    "failed_confirm": "ACP {{backend}} 認証が失敗しました：\n\n{{error}}\n\n設定ページで設定しますか？"
-  },
-  "send": {
-    "failed": "メッセージの送信に失敗しました：{{error}}"
+    "failed": "{{backend}} 認証が失敗しました：\n\n{{error}}\n\nローカルCLIツールの認証状態を確認してください"
   },
   "sendbox": {
     "placeholder": "{{backend}}にメッセージを送信..."
@@ -26,7 +21,6 @@
     "unknown": "不明な状態"
   },
   "config": {
-    "reasoning_effort": "推論の深さ",
-    "default": "デフォルト"
+    "reasoning_effort": "推論の深さ"
   }
 }

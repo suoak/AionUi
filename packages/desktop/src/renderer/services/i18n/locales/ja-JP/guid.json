@@ -1,10 +1,7 @@
 {
-  "selectAssistantHint": "アシスタントを選択してタスクを開始",
   "workspace": {
     "workInProject": "プロジェクトで作業",
-    "optional": "任意",
     "clearWorkspace": "クリア",
-    "specifyWorkspace": "プロジェクトフォルダを選択",
     "searchPlaceholder": "プロジェクトを検索…",
     "noProject": "プロジェクトなし"
   },
@@ -27,7 +24,6 @@
       "code": "コード",
       "research": "調査と分析"
     },
-    "continue": "続ける：{{name}}",
     "lock": {
       "folder": "使うにはプロジェクトフォルダーを選択してください",
       "skill": "{{skill}} スキルが必要です。スキルライブラリを開きます"

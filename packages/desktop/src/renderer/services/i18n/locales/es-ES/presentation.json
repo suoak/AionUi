@@ -24,7 +24,6 @@
     "slotVisibility": "Visibilidad de ranuras",
     "slotVisible": "Mostrar {{slot}}",
     "layoutCandidates": "Pinned layout candidates",
-    "pinCandidate": "Pin layout as candidate",
     "addCandidate": "Add candidate",
     "removeCandidate": "Remove candidate",
     "compareShow": "Compare layouts",
@@ -94,7 +93,6 @@
     "warnGoalAudience": "Goal or audience is empty. You can still confirm, but filling may be less accurate.",
     "confirmed": "Outline confirmed. Content filling can begin.",
     "exportBlocked": "Confirm the outline before exporting PPTX.",
-    "pickTheme": "Pick a CSBU WorkMate theme",
     "themeStrips": "Theme previews (WorkMate tokens)",
     "themeRemapReport": "Theme remapped {{from}} → {{to}}. {{count}} slide(s) may need a layout remap — check candidates chips."
   },

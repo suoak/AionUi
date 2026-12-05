@@ -1,10 +1,7 @@
 {
-  "selectAssistantHint": "یک دستیار برای شروع کار انتخاب کنید",
   "workspace": {
     "workInProject": "کار در پروژه",
-    "optional": "اختیاری",
     "clearWorkspace": "پاک کردن",
-    "specifyWorkspace": "انتخاب پوشه پروژه",
     "searchPlaceholder": "جستجوی پروژه‌ها…",
     "noProject": "بدون پروژه"
   },
@@ -27,7 +24,6 @@
       "code": "کد",
       "research": "پژوهش و تحلیل"
     },
-    "continue": "ادامه: {{name}}",
     "lock": {
       "folder": "برای استفاده، ابتدا پوشه پروژه را انتخاب کنید",
       "skill": "به مهارت {{skill}} نیاز دارد — باز کردن کتابخانه مهارت‌ها"

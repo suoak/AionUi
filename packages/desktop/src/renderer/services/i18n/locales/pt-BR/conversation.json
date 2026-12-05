@@ -79,33 +79,6 @@
     "tooltip": "Ver a trajetória da conversa",
     "empty": "Ainda não há eventos do diário",
     "loadFailed": "Não foi possível carregar a trajetória da conversa",
-    "notReconstructible": "Este turno não pode ser reconstruído a partir do diário",
-    "modelVisible": "Visível para o modelo",
-    "hostOnly": "Somente host",
-    "compacted": "Compactado",
-    "surfaceTokens": "{{count}} tokens de superfície",
-    "itemCount": "{{count}} eventos",
-    "pairingBalanced": "As chamadas de ferramenta estão emparelhadas",
-    "pairingOpen": "Ainda há uma chamada de ferramenta aberta",
-    "toolEnforcement": {
-      "native": "Nativo",
-      "approvalGate": "Porta de aprovação",
-      "observeOnly": "Somente observação"
-    },
-    "lock": {
-      "none": "Sem compactação",
-      "open": "Compactação em andamento",
-      "closed": "Compactação concluída"
-    },
-    "kind": {
-      "assistant": "Assistente",
-      "user": "Você",
-      "tool": "Ferramenta",
-      "turnStart": "Turno iniciado",
-      "turnEnd": "Turno concluído",
-      "turnError": "Erro",
-      "hostNotice": "Evento do host"
-    },
     "policy": {
       "approvalLabel": "Política de aprovação",
       "approvalAsk": "Perguntar sempre",
@@ -115,79 +88,55 @@
       "saveFailed": "Não foi possível salvar a política do host"
     }
   },
-  "dropdown": {
-    "presetAssistants": "Assistentes Predefinidos",
-    "cliAgents": "Agentes CLI"
-  },
   "notFound": "Conversa não encontrada ou foi deletada",
   "history": {
     "renameTitle": "Renomear Chat",
     "markAsRead": "Marcar como lida",
     "deleteFailed": "Falha ao excluir",
     "deleteTitle": "Excluir",
-    "exporting": "Exportando...",
-    "exportSuccess": "Exportação bem-sucedida",
     "newConversationInProject": "Novo chat neste projeto",
     "createCronTask": "Criar tarefa agendada",
     "deleteConfirm": "Tem certeza de que deseja excluir este chat?",
     "deleteConfirmContent": "Esta ação não pode ser desfeita.",
     "activeTaskDeleteBlocked": "Esta conversa ainda tem uma tarefa ativa. Interrompa a tarefa antes de excluí-la.",
-    "exportTargetFolder": "Exportar Para a Pasta",
-    "removeProject": "Remover projeto",
-    "exportFailed": "A exportação falhou",
     "markAsUnread": "Marcar como não lida",
-    "exportDialogTitle": "Exportar Tópicos",
-    "exportDialogBatchDescription": "Exporte os registros de conversas (JSON + Markdown) dos {{count}} tópicos selecionados e os arquivos do projeto para um pacote ZIP.",
     "reorderPinned": "Arraste para reordenar a conversa fixada",
     "projectsSection": "Projetos",
     "batchManage": "Gerenciar em Lote",
     "pin": "Fixar",
     "renamePlaceholder": "Por favor, digite um novo nome",
     "forkedConversation": "Conversa bifurcada",
-    "batchExportConfirm": "Exportar {{count}} tópicos selecionados?",
     "batchDeleteConfirm": "Excluir {{count}} tópicos selecionados?",
     "batchNoSelection": "Por favor, selecione os tópicos primeiro",
-    "exportCanceled": "Exportação cancelada",
     "renameFailed": "Falha ao renomear",
-    "exportDialogSingleDescription": "Exporte os registros de conversas do tópico atual (JSON + Markdown) e arquivos do projeto em um pacote ZIP.",
     "unpin": "Desafixar",
     "selectedCount": "{{count}} selecionados",
     "yesterday": "Ontem",
     "selectAll": "Selecionar Tudo",
     "batchDeleteSuccess": "{{count}} tópicos excluídos",
-    "removeProjectConfirm": "Remover o projeto \"{{name}}\"? Suas {{count}} conversa(s) também serão removidas.",
     "cancelEdit": "Cancelar",
-    "deleting": "Excluindo...",
     "batchModeExit": "Sair do Modo em Lote",
     "confirmDelete": "Excluir",
     "cancelDelete": "Cancelar",
     "saveName": "Salvar",
-    "editName": "Editar Nome",
     "noHistory": "Nenhum histórico de chat",
     "forkedFrom": "Bifurcada de “{{name}}”",
     "earlier": "Mais Antigos",
     "recent7Days": "Últimos 7 Dias",
-    "removeProjectTitle": "Remover projeto",
     "pinFailed": "Falha na operação de fixar",
-    "batchExport": "Exportar em Lote",
     "renameSuccess": "Renomeado com sucesso",
-    "exportSelectFolder": "Por favor, selecione uma pasta de exportação",
     "recents": "Recentes",
     "batchDelete": "Excluir em Lote",
     "conversationsSection": "Conversas",
     "export": "Exportar",
     "rename": "Renomear",
-    "pinned": "Fixado",
     "today": "Hoje",
     "pinnedSection": "Fixados",
     "deleteSuccess": "Excluído com sucesso",
-    "exportDialogHint": "A seleção de pasta segue a mesma interação da troca do projeto.",
     "batchDeleteConfirm_one": "Excluir {{count}} tópico selecionado?",
     "batchDeleteConfirm_other": "Excluir {{count}} tópicos selecionados?",
     "batchDeleteSuccess_one": "{{count}} tópico excluído",
     "batchDeleteSuccess_other": "{{count}} tópicos excluídos",
-    "removeProjectConfirm_one": "Remover o projeto \"{{name}}\"? Sua {{count}} conversa também será removida.",
-    "removeProjectConfirm_other": "Remover o projeto \"{{name}}\"? Suas {{count}} conversas também serão removidas.",
     "archive": "Arquivar",
     "archiveSuccess": "Arquivado",
     "archiveFailed": "Falha ao arquivar",
@@ -200,7 +149,6 @@
     "archiving": "Archiving...",
     "evolveSkill": "Transformar em habilidade"
   },
-  "noAgentsAvailable": "Nenhum agente disponível",
   "agentError": {
     "fallbackTitle": "O agente não pôde responder",
     "notRetryable": "Requer configuração",
@@ -450,18 +398,14 @@
   },
   "commandQueue": {
     "title": "Rascunhos",
-    "saveEdit": "Salvar",
     "helpIntro": "As mensagens enviadas enquanto a IA responde ficam aqui.",
     "emptyInput": "Comandos na fila não podem ficar vazios.",
     "clearConfirmTitle": "Limpar a caixa de rascunhos de envio?",
     "files": "{{count}} arquivos",
-    "cancelEdit": "Cancelar",
     "inputTooLong": "Este comando na fila é muito longo. Encurte-o antes de enviar.",
     "queueFull": "A fila está cheia. Remova um comando antes de adicionar mais.",
     "reorder": "Arraste para reordenar o comando agendado",
     "edit": "Editar",
-    "editing": "Editando",
-    "editPlaceholder": "Atualize o comando agendado antes que ele seja executado.",
     "remove": "Remover",
     "tooManyFiles": "Muitos arquivos anexados a este comando na fila.",
     "pausedAfterFailure": "O próximo comando na fila não pôde ser iniciado. Edite, reordene ou o remova para continuar.",
@@ -470,7 +414,6 @@
     "helpAuto": ": enviadas automaticamente uma a uma após cada resposta terminar.",
     "moreActions": "Mais ações",
     "helpManual": ": mantidas aqui sem enviar; envie cada uma com Enviar agora.",
-    "help": "Ajuda",
     "modeToggle": "Alternar modo de envio",
     "clear": "Limpar rascunhos",
     "retry": "Retry",
@@ -498,7 +441,6 @@
     "addToQueueShortcut": "⌘ + Enter / Ctrl + Enter",
     "midturnBlocked": "Não é possível interromper enquanto este agente está respondendo. Use Adicionar à caixa de rascunhos.",
     "enterShortcut": "Enter",
-    "actionMode": "Escolher ação de envio",
     "midturnBlockedSendHint": "This agent is still working, so the message can’t be sent directly. Save it to Draft box and send it later.",
     "addToQueueBusyHint": "Save to Draft box and send it later."
   },
@@ -556,7 +498,6 @@
       "unsupported": "Não compatível",
       "loaded": "Carregado"
     },
-    "loaded": "MCP carregado",
     "selected": "MCP selecionado"
   },
   "contextUsage": {
@@ -588,9 +529,6 @@
     }
   },
   "noModelConfigured": "Nenhum modelo configurado. Por favor, configure nas configurações.",
-  "runtimePreparing": {
-    "sendboxHint": "Preparando o ambiente de execução. A primeira inicialização pode demorar um pouco mais."
-  },
   "skill_generator": {
     "title": "Gerar Habilidade/Regra",
     "description": "Analisar histórico da conversa para gerar:",
@@ -636,11 +574,6 @@
   },
   "chat": {
     "noModelSelected": "Nenhum modelo selecionado para a sessão atual, impossível enviar mensagem",
-    "quotaSwitched": "Mudou para {{model}}.",
-    "quotaExceededBody": "A cota do modelo atual esgotou. Deseja mudar para o {{model}} para continuar?",
-    "quotaExceededTitle": "Cota do modelo alcançada",
-    "switchAgentFailed": "Falha ao mudar o agente",
-    "apiErrorNoCli": "Ocorreu um erro de API. Nenhum agente CLI disponível como fallback.",
     "processing": "Processando...",
     "speech": {
       "notConfigured": "O recurso Speech-to-text ainda não está configurado",
@@ -651,23 +584,14 @@
       "permissionDenied": "Permissão para o microfone foi negada",
       "stopTooltip": "Parar gravação",
       "fileTooLarge": "Arquivo de áudio muito grande",
-      "transcribingShort": "...",
       "processing": "Transcrevendo áudio...",
       "pickFileTooltip": "Selecione um arquivo de áudio",
-      "startShort": "Mic",
-      "stopShort": "Parar",
       "emptyTranscript": "Nenhuma fala foi detectada",
       "unsupported": "A entrada de voz não está disponível neste ambiente",
       "genericError": "Falha na entrada de voz. Por favor, tente novamente",
       "transcriptionFailed": "A transcrição de áudio falhou",
       "recordTooltipWithShortcut": "Entrada de voz cmd+M"
-    },
-    "confirmationLoadError": "Falha ao carregar a caixa de diálogo de confirmação",
-    "apiErrorSwitched": "Erro na API, mudou automaticamente para a CLI do {{cli}}",
-    "quotaExceededNoFallback": "Cota do modelo alcançada. Por favor, mude para outro modelo disponível.",
-    "sendMessageTo": "Enviar mensagem para {{model}}",
-    "apiErrorSwitchFailed": "Falha ao criar conversa de fallback.",
-    "tryAnotherAgent": "Tente outro agente:"
+    }
   },
   "historySearch": {
     "title": "Pesquisar conteúdo da conversa",
@@ -682,14 +606,10 @@
   },
   "workspace": {
     "title": "Projeto",
-    "searchPlaceholder": "Procurar arquivos...",
     "createNewConversation": "Criar novo chat no projeto atual",
     "search.empty": "O resultado da busca está vazio",
     "addFile": "Adicionar Arquivo",
-    "dragOverlayHint": "Dica: solte em qualquer lugar para importar para a pasta selecionada.",
-    "pasteConfirm_paste": "Colar",
     "openWorkspace": "Abrir pasta do projeto",
-    "dragOverlayTitle": "Solte para importar",
     "preview": {
       "errors": {
         "timeout": "A leitura do arquivo esgotou o tempo limite. Por favor, tente novamente.",
@@ -700,61 +620,11 @@
       }
     },
     "refresh": "Atualizar",
-    "pasteConfirm_cancel": "Cancelar",
     "dragFailed": "Falha ao importar os arquivos soltos.",
-    "pasteConfirm_multipleFiles": "{{count}} arquivos",
-    "pasteConfirm_message": "Tem certeza de que deseja colar '{{name}}' na pasta selecionada ({{target}})?",
-    "pasteConfirm_title": "Colar arquivos",
-    "pasteConfirm_targetFolder": "Pasta de destino",
-    "empty": "Está vazio",
-    "pasteConfirm_fileName": "Nome do arquivo",
-    "changes": {
-      "noStaged": "Nenhuma alteração em stage",
-      "tab": "Alterações",
-      "stageAll": "Fazer Stage de Todas as Alterações",
-      "filesTab": "Arquivos",
-      "noUnstaged": "Nenhuma alteração fora do stage",
-      "deletions": "-{{count}} deleções",
-      "insertions": "+{{count}} adições",
-      "staged": "Alterações em Stage",
-      "unstageAll": "Fazer Unstage de Todas as Alterações",
-      "unstaged": "Alterações",
-      "stage": "Stage",
-      "refresh": "Atualizar",
-      "changedFiles": "Arquivos Alterados",
-      "reset": "Reverter Alterações",
-      "empty": "Nenhuma alteração ainda",
-      "discard": "Descartar Alterações",
-      "emptyDescription": "Alterações em arquivos aparecerão aqui quando a IA modificar os arquivos",
-      "currentBranchLabel": "Branch atual",
-      "unstage": "Unstage",
-      "summary": "{{count}} arquivo(s) alterado(s)"
-    },
-    "dragNoFiles": "Nenhum arquivo válido detectado. Por favor arraste a partir do Finder/Explorer.",
     "temporarySpace": "Espaço Temporário",
-    "emptyDescription": "Os arquivos aparecerão aqui após enviar arquivos ou abrir uma pasta",
     "contextMenu": {
-      "renameTitle": "Renomear",
       "previewFailed": "Falha ao visualizar",
-      "openFailed": "Falha ao abrir",
-      "deleteFailed": "A exclusão falhou",
-      "renameEmpty": "O nome não pode estar vazio",
-      "addToChat": "Adicionar ao chat",
-      "deleteTitle": "Excluir arquivo",
-      "download": "Baixar",
-      "deleteConfirm": "Isto excluirá o arquivo do seu sistema. Deseja continuar?",
-      "addedToChat": "Adicionado ao chat",
-      "preview": "Visualizar",
-      "renameSuccess": "Renomeado com sucesso",
-      "downloadSuccess": "Download concluído com sucesso",
-      "open": "Abrir",
-      "renamePlaceholder": "Digite o novo nome",
       "openLocation": "Mostrar na pasta",
-      "downloadFailed": "O download falhou",
-      "rename": "Renomear",
-      "renameTimeout": "A solicitação de renomear esgotou o tempo limite, tente novamente",
-      "renameFailed": "Falha ao renomear",
-      "deleteSuccess": "Excluído com sucesso",
       "revealFailed": "Falha ao abrir a pasta que contém o arquivo"
     },
     "openWith": {
@@ -763,8 +633,6 @@
       "vscode": "VS Code",
       "explorer": "Explorador de Arquivos"
     },
-    "dragOverlayDesc": "Arraste arquivos ou pastas para cá para copiá-los para este projeto.",
-    "pasteConfirm_noAsk": "Não perguntar novamente",
     "rail": "Visualizações do espaço de trabalho"
   },
   "explorer": {
@@ -833,12 +701,8 @@
       "truncated": "Alterações demais para listar — mostrando apenas a primeira parte",
       "collapseWorktrees": "Ocultar árvores de trabalho",
       "diff": {
-        "truncated": "Diferenças truncadas (arquivo grande)",
         "binary": "Arquivo binário — sem diferenças de texto",
-        "failed": "Não foi possível carregar as diferenças",
-        "loading": "Carregando diferenças…",
-        "empty": "Nenhuma alteração de texto",
-        "close": "Fechar diferenças"
+        "empty": "Nenhuma alteração de texto"
       },
       "noChanges": "Nenhuma alteração",
       "loading": "Carregando alterações…",
@@ -975,27 +839,13 @@
     "label": "Pensando..."
   },
   "welcome": {
-    "linkFolder": "Abrir Pasta",
     "title": "Olá, qual é o seu plano para hoje?",
     "selectModel": "Selecionar Modelo",
     "quickActionFeedback": "Reportar Problema",
-    "clearWorkspace": "Remover projeto",
-    "skillsMarketDetails": "Ver Mais >>",
-    "quickActionStar": "Gostou? Nos dê uma estrela!",
     "useCliModel": "Selecionar Modelo",
     "modelSwitchNotSupported": "A lista de modelos estará disponível após a primeira conexão. Envie uma mensagem para conectar e carregar os modelos disponíveis.",
-    "currentWorkspace": "Projeto Atual",
     "placeholder": "Envie uma mensagem, faça upload de arquivos, abra uma pasta, crie uma tarefa agendada ou digite / para comandos...",
-    "openFolder": "Abrir Pasta",
-    "specifyWorkspace": "Conversar no Projeto",
-    "skillsMarketDesc": "Pesquise e ative as Habilidades da comunidade sob demanda. Configure uma vez, disponível para todos os agentes.",
-    "skillsMarket": "Mercado de Habilidades CSBU WorkMate",
-    "none": "Nenhum",
-    "quickActionsTitle": "O que o CSBU WorkMate pode fazer?",
     "newConversation": "Novo Chat"
-  },
-  "officePreview": {
-    "fileWatchUnavailable": "O monitoramento de arquivos em tempo real não está disponível porque o sistema pode ter esgotado os identificadores de monitoramento. A visualização automática de novos arquivos do Office foi desativada. Aumente o limite do sistema ou feche programas que usam muitos monitores."
   },
   "retainedOutput": {
     "loadFull": "Load full output ({{size}})",
@@ -1040,7 +890,6 @@
       "failed": "Falhou",
       "cancelled": "Cancelado"
     },
-    "saveError": "Falha ao salvar o modo da tarefa",
     "contract": {
       "open": "Plano pronto",
       "title": "Plano e aprovação",
@@ -1359,10 +1208,8 @@
   "taskBoard": {
     "title": "Tarefas",
     "description": "Sessões de tarefa por etapa do fluxo",
-    "refresh": "Atualizar",
     "loadFailed": "Falha ao carregar tarefas",
     "retry": "Tentar novamente",
-    "emptyColumn": "Nenhum item",
     "showCancelled": "Mostrar canceladas",
     "noConversation": "Este item não tem conversa vinculada",
     "columns": {

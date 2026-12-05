@@ -11,8 +11,6 @@
     "installHint": "Installiere OfficeCLI über die suoak/OfficeCLI-Releases-Seite",
     "loading": "PPT-Vorschau wird gestartet..."
   },
-  "pathLabel": "Pfad",
-  "pptTitle": "PowerPoint-Präsentation",
   "closeOthers": "Andere schließen",
   "office": {
     "serverInstall": {
@@ -35,11 +33,9 @@
     "tabLimitReached": "Tab-Limit erreicht ({{count}}). Der älteste Tab wurde wiederverwendet.",
     "agentFirstUseContent": "Er kann in diesem Bereich Seiten öffnen, klicken und Inhalte lesen. Deine Anmeldung bleibt erhalten.",
     "newTab": "Neuer Tab",
-    "agentFirstUseAction": "Einstellungen öffnen",
     "agentActiveTooltip": "Der Agent bedient diesen Tab"
   },
   "closeTabsTitle": "Tabs schließen",
-  "pptOpenFile": "Datei öffnen",
   "oversized": {
     "title": "Datei zu groß für die Vorschau",
     "downloadUnavailable": "Diese Datei ist zu groß für den Download hier. Verwenden Sie stattdessen „Im System öffnen“.",
@@ -53,7 +49,6 @@
   },
   "source": "Quelle",
   "loading": "Wird geladen...",
-  "unsavedChangesMessage": "Es gibt ungespeicherte Änderungen. Bearbeitung wirklich beenden?",
   "saveAndClose": "Speichern und schließen",
   "openSplitScreen": "Geteilte Ansicht öffnen",
   "openInSystemSuccess": "In Standard-Systemanwendung geöffnet",
@@ -74,32 +69,20 @@
   },
   "collapsePanel": "Panel einklappen",
   "code": "Code",
-  "closePreview": "Vorschau schließen",
   "mermaidTitle": "Mermaid-Diagramm",
   "excel": {
-    "title": "Excel-Tabelle",
-    "loadFailed": "Excel-Arbeitsmappe konnte nicht geladen werden",
-    "convertFailed": "Excel-Konvertierung fehlgeschlagen",
-    "invalid": "Bitte bestätige, dass die Datei ein gültiges Excel-Dokument ist",
-    "emptySheet": "Dieses Arbeitsblatt enthält keine Daten",
-    "sheetCount": "{{count}} Arbeitsblatt/Arbeitsblätter",
     "watch": {
       "startFailed": "Excel-Vorschau konnte nicht gestartet werden",
       "installing": "officecli wird installiert...",
       "installHint": "Erfordert officecli. Wird automatisch installiert.",
       "loading": "Excel-Datei wird geladen..."
-    },
-    "noSheets": "Keine Arbeitsblätter in dieser Excel-Datei gefunden",
-    "emptySheetHint": "Prüfe ob das Blatt Daten oder Bilder enthält",
-    "loading": "Excel-Arbeitsmappe wird geladen..."
+    }
   },
   "closeWithoutSave": "Nicht speichern",
   "errors": {
     "openWithoutPath": "Öffnen nicht möglich: Dateipfad ist nicht angegeben",
-    "conversionFailed": "Konvertierung fehlgeschlagen",
     "missingFilePath": "Dateipfad fehlt"
   },
-  "downloadCode": "{{language}}-Datei herunterladen",
   "closeAll": "Alle schließen",
   "unsupported": {
     "title": "Vorschau für dieses Format nicht unterstützt",
@@ -124,20 +107,15 @@
     "inspectorTooltip": "Klicke auf Vorschau-Elemente, um deren HTML zu inspizieren"
   },
   "openInSystemApp": "In Systemanwendung öffnen",
-  "confirmExit": "Beenden bestätigen",
   "editor": "Editor",
-  "pptSystemAppHint": "Wird mit der Standard-Systemanwendung geöffnet (PowerPoint, Keynote oder WPS)",
-  "downloadMarkdown": "Markdown-Datei herunterladen",
   "closeRight": "Rechts schließen",
   "closeSplitScreen": "Geteilte Ansicht schließen",
-  "exitEdit": "Bearbeitung beenden",
   "addToChat": "Zum Chat hinzufügen",
   "openInPanelTooltip": "Im Vorschau-Panel anzeigen",
   "save": {
     "tooltip": "Änderungen speichern (Strg/Cmd+S)",
     "clean": "Keine ungespeicherten Änderungen"
   },
-  "edit": "Bearbeiten",
   "downloadFile": "Datei herunterladen",
   "closeTabMessage": "Der aktuelle Inhalt wurde nicht gespeichert. Vor dem Schließen speichern?",
   "word": {
@@ -146,23 +124,14 @@
       "installing": "officecli wird installiert...",
       "installHint": "Erfordert officecli. Wird automatisch installiert.",
       "loading": "Word-Dokument wird geladen..."
-    },
-    "title": "Word-Dokument",
-    "loadFailed": "Word-Dokument konnte nicht geladen werden",
-    "invalid": "Bitte bestätige, dass die Datei ein gültiges Word-Dokument ist",
-    "loading": "Word-Dokument wird geladen..."
+    }
   },
-  "pptShowLocation": "Speicherort anzeigen",
   "persistQuotaExceeded": "Der lokale Speicher ist voll, offene Tabs dieses Projekts können nicht mehr gemerkt werden. Schließen Sie einige Tabs oder löschen Sie die Websitedaten.",
-  "pptOpenHint": "Klicke auf die Schaltfläche unten, um es in der Systemanwendung zu öffnen und den vollständigen Inhalt anzuzeigen",
   "readOnlyLabel": "Schreibgeschützte Vorschau",
-  "openWithApp": "In {{app}} öffnen",
-  "previewEffect": "Vorschau",
   "missingFile": {
     "openInNewTab": "In neuem Tab öffnen versuchen",
     "title": "Datei nicht gefunden"
   },
-  "continueEdit": "Weiter bearbeiten",
   "unsavedChangesTitle": "Ungespeicherte Änderungen",
   "closeTabTitle": "Tab schließen",
   "closeTabsMessage": "{{count}} Tabs haben ungespeicherte Änderungen. Vor dem Schließen speichern?",
@@ -172,7 +141,6 @@
   "restorePanel": "Wiederherstellen",
   "closeTabsMessage_one": "{{count}} Tab hat ungespeicherte Änderungen. Vor dem Schließen speichern?",
   "closeTabsMessage_other": "{{count}} Tabs haben ungespeicherte Änderungen. Vor dem Schließen speichern?",
-  "mermaidZoomHint": "Scrollen zum Zoomen • Ziehen zum Verschieben • ESC zum Schließen",
   "close": "Schließen",
   "closeUnmodified": "Unveränderte schließen",
   "copyPath": "Pfad kopieren",

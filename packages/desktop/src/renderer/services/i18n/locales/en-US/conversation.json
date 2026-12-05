@@ -79,33 +79,6 @@
     "tooltip": "View conversation trajectory",
     "empty": "No journal events yet",
     "loadFailed": "Could not load the conversation trajectory",
-    "notReconstructible": "This turn is not reconstructible from the journal",
-    "modelVisible": "Shown to the model",
-    "hostOnly": "Host only",
-    "compacted": "Compacted",
-    "surfaceTokens": "{{count}} surface tokens",
-    "itemCount": "{{count}} events",
-    "pairingBalanced": "Tool calls are paired",
-    "pairingOpen": "A tool call is still open",
-    "toolEnforcement": {
-      "native": "Native tools",
-      "approvalGate": "Approval gate",
-      "observeOnly": "Observe only"
-    },
-    "lock": {
-      "none": "Not compacting",
-      "open": "Compaction in progress",
-      "closed": "Compaction finished"
-    },
-    "kind": {
-      "assistant": "Assistant",
-      "user": "You",
-      "tool": "Tool",
-      "turnStart": "Turn started",
-      "turnEnd": "Turn finished",
-      "turnError": "Error",
-      "hostNotice": "Host event"
-    },
     "policy": {
       "approvalLabel": "Approval policy",
       "approvalAsk": "Ask each time",
@@ -115,79 +88,55 @@
       "saveFailed": "Could not save host policy"
     }
   },
-  "dropdown": {
-    "presetAssistants": "Preset Assistants",
-    "cliAgents": "CLI Agents"
-  },
   "notFound": "Conversation not found or has been deleted",
   "history": {
     "renameTitle": "Rename Chat",
     "markAsRead": "Mark as read",
     "deleteFailed": "Delete failed",
     "deleteTitle": "Delete",
-    "exporting": "Exporting...",
-    "exportSuccess": "Export succeeded",
     "newConversationInProject": "New chat in this project",
     "createCronTask": "Create scheduled task",
     "deleteConfirm": "Permanently delete this conversation?",
     "deleteConfirmContent": "This action cannot be undone.",
     "activeTaskDeleteBlocked": "This conversation still has an active task. Stop the task before deleting it.",
-    "exportTargetFolder": "Export To Folder",
-    "removeProject": "Remove project",
-    "exportFailed": "Export failed",
     "markAsUnread": "Mark as unread",
-    "exportDialogTitle": "Export Topics",
-    "exportDialogBatchDescription": "Export {{count}} selected topics' conversation records (JSON + Markdown) and project files into one ZIP package.",
     "reorderPinned": "Drag to reorder pinned conversation",
     "projectsSection": "Projects",
     "batchManage": "Batch Manage",
     "pin": "Pin",
     "renamePlaceholder": "Please enter a new name",
     "forkedConversation": "Forked conversation",
-    "batchExportConfirm": "Export {{count}} selected topics?",
     "batchDeleteConfirm": "Delete {{count}} selected topics?",
     "batchNoSelection": "Please select topics first",
-    "exportCanceled": "Export canceled",
     "renameFailed": "Rename failed",
-    "exportDialogSingleDescription": "Export current topic conversation records (JSON + Markdown) and project files into a ZIP package.",
     "unpin": "Unpin",
     "selectedCount": "{{count}} selected",
     "yesterday": "Yesterday",
     "selectAll": "Select All",
     "batchDeleteSuccess": "{{count}} topics deleted",
-    "removeProjectConfirm": "Remove project \"{{name}}\"? Its {{count}} conversation(s) will be removed too.",
     "cancelEdit": "Cancel",
-    "deleting": "Deleting...",
     "batchModeExit": "Exit Batch Mode",
     "confirmDelete": "Delete",
     "cancelDelete": "Cancel",
     "saveName": "Save",
-    "editName": "Edit Name",
     "noHistory": "No chat history",
     "forkedFrom": "Forked from “{{name}}”",
     "earlier": "Earlier",
     "recent7Days": "Last 7 Days",
-    "removeProjectTitle": "Remove project",
     "pinFailed": "Pin operation failed",
-    "batchExport": "Batch Export",
     "renameSuccess": "Renamed successfully",
-    "exportSelectFolder": "Please select an export folder",
     "recents": "Recents",
     "batchDelete": "Batch Delete",
     "conversationsSection": "Conversations",
     "export": "Export",
     "rename": "Rename",
-    "pinned": "Pinned",
     "today": "Today",
     "pinnedSection": "Pinned",
     "deleteSuccess": "Deleted successfully",
-    "exportDialogHint": "Folder selection follows the same interaction as changing the project.",
     "batchDeleteConfirm_one": "Delete {{count}} selected topic?",
     "batchDeleteConfirm_other": "Delete {{count}} selected topics?",
     "batchDeleteSuccess_one": "{{count}} topic deleted",
     "batchDeleteSuccess_other": "{{count}} topics deleted",
-    "removeProjectConfirm_one": "Remove project \"{{name}}\"? Its {{count}} conversation will be removed too.",
-    "removeProjectConfirm_other": "Remove project \"{{name}}\"? Its {{count}} conversations will be removed too.",
     "archive": "Archive",
     "archiveSuccess": "Archived",
     "archiveFailed": "Archive failed",
@@ -200,7 +149,6 @@
     "archiving": "Archiving...",
     "evolveSkill": "Turn into a skill"
   },
-  "noAgentsAvailable": "No agents available",
   "agentError": {
     "fallbackTitle": "The agent could not reply",
     "notRetryable": "Needs configuration",
@@ -450,18 +398,14 @@
   },
   "commandQueue": {
     "title": "Draft box",
-    "saveEdit": "Save",
     "helpIntro": "Messages you send while the AI is replying wait here.",
     "emptyInput": "Queued commands cannot be empty.",
     "clearConfirmTitle": "Clear the send draft box?",
     "files": "{{count}} files",
-    "cancelEdit": "Cancel",
     "inputTooLong": "This queued command is too long. Shorten it before sending.",
     "queueFull": "Queue is full. Remove a command before adding more.",
     "reorder": "Drag to reorder queued command",
     "edit": "Edit",
-    "editing": "Editing",
-    "editPlaceholder": "Update the queued command before it runs.",
     "remove": "Remove",
     "tooManyFiles": "Too many files are attached to this queued command.",
     "pausedAfterFailure": "The next queued command could not start. Edit, reorder, or remove it to continue.",
@@ -470,7 +414,6 @@
     "helpAuto": ": sent automatically one by one after each reply finishes.",
     "moreActions": "More actions",
     "helpManual": ": kept here without sending; send each with Send now.",
-    "help": "Help",
     "modeToggle": "Toggle send mode",
     "clear": "Clear draft box",
     "retry": "Retry",
@@ -498,7 +441,6 @@
     "addToQueueShortcut": "⌘ + Enter / Ctrl + Enter",
     "midturnBlocked": "This agent is still working, so the message can’t be sent directly. Save it to Draft box and send it later.",
     "enterShortcut": "Enter",
-    "actionMode": "Choose send action",
     "midturnBlockedSendHint": "This agent is still working, so the message can’t be sent directly. Save it to Draft box and send it later.",
     "addToQueueBusyHint": "Save to Draft box and send it later."
   },
@@ -556,7 +498,6 @@
       "unsupported": "Unsupported",
       "loaded": "Loaded"
     },
-    "loaded": "Loaded MCP",
     "selected": "Selected MCP"
   },
   "contextUsage": {
@@ -588,9 +529,6 @@
     }
   },
   "noModelConfigured": "No model configured. Please configure in settings.",
-  "runtimePreparing": {
-    "sendboxHint": "Preparing the runtime environment. First startup can take a little longer."
-  },
   "skill_generator": {
     "title": "Generate Skill/Rule",
     "description": "Analyze conversation history to generate:",
@@ -636,11 +574,6 @@
   },
   "chat": {
     "noModelSelected": "No model selected for current session, cannot send message",
-    "quotaSwitched": "Switched to {{model}}.",
-    "quotaExceededBody": "The current model quota is exhausted. Switch to {{model}} to continue?",
-    "quotaExceededTitle": "Model quota reached",
-    "switchAgentFailed": "Failed to switch agent",
-    "apiErrorNoCli": "API error occurred. No CLI agent available for fallback.",
     "processing": "Processing...",
     "speech": {
       "notConfigured": "Speech-to-text is not configured yet",
@@ -651,23 +584,14 @@
       "permissionDenied": "Microphone permission was denied",
       "stopTooltip": "Stop recording",
       "fileTooLarge": "Audio file is too large",
-      "transcribingShort": "...",
       "processing": "Transcribing audio...",
       "pickFileTooltip": "Select an audio file",
-      "startShort": "Mic",
       "recordTooltipWithShortcut": "Voice input cmd+M",
-      "stopShort": "Stop",
       "emptyTranscript": "No speech was detected",
       "unsupported": "Voice input is not available in this environment",
       "genericError": "Voice input failed. Please try again",
       "transcriptionFailed": "Audio transcription failed"
-    },
-    "confirmationLoadError": "Failed to load confirmation dialog",
-    "apiErrorSwitched": "API error, auto-switched to {{cli}} CLI",
-    "quotaExceededNoFallback": "Model quota reached. Please switch to another available model.",
-    "sendMessageTo": "Send message to {{model}}",
-    "apiErrorSwitchFailed": "Failed to create fallback conversation.",
-    "tryAnotherAgent": "Try another agent:"
+    }
   },
   "historySearch": {
     "title": "Search conversation content",
@@ -682,14 +606,10 @@
   },
   "workspace": {
     "title": "Project",
-    "searchPlaceholder": "Search files...",
     "createNewConversation": "Create new chat in current project",
     "search.empty": "The search result is empty",
     "addFile": "Add File",
-    "dragOverlayHint": "Tip: drop anywhere to import into the selected folder.",
-    "pasteConfirm_paste": "Paste",
     "openWorkspace": "Open project folder",
-    "dragOverlayTitle": "Drop to import",
     "preview": {
       "errors": {
         "timeout": "Reading file timed out. Please retry.",
@@ -700,61 +620,11 @@
       }
     },
     "refresh": "Refresh",
-    "pasteConfirm_cancel": "Cancel",
     "dragFailed": "Failed to import dropped files.",
-    "pasteConfirm_multipleFiles": "{{count}} files",
-    "pasteConfirm_message": "Are you sure you want to paste '{{name}}' into the selected folder ({{target}})?",
-    "pasteConfirm_title": "Paste files",
-    "pasteConfirm_targetFolder": "Target folder",
-    "empty": "It's empty",
-    "pasteConfirm_fileName": "File name",
-    "changes": {
-      "noStaged": "No staged changes",
-      "tab": "Changes",
-      "stageAll": "Stage All Changes",
-      "filesTab": "Files",
-      "noUnstaged": "No unstaged changes",
-      "deletions": "-{{count}} deletions",
-      "insertions": "+{{count}} insertions",
-      "staged": "Staged Changes",
-      "unstageAll": "Unstage All Changes",
-      "unstaged": "Changes",
-      "stage": "Stage",
-      "refresh": "Refresh",
-      "changedFiles": "Changed Files",
-      "reset": "Revert Changes",
-      "empty": "No changes yet",
-      "discard": "Discard Changes",
-      "emptyDescription": "File changes will appear here when AI modifies files",
-      "currentBranchLabel": "Current branch",
-      "unstage": "Unstage",
-      "summary": "{{count}} file(s) changed"
-    },
-    "dragNoFiles": "No valid files detected. Please drag from Finder/Explorer.",
     "temporarySpace": "Temporary Space",
-    "emptyDescription": "Files will appear here after uploading files or opening a folder",
     "contextMenu": {
-      "renameTitle": "Rename",
       "previewFailed": "Failed to preview",
-      "openFailed": "Failed to open",
-      "deleteFailed": "Delete failed",
-      "renameEmpty": "Name cannot be empty",
-      "addToChat": "Add to chat",
-      "deleteTitle": "Delete file",
-      "download": "Download",
-      "deleteConfirm": "This will delete the file from your system. Continue?",
-      "addedToChat": "Added to chat",
-      "preview": "Preview",
-      "renameSuccess": "Renamed successfully",
-      "downloadSuccess": "Download successful",
-      "open": "Open",
-      "renamePlaceholder": "Enter new name",
       "openLocation": "Show in folder",
-      "downloadFailed": "Download failed",
-      "rename": "Rename",
-      "renameTimeout": "Rename request timed out, please try again",
-      "renameFailed": "Rename failed",
-      "deleteSuccess": "Deleted successfully",
       "revealFailed": "Failed to open containing folder"
     },
     "openWith": {
@@ -763,8 +633,6 @@
       "vscode": "VS Code",
       "explorer": "File Explorer"
     },
-    "dragOverlayDesc": "Drag files or folders here to copy them into this project.",
-    "pasteConfirm_noAsk": "Do not ask me again",
     "rail": "Workspace views"
   },
   "explorer": {
@@ -833,12 +701,8 @@
       "truncated": "Too many changes to list — showing the first part only",
       "collapseWorktrees": "Hide worktrees",
       "diff": {
-        "truncated": "Diff truncated (large file)",
         "binary": "Binary file — no text diff",
-        "failed": "Couldn't load the diff",
-        "loading": "Loading diff…",
-        "empty": "No textual changes",
-        "close": "Close diff"
+        "empty": "No textual changes"
       },
       "noChanges": "No changes",
       "loading": "Loading changes…",
@@ -975,27 +839,13 @@
     "label": "Thinking..."
   },
   "welcome": {
-    "linkFolder": "Open Folder",
     "title": "Hi, what's your plan for today?",
     "selectModel": "Select Model",
     "quickActionFeedback": "Report Issue",
-    "clearWorkspace": "Remove project",
-    "skillsMarketDetails": "View More >>",
-    "quickActionStar": "Like us? Give us a star!",
     "useCliModel": "Select Model",
     "modelSwitchNotSupported": "Model list will be available after first connection. Send a message to connect and load available models.",
-    "currentWorkspace": "Current Project",
     "placeholder": "Send a message, upload files, open a folder, create a scheduled task, or type / for commands...",
-    "openFolder": "Open Folder",
-    "specifyWorkspace": "Chat in Project",
-    "skillsMarketDesc": "Search and activate community Skills on demand. Configure once, available for all agents.",
-    "skillsMarket": "CSBU WorkMate Skills Market",
-    "none": "None",
-    "quickActionsTitle": "What can CSBU WorkMate do?",
     "newConversation": "New conversation"
-  },
-  "officePreview": {
-    "fileWatchUnavailable": "Live file watching is unavailable because the system may have run out of file-watch handles. Auto-preview of new Office files is disabled. Increase the system file-watch limit or close programs using many watchers."
   },
   "retainedOutput": {
     "loadFull": "Load full output ({{size}})",
@@ -1040,7 +890,6 @@
       "failed": "Failed",
       "cancelled": "Cancelled"
     },
-    "saveError": "Failed to save task mode",
     "contract": {
       "open": "Plan ready",
       "title": "Plan and approval",
@@ -1359,10 +1208,8 @@
   "taskBoard": {
     "title": "Tasks",
     "description": "Task sessions by workflow stage",
-    "refresh": "Refresh",
     "loadFailed": "Failed to load tasks",
     "retry": "Retry",
-    "emptyColumn": "No work items",
     "showCancelled": "Show cancelled",
     "noConversation": "This work item has no linked conversation",
     "columns": {

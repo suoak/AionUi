@@ -11,8 +11,6 @@
     "installHint": "OfficeCLI'yi suoak/OfficeCLI releases sayfasından yükleyin",
     "loading": "PPT önizlemesi başlatılıyor..."
   },
-  "pathLabel": "Yol",
-  "pptTitle": "PowerPoint Sunumu",
   "closeOthers": "Diğerlerini Kapat",
   "office": {
     "serverInstall": {
@@ -35,11 +33,9 @@
     "tabLimitReached": "Sekme sınırına ulaşıldı ({{count}}). En eski sekme yeniden kullanıldı.",
     "agentFirstUseContent": "Bu panelde sayfa açabilir, tıklayabilir ve içerik okuyabilir. Oturum bilgileriniz korunur.",
     "newTab": "Yeni sekme",
-    "agentFirstUseAction": "Ayarları aç",
     "agentActiveTooltip": "Aracı bu sekmeyi kullanıyor"
   },
   "closeTabsTitle": "Sekmeleri Kapat",
-  "pptOpenFile": "Dosyayı Aç",
   "oversized": {
     "title": "Dosya önizleme için çok büyük",
     "downloadUnavailable": "Bu dosya burada indirilemeyecek kadar büyük. Bunun yerine “Sistemde aç”ı kullanın.",
@@ -53,7 +49,6 @@
   },
   "source": "Kaynak",
   "loading": "Yükleniyor...",
-  "unsavedChangesMessage": "Kaydedilmemiş değişiklikleriniz var. Düzenlemeden çıkmak istediğinizden emin misiniz?",
   "saveAndClose": "Kaydet ve Kapat",
   "openSplitScreen": "Bölünmüş Ekranı Aç",
   "openInSystemSuccess": "Sistem varsayılan uygulamasında açıldı",
@@ -74,32 +69,20 @@
   },
   "collapsePanel": "Paneli Daralt",
   "code": "Kod",
-  "closePreview": "Önizlemeyi Kapat",
   "mermaidTitle": "Mermaid Diyagramı",
   "excel": {
-    "title": "Excel Tablosu",
-    "loadFailed": "Excel çalışma kitabı yüklenemedi",
-    "convertFailed": "Excel dönüştürme başarısız",
-    "invalid": "Lütfen dosyanın geçerli bir Excel belgesi olduğunu onaylayın",
-    "emptySheet": "Bu çalışma sayfasında veri yok",
-    "sheetCount": "{{count}} çalışma sayfası",
     "watch": {
       "startFailed": "Excel önizlemesi başlatılamadı",
       "installing": "officecli yükleniyor...",
       "installHint": "officecli gereklidir. Otomatik olarak yüklenecektir.",
       "loading": "Excel dosyası yükleniyor..."
-    },
-    "noSheets": "Bu Excel dosyasında çalışma sayfası bulunamadı",
-    "emptySheetHint": "Sayfanın veri veya resim içerip içermediğini kontrol edin",
-    "loading": "Excel çalışma kitabı yükleniyor..."
+    }
   },
   "closeWithoutSave": "Kaydetme",
   "errors": {
     "openWithoutPath": "Açılamadı: dosya yolu sağlanmadı",
-    "conversionFailed": "Dönüştürme başarısız",
     "missingFilePath": "Dosya yolu eksik"
   },
-  "downloadCode": "{{language}} Dosyasını İndir",
   "closeAll": "Tümünü Kapat",
   "unsupported": {
     "title": "Bu biçim için önizleme desteklenmiyor",
@@ -124,20 +107,15 @@
     "inspectorTooltip": "HTML'lerini incelemek için önizleme öğelerine tıklayın"
   },
   "openInSystemApp": "Sistem uygulamasında aç",
-  "confirmExit": "Çıkışı Onayla",
   "editor": "Editör",
-  "pptSystemAppHint": "Varsayılan sistem uygulamasıyla açılacaktır (PowerPoint, Keynote veya WPS)",
-  "downloadMarkdown": "Markdown Dosyasını İndir",
   "closeRight": "Sağı Kapat",
   "closeSplitScreen": "Bölünmüş Ekranı Kapat",
-  "exitEdit": "Düzenlemeden Çık",
   "addToChat": "Sohbete Ekle",
   "openInPanelTooltip": "Önizleme panelinde görüntüle",
   "save": {
     "tooltip": "Değişiklikleri kaydet (Ctrl/Cmd+S)",
     "clean": "Kaydedilmemiş değişiklik yok"
   },
-  "edit": "Düzenle",
   "downloadFile": "Dosyayı İndir",
   "closeTabMessage": "Mevcut içerik kaydedilmedi. Kapatmadan önce kaydetmek ister misiniz?",
   "word": {
@@ -146,23 +124,14 @@
       "installing": "officecli yükleniyor...",
       "installHint": "officecli gereklidir. Otomatik olarak yüklenecektir.",
       "loading": "Word belgesi yükleniyor..."
-    },
-    "title": "Word Belgesi",
-    "loadFailed": "Word belgesi yüklenemedi",
-    "invalid": "Lütfen dosyanın geçerli bir Word belgesi olduğunu onaylayın",
-    "loading": "Word belgesi yükleniyor..."
+    }
   },
-  "pptShowLocation": "Konumu Göster",
   "persistQuotaExceeded": "Yerel depolama dolu, bu proje için açık sekmeler artık hatırlanamıyor. Bazı sekmeleri kapatın veya site verilerini temizleyin.",
-  "pptOpenHint": "Tam içeriği görüntülemek için sistem uygulamasında açmak üzere aşağıdaki düğmeye tıklayın",
   "readOnlyLabel": "Salt okunur önizleme",
-  "openWithApp": "{{app}} ile Aç",
-  "previewEffect": "Önizleme",
   "missingFile": {
     "openInNewTab": "Yeni sekmede açmayı dene",
     "title": "Dosya bulunamadı"
   },
-  "continueEdit": "Düzenlemeye Devam Et",
   "unsavedChangesTitle": "Kaydedilmemiş Değişiklikler",
   "closeTabTitle": "Sekmeyi Kapat",
   "closeTabsMessage": "{{count}} sekmede kaydedilmemiş değişiklik var. Kapatmadan önce kaydedilsin mi?",
@@ -172,7 +141,6 @@
   "restorePanel": "Geri Yükle",
   "closeTabsMessage_one": "{{count}} sekmede kaydedilmemiş değişiklik var. Kapatmadan önce kaydedilsin mi?",
   "closeTabsMessage_other": "{{count}} sekmede kaydedilmemiş değişiklik var. Kapatmadan önce kaydedilsin mi?",
-  "mermaidZoomHint": "Yakınlaştırmak için kaydırın • Taşımak için sürükleyin • ESC ile kapatın",
   "close": "Kapat",
   "closeUnmodified": "Değiştirilmemişleri Kapat",
   "copyPath": "Yolu Kopyala",

@@ -1,11 +1,6 @@
 {
   "auth": {
-    "failed": "{{backend}} kimlik doğrulaması başarısız:\n\n{{error}}\n\nLütfen yerel CLI aracı kimlik doğrulama durumunuzu kontrol edin",
-    "console_error": "ACP kimlik doğrulama hatası detayları:",
-    "failed_confirm": "ACP {{backend}} kimlik doğrulaması başarısız:\n\n{{error}}\n\nŞimdi yapılandırmak için ayarlar sayfasına gitmek ister misiniz?"
-  },
-  "send": {
-    "failed": "Mesaj gönderilemedi: {{error}}"
+    "failed": "{{backend}} kimlik doğrulaması başarısız:\n\n{{error}}\n\nLütfen yerel CLI aracı kimlik doğrulama durumunuzu kontrol edin"
   },
   "sendbox": {
     "placeholder": "{{backend}}'a mesaj gönder..."
@@ -26,7 +21,6 @@
     "unknown": "Bilinmeyen durum"
   },
   "config": {
-    "reasoning_effort": "Akıl Yürütme Çabası",
-    "default": "Varsayılan"
+    "reasoning_effort": "Akıl Yürütme Çabası"
   }
 }
