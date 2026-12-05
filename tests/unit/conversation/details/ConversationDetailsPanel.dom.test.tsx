@@ -110,6 +110,8 @@ describe('ConversationDetailsPanel', () => {
         }}
       />
     );
+    // User text keeps its own direction, so an English question truncates at its end in an RTL locale.
+    expect(screen.getByText('Hi')).toHaveAttribute('dir', 'auto');
     fireEvent.click(screen.getByTestId('conversation-details-turn'));
     expect(onJump).toHaveBeenCalledTimes(1);
     expect((onJump.mock.calls[0][0] as CustomEvent).detail).toMatchObject({ conversation_id: 'c1', messageId: 'u1' });

@@ -43,6 +43,7 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "i18n:types": "node scripts/generate-i18n-types.js",
+    "ui:baseline": "node scripts/ui-baseline/capture.mjs",
     "audit:branding": "node tests/unit/build-scripts/brandingAudit.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
