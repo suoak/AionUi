@@ -2058,5 +2058,7 @@
   "chatWidthWide": "宽",
   "chatWidthFull": "全宽",
   "appBadgeEnabled": "在应用图标上显示待你处理的数量",
-  "appBadgeEnabledDesc": "在程序坞或启动器图标上显示数量：待批准、受阻的任务和等待你确认的会话。"
+  "appBadgeEnabledDesc": "在程序坞或启动器图标上显示数量：待批准、受阻的任务和等待你确认的会话。",
+  "unifiedComposer": "新输入框（预览）",
+  "unifiedComposerDesc": "所有智能体共用一个输入框：模型、档位、权限一个按钮改完；运行中可排队或立即插话；框下显示会话运行位置。团队会话和手机端仍用现有输入框。"
 }

@@ -1927,5 +1927,29 @@
     "plan": "Plan",
     "messages": "Nachrichten",
     "preview": "Vorschau"
+  },
+  "composer": {
+    "send": "Senden",
+    "sendMenu": "Weitere Sendeoptionen",
+    "startAsTask": "Als Aufgabe starten",
+    "stop": "Stoppen",
+    "queue": "Einreihen",
+    "queueHint": "Nach der aktuellen Antwort senden",
+    "interject": "Jetzt senden",
+    "interjectUnsupported": "Dieser Agent kann während einer Antwort keine Nachricht annehmen. Bitte einreihen.",
+    "queued": "Eingereiht. Wird nach der aktuellen Antwort gesendet.",
+    "plus": "Hinzufügen",
+    "commands": "Befehle",
+    "agentLocked": "{{name}} · für dieses Gespräch festgelegt",
+    "runtime": {
+      "button": "Modell, Aufwand und Berechtigung",
+      "model": "Modell",
+      "tier": "Aufwand",
+      "permission": "Berechtigung"
+    },
+    "chips": {
+      "worktree": "separate Arbeitskopie",
+      "local": "Dieser Computer"
+    }
   }
 }

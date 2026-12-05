@@ -2060,5 +2060,7 @@
   "chatWidthWide": "広め",
   "chatWidthFull": "全幅",
   "appBadgeEnabled": "アプリアイコンに対応待ちの件数を表示",
-  "appBadgeEnabledDesc": "Dock やランチャーのアイコンに件数を表示します：承認待ち、ブロック中のタスク、確認待ちの会話。"
+  "appBadgeEnabledDesc": "Dock やランチャーのアイコンに件数を表示します：承認待ち、ブロック中のタスク、確認待ちの会話。",
+  "unifiedComposer": "新しい入力欄（プレビュー）",
+  "unifiedComposerDesc": "すべてのエージェントで共通の入力欄：モデル・推論レベル・権限を1つのボタンで変更、実行中はキュー追加か今すぐ送信、欄の下に実行場所を表示。チーム会話とスマートフォンは現在の入力欄のままです。"
 }

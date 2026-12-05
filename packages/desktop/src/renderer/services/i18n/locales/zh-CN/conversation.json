@@ -1927,5 +1927,29 @@
     "plan": "计划",
     "messages": "消息",
     "preview": "预览"
+  },
+  "composer": {
+    "send": "发送",
+    "sendMenu": "更多发送方式",
+    "startAsTask": "作为任务开始",
+    "stop": "停止",
+    "queue": "排队",
+    "queueHint": "当前回复结束后再发送",
+    "interject": "立即插话",
+    "interjectUnsupported": "该智能体回复中无法接收新消息，请改为排队。",
+    "queued": "已排队，将在当前回复结束后发送。",
+    "plus": "添加",
+    "commands": "命令",
+    "agentLocked": "{{name}} · 本会话已固定",
+    "runtime": {
+      "button": "模型 · 档位 · 权限",
+      "model": "模型",
+      "tier": "档位",
+      "permission": "权限"
+    },
+    "chips": {
+      "worktree": "独立工作副本",
+      "local": "本机"
+    }
   }
 }

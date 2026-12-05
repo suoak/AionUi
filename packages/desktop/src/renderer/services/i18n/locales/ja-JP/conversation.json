@@ -1927,5 +1927,29 @@
     "plan": "プラン",
     "messages": "メッセージ",
     "preview": "プレビュー"
+  },
+  "composer": {
+    "send": "送信",
+    "sendMenu": "その他の送信方法",
+    "startAsTask": "タスクとして開始",
+    "stop": "停止",
+    "queue": "キューに追加",
+    "queueHint": "現在の応答の後に送信",
+    "interject": "今すぐ送信",
+    "interjectUnsupported": "このエージェントは応答中にメッセージを受け取れません。キューに追加してください。",
+    "queued": "キューに追加しました。現在の応答の後に送信されます。",
+    "plus": "追加",
+    "commands": "コマンド",
+    "agentLocked": "{{name}} · この会話で固定",
+    "runtime": {
+      "button": "モデル・推論レベル・権限",
+      "model": "モデル",
+      "tier": "推論レベル",
+      "permission": "権限"
+    },
+    "chips": {
+      "worktree": "独立作業コピー",
+      "local": "このコンピューター"
+    }
   }
 }

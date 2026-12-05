@@ -8,14 +8,16 @@ import ChatConversation from '@/renderer/pages/conversation/components/ChatConve
 const usePresetAssistantInfoMock = vi.fn();
 const acpChatMock = vi.fn(() => <div data-testid='mock-acp-chat'>acp chat</div>);
 const acpModelSelectorMock = vi.fn(() => <div data-testid='mock-acp-model-selector'>model selector</div>);
+const configValues = vi.hoisted(() => new Map<string, unknown>());
 
 // Theme and font hooks read config at module load; a real (failing) fetch logs
 // after this file tears down on slow runners (vitest EnvironmentTeardownError).
 vi.mock('@/common/config/configService', () => ({
   configService: {
-    get: vi.fn(() => undefined),
+    get: vi.fn((key: string) => configValues.get(key)),
     set: vi.fn(async () => undefined),
     whenReady: vi.fn(async () => undefined),
+    subscribe: vi.fn(() => () => {}),
   },
 }));
 
@@ -96,6 +98,7 @@ function legacyConversation(type: 'gemini' | 'codex' | 'openclaw-gateway' | 'nan
 
 describe('ChatConversation legacy runtime rendering', () => {
   beforeEach(() => {
+    configValues.clear();
     usePresetAssistantInfoMock.mockReset();
     acpChatMock.mockClear();
     acpModelSelectorMock.mockClear();
@@ -198,5 +201,33 @@ describe('ChatConversation legacy runtime rendering', () => {
         waitForWarmup: true,
       })
     );
+  });
+
+  it('3.0 V5: the new composer takes over the header model selector when its preview is on', () => {
+    configValues.set('ui.unifiedComposer', true);
+    usePresetAssistantInfoMock.mockReturnValue({ info: null, isLoading: false });
+
+    render(
+      <ChatConversation
+        conversation={
+          {
+            id: 'conv-acp-composer',
+            user_id: 'user-1',
+            name: 'ACP history',
+            type: 'acp',
+            model: {},
+            extra: { workspace: '/tmp/csbu-workmate-history', backend: 'claude' },
+            status: 'finished',
+            source: 'csbu-workmate',
+            created_at: 1,
+            modified_at: 1,
+            pinned: false,
+          } as TChatConversation
+        }
+      />
+    );
+
+    expect(screen.getByTestId('mock-acp-chat')).toBeInTheDocument();
+    expect(screen.queryByTestId('mock-acp-model-selector')).toBeNull();
   });
 });

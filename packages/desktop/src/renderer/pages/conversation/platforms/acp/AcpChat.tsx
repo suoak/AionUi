@@ -26,6 +26,9 @@ import HOC from '@renderer/utils/ui/HOC';
 import React from 'react';
 import AcpE2EStreamInjector from './AcpE2EStreamInjector';
 import AcpSendBox from './AcpSendBox';
+import AcpComposer from './AcpComposer';
+import { shouldUseUnifiedComposer, useUnifiedComposerEnabled } from '@/renderer/components/composer/composerSetting';
+import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
 import { useAcpMessage } from './useAcpMessage';
 
 const AcpChat: React.FC<{
@@ -67,6 +70,15 @@ const AcpChat: React.FC<{
   usePendingConfirmationsRecovery(conversation_id);
   usePlanRecovery(conversation_id);
   const teamPermission = useTeamPermission();
+  const [unifiedComposer] = useUnifiedComposerEnabled();
+  const isMobile = Boolean(useLayoutContext()?.isMobile);
+  // 3.0 V5 preview: single conversations on desktop-width layouts only; team
+  // columns and mobile keep the existing send box.
+  const useComposer = shouldUseUnifiedComposer({
+    enabled: unifiedComposer,
+    team: Boolean(teamRuntime || teamSendMessage),
+    isMobile,
+  });
   const messageState = useAcpMessage(conversation_id, {
     skipWarmup: Boolean(teamPermission),
     prepareRuntime: teamPermission?.warmupSession,
@@ -95,7 +107,15 @@ const AcpChat: React.FC<{
           </FlexFullContainer>
           <AcpE2EStreamInjector conversationId={conversation_id} />
           <ConversationPlanBar conversation_id={conversation_id} />
-          {!hideSendBox && (
+          {!hideSendBox && useComposer && (
+            <AcpComposer
+              conversation_id={conversation_id}
+              backend={backend}
+              agent_name={agent_name}
+              messageState={messageState}
+            />
+          )}
+          {!hideSendBox && !useComposer && (
             <AcpSendBox
               conversation_id={conversation_id}
               backend={backend}

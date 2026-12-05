@@ -18,6 +18,8 @@ import { CronJobManager } from '@/renderer/pages/cron';
 import { resolveCronJobId } from '@/renderer/pages/cron/cronUtils';
 import { classifyConfigSetError, useAcpConfigOptions } from '@/renderer/hooks/agent/useAcpConfigOptions';
 import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
+import { useUnifiedComposerEnabled } from '@/renderer/components/composer/composerSetting';
+import { useComposerRuntimeReady } from '@/renderer/components/composer/composerRuntimeReady';
 import {
   phoneDecisionForLatestApproval,
   usePhoneApprovalDecisions,
@@ -590,10 +592,13 @@ const AionrsConversationPanel: React.FC<{ conversation: AionrsConversation; slid
   // Mobile: model selection moved into the sendbox `+` action sheet to free up
   // header space; the dropdown stays available on desktop and tablets ≥768px.
   const isMobile = Boolean(layout?.isMobile);
+  // 3.0 V5 preview: the Composer's 「模型 · 档位 · 权限」 replaces the header selector.
+  const [unifiedComposer] = useUnifiedComposerEnabled();
+  const headerModelSelector = !isMobile && !unifiedComposer;
   const { t } = useTranslation();
   const runtimeConfig = useAcpConfigOptions({
     conversation_id: conversation.id,
-    enabled: !isMobile,
+    enabled: headerModelSelector,
   });
   const handleThoughtLevelSetOption = useCallback(
     async (optionId: string, value: string) => {
@@ -621,7 +626,7 @@ const AionrsConversationPanel: React.FC<{ conversation: AionrsConversation; slid
         <ConversationTrajectoryButton conversationId={conversation.id} />
         <ConversationToolsButton conversationId={conversation.id} />
         <CronJobManager conversation_id={conversation.id} cron_job_id={cronJobId} />
-        {!isMobile && (
+        {headerModelSelector && (
           <AionrsModelSelector
             selection={modelSelection}
             thoughtLevel={runtimeConfig.thoughtLevel}
@@ -695,6 +700,8 @@ const ChatConversation: React.FC<{
   const cronJobId = resolveCronJobId(conversation?.extra);
   const layout = useLayoutContext();
   const isMobile = Boolean(layout?.isMobile);
+  const [unifiedComposer] = useUnifiedComposerEnabled();
+  const composerRuntimeReady = useComposerRuntimeReady(conversation?.id);
 
   const isAionrsConversation = conversation?.type === 'aionrs';
   const isLegacyReadOnlyConversation = isLegacyReadOnlyConversationType(conversation?.type);
@@ -787,6 +794,7 @@ const ChatConversation: React.FC<{
     // into the same catalog the ACP picker reads, so it must not fall through to
     // the disabled selector below.
     if (conversation.type === 'acp' || conversation.type === 'antigravity') {
+      if (unifiedComposer && !resolvedHideSendBox) return undefined;
       const extra = conversation.extra as { current_model_id?: string };
       return (
         <AcpModelSelector
@@ -799,7 +807,15 @@ const ChatConversation: React.FC<{
       );
     }
     return <GoogleModelSelector disabled={true} />;
-  }, [conversation, isAionrsConversation, isMobile, isLegacyReadOnlyConversation, resolvedConversationBackend]);
+  }, [
+    conversation,
+    isAionrsConversation,
+    isMobile,
+    isLegacyReadOnlyConversation,
+    resolvedConversationBackend,
+    resolvedHideSendBox,
+    unifiedComposer,
+  ]);
 
   if (conversation && conversation.type === 'aionrs') {
     return <AionrsConversationPanel key={conversation.id} conversation={conversation} sliderTitle={sliderTitle} />;
@@ -832,7 +848,15 @@ const ChatConversation: React.FC<{
       {conversation && conversation.type === 'acp' && !isLegacyReadOnlyConversation && (
         <AcpRuntimeRestartButton
           conversation_id={conversation.id}
-          availability={runtimeReadyConversationId === conversation.id ? 'ready' : 'initializing'}
+          availability={
+            (
+              unifiedComposer && !resolvedHideSendBox
+                ? composerRuntimeReady
+                : runtimeReadyConversationId === conversation.id
+            )
+              ? 'ready'
+              : 'initializing'
+          }
         />
       )}
     </div>

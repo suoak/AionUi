@@ -1927,5 +1927,29 @@
     "plan": "Plan",
     "messages": "Messages",
     "preview": "Preview"
+  },
+  "composer": {
+    "send": "Send",
+    "sendMenu": "More ways to send",
+    "startAsTask": "Start as task",
+    "stop": "Stop",
+    "queue": "Queue",
+    "queueHint": "Send after the current reply",
+    "interject": "Send now",
+    "interjectUnsupported": "This agent can’t take a message while it is replying. Queue it instead.",
+    "queued": "Queued. It will be sent after the current reply.",
+    "plus": "Add",
+    "commands": "Commands",
+    "agentLocked": "{{name}} · fixed for this conversation",
+    "runtime": {
+      "button": "Model, effort and permission",
+      "model": "Model",
+      "tier": "Effort",
+      "permission": "Permission"
+    },
+    "chips": {
+      "worktree": "separate working copy",
+      "local": "This computer"
+    }
   }
 }

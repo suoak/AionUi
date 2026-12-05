@@ -18,6 +18,8 @@ export type ConfigKeyMap = {
   'ui.fontWeight.code': string | undefined;
   /** Conversation reading width, set in Appearance settings. */
   'ui.chatWidth': ChatWidth | undefined;
+  /** 3.0 V5 preview: the unified Composer in conversations (off by default). */
+  'ui.unifiedComposer': boolean | undefined;
   'window.bounds': { x?: number; y?: number; width: number; height: number } | undefined;
   'webui.desktop.enabled': boolean | undefined;
   'webui.desktop.allowRemote': boolean | undefined;

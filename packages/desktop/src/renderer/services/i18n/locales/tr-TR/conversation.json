@@ -1927,5 +1927,29 @@
     "plan": "Plan",
     "messages": "Mesajlar",
     "preview": "Önizleme"
+  },
+  "composer": {
+    "send": "Gönder",
+    "sendMenu": "Diğer gönderme yolları",
+    "startAsTask": "Görev olarak başlat",
+    "stop": "Durdur",
+    "queue": "Sıraya al",
+    "queueHint": "Mevcut yanıttan sonra gönder",
+    "interject": "Şimdi gönder",
+    "interjectUnsupported": "Bu ajan yanıt verirken mesaj alamaz. Sıraya alın.",
+    "queued": "Sıraya alındı. Mevcut yanıttan sonra gönderilecek.",
+    "plus": "Ekle",
+    "commands": "Komutlar",
+    "agentLocked": "{{name}} · bu sohbet için sabit",
+    "runtime": {
+      "button": "Model, efor ve izin",
+      "model": "Model",
+      "tier": "Efor",
+      "permission": "İzin"
+    },
+    "chips": {
+      "worktree": "ayrı çalışma kopyası",
+      "local": "Bu bilgisayar"
+    }
   }
 }

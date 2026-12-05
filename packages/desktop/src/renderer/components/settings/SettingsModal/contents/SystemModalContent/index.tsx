@@ -11,6 +11,7 @@ import WorkMateScrollArea from '@/renderer/components/base/WorkMateScrollArea';
 import FeedbackButton from '@/renderer/components/base/FeedbackButton';
 import LanguageSwitcher from '@/renderer/components/settings/LanguageSwitcher';
 import { useCrossSessionMessageEnabled } from '@/renderer/hooks/chat/useCrossSessionMessageEnabled';
+import { useUnifiedComposerEnabled } from '@/renderer/components/composer/composerSetting';
 import { getClientBusinessSetting, setClientBusinessSetting } from '@/renderer/services/clientBusinessSettings';
 import {
   DEFAULT_TEXT_PREVIEW_LIMIT_MB,
@@ -315,6 +316,7 @@ const SystemModalContent: React.FC = () => {
   // precedent for the different channel.
   const { enabled: crossSessionMessageEnabled, setEnabled: setCrossSessionMessageEnabled } =
     useCrossSessionMessageEnabled();
+  const [unifiedComposerEnabled, setUnifiedComposerEnabled] = useUnifiedComposerEnabled();
   const handleCrossSessionMessageChange = useCallback(
     (checked: boolean) => {
       void setCrossSessionMessageEnabled(checked).catch(() => {
@@ -456,6 +458,19 @@ const SystemModalContent: React.FC = () => {
       label: t('settings.crossSessionMessage'),
       description: t('settings.crossSessionMessageDesc'),
       component: <Switch checked={crossSessionMessageEnabled} onChange={handleCrossSessionMessageChange} />,
+    },
+    {
+      // 3.0 V5 preview, off by default; the existing send boxes stay the default.
+      key: 'unifiedComposer',
+      label: t('settings.unifiedComposer'),
+      description: t('settings.unifiedComposerDesc'),
+      component: (
+        <Switch
+          checked={unifiedComposerEnabled}
+          onChange={(checked) => void setUnifiedComposerEnabled(checked)}
+          data-testid='settings-unified-composer'
+        />
+      ),
     },
   ];
 

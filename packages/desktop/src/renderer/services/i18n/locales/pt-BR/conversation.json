@@ -1927,5 +1927,29 @@
     "plan": "Plano",
     "messages": "Mensagens",
     "preview": "Pré-visualização"
+  },
+  "composer": {
+    "send": "Enviar",
+    "sendMenu": "Mais formas de enviar",
+    "startAsTask": "Iniciar como tarefa",
+    "stop": "Parar",
+    "queue": "Enfileirar",
+    "queueHint": "Enviar após a resposta atual",
+    "interject": "Enviar agora",
+    "interjectUnsupported": "Este agente não recebe mensagens enquanto responde. Enfileire-a.",
+    "queued": "Enfileirada. Será enviada após a resposta atual.",
+    "plus": "Adicionar",
+    "commands": "Comandos",
+    "agentLocked": "{{name}} · fixo nesta conversa",
+    "runtime": {
+      "button": "Modelo, esforço e permissão",
+      "model": "Modelo",
+      "tier": "Esforço",
+      "permission": "Permissão"
+    },
+    "chips": {
+      "worktree": "cópia de trabalho separada",
+      "local": "Este computador"
+    }
   }
 }

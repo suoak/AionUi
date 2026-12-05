@@ -2058,5 +2058,7 @@
   "chatWidthWide": "Ancho",
   "chatWidthFull": "Completo",
   "appBadgeEnabled": "Mostrar en el icono de la app lo que te necesita",
-  "appBadgeEnabledDesc": "Un número en el icono del Dock o lanzador: aprobaciones, tareas bloqueadas y chats que esperan tu respuesta."
+  "appBadgeEnabledDesc": "Un número en el icono del Dock o lanzador: aprobaciones, tareas bloqueadas y chats que esperan tu respuesta.",
+  "unifiedComposer": "Nuevo cuadro de entrada (vista previa)",
+  "unifiedComposerDesc": "Un solo cuadro para todos los agentes: modelo, esfuerzo y permiso en un botón, poner en cola o enviar ahora mientras trabaja, y dónde se ejecuta debajo del cuadro. Las conversaciones de equipo y los teléfonos mantienen el cuadro actual."
 }

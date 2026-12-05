@@ -25,6 +25,9 @@ import HOC from '@renderer/utils/ui/HOC';
 import React, { useMemo } from 'react';
 import type { TeamSendBoxRuntime } from '@/renderer/pages/team/components/teamSendRuntime';
 import AionrsSendBox from './AionrsSendBox';
+import AionrsComposer from './AionrsComposer';
+import { shouldUseUnifiedComposer, useUnifiedComposerEnabled } from '@/renderer/components/composer/composerSetting';
+import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
 import type { AionrsModelSelection } from './useAionrsModelSelection';
 
 const AionrsChat: React.FC<{
@@ -60,6 +63,13 @@ const AionrsChat: React.FC<{
 }) => {
   useMessageLstCache(conversation_id);
   usePendingConfirmationsRecovery(conversation_id);
+  const [unifiedComposer] = useUnifiedComposerEnabled();
+  const isMobile = Boolean(useLayoutContext()?.isMobile);
+  const useComposer = shouldUseUnifiedComposer({
+    enabled: unifiedComposer,
+    team: Boolean(teamRuntime || teamSendMessage),
+    isMobile,
+  });
   const conversationValue = useMemo<ConversationContextValue>(() => {
     return {
       conversation_id: conversation_id,
@@ -91,14 +101,18 @@ const AionrsChat: React.FC<{
             <MessageList className='flex-1' emptySlot={emptySlot} />
           </FlexFullContainer>
           <ConversationPlanBar conversation_id={conversation_id} />
-          <AionrsSendBox
-            conversation_id={conversation_id}
-            modelSelection={modelSelection}
-            session_mode={session_mode}
-            agent_name={agent_name}
-            teamSendMessage={teamSendMessage}
-            teamRuntime={teamRuntime}
-          />
+          {useComposer ? (
+            <AionrsComposer conversation_id={conversation_id} modelSelection={modelSelection} agent_name={agent_name} />
+          ) : (
+            <AionrsSendBox
+              conversation_id={conversation_id}
+              modelSelection={modelSelection}
+              session_mode={session_mode}
+              agent_name={agent_name}
+              teamSendMessage={teamSendMessage}
+              teamRuntime={teamRuntime}
+            />
+          )}
         </div>
       </ConversationArtifactProvider>
     </ConversationProvider>

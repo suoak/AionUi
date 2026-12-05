@@ -34,6 +34,8 @@ const {
     get: vi.fn(() => undefined),
     set: vi.fn(() => Promise.resolve()),
     setLocal: vi.fn(),
+    whenReady: vi.fn(() => Promise.resolve()),
+    subscribe: vi.fn(() => () => {}),
   },
 }));
 const clientBusinessSettingsMocks = vi.hoisted(() => ({
@@ -389,6 +391,15 @@ describe('SystemModalContent directory settings', () => {
       expect(clientBusinessSettingsMocks.setClientBusinessSetting).toHaveBeenCalledWith('acp.agentIdleTimeout', 7);
     });
   });
+  it('3.0 V5: the new composer preview is off by default and saves when switched on', async () => {
+    renderContent();
+
+    const toggle = await screen.findByTestId('settings-unified-composer');
+    expect(toggle).not.toBeChecked();
+    fireEvent.click(toggle);
+    await waitFor(() => expect(configServiceMock.set).toHaveBeenCalledWith('ui.unifiedComposer', true));
+  });
+
   it('3.0 V16: in page mode System leaves Notifications and Remote Host to their own tabs', async () => {
     render(
       <SWRConfig value={{ provider: () => new Map(), dedupingInterval: 0 }}>

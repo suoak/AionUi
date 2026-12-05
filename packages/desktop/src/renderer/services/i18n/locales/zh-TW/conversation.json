@@ -1927,5 +1927,29 @@
     "plan": "計畫",
     "messages": "訊息",
     "preview": "預覽"
+  },
+  "composer": {
+    "send": "傳送",
+    "sendMenu": "更多傳送方式",
+    "startAsTask": "作為任務開始",
+    "stop": "停止",
+    "queue": "排隊",
+    "queueHint": "目前回覆結束後再傳送",
+    "interject": "立即插話",
+    "interjectUnsupported": "此智慧體回覆中無法接收新訊息，請改為排隊。",
+    "queued": "已排隊，將在目前回覆結束後傳送。",
+    "plus": "新增",
+    "commands": "指令",
+    "agentLocked": "{{name}} · 此對話已固定",
+    "runtime": {
+      "button": "模型 · 檔位 · 權限",
+      "model": "模型",
+      "tier": "檔位",
+      "permission": "權限"
+    },
+    "chips": {
+      "worktree": "獨立工作副本",
+      "local": "本機"
+    }
   }
 }
