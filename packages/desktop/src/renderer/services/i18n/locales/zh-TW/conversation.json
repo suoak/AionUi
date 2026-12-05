@@ -1920,5 +1920,12 @@
   "header": {
     "more": "更多",
     "schedule": "排程"
+  },
+  "details": {
+    "title": "詳細資訊",
+    "task": "任務",
+    "plan": "計畫",
+    "messages": "訊息",
+    "preview": "預覽"
   }
 }

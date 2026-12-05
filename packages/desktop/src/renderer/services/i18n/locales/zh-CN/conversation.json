@@ -1920,5 +1920,12 @@
   "header": {
     "more": "更多",
     "schedule": "定时"
+  },
+  "details": {
+    "title": "详情",
+    "task": "任务",
+    "plan": "计划",
+    "messages": "消息",
+    "preview": "预览"
   }
 }

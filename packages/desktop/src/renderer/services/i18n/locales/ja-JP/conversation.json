@@ -1920,5 +1920,12 @@
   "header": {
     "more": "その他",
     "schedule": "スケジュール"
+  },
+  "details": {
+    "title": "詳細",
+    "task": "タスク",
+    "plan": "プラン",
+    "messages": "メッセージ",
+    "preview": "プレビュー"
   }
 }

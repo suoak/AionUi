@@ -1920,5 +1920,12 @@
   "header": {
     "more": "더 보기",
     "schedule": "예약"
+  },
+  "details": {
+    "title": "세부 정보",
+    "task": "작업",
+    "plan": "계획",
+    "messages": "메시지",
+    "preview": "미리 보기"
   }
 }

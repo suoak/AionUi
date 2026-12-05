@@ -1920,5 +1920,12 @@
   "header": {
     "more": "Daha fazla",
     "schedule": "Zamanlama"
+  },
+  "details": {
+    "title": "Ayrıntılar",
+    "task": "Görev",
+    "plan": "Plan",
+    "messages": "Mesajlar",
+    "preview": "Önizleme"
   }
 }
