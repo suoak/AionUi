@@ -10,9 +10,9 @@
     "renameOk": "Enregistrer",
     "renameCancel": "Annuler",
     "renameSuccess": "Équipe renommée",
-    "archive": "Archive",
-    "archiveSuccess": "Team archived",
-    "archiveFailed": "Failed to archive team"
+    "archive": "Archiver",
+    "archiveSuccess": "Équipe archivée",
+    "archiveFailed": "Impossible d’archiver l’équipe"
   },
   "stopAgentFailed": "Échec de l'arrêt de cet assistant. Veuillez réessayer.",
   "work": {

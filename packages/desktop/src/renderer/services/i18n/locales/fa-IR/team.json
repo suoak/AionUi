@@ -10,9 +10,9 @@
     "renameOk": "ذخیره",
     "renameCancel": "لغو",
     "renameSuccess": "نام تیم تغییر کرد",
-    "archive": "Archive",
-    "archiveSuccess": "Team archived",
-    "archiveFailed": "Failed to archive team"
+    "archive": "بایگانی",
+    "archiveSuccess": "تیم بایگانی شد",
+    "archiveFailed": "بایگانی تیم ناموفق بود"
   },
   "stopAgentFailed": "توقف این دستیار ناموفق بود. لطفاً دوباره تلاش کنید.",
   "work": {
@@ -24,70 +24,70 @@
     "retryStart": "تلاش مجدد برای شروع"
   },
   "create": {
-    "title": "New Team",
+    "title": "تیم جدید",
     "namePlaceholder": "نام تیم",
-    "confirm": "Confirm Create",
+    "confirm": "تأیید ایجاد",
     "noSupportedAgents": "عامل پشتیبانی‌شده‌ای نصب نشده است",
-    "searchPlaceholder": "Search",
+    "searchPlaceholder": "جستجو",
     "noSearchResults": "نتیجه‌ای یافت نشد",
     "nameRequired": "لطفاً نام تیم را وارد کنید",
-    "selectFolder": "Select folder",
+    "selectFolder": "انتخاب پوشه",
     "recentLabel": "اخیر",
     "chooseDifferentFolder": "انتخاب پوشه دیگر",
     "error": "ایجاد تیم ناموفق بود",
-    "currentLeader": "Current Leader",
-    "setAsLeader": "Set as Leader",
-    "selectAtLeastOneMember": "Select at least one assistant as the Team Leader.",
-    "selectOneLeader": "Select one Team Leader",
-    "subtitle": "Let multiple AI assistants team up and collaborate. We suggest one team focuses on a single goal — create separate teams for different tasks.",
-    "nameLabel": "Team name",
-    "workspaceLabel": "Workspace",
-    "allAssistantsWithCount": "All assistants ({{count}})",
-    "selectedMembersTitleWithCount": "Selected members {{count}}",
+    "currentLeader": "سرپرست فعلی",
+    "setAsLeader": "تعیین به‌عنوان سرپرست",
+    "selectAtLeastOneMember": "دست‌کم یک دستیار را به‌عنوان سرپرست تیم انتخاب کنید.",
+    "selectOneLeader": "یک سرپرست تیم انتخاب کنید",
+    "subtitle": "چند دستیار هوش مصنوعی را در یک تیم کنار هم بگذارید تا همکاری کنند. پیشنهاد می‌کنیم هر تیم روی یک هدف تمرکز کند — برای کارهای مختلف تیم‌های جداگانه بسازید.",
+    "nameLabel": "نام تیم",
+    "workspaceLabel": "فضای کاری",
+    "allAssistantsWithCount": "همه دستیارها ({{count}})",
+    "selectedMembersTitleWithCount": "اعضای انتخاب‌شده {{count}}",
     "leaderLegend": "= سرپرست",
-    "membersHelper": "Choose team members and assign one Leader. The same assistant can be selected multiple times.",
-    "memberHint": "No suitable assistant as a member? After creation, let the Leader create temporary team members in chat."
+    "membersHelper": "اعضای تیم را انتخاب کنید و یک سرپرست تعیین کنید. یک دستیار را می‌توان چند بار انتخاب کرد.",
+    "memberHint": "دستیار مناسبی برای عضویت نیست؟ پس از ایجاد، بگذارید سرپرست در گفتگو اعضای موقت بسازد."
   },
   "removeAgent": {
     "confirmTitle": "حذف عضو تیم",
-    "confirmContent": "Remove this member from the team?",
-    "confirmContentActive": "This member is working. Remove it anyway? Its current work will be interrupted."
+    "confirmContent": "این عضو از تیم حذف شود؟",
+    "confirmContentActive": "این عضو در حال کار است. با این حال حذف شود؟ کار فعلی‌اش قطع می‌شود."
   },
   "emptyState": {
     "suggestions": {
       "debate": "برگزاری یک مناظره با عامل‌هایی که طرف‌های مختلف را می‌گیرند",
       "interview": "برنامه‌ریزی یک مصاحبه عمیق بین عامل‌ها",
       "expert_review": "تحلیل یک مسئله واحد توسط چندین متخصص",
-      "add_member": "Help me add a member good at ___ to the team"
+      "add_member": "کمکم کن عضوی را که در ___ مهارت دارد به تیم اضافه کنم"
     },
-    "leaderGreeting": "Hi, I'm the Leader. I understand your goal and coordinate the team — describe what you want and I'll arrange it.",
-    "memberGreeting": "Hi, I'm a team member. I take direction from the Leader and you."
+    "leaderGreeting": "سلام، من سرپرست هستم. هدف شما را درک می‌کنم و تیم را هماهنگ می‌کنم — بگویید چه می‌خواهید تا ترتیبش را بدهم.",
+    "memberGreeting": "سلام، من عضو تیم هستم. از سرپرست و شما دستور می‌گیرم."
   },
   "addMember": {
-    "title": "Add member",
-    "subtitle": "The same assistant can be added repeatedly",
-    "tellLeaderHint": "Not a good fit? You can also ask the Leader to arrange it.",
-    "tellLeaderCta": "Tell the Leader →",
-    "tellLeaderPrefill": "Help me add a member good at ___ to the team"
+    "title": "افزودن عضو",
+    "subtitle": "یک دستیار را می‌توان چند بار اضافه کرد",
+    "tellLeaderHint": "مناسب نیست؟ می‌توانید از سرپرست بخواهید ترتیبش را بدهد.",
+    "tellLeaderCta": "به سرپرست بگویید ←",
+    "tellLeaderPrefill": "کمکم کن عضوی را که در ___ مهارت دارد به تیم اضافه کنم"
   },
   "view": {
-    "label": "View",
-    "parallel": "Parallel",
-    "single": "Single",
+    "label": "نما",
+    "parallel": "موازی",
+    "single": "تکی",
     "board": "تابلو"
   },
   "warmup": {
-    "title": "Waking up the team…",
+    "title": "در حال بیدار کردن تیم…",
     "subtitle": "در حال آماده‌سازی اعضا",
-    "memberFailedTitle": "Member {{name}} failed to start",
-    "leaderFailedTitle": "Lead {{name}} failed to start",
-    "genericFailedTitle": "The team could not start",
-    "multiFailedTitle": "{{count}} members failed to start",
-    "leaderSuffix": " (Lead)",
-    "unknownError": "failed to start",
-    "memberFailedHint": "Switch its model above, or remove it from the bar on top, then retry.",
-    "leaderFailedHint": "Switch its model above, then retry.",
-    "retry": "Retry"
+    "memberFailedTitle": "عضو {{name}} راه‌اندازی نشد",
+    "leaderFailedTitle": "سرپرست {{name}} راه‌اندازی نشد",
+    "genericFailedTitle": "تیم راه‌اندازی نشد",
+    "multiFailedTitle": "{{count}} عضو راه‌اندازی نشدند",
+    "leaderSuffix": " (سرپرست)",
+    "unknownError": "راه‌اندازی نشد",
+    "memberFailedHint": "مدل آن را در بالا تغییر دهید یا آن را از نوار بالا حذف کنید، سپس دوباره تلاش کنید.",
+    "leaderFailedHint": "مدل آن را در بالا تغییر دهید و دوباره تلاش کنید.",
+    "retry": "تلاش دوباره"
   },
   "reorderMember": "برای تغییر ترتیب عضو بکشید",
   "agentActions": {

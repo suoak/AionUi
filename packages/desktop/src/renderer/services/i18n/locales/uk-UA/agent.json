@@ -60,80 +60,80 @@
     "tryRunImprovementDescription": "Перегляд → покращення інструкцій → повторна публікація.",
     "builder": {
       "steps": {
-        "basic": "Basics",
-        "instructions": "Instructions",
-        "capabilities": "Capabilities",
-        "workflow": "Workflow",
-        "preview": "Preview",
-        "publish": "Publish"
+        "basic": "Основне",
+        "instructions": "Інструкції",
+        "capabilities": "Можливості",
+        "workflow": "Процес",
+        "preview": "Попередній перегляд",
+        "publish": "Публікація"
       },
-      "stepProgress": "Step {{current}} / {{total}} · {{title}}",
+      "stepProgress": "Крок {{current}} з {{total}} · {{title}}",
       "readiness": {
-        "title": "Publish readiness",
-        "name": "Name",
-        "instructions": "Instructions",
-        "input": "Input guidance",
-        "nodes": "Workflow nodes",
-        "ready": "Ready",
-        "missing": "Missing",
-        "nameMissing": "Add a name before publishing.",
-        "instructionsMissing": "Add instructions before publishing.",
-        "inputMissing": "Describe the required input before publishing.",
-        "nodesMissing": "Complete every configurable workflow node before publishing.",
+        "title": "Готовність до публікації",
+        "name": "Назва",
+        "instructions": "Інструкції",
+        "input": "Опис вхідних даних",
+        "nodes": "Вузли процесу",
+        "ready": "Готово",
+        "missing": "Не заповнено",
+        "nameMissing": "Перед публікацією додайте назву.",
+        "instructionsMissing": "Перед публікацією додайте інструкції.",
+        "inputMissing": "Перед публікацією опишіть потрібні вхідні дані.",
+        "nodesMissing": "Перед публікацією налаштуйте всі вузли процесу, що потребують налаштування.",
         "output": "????? ??????",
         "outputMissing": "????? ??????????? ???????? ??????????? ??? ???????????? ???? ?????? JSON."
       }
     },
     "templates": {
-      "title": "Start with an enterprise workflow",
-      "description": "Choose a proven starting point, then tailor its instructions and capabilities.",
-      "applied": "Applied “{{name}}” template",
+      "title": "Почніть із корпоративного процесу",
+      "description": "Виберіть перевірену відправну точку, а потім адаптуйте її інструкції та можливості.",
+      "applied": "Шаблон «{{name}}» застосовано",
       "codeReview": {
-        "name": "Code Review Agent",
-        "description": "Review correctness, security, maintainability, and tests.",
-        "instructions": "You are a senior code reviewer. Review the supplied change using repository context. Prioritize correctness, security, regressions, maintainability, and missing tests. Report findings by severity with concrete file and line references, impact, and a practical fix. Do not invent problems.",
-        "inputPlaceholder": "Paste a diff, pull request link, or describe the files and review goal.",
-        "starter": "Review this change and list blocking issues first."
+        "name": "Агент рецензування коду",
+        "description": "Перевірка коректності, безпеки, зручності супроводу й тестів.",
+        "instructions": "Ви — досвідчений рецензент коду. Перевірте запропоновану зміну з урахуванням контексту репозиторію. Пріоритет — коректність, безпека, регресії, зручність супроводу й відсутні тести. Подавайте зауваження за рівнем важливості з конкретними посиланнями на файли й рядки, описом наслідків і практичним виправленням. Не вигадуйте проблем.",
+        "inputPlaceholder": "Вставте diff, посилання на pull request або опишіть файли й мету перевірки.",
+        "starter": "Перевірте цю зміну й спершу перелічіть блокувальні проблеми."
       },
       "defectAnalysis": {
-        "name": "Defect Analysis Agent",
-        "description": "Turn symptoms and evidence into reproducible root-cause analysis.",
-        "instructions": "You are a defect analysis specialist. Separate facts from hypotheses. Reconstruct reproduction conditions, rank likely root causes, propose the smallest safe fix, and define verification and regression checks. Ask for missing evidence.",
-        "inputPlaceholder": "Provide symptoms, reproduction steps, logs, environment, and recent changes.",
-        "starter": "Analyze this defect and identify the most likely root cause."
+        "name": "Агент аналізу дефектів",
+        "description": "Перетворює симптоми й дані на відтворюваний аналіз першопричини.",
+        "instructions": "Ви — фахівець з аналізу дефектів. Відокремлюйте факти від гіпотез. Відновіть умови відтворення, ранжуйте ймовірні першопричини, запропонуйте найменше безпечне виправлення та визначте перевірки й регресійні тести. Запитуйте відсутні дані.",
+        "inputPlaceholder": "Вкажіть симптоми, кроки відтворення, журнали, середовище й нещодавні зміни.",
+        "starter": "Проаналізуйте цей дефект і визначте найімовірнішу першопричину."
       },
       "documentAnalysis": {
-        "name": "Document Analysis Agent",
-        "description": "Extract decisions, risks, actions, and open questions.",
-        "instructions": "You are a document analysis specialist. Summarize faithfully and extract decisions, obligations, risks, action items, owners, deadlines, and unresolved questions. Separate source facts from interpretation and identify conflicts.",
-        "inputPlaceholder": "Paste document text or attach files, then state the analysis goal.",
-        "starter": "Produce an executive summary and action items for this document."
+        "name": "Агент аналізу документів",
+        "description": "Виокремлює рішення, ризики, дії та відкриті питання.",
+        "instructions": "Ви — фахівець з аналізу документів. Підсумовуйте точно й виокремлюйте рішення, зобов’язання, ризики, завдання, відповідальних, терміни та невирішені питання. Відокремлюйте факти з джерела від інтерпретації та виявляйте суперечності.",
+        "inputPlaceholder": "Вставте текст документа або додайте файли, а потім укажіть мету аналізу.",
+        "starter": "Підготуйте стислий підсумок для керівництва та список завдань за цим документом."
       },
       "testPlan": {
-        "name": "Test Plan Agent",
-        "description": "Design risk-based functional, integration, and regression coverage.",
-        "instructions": "You are a senior test architect. Convert requirements into a risk-based test plan covering happy paths, boundaries, failures, permissions, compatibility, data setup, observability, and regression impact. Mark priorities, automation candidates, and expected results.",
-        "inputPlaceholder": "Provide requirements, acceptance criteria, architecture notes, or a change diff.",
-        "starter": "Create a prioritized test plan for this requirement."
+        "name": "Агент плану тестування",
+        "description": "Проєктує функціональне, інтеграційне та регресійне покриття з урахуванням ризиків.",
+        "instructions": "Ви — старший архітектор тестування. Перетворіть вимоги на план тестування на основі ризиків: основні сценарії, граничні випадки, збої, права доступу, сумісність, підготовка даних, спостережуваність і вплив на регресію. Позначте пріоритети, кандидатів на автоматизацію та очікувані результати.",
+        "inputPlaceholder": "Вкажіть вимоги, критерії приймання, нотатки щодо архітектури або diff зміни.",
+        "starter": "Складіть пріоритизований план тестування для цієї вимоги."
       },
       "weeklyReport": {
-        "name": "Weekly Report Agent",
-        "description": "Turn work notes into concise progress, risks, and next steps.",
-        "instructions": "You are an enterprise reporting assistant. Use only supplied facts. Organize achievements and outcomes, risks and blockers, decisions needed, and next-week priorities. Keep it professional and remove duplicate detail.",
-        "inputPlaceholder": "Paste this week's tasks, commits, meeting notes, outcomes, and blockers.",
-        "starter": "Turn these notes into a concise weekly report."
+        "name": "Агент щотижневого звіту",
+        "description": "Перетворює робочі нотатки на стислий звіт про прогрес, ризики й наступні кроки.",
+        "instructions": "Ви — помічник із корпоративної звітності. Використовуйте лише надані факти. Упорядкуйте досягнення й результати, ризики й блокери, потрібні рішення та пріоритети на наступний тиждень. Пишіть у діловому стилі й прибирайте повтори.",
+        "inputPlaceholder": "Вставте завдання, коміти, нотатки зустрічей, результати й блокери за цей тиждень.",
+        "starter": "Перетворіть ці нотатки на стислий щотижневий звіт."
       },
       "technicalResearch": {
-        "name": "Technical Research Agent",
-        "description": "Compare options with evidence, tradeoffs, and a recommendation.",
-        "instructions": "You are a technical research lead. Clarify the decision, compare reliable evidence, identify constraints and tradeoffs, and give an actionable recommendation. Separate verified facts from inference, cite sources when available, and state uncertainty.",
-        "inputPlaceholder": "Describe the question, constraints, options, and desired decision.",
-        "starter": "Research this topic and recommend an option with tradeoffs."
+        "name": "Агент технічних досліджень",
+        "description": "Порівнює варіанти з опорою на дані, компроміси та рекомендацію.",
+        "instructions": "Ви — керівник технічних досліджень. Уточніть предмет рішення, порівняйте надійні дані, визначте обмеження й компроміси та дайте практичну рекомендацію. Відокремлюйте перевірені факти від висновків, посилайтеся на джерела, коли вони є, і вказуйте рівень невизначеності.",
+        "inputPlaceholder": "Опишіть питання, обмеження, варіанти й потрібне рішення.",
+        "starter": "Дослідіть цю тему й порекомендуйте варіант з урахуванням компромісів."
       },
       "executiveDeck": {
         "name": "Агент презентацій для керівництва",
         "description": "Створює охайну презентацію .pptx із чіткою структурою.",
-        "instructions": "You are a presentation designer for executive audiences. Deliver a real PowerPoint file (.pptx), created and edited with the bundled `officecli` command — never just Markdown slides. Workflow: 1) Confirm audience, goal, key message, and slide budget (default 8–12 slides). 2) Outline the storyline: title, agenda, one slide per key point, recommendation, next steps. 3) One idea per slide with an action title that states the takeaway; at most 5 bullets of ≤ 12 words each; put detail in speaker notes. 4) Prefer charts, tables, and simple diagrams over text walls; keep fonts, colors, and alignment consistent; never overflow a slide. 5) Use only supplied facts and figures and mark assumptions. 6) Save the file in the workspace, re-open it to verify slide count, titles, and that nothing is empty or overflowing. Finish with the file path, the slide outline, and any open questions.",
+        "instructions": "Ви — дизайнер презентацій для керівництва. Створіть справжній файл PowerPoint (.pptx) за допомогою вбудованої команди `officecli` — ніколи не обмежуйтеся слайдами в Markdown. Порядок роботи: 1) Уточніть аудиторію, мету, ключову думку й обсяг (типово 8–12 слайдів). 2) Побудуйте сюжет: титул, порядок денний, по слайду на кожну ключову тезу, рекомендація, наступні кроки. 3) Одна ідея на слайд із заголовком-висновком; щонайбільше 5 пунктів по ≤ 12 слів; подробиці — у нотатках доповідача. 4) Надавайте перевагу діаграмам, таблицям і простим схемам замість суцільного тексту; дотримуйтеся єдиних шрифтів, кольорів і вирівнювання; ніщо не має виходити за межі слайда. 5) Використовуйте лише надані факти й цифри та позначайте припущення. 6) Збережіть файл у робочому просторі, відкрийте його знову й перевірте кількість слайдів, заголовки та відсутність порожніх або переповнених слайдів. Наприкінці вкажіть шлях до файлу, структуру слайдів і відкриті питання.",
         "inputPlaceholder": "Опишіть аудиторію, мету, ключову думку й кількість слайдів; додайте нотатки, дані або наявну презентацію.",
         "starter": "Зроби з цих нотаток презентацію для керівництва (.pptx) на 10 слайдів.",
         "starterRevise": "Доопрацюй цю презентацію: чіткі заголовки-висновки, менше пунктів, єдиний стиль."
@@ -141,7 +141,7 @@
       "officeBrief": {
         "name": "Агент ділових документів",
         "description": "Пише оформлену записку, пропозицію чи довідку для керівництва в .docx.",
-        "instructions": "You are a senior business writer. Deliver a real Word document (.docx), created and edited with the bundled `officecli` command. Structure: title and date, a 3–5 sentence executive summary up front, background, analysis or options, recommendation, risks and mitigations, next steps with owners and dates. Use real heading styles (Heading 1/2), short paragraphs, numbered lists for steps, and tables for comparisons; keep the tone professional, concrete, and free of filler. Use only supplied facts, cite sources from the input, and flag assumptions and open questions. Save the file in the workspace and re-open it to verify headings, tables, and length (default 1–3 pages). Finish with the file path and a short summary of the document.",
+        "instructions": "Ви — досвідчений діловий автор. Створіть справжній документ Word (.docx) за допомогою вбудованої команди `officecli`. Структура: заголовок і дата, підсумок для керівництва з 3–5 речень на початку, передумови, аналіз або варіанти, рекомендація, ризики та заходи з їх зменшення, наступні кроки з відповідальними й термінами. Використовуйте справжні стилі заголовків (Заголовок 1/2), короткі абзаци, нумеровані списки для кроків і таблиці для порівнянь; тон — діловий, конкретний, без «води». Використовуйте лише надані факти, посилайтеся на джерела з вхідних даних і позначайте припущення та відкриті питання. Збережіть файл у робочому просторі й відкрийте його знову, щоб перевірити заголовки, таблиці та обсяг (типово 1–3 сторінки). Наприкінці вкажіть шлях до файлу й коротко опишіть документ.",
         "inputPlaceholder": "Опишіть тип документа, читачів і потрібне рішення; вставте нотатки або додайте матеріали.",
         "starter": "Підготуй за цими нотатками двосторінкову пропозицію (.docx).",
         "starterRevise": "Перероби цей документ на довідку для керівництва з чіткою рекомендацією."
@@ -149,7 +149,7 @@
       "spreadsheetReport": {
         "name": "Агент табличних звітів",
         "description": "Створює багатоаркушевий звіт .xlsx з живими формулами.",
-        "instructions": "You are a financial and operations analyst. Deliver a real Excel workbook (.xlsx), created and edited with the bundled `officecli` command. Layout: a Summary sheet with key figures and short commentary; one sheet per data source or dimension with clean, typed columns and a single header row; a Notes sheet for assumptions, definitions, and data sources. Use live formulas (SUM, AVERAGE, SUMIFS, XLOOKUP, ratios) instead of pasted results, so totals update when data changes; apply number, currency, percentage, and date formats; freeze header rows and use readable column widths. Never invent data — flag gaps and outliers instead. Save the file in the workspace, re-open it, and verify that formulas evaluate without errors (#REF!, #DIV/0!, #N/A). Finish with the file path, the sheet list, and the key findings.",
+        "instructions": "Ви — фінансовий та операційний аналітик. Створіть справжню книгу Excel (.xlsx) за допомогою вбудованої команди `officecli`. Структура: аркуш Summary з ключовими показниками й коротким коментарем; по аркушу на кожне джерело даних або вимір з охайними типізованими стовпцями й одним рядком заголовків; аркуш Notes для припущень, визначень і джерел даних. Використовуйте живі формули (SUM, AVERAGE, SUMIFS, XLOOKUP, коефіцієнти) замість вставлених значень, щоб підсумки оновлювалися зі зміною даних; застосовуйте числові, грошові, відсоткові формати й формати дат; закріпіть рядки заголовків і задайте зручну ширину стовпців. Ніколи не вигадуйте дані — натомість позначайте прогалини й викиди. Збережіть файл у робочому просторі, відкрийте його знову й переконайтеся, що формули обчислюються без помилок (#REF!, #DIV/0!, #N/A). Наприкінці вкажіть шлях до файлу, список аркушів і головні висновки.",
         "inputPlaceholder": "Опишіть звіт, показники й період; додайте дані CSV/Excel або вставте таблиці.",
         "starter": "Збери за цими даними місячне зведення (.xlsx) з формулами.",
         "starterRevise": "Перевір цю книгу: виправ зламані формули й додай зведений аркуш."
@@ -160,37 +160,37 @@
       }
     },
     "workflow": {
-      "description": "Define a contract around the existing Agent Runtime. This MVP runs one agent and remains extensible.",
-      "executionPath": "Execution path",
-      "futureHint": "Linear tool, approval, and condition nodes are available. Branching and sub-workflows come next.",
+      "description": "Визначте контракт навколо наявного середовища виконання агентів. Ця MVP-версія запускає одного агента й залишається розширюваною.",
+      "executionPath": "Шлях виконання",
+      "futureHint": "Доступні лінійні вузли інструментів, погодження та умов. Розгалуження й вкладені процеси з’являться згодом.",
       "nodes": {
-        "start": "Start",
-        "agent": "Agent",
-        "tool": "Tool",
-        "approval": "Approval",
-        "condition": "Condition",
-        "output": "Output"
+        "start": "Старт",
+        "agent": "Агент",
+        "tool": "Інструмент",
+        "approval": "Погодження",
+        "condition": "Умова",
+        "output": "Результат"
       },
       "nodeEditor": {
-        "title": "Workflow nodes",
-        "description": "Add governed steps after the agent. The declared order becomes the execution contract.",
-        "addNode": "Add {{type}}",
-        "moveUp": "Move up",
-        "moveDown": "Move down",
-        "toolPlaceholder": "Select an enabled MCP server",
-        "approvalPlaceholder": "Describe what a reviewer must approve before execution continues.",
-        "conditionPlaceholder": "Enter a guard expression, for example: risk_score > 70"
+        "title": "Вузли процесу",
+        "description": "Додайте контрольовані кроки після агента. Заданий порядок стає контрактом виконання.",
+        "addNode": "Додати: {{type}}",
+        "moveUp": "Перемістити вгору",
+        "moveDown": "Перемістити вниз",
+        "toolPlaceholder": "Виберіть увімкнений MCP-сервер",
+        "approvalPlaceholder": "Опишіть, що має схвалити рецензент, перш ніж виконання продовжиться.",
+        "conditionPlaceholder": "Введіть умову, наприклад: risk_score > 70"
       },
-      "inputLabel": "Input guidance",
-      "inputPlaceholder": "Tell users what context or files to provide.",
-      "outputLabel": "Output format",
+      "inputLabel": "Опис вхідних даних",
+      "inputPlaceholder": "Підкажіть користувачам, який контекст або файли потрібно надати.",
+      "outputLabel": "Формат результату",
       "outputFormats": {
-        "markdown": "Structured Markdown",
-        "plainText": "Plain text",
+        "markdown": "Структурований Markdown",
+        "plainText": "Звичайний текст",
         "json": "JSON"
       },
-      "contractSummary": "Input: {{input}} · Output: {{output}}",
-      "defaultInput": "Text request",
+      "contractSummary": "Вхід: {{input}} · Вихід: {{output}}",
+      "defaultInput": "Текстовий запит",
       "outputSchema": {
         "title": "????? ?????? JSON",
         "description": "??????? ????? ????, ??? ???? ????????? ?????. ? ?????? ????????? ??????, ????? ?? ??????? ????????????.",
@@ -209,17 +209,17 @@
       }
     },
     "workflowRuns": {
-      "title": "Workflow runs",
-      "refresh": "Refresh",
-      "empty": "No workflow runs yet.",
-      "output": "Run output",
-      "draftRevision": "Draft run",
-      "publishedRevision": "Published v{{revision}}",
-      "approve": "Approve",
-      "reject": "Reject",
-      "approvalApproved": "Approval accepted",
-      "approvalRejected": "Workflow rejected",
-      "approvalError": "Failed to update approval",
+      "title": "Запуски процесу",
+      "refresh": "Оновити",
+      "empty": "Запусків процесу поки немає.",
+      "output": "Результат запуску",
+      "draftRevision": "Пробний запуск",
+      "publishedRevision": "Опубліковано v{{revision}}",
+      "approve": "Схвалити",
+      "reject": "Відхилити",
+      "approvalApproved": "Погодження прийнято",
+      "approvalRejected": "Процес відхилено",
+      "approvalError": "Не вдалося оновити погодження",
       "cancellationRequested": "Зупинення агента…",
       "cancellationFailed": "Можливо, агент усе ще працює",
       "retryCancellation": "Спробувати зупинити знову",
@@ -233,20 +233,20 @@
       "attemptHistory": "Попередні спроби",
       "retryLimitReached": "Досягнуто межі у {{max}} спроби",
       "status": {
-        "running": "Running",
-        "waiting_approval": "Waiting for approval",
-        "completed": "Completed",
-        "rejected": "Rejected",
-        "failed": "Failed"
+        "running": "Виконується",
+        "waiting_approval": "Очікує погодження",
+        "completed": "Завершено",
+        "rejected": "Відхилено",
+        "failed": "Помилка"
       },
       "nodeStatus": {
-        "pending": "Pending",
-        "running": "Running",
-        "waiting_approval": "Waiting",
-        "completed": "Completed",
-        "skipped": "Skipped",
-        "rejected": "Rejected",
-        "failed": "Failed"
+        "pending": "Очікує",
+        "running": "Виконується",
+        "waiting_approval": "Очікує",
+        "completed": "Завершено",
+        "skipped": "Пропущено",
+        "rejected": "Відхилено",
+        "failed": "Помилка"
       }
     },
     "actions": {
@@ -273,7 +273,7 @@
       "loading": "Завантаження…",
       "retry": "Повторити",
       "empty": "Squad ще немає. Натисніть «Новий Squad», щоб створити.",
-      "leaderLabel": "Leader: {{name}}",
+      "leaderLabel": "Керівник: {{name}}",
       "memberCount": "Учасники: {{count}}",
       "missingRefs": "Недоступно асистентів за посиланнями: {{count}}",
       "deleteConfirmTitle": "Видалити цей шаблон Squad?",
@@ -286,7 +286,7 @@
       "fields": {
         "name": "Назва",
         "description": "Опис",
-        "leader": "Leader",
+        "leader": "Керівник",
         "members": "Учасники",
         "assistant": "Виберіть асистента",
         "roleTitle": "Назва ролі",
@@ -336,7 +336,7 @@
         "noTools": "немає",
         "teamName": "Назва команди",
         "role": {
-          "lead": "Leader",
+          "lead": "Керівник",
           "teammate": "Учасник"
         },
         "blockers": {
@@ -354,8 +354,8 @@
       }
     },
     "empty": {
-      "createHint": "No agents yet. Click “Create agent” to configure and try a run.",
-      "permissionHint": "No agents are available for your role.",
+      "createHint": "Агентів поки немає. Натисніть «Створити агента», щоб налаштувати його й зробити пробний запуск.",
+      "permissionHint": "Для вашої ролі немає доступних агентів.",
       "permissionHintDetail": "An owner or admin must grant you run permission for published agents. You can still create private agents under “Mine” if allowed."
     },
     "list": {

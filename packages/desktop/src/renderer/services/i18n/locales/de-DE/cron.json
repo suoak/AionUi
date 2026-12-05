@@ -27,7 +27,7 @@
     "notFound": "Aufgabe nicht gefunden",
     "executionModeDescriptionNew": "Jede Ausführung startet ein neues Gespräch, der vorherige Kontext wird nicht übernommen. Ideal für wiederkehrende Berichte oder Prüfungen, die unabhängig bleiben sollen.",
     "executionModeDescriptionExisting": "Jede Ausführung setzt das gleiche Gespräch fort, frühere Ergebnisse bleiben verfügbar. Ideal für Folgeaufgaben, die auf früheren Ausführungen aufbauen.",
-    "assistant": "Assistant"
+    "assistant": "Assistent"
   },
   "page": {
     "newTask": "Neue Aufgabe",
@@ -76,9 +76,9 @@
       "aionrsNoProvider": "Keine verfügbaren Modelle",
       "assistantLockedExistingConversation": "Aufgaben mit laufendem Gespräch müssen den ursprünglichen Assistenten behalten. Erstelle eine neue Aufgabe, um einen anderen Assistenten zu verwenden.",
       "teamTaskExecutionModeLockedReason": "Geplante Team-Aufgaben müssen im zugehörigen Team-Gespräch weiterlaufen, deshalb kann der Ausführungsmodus nicht geändert werden.",
-      "assistant": "Assistant",
-      "assistantRequired": "Please select an assistant",
-      "assistantPlaceholder": "Select the assistant to execute this task",
+      "assistant": "Assistent",
+      "assistantRequired": "Bitte wähle einen Assistenten aus",
+      "assistantPlaceholder": "Assistenten auswählen, der diese Aufgabe ausführt",
       "runAs": {
         "label": "Bei jedem Lauf",
         "conversation": "Öffnet eine Unterhaltung",

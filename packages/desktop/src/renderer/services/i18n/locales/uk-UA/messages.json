@@ -78,7 +78,7 @@
     "no": "Ні (esc)"
   },
   "copyLastOutput": {
-    "empty": "No response to copy yet"
+    "empty": "Поки немає відповіді для копіювання"
   },
   "fork": {
     "action": "Відгалузити звідси",

@@ -228,9 +228,9 @@
     "restartFailed": "Le redémarrage automatique n’est pas disponible en mode développement. Démarrez manuellement avec --safe-mode."
   },
   "appCrash": {
-    "title": "Something went wrong",
-    "description": "The page hit an unexpected error. Your conversation history is still saved. Reload to continue.",
-    "reload": "Reload"
+    "title": "Un problème est survenu",
+    "description": "La page a rencontré une erreur inattendue. Votre historique de conversation est toujours enregistré. Rechargez pour continuer.",
+    "reload": "Recharger"
   },
   "viewMoreLines_one": "Voir plus ({{count}} ligne)",
   "viewMoreLines_other": "Voir plus ({{count}} lignes)",

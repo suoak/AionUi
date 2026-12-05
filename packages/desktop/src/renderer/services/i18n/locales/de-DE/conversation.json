@@ -9,71 +9,71 @@
     "count_other": "{{count}} Runden"
   },
   "trajectory": {
-    "searchPlaceholder": "Search trajectory",
-    "allCategories": "All categories",
-    "rawMode": "Raw events",
-    "settings": "Trajectory settings",
-    "newRecords": "{{count}} new records",
-    "detailLoadFailed": "Could not load trajectory details",
+    "searchPlaceholder": "Verlauf durchsuchen",
+    "allCategories": "Alle Kategorien",
+    "rawMode": "Rohereignisse",
+    "settings": "Verlaufseinstellungen",
+    "newRecords": "{{count}} neue Einträge",
+    "detailLoadFailed": "Verlaufsdetails konnten nicht geladen werden",
     "category": {
-      "turn": "Turn",
-      "input": "Input",
-      "thinking": "Thinking",
-      "assistant": "Assistant",
+      "turn": "Runde",
+      "input": "Eingabe",
+      "thinking": "Denken",
+      "assistant": "Assistent",
       "tool": "Tool",
-      "approval": "Approval",
-      "compaction": "Compaction",
-      "recovery": "Recovery",
-      "cancellation": "Cancellation",
-      "error": "Error",
-      "attachment": "Attachment",
-      "raw": "Raw event"
+      "approval": "Freigabe",
+      "compaction": "Komprimierung",
+      "recovery": "Wiederherstellung",
+      "cancellation": "Abbruch",
+      "error": "Fehler",
+      "attachment": "Anhang",
+      "raw": "Rohereignis"
     },
     "status": {
-      "running": "Running",
-      "waiting": "Waiting",
-      "failed": "Failed",
-      "error": "Error",
-      "canceled": "Canceled",
-      "rejected": "Rejected",
-      "recovered": "Recovered",
-      "degraded": "Degraded",
-      "pending": "Pending",
-      "held": "Held",
-      "dispatching": "Dispatching",
-      "accepted": "Accepted",
-      "applied": "Applied",
-      "completed": "Completed",
-      "raw": "Raw"
+      "running": "Läuft",
+      "waiting": "Wartet",
+      "failed": "Fehlgeschlagen",
+      "error": "Fehler",
+      "canceled": "Abgebrochen",
+      "rejected": "Abgelehnt",
+      "recovered": "Wiederhergestellt",
+      "degraded": "Eingeschränkt",
+      "pending": "Ausstehend",
+      "held": "Zurückgehalten",
+      "dispatching": "Wird gesendet",
+      "accepted": "Angenommen",
+      "applied": "Angewendet",
+      "completed": "Abgeschlossen",
+      "raw": "Roh"
     },
     "overview": {
-      "turns": "Turns",
-      "steps": "Steps",
+      "turns": "Runden",
+      "steps": "Schritte",
       "tools": "Tools",
-      "errors": "Errors",
-      "duration": "Duration",
-      "firstOutput": "First output",
-      "inputTokens": "Input tokens",
-      "outputTokens": "Output tokens",
-      "cachedTokens": "Cached tokens",
-      "thinkingTokens": "Thinking tokens"
+      "errors": "Fehler",
+      "duration": "Dauer",
+      "firstOutput": "Erste Ausgabe",
+      "inputTokens": "Eingabe-Tokens",
+      "outputTokens": "Ausgabe-Tokens",
+      "cachedTokens": "Zwischengespeicherte Tokens",
+      "thinkingTokens": "Denk-Tokens"
     },
     "inspector": {
-      "empty": "Select a trajectory record",
+      "empty": "Wähle einen Verlaufseintrag aus",
       "status": "Status",
-      "timing": "Start / end / duration",
-      "tokens": "Input / output / cache / thinking tokens",
-      "turn": "Turn",
-      "step": "Step",
-      "sources": "Source sequences",
-      "input": "Input",
-      "output": "Output",
-      "errorCode": "Error code",
-      "truncation": "Truncation",
-      "retainedOutput": "Retained output reference",
-      "loadRetainedOutput": "Load complete output",
-      "structuredContent": "Structured result",
-      "detail": "Raw detail"
+      "timing": "Start / Ende / Dauer",
+      "tokens": "Eingabe- / Ausgabe- / Cache- / Denk-Tokens",
+      "turn": "Runde",
+      "step": "Schritt",
+      "sources": "Quellsequenzen",
+      "input": "Eingabe",
+      "output": "Ausgabe",
+      "errorCode": "Fehlercode",
+      "truncation": "Kürzung",
+      "retainedOutput": "Referenz auf gespeicherte Ausgabe",
+      "loadRetainedOutput": "Vollständige Ausgabe laden",
+      "structuredContent": "Strukturiertes Ergebnis",
+      "detail": "Rohdetails"
     },
     "title": "Verlauf",
     "tooltip": "Gesprächsverlauf anzeigen",
@@ -140,13 +140,13 @@
     "archive": "Archivieren",
     "archiveSuccess": "Archiviert",
     "archiveFailed": "Archivieren fehlgeschlagen",
-    "batchArchive": "Batch archive",
-    "batchArchiveConfirm": "Archive {{count}} selected topics? You can restore or delete them from Archived in Settings.",
-    "batchArchiveSuccess": "Archived {{count}} topics",
-    "archiveProject": "Archive project",
-    "archiveProjectTitle": "Archive project",
-    "archiveProjectConfirm": "Archive project \"{{name}}\"? Its {{count}} conversation(s) will be archived too. You can restore or delete them from Archived in Settings.",
-    "archiving": "Archiving...",
+    "batchArchive": "Mehrere archivieren",
+    "batchArchiveConfirm": "{{count}} ausgewählte Themen archivieren? Du kannst sie unter „Archiviert“ in den Einstellungen wiederherstellen oder löschen.",
+    "batchArchiveSuccess": "{{count}} Themen archiviert",
+    "archiveProject": "Projekt archivieren",
+    "archiveProjectTitle": "Projekt archivieren",
+    "archiveProjectConfirm": "Projekt „{{name}}“ archivieren? Seine {{count}} Unterhaltung(en) werden ebenfalls archiviert. Du kannst sie unter „Archiviert“ in den Einstellungen wiederherstellen oder löschen.",
+    "archiving": "Wird archiviert...",
     "evolveSkill": "In einen Skill umwandeln"
   },
   "agentError": {
@@ -167,12 +167,12 @@
         "title": "Zeitüberschreitung bei Modellanbieterer Anfrage"
       },
       "TEAM_SERVICE_UNAVAILABLE": {
-        "body": "The local team session is still starting or has been interrupted. Wait a moment and retry.",
-        "title": "Team service is not ready yet"
+        "body": "Die lokale Teamsitzung startet noch oder wurde unterbrochen. Warte einen Moment und versuche es erneut.",
+        "title": "Team-Dienst ist noch nicht bereit"
       },
       "MCP_TCP_READ_FAILED": {
-        "body": "CSBU WorkMate could not read the local team helper TCP response. Retry once, and restart the app if it keeps failing.",
-        "title": "Failed to read from the local team helper"
+        "body": "CSBU WorkMate konnte die TCP-Antwort des lokalen Team-Helfers nicht lesen. Versuche es einmal erneut und starte die App neu, wenn es weiterhin fehlschlägt.",
+        "title": "Lesen vom lokalen Team-Helfer fehlgeschlagen"
       },
       "USER_LLM_PROVIDER_RATE_LIMITED": {
         "body": "Der Anbieter drosselt derzeit Anfragen. Warte einen Moment, reduziere die Anfragehäufigkeit oder wechsle Modelle.",
@@ -184,8 +184,8 @@
         "body": "Stelle sicher, dass der aktuelle Arbeitsbereich-Pfad vorhanden ist."
       },
       "MCP_HTTP_RESPONSE_READ_FAILED": {
-        "body": "CSBU WorkMate could not read the local team helper response. Retry once, and if it keeps happening, restart the app.",
-        "title": "Failed to read the team helper response"
+        "body": "CSBU WorkMate konnte die Antwort des lokalen Team-Helfers nicht lesen. Versuche es einmal erneut und starte die App neu, wenn es weiterhin passiert.",
+        "title": "Antwort des Team-Helfers konnte nicht gelesen werden"
       },
       "USER_LLM_PROVIDER_INVALID_REQUEST": {
         "body": "Der Provider meldete, dass die Anfrage ungültig ist. Vereinfache die Nachricht oder überprüfe die Modell-/Provider-Einstellungen.",
@@ -196,16 +196,16 @@
         "title": "Unterhaltung ist beschäftigt"
       },
       "MCP_TOOL_RESPONSE_UNEXPECTED": {
-        "body": "CSBU WorkMate received an unexpected response from the local team helper. Retry once, and report it if the problem persists.",
-        "title": "The team helper returned an unexpected response"
+        "body": "CSBU WorkMate hat eine unerwartete Antwort vom lokalen Team-Helfer erhalten. Versuche es einmal erneut und melde es, wenn das Problem bestehen bleibt.",
+        "title": "Der Team-Helfer hat unerwartet geantwortet"
       },
       "USER_LLM_PROVIDER_GATEWAY_ERROR": {
         "body": "Der Anbieter hat einen Gateway- oder Servicefehler zurückgegeben. Versuche es später erneut oder nutze einen anderen Anbieter.",
         "title": "Modellanbieterer-Dienst nicht verfügbar"
       },
       "TEAM_ASSISTANT_FIELD_UNSUPPORTED": {
-        "body": "This team action must use assistant_id instead of legacy backend or agent fields.",
-        "title": "The request used a legacy team identity field"
+        "body": "Diese Team-Aktion muss assistant_id statt der alten Felder backend oder agent verwenden.",
+        "title": "Die Anfrage hat ein veraltetes Team-Identitätsfeld verwendet"
       },
       "USER_LLM_PROVIDER_CONFIG_ERROR": {
         "body": "Die Anbieteranfrage konnte nicht aus den aktuellen Einstellungen erstellt werden. Überprüfe Anmeldedaten, Region, Basis-URL und anbieterspezifische Konfiguration vor dem erneuten Versuchen.",
@@ -244,8 +244,8 @@
         "title": "Modell-Provider hat eine leere Antwort zurückgegeben"
       },
       "MCP_TOOL_REMOTE_ERROR": {
-        "body": "The local team helper returned an error while processing this request. Review the details below and retry after adjusting the team action.",
-        "title": "The local team helper rejected the request"
+        "body": "Der lokale Team-Helfer hat beim Verarbeiten dieser Anfrage einen Fehler gemeldet. Prüfe die Details unten und versuche es erneut, nachdem du die Team-Aktion angepasst hast.",
+        "title": "Der lokale Team-Helfer hat die Anfrage abgelehnt"
       },
       "USER_LLM_PROVIDER_AUTH_FAILED": {
         "body": "Der ausgewählte Anbieter lehnte den API-Schlüssel oder die Kontoanmeldedaten ab. Überprüfe die Anbietereinstellungen und versuche es erneut.",
@@ -280,8 +280,8 @@
         "title": "Tool-Schema wurde vom Provider abgelehnt"
       },
       "TEAM_ASSISTANT_ID_REQUIRED": {
-        "body": "Choose a real assistant from the available assistant catalog before creating or spawning a teammate.",
-        "title": "A teammate assistant must be selected"
+        "body": "Wähle einen echten Assistenten aus dem verfügbaren Assistentenkatalog, bevor du ein Teammitglied erstellst oder startest.",
+        "title": "Für das Teammitglied muss ein Assistent ausgewählt werden"
       },
       "USER_AGENT_INVALID_REQUEST": {
         "body": "Der ausgewählte Agent meldete, dass das ACP/JSON-RPC-Anfrageobjekt ungültig ist.",
@@ -312,8 +312,8 @@
         "title": "Der ausgewählte Agent konnte nicht gestartet werden"
       },
       "TEAM_ASSISTANT_NOT_FOUND": {
-        "body": "Refresh the assistant catalog, then choose another assistant for this teammate.",
-        "title": "The selected assistant is no longer available"
+        "body": "Aktualisiere den Assistentenkatalog und wähle dann einen anderen Assistenten für dieses Teammitglied.",
+        "title": "Der ausgewählte Assistent ist nicht mehr verfügbar"
       },
       "USER_AGENT_OPENCLAW_GATEWAY_UNREACHABLE": {
         "body": "OpenClaw Gateway wird nicht ausgeführt oder ist unter 127.0.0.1:18789 nicht erreichbar.\n\nStarte OpenClaw Gateway und versuche es erneut. Du kannst ausführen:\nopenclaw gateway status\nopenclaw gateway start",
@@ -340,8 +340,8 @@
         "title": "Die Agent-Sitzung ging verloren"
       },
       "RUNTIME_SESSION_NOT_FOUND": {
-        "body": "Codex could not resume this runtime thread. The task and history were preserved; start a new runtime session explicitly.",
-        "title": "Codex runtime session was not found"
+        "body": "Codex konnte diesen Laufzeit-Thread nicht fortsetzen. Aufgabe und Verlauf bleiben erhalten; starte ausdrücklich eine neue Laufzeitsitzung.",
+        "title": "Codex-Laufzeitsitzung nicht gefunden"
       },
       "USER_LLM_PROVIDER_AWS_SSO_EXPIRED": {
         "body": "Deine AWS-SSO-Sitzung ist abgelaufen. Führe 'aws sso login' für das passende profile aus und sende die Nachricht anschließend erneut.",
@@ -361,7 +361,7 @@
       }
     },
     "ownership": {
-      "unknown_upstream": "Upstream",
+      "unknown_upstream": "Vorgelagerter Dienst",
       "aionui": "App",
       "user_llm_provider": "Modellanbieter",
       "user_agent": "Agent"
@@ -391,9 +391,9 @@
       "WORKSPACE_PATH_UNAVAILABLE": "Der ausgewählte Arbeitsbereichspfad ist nicht verfügbar. Stelle sicher, dass der Arbeitsbereichspfad \"{{workspacePath}}\" vorhanden und zugänglich ist."
     },
     "codes": {
-      "TEAM_ASSISTANT_NOT_FOUND": "Assistant {{assistantId}} is no longer available. Refresh the assistant list and choose another one.",
-      "TEAM_ASSISTANT_ID_REQUIRED": "Please select an assistant before creating the team.",
-      "TEAM_ASSISTANT_FIELD_UNSUPPORTED": "Use assistant_id instead of {{field}}."
+      "TEAM_ASSISTANT_NOT_FOUND": "Assistent {{assistantId}} ist nicht mehr verfügbar. Aktualisiere die Assistentenliste und wähle einen anderen.",
+      "TEAM_ASSISTANT_ID_REQUIRED": "Wähle einen Assistenten aus, bevor du das Team erstellst.",
+      "TEAM_ASSISTANT_FIELD_UNSUPPORTED": "Verwende assistant_id statt {{field}}."
     }
   },
   "commandQueue": {
@@ -416,18 +416,18 @@
     "helpManual": ": werden hier aufbewahrt, ohne zu senden; sende jede mit „Jetzt senden“.",
     "modeToggle": "Sendemodus umschalten",
     "clear": "Entwurfsbox leeren",
-    "retry": "Retry",
-    "inputMode": "Input mode",
+    "retry": "Erneut versuchen",
+    "inputMode": "Eingabemodus",
     "followup": "Folgenachricht",
     "steer": "Aktuelle Runde steuern",
     "inject": "In aktuelle Runde einfügen",
     "capabilityChanged": "Der ausgewählte Eingabemodus wird nicht mehr unterstützt. Auf Folgenachricht umgestellt.",
-    "statusHeld": "Queued",
-    "statusDispatching": "Dispatching",
-    "statusAccepted": "Accepted",
-    "statusApplied": "Applied",
-    "statusCanceled": "Canceled",
-    "statusFailed": "Failed",
+    "statusHeld": "In Warteschlange",
+    "statusDispatching": "Wird gesendet",
+    "statusAccepted": "Angenommen",
+    "statusApplied": "Angewendet",
+    "statusCanceled": "Abgebrochen",
+    "statusFailed": "Fehlgeschlagen",
     "pendingSection": "Ausstehend",
     "recentSection": "Zuletzt",
     "mode": {
@@ -441,8 +441,8 @@
     "addToQueueShortcut": "⌘ + Enter / Ctrl + Enter",
     "midturnBlocked": "Ein Einwurf wird nicht unterstützt, während dieser Agent antwortet. Verwende stattdessen „Zum Entwurfsfach hinzufügen“.",
     "enterShortcut": "Enter",
-    "midturnBlockedSendHint": "This agent is still working, so the message can’t be sent directly. Save it to Draft box and send it later.",
-    "addToQueueBusyHint": "Save to Draft box and send it later."
+    "midturnBlockedSendHint": "Dieser Agent arbeitet noch, daher kann die Nachricht nicht direkt gesendet werden. Speichere sie im Entwurfsordner und sende sie später.",
+    "addToQueueBusyHint": "Im Entwurfsordner speichern und später senden."
   },
   "createFailed": "Gespräch konnte nicht erstellt werden",
   "agentTip": {
@@ -481,7 +481,7 @@
   },
   "terminal": {
     "truncated": "(frühere Ausgabe gekürzt)",
-    "exited": "Exit {{code}}",
+    "exited": "Beendet {{code}}",
     "stopped": "Gestoppt",
     "running": "Läuft",
     "stop": "Stopp"
@@ -638,20 +638,20 @@
   "explorer": {
     "imported": "{{count}} Datei(en) importiert",
     "importFailed": "Import der Dateien fehlgeschlagen",
-    "attachDuplicate": "This folder is already in the project",
+    "attachDuplicate": "Dieser Ordner ist bereits im Projekt",
     "tabs": {
       "files": "Dateien",
       "changes": "Änderungen"
     },
     "deleteConfirm": "„{{name}}“ löschen? Dies kann nicht rückgängig gemacht werden.",
     "copyFailed": "Pfad konnte nicht kopiert werden",
-    "removeFailed": "Couldn't remove the folder",
+    "removeFailed": "Ordner konnte nicht entfernt werden",
     "addedToChat": "{{name}} zum Chat hinzugefügt",
     "pathCopied": "Pfad kopiert",
-    "removeFolder": "Remove from project",
-    "attachFailed": "Couldn't add the folder",
+    "removeFolder": "Aus dem Projekt entfernen",
+    "attachFailed": "Ordner konnte nicht hinzugefügt werden",
     "namePlaceholder": "Name",
-    "addFolder": "Add folder to project",
+    "addFolder": "Ordner zum Projekt hinzufügen",
     "refreshFiles": "Dateien aktualisieren",
     "refreshChanges": "Änderungen aktualisieren",
     "collapseAll": "Alle einklappen",
@@ -736,7 +736,7 @@
       "managedWorktree": "WorkMate",
       "publish": {
         "messagePlaceholder": "Commit-Nachricht (Strg+Enter zum Committen)",
-        "commit": "Commit",
+        "commit": "Committen",
         "commitStaged": "Gestagte committen ({{count}})",
         "hooksWillRun": "Repository-Hooks werden ausgeführt: {{hooks}}",
         "noVerify": "Hooks überspringen (--no-verify)",
@@ -744,7 +744,7 @@
         "stageAllContent": "Nichts ist gestagt. Alle {{count}} Änderungen stagen und committen?",
         "stageAllOk": "Alle stagen und committen",
         "committed": "{{sha}} committet",
-        "push": "Push",
+        "push": "Pushen",
         "publishBranch": "Branch veröffentlichen",
         "pushing": "Push läuft…",
         "pushed": "Nach {{remote}}/{{branch}} gepusht",
@@ -812,7 +812,7 @@
         }
       }
     },
-    "attachOverlap": "This folder overlaps a folder already in the project",
+    "attachOverlap": "Dieser Ordner überschneidet sich mit einem Ordner, der bereits im Projekt ist",
     "renameFailed": "Umbenennen fehlgeschlagen",
     "importPartialFailed": "{{copied}} kopiert, {{failed}} fehlgeschlagen (Namenskonflikte oder nicht unterstützt)",
     "search": {
@@ -848,10 +848,10 @@
     "newConversation": "Neuer Chat"
   },
   "retainedOutput": {
-    "loadFull": "Load full output ({{size}})",
-    "loading": "Loading full output...",
-    "loadFailed": "Failed to load full output",
-    "previewNote": "Showing a preview of the retained tool output ({{size}} total)"
+    "loadFull": "Vollständige Ausgabe laden ({{size}})",
+    "loading": "Vollständige Ausgabe wird geladen...",
+    "loadFailed": "Vollständige Ausgabe konnte nicht geladen werden",
+    "previewNote": "Vorschau der gespeicherten Tool-Ausgabe ({{size}} insgesamt)"
   },
   "emptyState": {
     "greeting": "Hallo! Sag mir, was du brauchst, und ich lege los."
@@ -949,32 +949,32 @@
         "details": "Erfasst: {{time}} · Größe: {{size}}"
       },
       "noArtifacts": "Dieser Ausführung ist kein Plan oder Ziel zugeordnet",
-      "open": "Review",
-      "title": "Execution review",
-      "run": "Run",
-      "loadFailed": "Could not load execution review",
-      "noRuns": "No execution runs yet",
-      "overview": "Overview",
-      "changes": "Changes",
+      "open": "Prüfung",
+      "title": "Ausführungsprüfung",
+      "run": "Lauf",
+      "loadFailed": "Ausführungsprüfung konnte nicht geladen werden",
+      "noRuns": "Noch keine Ausführungen",
+      "overview": "Übersicht",
+      "changes": "Änderungen",
       "tools": "Tools",
-      "policy": "Policy",
-      "approvals": "Approvals",
-      "verification": "Verification",
-      "noChanges": "Workspace changes: None",
-      "viewDiff": "View diff",
-      "mode": "Mode",
+      "policy": "Richtlinie",
+      "approvals": "Freigaben",
+      "verification": "Verifizierung",
+      "noChanges": "Änderungen im Arbeitsbereich: keine",
+      "viewDiff": "Diff anzeigen",
+      "mode": "Modus",
       "agent": "Agent",
-      "runtime": "Runtime",
-      "runtimeSession": "Runtime session",
-      "runtimeState": "Runtime state",
-      "runtimeVersion": "Runtime version",
-      "isolation": "Planning isolation",
-      "started": "Started",
-      "finished": "Finished",
-      "duration": "Duration",
-      "artifact": "Plan / Goal artifact",
-      "usage": "Usage",
-      "result": "Result"
+      "runtime": "Laufzeit",
+      "runtimeSession": "Laufzeitsitzung",
+      "runtimeState": "Laufzeitstatus",
+      "runtimeVersion": "Laufzeitversion",
+      "isolation": "Planungsisolation",
+      "started": "Gestartet",
+      "finished": "Beendet",
+      "duration": "Dauer",
+      "artifact": "Plan- / Ziel-Artefakt",
+      "usage": "Nutzung",
+      "result": "Ergebnis"
     },
     "planning": {
       "guaranteed": "🛡 Strikte schreibgeschützte Planung",
@@ -1117,7 +1117,7 @@
     "deleteWithWorktree": "Mit Worktree löschen"
   },
   "fanout": {
-    "mode": "Fan-out",
+    "mode": "Auffächerung",
     "modeTip": "Dieselbe Aufgabe in 2–5 getrennten Worktrees ausführen, je ein Assistent, dann vergleichen und ein Ergebnis übernehmen",
     "options": "Fan-out-Optionen",
     "slots": "Slots (jeder mit dem eigenen Berechtigungsmodus des Assistenten)",
@@ -1128,7 +1128,7 @@
     "estimateTokens": "Token-Kosten: unbekannt",
     "permissionHint": "Keine Berechtigungsüberschreibung: Jeder Slot fragt so nach Freigabe wie sein Assistent sonst auch.",
     "slotCountInvalid": "Fan-out benötigt 2 bis 5 Slots.",
-    "title": "Fan-out",
+    "title": "Auffächerung",
     "notFound": "Diese Fan-out-Gruppe existiert nicht mehr.",
     "cancel": "Lauf abbrechen",
     "discard": "Alle verwerfen",
@@ -1194,7 +1194,7 @@
     },
     "estimateSize": "Erstellt {{count}} Worktrees; etwa {{size}} Speicherplatz ({{files}} verfolgte Dateien × {{count}}).",
     "estimateSizeAtLeast": "Erstellt {{count}} Worktrees; mindestens {{size}} Speicherplatz (großes Repository, Schätzung begrenzt).",
-    "siderTitle": "Fan-out",
+    "siderTitle": "Auffächerung",
     "viewDiff": "Slot {{slot}} ({{status}}): Diff anzeigen",
     "diffUnavailable": "Dieser Diff ist nicht verfügbar.",
     "diffBinary": "Binärdatei: kein Text-Diff.",
@@ -1295,7 +1295,7 @@
         "agent": "Agent",
         "system": "System"
       },
-      "trace": "Trace",
+      "trace": "Ablauf",
       "traceFileChanged": "Geändert {{path}}",
       "traceToolDenied": "Verweigert {{tool}}",
       "traceInterrupted": "Ausführung unterbrochen.",
@@ -1664,7 +1664,7 @@
       "promptPlaceholder": "Beschreiben Sie die Aufgabe für ein Ziel",
       "promptHint": "Variablen: {{field}} (ein Zielfeld), {{target}} (das ganze Ziel als JSON), {{seq}} (Eintragsnummer).",
       "targets": "Ziele",
-      "pathKindRepo": "Repositories",
+      "pathKindRepo": "Repositorys",
       "pathKindWorkspace": "Arbeitsbereiche",
       "targetsPlaceholder": "/path/to/repo-a\n/path/to/repo-b\n\noder ein JSON-Array / JSON Lines / CSV mit Spalte repo oder workspace",
       "targetsHint": "Ein absoluter Pfad pro Zeile oder JSON-/CSV-Objekte mit repo oder workspace plus Vorlagenfeldern. Höchstens 500.",
@@ -1726,43 +1726,43 @@
         "name": "Wochenbericht-Präsentationen (.pptx)",
         "description": "Ein Ordner pro Team mit Notizen und Daten der Woche → je Ordner eine weekly-report.pptx.",
         "title": "Wochenbericht-Präsentationen",
-        "prompt": "Read this week's notes, metrics, and documents in {{target}}. Using the bundled `officecli` command, create a 6–10 slide PowerPoint deck saved as {{output}} in that folder: title slide, highlights, key metrics (chart or table), progress against plan, risks and blockers, decisions needed, and next week's priorities. One idea per slide with an action title, at most 5 short bullets, and only facts from the folder. Re-open the deck to check that no slide is empty or overflowing."
+        "prompt": "Lies die Notizen, Kennzahlen und Dokumente dieser Woche in {{target}}. Erstelle mit dem mitgelieferten Befehl `officecli` ein PowerPoint-Deck mit 6–10 Folien und speichere es als {{output}} in diesem Ordner: Titelfolie, Highlights, wichtige Kennzahlen (Diagramm oder Tabelle), Fortschritt gegenüber Plan, Risiken und Blocker, nötige Entscheidungen und Prioritäten der nächsten Woche. Eine Idee pro Folie mit Aussagetitel, höchstens 5 kurze Aufzählungspunkte und nur Fakten aus dem Ordner. Öffne das Deck erneut und prüfe, dass keine Folie leer ist oder überläuft."
       },
       "departmentWorkbooks": {
         "name": "Abteilungs-Arbeitsmappen (.xlsx)",
         "description": "Ein Ordner pro Abteilung mit Rohdaten → je Ordner eine department-summary.xlsx mit Formeln.",
         "title": "Abteilungs-Übersichtsmappen",
-        "prompt": "Collect the data files (CSV, Excel, exports) in {{target}}. Using the bundled `officecli` command, build an Excel workbook saved as {{output}} in that folder with: a Summary sheet (key totals, trends, and short commentary), one cleaned data sheet per source with typed columns, and a Notes sheet listing sources and assumptions. Use live formulas for every total and ratio, apply number and date formats, and freeze header rows. Do not invent data; flag gaps. Re-open the workbook and confirm no formula shows an error."
+        "prompt": "Sammle die Datendateien (CSV, Excel, Exporte) in {{target}}. Erstelle mit dem mitgelieferten Befehl `officecli` eine Excel-Arbeitsmappe und speichere sie als {{output}} in diesem Ordner, mit: einem Blatt „Summary“ (wichtige Summen, Trends und kurzer Kommentar), einem bereinigten Datenblatt pro Quelle mit typisierten Spalten und einem Blatt „Notes“ mit Quellen und Annahmen. Verwende Live-Formeln für jede Summe und Kennzahl, wende Zahlen- und Datumsformate an und fixiere Kopfzeilen. Erfinde keine Daten; kennzeichne Lücken. Öffne die Arbeitsmappe erneut und prüfe, dass keine Formel einen Fehler anzeigt."
       },
       "clientBriefs": {
         "name": "Kunden-Briefings (.docx)",
         "description": "Ein Ordner pro Kunde mit Notizen und Unterlagen → je Ordner ein client-brief.docx.",
         "title": "Kunden-Briefings",
-        "prompt": "Review the notes, emails, and materials in {{target}}. Using the bundled `officecli` command, write a 1–2 page Word brief saved as {{output}} in that folder: client overview, current situation, goals, open issues and risks, recommended next steps with owners and dates, and key contacts. Use heading styles, short paragraphs, and a table where it helps. Only use facts from the folder and mark anything unconfirmed. Re-open the document to check its structure."
+        "prompt": "Sichte die Notizen, E-Mails und Unterlagen in {{target}}. Schreibe mit dem mitgelieferten Befehl `officecli` ein 1–2-seitiges Word-Briefing und speichere es als {{output}} in diesem Ordner: Kundenüberblick, aktuelle Lage, Ziele, offene Punkte und Risiken, empfohlene nächste Schritte mit Verantwortlichen und Terminen sowie wichtige Ansprechpartner. Verwende Überschriftenformate, kurze Absätze und wo hilfreich eine Tabelle. Verwende nur Fakten aus dem Ordner und kennzeichne Unbestätigtes. Öffne das Dokument erneut, um die Struktur zu prüfen."
       },
       "repoReview": {
         "name": "Repository-Review",
         "description": "Ein Repository pro Zeile → je Repository ein REVIEW.md und eine maschinenlesbare review-findings.json.",
         "title": "Repository-Review",
-        "prompt": "Review the repository at {{target}} for correctness, security, maintainability, and missing tests. Do not change source files. Write the human-readable report to {{output}} (summary, then findings ordered by severity with file and line references and a concrete fix) and the same findings to {{findings}} as JSON: {\"summary\": string, \"findings\": [{\"severity\": \"blocker\" | \"major\" | \"minor\" | \"info\", \"title\": string, \"file\"?: string, \"line\"?: integer, \"recommendation\"?: string}]}. Report only real, verifiable issues."
+        "prompt": "Prüfe das Repository unter {{target}} auf Korrektheit, Sicherheit, Wartbarkeit und fehlende Tests. Ändere keine Quelldateien. Schreibe den lesbaren Bericht nach {{output}} (Zusammenfassung, dann Befunde nach Schweregrad mit Datei- und Zeilenangaben und einer konkreten Lösung) und dieselben Befunde als JSON nach {{findings}}: {\"summary\": string, \"findings\": [{\"severity\": \"blocker\" | \"major\" | \"minor\" | \"info\", \"title\": string, \"file\"?: string, \"line\"?: integer, \"recommendation\"?: string}]}. Melde nur echte, überprüfbare Probleme."
       }
     }
   },
   "worktreeTerminal": {
     "title": "Terminal",
-    "start": "Start",
-    "stop": "Stop",
-    "show": "Show",
-    "hide": "Hide",
-    "attach": "Attach agent",
-    "detach": "Detach agent",
-    "openWorkspaceWarning": "Open a project workspace to start the worktree terminal",
-    "ptyUnavailable": "PTY unavailable",
-    "attachedHint": "Agent can read this terminal output while attached",
-    "detachedHint": "Agent attach removed — agent cannot read this terminal",
-    "desktopOnly": "Worktree terminal is desktop-only in this version. Open CSBU WorkMate desktop to use an embedded terminal for the current project worktree.",
-    "attachHelp": "Agent cannot read this terminal unless you click Attach agent. Uses the system shell via node-pty (MIT) + xterm.",
-    "selectWorkspace": "Select a workspace to choose the PTY working directory.",
+    "start": "Starten",
+    "stop": "Stoppen",
+    "show": "Einblenden",
+    "hide": "Ausblenden",
+    "attach": "Agent verbinden",
+    "detach": "Agent trennen",
+    "openWorkspaceWarning": "Öffne einen Projektarbeitsbereich, um das Worktree-Terminal zu starten",
+    "ptyUnavailable": "PTY nicht verfügbar",
+    "attachedHint": "Solange verbunden, kann der Agent die Terminalausgabe lesen",
+    "detachedHint": "Agent getrennt – der Agent kann dieses Terminal nicht lesen",
+    "desktopOnly": "Das Worktree-Terminal gibt es in dieser Version nur in der Desktop-App. Öffne CSBU WorkMate Desktop, um ein eingebettetes Terminal für den Worktree des aktuellen Projekts zu nutzen.",
+    "attachHelp": "Der Agent kann dieses Terminal nur lesen, wenn du auf „Agent verbinden“ klickst. Verwendet die System-Shell über node-pty (MIT) + xterm.",
+    "selectWorkspace": "Wähle einen Arbeitsbereich, um das PTY-Arbeitsverzeichnis festzulegen.",
     "resize": "Terminalhöhe ändern"
   },
   "header": {

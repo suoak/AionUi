@@ -9,71 +9,71 @@
     "count_other": "{{count}} dönüş"
   },
   "trajectory": {
-    "searchPlaceholder": "Search trajectory",
-    "allCategories": "All categories",
-    "rawMode": "Raw events",
-    "settings": "Trajectory settings",
-    "newRecords": "{{count}} new records",
-    "detailLoadFailed": "Could not load trajectory details",
+    "searchPlaceholder": "Yörüngede ara",
+    "allCategories": "Tüm kategoriler",
+    "rawMode": "Ham olaylar",
+    "settings": "Yörünge ayarları",
+    "newRecords": "{{count}} yeni kayıt",
+    "detailLoadFailed": "Yörünge ayrıntıları yüklenemedi",
     "category": {
-      "turn": "Turn",
-      "input": "Input",
-      "thinking": "Thinking",
-      "assistant": "Assistant",
-      "tool": "Tool",
-      "approval": "Approval",
-      "compaction": "Compaction",
-      "recovery": "Recovery",
-      "cancellation": "Cancellation",
-      "error": "Error",
-      "attachment": "Attachment",
-      "raw": "Raw event"
+      "turn": "Tur",
+      "input": "Girdi",
+      "thinking": "Düşünme",
+      "assistant": "Asistan",
+      "tool": "Araç",
+      "approval": "Onay",
+      "compaction": "Sıkıştırma",
+      "recovery": "Kurtarma",
+      "cancellation": "İptal",
+      "error": "Hata",
+      "attachment": "Ek",
+      "raw": "Ham olay"
     },
     "status": {
-      "running": "Running",
-      "waiting": "Waiting",
-      "failed": "Failed",
-      "error": "Error",
-      "canceled": "Canceled",
-      "rejected": "Rejected",
-      "recovered": "Recovered",
-      "degraded": "Degraded",
-      "pending": "Pending",
-      "held": "Held",
-      "dispatching": "Dispatching",
-      "accepted": "Accepted",
-      "applied": "Applied",
-      "completed": "Completed",
-      "raw": "Raw"
+      "running": "Çalışıyor",
+      "waiting": "Beklemede",
+      "failed": "Başarısız",
+      "error": "Hata",
+      "canceled": "İptal edildi",
+      "rejected": "Reddedildi",
+      "recovered": "Kurtarıldı",
+      "degraded": "Kısıtlı",
+      "pending": "Bekliyor",
+      "held": "Bekletildi",
+      "dispatching": "Gönderiliyor",
+      "accepted": "Kabul edildi",
+      "applied": "Uygulandı",
+      "completed": "Tamamlandı",
+      "raw": "Ham"
     },
     "overview": {
-      "turns": "Turns",
-      "steps": "Steps",
-      "tools": "Tools",
-      "errors": "Errors",
-      "duration": "Duration",
-      "firstOutput": "First output",
-      "inputTokens": "Input tokens",
-      "outputTokens": "Output tokens",
-      "cachedTokens": "Cached tokens",
-      "thinkingTokens": "Thinking tokens"
+      "turns": "Turlar",
+      "steps": "Adımlar",
+      "tools": "Araçlar",
+      "errors": "Hatalar",
+      "duration": "Süre",
+      "firstOutput": "İlk çıktı",
+      "inputTokens": "Girdi token’ları",
+      "outputTokens": "Çıktı token’ları",
+      "cachedTokens": "Önbelleğe alınmış token’lar",
+      "thinkingTokens": "Düşünme token’ları"
     },
     "inspector": {
-      "empty": "Select a trajectory record",
-      "status": "Status",
-      "timing": "Start / end / duration",
-      "tokens": "Input / output / cache / thinking tokens",
-      "turn": "Turn",
-      "step": "Step",
-      "sources": "Source sequences",
-      "input": "Input",
-      "output": "Output",
-      "errorCode": "Error code",
-      "truncation": "Truncation",
-      "retainedOutput": "Retained output reference",
-      "loadRetainedOutput": "Load complete output",
-      "structuredContent": "Structured result",
-      "detail": "Raw detail"
+      "empty": "Bir yörünge kaydı seçin",
+      "status": "Durum",
+      "timing": "Başlangıç / bitiş / süre",
+      "tokens": "Girdi / çıktı / önbellek / düşünme token’ları",
+      "turn": "Tur",
+      "step": "Adım",
+      "sources": "Kaynak dizileri",
+      "input": "Girdi",
+      "output": "Çıktı",
+      "errorCode": "Hata kodu",
+      "truncation": "Kırpma",
+      "retainedOutput": "Saklanan çıktı referansı",
+      "loadRetainedOutput": "Tam çıktıyı yükle",
+      "structuredContent": "Yapılandırılmış sonuç",
+      "detail": "Ham ayrıntı"
     },
     "title": "Yörünge",
     "tooltip": "Sohbet yörüngesini görüntüle",
@@ -102,20 +102,20 @@
     "markAsUnread": "Okunmadı olarak işaretle",
     "reorderPinned": "Sabitlenmiş sohbetin sırasını değiştirmek için sürükleyin",
     "projectsSection": "Projeler",
-    "batchManage": "Batch Manage",
-    "pin": "Pin",
+    "batchManage": "Toplu yönet",
+    "pin": "Sabitle",
     "renamePlaceholder": "Lütfen yeni bir isim girin",
     "forkedConversation": "Çatallanmış konuşma",
-    "batchDeleteConfirm": "Delete {{count}} selected topics?",
-    "batchNoSelection": "Please select topics first",
+    "batchDeleteConfirm": "Seçili {{count}} konu silinsin mi?",
+    "batchNoSelection": "Önce konuları seçin",
     "renameFailed": "Yeniden adlandırma başarısız oldu",
-    "unpin": "Unpin",
-    "selectedCount": "{{count}} selected",
+    "unpin": "Sabitlemeyi kaldır",
+    "selectedCount": "{{count}} seçildi",
     "yesterday": "Dün",
-    "selectAll": "Select All",
-    "batchDeleteSuccess": "{{count}} topics deleted",
+    "selectAll": "Tümünü seç",
+    "batchDeleteSuccess": "{{count}} konu silindi",
     "cancelEdit": "İptal",
-    "batchModeExit": "Exit Batch Mode",
+    "batchModeExit": "Toplu moddan çık",
     "confirmDelete": "Sil",
     "cancelDelete": "İptal",
     "saveName": "Kaydet",
@@ -123,30 +123,30 @@
     "forkedFrom": "“{{name}}” konuşmasından çatallandı",
     "earlier": "Daha Eski",
     "recent7Days": "Son 7 Gün",
-    "pinFailed": "Pin operation failed",
+    "pinFailed": "Sabitleme başarısız oldu",
     "renameSuccess": "Başarıyla yeniden adlandırıldı",
     "recents": "Son",
-    "batchDelete": "Batch Delete",
+    "batchDelete": "Toplu sil",
     "conversationsSection": "Konuşmalar",
-    "export": "Export",
+    "export": "Dışa aktar",
     "rename": "Yeniden Adlandır",
     "today": "Bugün",
-    "pinnedSection": "Pinned",
+    "pinnedSection": "Sabitlenenler",
     "deleteSuccess": "Başarıyla silindi",
     "batchDeleteConfirm_one": "Delete {{count}} selected topics?",
-    "batchDeleteConfirm_other": "Delete {{count}} selected topics?",
+    "batchDeleteConfirm_other": "Seçili {{count}} konu silinsin mi?",
     "batchDeleteSuccess_one": "{{count}} topics deleted",
-    "batchDeleteSuccess_other": "{{count}} topics deleted",
+    "batchDeleteSuccess_other": "{{count}} konu silindi",
     "archive": "Arşivle",
     "archiveSuccess": "Arşivlendi",
     "archiveFailed": "Arşivleme başarısız",
-    "batchArchive": "Batch archive",
-    "batchArchiveConfirm": "Archive {{count}} selected topics? You can restore or delete them from Archived in Settings.",
-    "batchArchiveSuccess": "Archived {{count}} topics",
-    "archiveProject": "Archive project",
-    "archiveProjectTitle": "Archive project",
-    "archiveProjectConfirm": "Archive project \"{{name}}\"? Its {{count}} conversation(s) will be archived too. You can restore or delete them from Archived in Settings.",
-    "archiving": "Archiving...",
+    "batchArchive": "Toplu arşivle",
+    "batchArchiveConfirm": "Seçili {{count}} konu arşivlensin mi? Bunları Ayarlar’daki Arşiv bölümünden geri yükleyebilir veya silebilirsiniz.",
+    "batchArchiveSuccess": "{{count}} konu arşivlendi",
+    "archiveProject": "Projeyi arşivle",
+    "archiveProjectTitle": "Projeyi arşivle",
+    "archiveProjectConfirm": "“{{name}}” projesi arşivlensin mi? {{count}} konuşması da arşivlenecek. Bunları Ayarlar’daki Arşiv bölümünden geri yükleyebilir veya silebilirsiniz.",
+    "archiving": "Arşivleniyor…",
     "evolveSkill": "Beceriye dönüştür"
   },
   "agentError": {
@@ -167,12 +167,12 @@
         "title": "Model sağlayıcı isteği zaman aşımına uğradı"
       },
       "TEAM_SERVICE_UNAVAILABLE": {
-        "body": "The local team session is still starting or has been interrupted. Wait a moment and retry.",
-        "title": "Team service is not ready yet"
+        "body": "Yerel ekip oturumu hâlâ başlıyor veya kesintiye uğradı. Biraz bekleyip yeniden deneyin.",
+        "title": "Ekip hizmeti henüz hazır değil"
       },
       "MCP_TCP_READ_FAILED": {
-        "body": "CSBU WorkMate could not read the local team helper TCP response. Retry once, and restart the app if it keeps failing.",
-        "title": "Failed to read from the local team helper"
+        "body": "CSBU WorkMate yerel ekip yardımcısının TCP yanıtını okuyamadı. Bir kez yeniden deneyin; hata sürerse uygulamayı yeniden başlatın.",
+        "title": "Yerel ekip yardımcısından okunamadı"
       },
       "USER_LLM_PROVIDER_RATE_LIMITED": {
         "body": "Sağlayıcı geçici olarak istekleri sınırlıyor. Bir süre bekleyin, istek sıklığını azaltın veya model değiştirin.",
@@ -184,8 +184,8 @@
         "body": "Geçerli çalışma alanı yolunun gerçekten var olduğundan emin olun."
       },
       "MCP_HTTP_RESPONSE_READ_FAILED": {
-        "body": "CSBU WorkMate could not read the local team helper response. Retry once, and if it keeps happening, restart the app.",
-        "title": "Failed to read the team helper response"
+        "body": "CSBU WorkMate yerel ekip yardımcısının yanıtını okuyamadı. Bir kez yeniden deneyin; sorun sürerse uygulamayı yeniden başlatın.",
+        "title": "Ekip yardımcısının yanıtı okunamadı"
       },
       "USER_LLM_PROVIDER_INVALID_REQUEST": {
         "body": "Sağlayıcı isteğin geçersiz olduğunu bildirdi. Mesajı sadeleştirin veya model/sağlayıcı ayarlarını kontrol edin.",
@@ -196,16 +196,16 @@
         "title": "Konuşma meşgul"
       },
       "MCP_TOOL_RESPONSE_UNEXPECTED": {
-        "body": "CSBU WorkMate received an unexpected response from the local team helper. Retry once, and report it if the problem persists.",
-        "title": "The team helper returned an unexpected response"
+        "body": "CSBU WorkMate yerel ekip yardımcısından beklenmeyen bir yanıt aldı. Bir kez yeniden deneyin; sorun sürerse bildirin.",
+        "title": "Ekip yardımcısı beklenmeyen bir yanıt döndürdü"
       },
       "USER_LLM_PROVIDER_GATEWAY_ERROR": {
         "body": "Sağlayıcı ağ geçidi veya hizmet hatası döndürdü. Daha sonra tekrar deneyin veya başka bir sağlayıcı kullanın.",
         "title": "Model sağlayıcı hizmeti kullanılamıyor"
       },
       "TEAM_ASSISTANT_FIELD_UNSUPPORTED": {
-        "body": "This team action must use assistant_id instead of legacy backend or agent fields.",
-        "title": "The request used a legacy team identity field"
+        "body": "Bu ekip eylemi eski backend veya agent alanları yerine assistant_id kullanmalıdır.",
+        "title": "İstek eski bir ekip kimliği alanı kullandı"
       },
       "USER_LLM_PROVIDER_CONFIG_ERROR": {
         "body": "Geçerli ayarlardan sağlayıcı isteği oluşturulamadı. Kimlik bilgilerini, bölgeyi, Base URL ve sağlayıcıya özel ayarları kontrol edip yeniden deneyin.",
@@ -244,8 +244,8 @@
         "title": "Model sağlayıcı boş yanıt döndürdü"
       },
       "MCP_TOOL_REMOTE_ERROR": {
-        "body": "The local team helper returned an error while processing this request. Review the details below and retry after adjusting the team action.",
-        "title": "The local team helper rejected the request"
+        "body": "Yerel ekip yardımcısı bu isteği işlerken bir hata döndürdü. Aşağıdaki ayrıntıları inceleyin ve ekip eylemini düzenledikten sonra yeniden deneyin.",
+        "title": "Yerel ekip yardımcısı isteği reddetti"
       },
       "USER_LLM_PROVIDER_AUTH_FAILED": {
         "body": "Seçili sağlayıcı API anahtarını veya hesap kimlik bilgilerini reddetti. Sağlayıcı ayarlarını kontrol edip tekrar deneyin.",
@@ -280,8 +280,8 @@
         "title": "Araç şeması sağlayıcı tarafından reddedildi"
       },
       "TEAM_ASSISTANT_ID_REQUIRED": {
-        "body": "Choose a real assistant from the available assistant catalog before creating or spawning a teammate.",
-        "title": "A teammate assistant must be selected"
+        "body": "Bir ekip üyesi oluşturmadan veya başlatmadan önce kullanılabilir asistan kataloğundan gerçek bir asistan seçin.",
+        "title": "Bir ekip üyesi asistanı seçilmelidir"
       },
       "USER_AGENT_INVALID_REQUEST": {
         "body": "Seçili Agent, ACP/JSON-RPC istek nesnesinin geçersiz olduğunu bildirdi.",
@@ -312,8 +312,8 @@
         "title": "Seçili ajan başlatılamadı"
       },
       "TEAM_ASSISTANT_NOT_FOUND": {
-        "body": "Refresh the assistant catalog, then choose another assistant for this teammate.",
-        "title": "The selected assistant is no longer available"
+        "body": "Asistan kataloğunu yenileyin, ardından bu ekip üyesi için başka bir asistan seçin.",
+        "title": "Seçilen asistan artık kullanılamıyor"
       },
       "USER_AGENT_OPENCLAW_GATEWAY_UNREACHABLE": {
         "body": "OpenClaw Gateway çalışmıyor veya 127.0.0.1:18789 adresine ulaşılamıyor.\n\nOpenClaw Gateway'i başlatıp tekrar deneyin. Şu komutları çalıştırabilirsiniz:\nopenclaw gateway status\nopenclaw gateway start",
@@ -340,8 +340,8 @@
         "title": "Ajan oturumu kayboldu"
       },
       "RUNTIME_SESSION_NOT_FOUND": {
-        "body": "Codex could not resume this runtime thread. The task and history were preserved; start a new runtime session explicitly.",
-        "title": "Codex runtime session was not found"
+        "body": "Codex bu çalışma ortamı iş parçacığını sürdüremedi. Görev ve geçmiş korundu; açıkça yeni bir çalışma ortamı oturumu başlatın.",
+        "title": "Codex çalışma ortamı oturumu bulunamadı"
       },
       "USER_LLM_PROVIDER_AWS_SSO_EXPIRED": {
         "body": "AWS SSO oturumunuzun süresi doldu. Eşleşen profile için 'aws sso login' komutunu çalıştırın, ardından mesajı yeniden gönderin.",
@@ -406,18 +406,18 @@
     "helpManual": ": gönderilmeden burada tutulur; her birini \"Şimdi gönder\" ile yolla.",
     "modeToggle": "Gönderim modunu değiştir",
     "clear": "Taslak kutusunu temizle",
-    "retry": "Retry",
-    "inputMode": "Input mode",
+    "retry": "Yeniden dene",
+    "inputMode": "Giriş modu",
     "followup": "Takip mesajı",
     "steer": "Geçerli turu yönlendir",
     "inject": "Geçerli tura ekle",
     "capabilityChanged": "Seçilen giriş modu artık desteklenmiyor. Takip mesajına geçildi.",
-    "statusHeld": "Queued",
-    "statusDispatching": "Dispatching",
-    "statusAccepted": "Accepted",
-    "statusApplied": "Applied",
-    "statusCanceled": "Canceled",
-    "statusFailed": "Failed",
+    "statusHeld": "Sırada",
+    "statusDispatching": "Gönderiliyor",
+    "statusAccepted": "Kabul edildi",
+    "statusApplied": "Uygulandı",
+    "statusCanceled": "İptal edildi",
+    "statusFailed": "Başarısız",
     "pendingSection": "Bekleyen",
     "recentSection": "Son",
     "mode": {
@@ -431,20 +431,20 @@
     "addToQueueShortcut": "⌘ + Enter / Ctrl + Enter",
     "midturnBlocked": "Bu aracı yanıt verirken araya girmek desteklenmiyor. Bunun yerine Taslak kutusuna ekle'yi kullanın.",
     "enterShortcut": "Enter",
-    "midturnBlockedSendHint": "This agent is still working, so the message can’t be sent directly. Save it to Draft box and send it later.",
-    "addToQueueBusyHint": "Save to Draft box and send it later."
+    "midturnBlockedSendHint": "Bu ajan hâlâ çalışıyor, bu yüzden mesaj doğrudan gönderilemez. Taslaklara kaydedip daha sonra gönderin.",
+    "addToQueueBusyHint": "Taslaklara kaydedin ve daha sonra gönderin."
   },
   "createError": {
     "pathVariants": {
       "WORKSPACE_PATH_UNAVAILABLE": "Seçilen çalışma alanı yolu kullanılamıyor. Çalışma alanı yolu \"{{workspacePath}}\" gerçekten var ve erişilebilir olduğundan emin olun."
     },
     "codes": {
-      "TEAM_ASSISTANT_NOT_FOUND": "Assistant {{assistantId}} is no longer available. Refresh the assistant list and choose another one.",
-      "TEAM_ASSISTANT_ID_REQUIRED": "Please select an assistant before creating the team.",
-      "TEAM_ASSISTANT_FIELD_UNSUPPORTED": "Use assistant_id instead of {{field}}."
+      "TEAM_ASSISTANT_NOT_FOUND": "{{assistantId}} asistanı artık kullanılamıyor. Asistan listesini yenileyip başka bir asistan seçin.",
+      "TEAM_ASSISTANT_ID_REQUIRED": "Ekibi oluşturmadan önce bir asistan seçin.",
+      "TEAM_ASSISTANT_FIELD_UNSUPPORTED": "{{field}} yerine assistant_id kullanın."
     }
   },
-  "createFailed": "Failed to create conversation",
+  "createFailed": "Konuşma oluşturulamadı",
   "agentTip": {
     "codes": {
       "CODEX_RETRYING": {
@@ -528,7 +528,7 @@
       "other": "Diğer"
     }
   },
-  "noModelConfigured": "No model configured. Please configure in settings.",
+  "noModelConfigured": "Yapılandırılmış model yok. Lütfen ayarlardan yapılandırın.",
   "skill_generator": {
     "title": "Yetenek/Kural Oluştur",
     "description": "Oluşturmak için konuşma geçmişini analiz et:",
@@ -638,20 +638,20 @@
   "explorer": {
     "imported": "{{count}} dosya içe aktarıldı",
     "importFailed": "Dosyalar içe aktarılamadı",
-    "attachDuplicate": "This folder is already in the project",
+    "attachDuplicate": "Bu klasör zaten projede",
     "tabs": {
       "files": "Dosyalar",
       "changes": "Değişiklikler"
     },
     "deleteConfirm": "“{{name}}” silinsin mi? Bu geri alınamaz.",
     "copyFailed": "Yol kopyalanamadı",
-    "removeFailed": "Couldn't remove the folder",
+    "removeFailed": "Klasör kaldırılamadı",
     "addedToChat": "{{name}} sohbete eklendi",
     "pathCopied": "Yol kopyalandı",
-    "removeFolder": "Remove from project",
-    "attachFailed": "Couldn't add the folder",
+    "removeFolder": "Projeden kaldır",
+    "attachFailed": "Klasör eklenemedi",
     "namePlaceholder": "Ad",
-    "addFolder": "Add folder to project",
+    "addFolder": "Projeye klasör ekle",
     "refreshFiles": "Dosyaları yenile",
     "refreshChanges": "Değişiklikleri yenile",
     "collapseAll": "Tümünü daralt",
@@ -812,7 +812,7 @@
         }
       }
     },
-    "attachOverlap": "This folder overlaps a folder already in the project",
+    "attachOverlap": "Bu klasör projedeki bir klasörle çakışıyor",
     "renameFailed": "Yeniden adlandırılamadı",
     "importPartialFailed": "{{copied}} kopyalandı, {{failed}} başarısız (ad çakışması veya desteklenmiyor)",
     "search": {
@@ -848,10 +848,10 @@
     "newConversation": "Yeni Sohbet"
   },
   "retainedOutput": {
-    "loadFull": "Load full output ({{size}})",
-    "loading": "Loading full output...",
-    "loadFailed": "Failed to load full output",
-    "previewNote": "Showing a preview of the retained tool output ({{size}} total)"
+    "loadFull": "Tam çıktıyı yükle ({{size}})",
+    "loading": "Tam çıktı yükleniyor…",
+    "loadFailed": "Tam çıktı yüklenemedi",
+    "previewNote": "Saklanan araç çıktısının önizlemesi gösteriliyor (toplam {{size}})"
   },
   "emptyState": {
     "greeting": "Merhaba! Ne istediğinizi söyleyin, hemen başlayayım."
@@ -949,32 +949,32 @@
         "details": "Kayıt: {{time}} · Boyut: {{size}}"
       },
       "noArtifacts": "Bu çalıştırmayla bağlantılı plan veya hedef yok",
-      "open": "Review",
-      "title": "Execution review",
-      "run": "Run",
-      "loadFailed": "Could not load execution review",
-      "noRuns": "No execution runs yet",
-      "overview": "Overview",
-      "changes": "Changes",
-      "tools": "Tools",
-      "policy": "Policy",
-      "approvals": "Approvals",
-      "verification": "Verification",
-      "noChanges": "Workspace changes: None",
-      "viewDiff": "View diff",
-      "mode": "Mode",
-      "agent": "Agent",
-      "runtime": "Runtime",
-      "runtimeSession": "Runtime session",
-      "runtimeState": "Runtime state",
-      "runtimeVersion": "Runtime version",
-      "isolation": "Planning isolation",
-      "started": "Started",
-      "finished": "Finished",
-      "duration": "Duration",
-      "artifact": "Plan / Goal artifact",
-      "usage": "Usage",
-      "result": "Result"
+      "open": "İncele",
+      "title": "Yürütme incelemesi",
+      "run": "Çalıştırma",
+      "loadFailed": "Yürütme incelemesi yüklenemedi",
+      "noRuns": "Henüz yürütme yok",
+      "overview": "Genel bakış",
+      "changes": "Değişiklikler",
+      "tools": "Araçlar",
+      "policy": "İlke",
+      "approvals": "Onaylar",
+      "verification": "Doğrulama",
+      "noChanges": "Çalışma alanı değişiklikleri: Yok",
+      "viewDiff": "Diff’i görüntüle",
+      "mode": "Mod",
+      "agent": "Ajan",
+      "runtime": "Çalışma ortamı",
+      "runtimeSession": "Çalışma ortamı oturumu",
+      "runtimeState": "Çalışma ortamı durumu",
+      "runtimeVersion": "Çalışma ortamı sürümü",
+      "isolation": "Planlama yalıtımı",
+      "started": "Başladı",
+      "finished": "Bitti",
+      "duration": "Süre",
+      "artifact": "Plan / hedef çıktısı",
+      "usage": "Kullanım",
+      "result": "Sonuç"
     },
     "planning": {
       "guaranteed": "🛡 Katı salt okunur planlama",
@@ -1040,7 +1040,7 @@
   },
   "worktree": {
     "modeLocal": "Yerel",
-    "modeWorktree": "Worktree",
+    "modeWorktree": "Çalışma ağacı",
     "modeWorktreeTip": "Yeni bir dalda yalıtılmış bir Git worktree'sinde çalışın; mevcut checkout'unuz değişmez.",
     "startFrom": "Başlangıç noktası",
     "startFromPlaceholder": "origin/HEAD (varsayılan)",
@@ -1106,7 +1106,7 @@
       "unbound": "Bağlı değil",
       "orphaned": "Sahipsiz"
     },
-    "badgeFallback": "Worktree",
+    "badgeFallback": "Çalışma ağacı",
     "repository": "Depo",
     "pathLabel": "Yol",
     "baseLabel": "Temel",
@@ -1117,7 +1117,7 @@
     "deleteWithWorktree": "Worktree ile birlikte sil"
   },
   "fanout": {
-    "mode": "Fan-out",
+    "mode": "Dağıtım",
     "modeTip": "Aynı görevi 2–5 ayrı worktree'de, her birinde bir asistanla çalıştırın; sonra karşılaştırıp bir sonucu benimseyin",
     "options": "Fan-out seçenekleri",
     "slots": "Yuvalar (her biri asistanın kendi izin modunu kullanır)",
@@ -1128,7 +1128,7 @@
     "estimateTokens": "Token maliyeti: bilinmiyor",
     "permissionHint": "İzin geçersiz kılınmaz: her yuva, asistanının her zamanki gibi onay ister.",
     "slotCountInvalid": "Fan-out için 2 ila 5 yuva gerekir.",
-    "title": "Fan-out",
+    "title": "Dağıtım",
     "notFound": "Bu fan-out grubu artık yok.",
     "cancel": "Çalıştırmayı iptal et",
     "discard": "Tümünü at",
@@ -1194,7 +1194,7 @@
     },
     "estimateSize": "{{count}} worktree oluşturur; diskte yaklaşık {{size}} ({{files}} izlenen dosya × {{count}}).",
     "estimateSizeAtLeast": "{{count}} worktree oluşturur; diskte en az {{size}} (büyük depo, tahmin sınırlandı).",
-    "siderTitle": "Fan-out",
+    "siderTitle": "Dağıtım",
     "viewDiff": "{{slot}} yuvası ({{status}}): diff göster",
     "diffUnavailable": "Bu diff kullanılamıyor.",
     "diffBinary": "İkili dosya: metin diff'i yok.",
@@ -1675,7 +1675,7 @@
       "checkPattern": "Glob, ör. reports/*.json",
       "checkPath": "Göreli yol, ör. report.json",
       "removeCheck": "Kaldır",
-      "checkMin": "Min",
+      "checkMin": "Min.",
       "checkMax": "Maks",
       "checkSchema": "JSON şeması, ör. {\"type\":\"object\"}",
       "addCheck": "Kontrol ekle",
@@ -1726,43 +1726,43 @@
         "name": "Haftalık rapor sunumları (.pptx)",
         "description": "Ekip başına bir klasör (haftanın notları ve verileri) → her klasörde bir weekly-report.pptx.",
         "title": "Haftalık rapor sunumları",
-        "prompt": "Read this week's notes, metrics, and documents in {{target}}. Using the bundled `officecli` command, create a 6–10 slide PowerPoint deck saved as {{output}} in that folder: title slide, highlights, key metrics (chart or table), progress against plan, risks and blockers, decisions needed, and next week's priorities. One idea per slide with an action title, at most 5 short bullets, and only facts from the folder. Re-open the deck to check that no slide is empty or overflowing."
+        "prompt": "{{target}} içindeki bu haftanın notlarını, metriklerini ve belgelerini okuyun. Yerleşik `officecli` komutunu kullanarak aynı klasöre {{output}} olarak kaydedilen 6–10 slaytlık bir PowerPoint sunusu oluşturun: başlık slaytı, öne çıkanlar, temel metrikler (grafik veya tablo), plana göre ilerleme, riskler ve engeller, gereken kararlar ve gelecek haftanın öncelikleri. Her slaytta eylem başlığıyla tek fikir, en fazla 5 kısa madde ve yalnızca klasördeki olgular. Hiçbir slaytın boş veya taşmış olmadığını kontrol etmek için sunuyu yeniden açın."
       },
       "departmentWorkbooks": {
         "name": "Departman çalışma kitapları (.xlsx)",
         "description": "Departman başına bir klasör (ham veri) → her klasörde formüllü bir department-summary.xlsx.",
         "title": "Departman özet çalışma kitapları",
-        "prompt": "Collect the data files (CSV, Excel, exports) in {{target}}. Using the bundled `officecli` command, build an Excel workbook saved as {{output}} in that folder with: a Summary sheet (key totals, trends, and short commentary), one cleaned data sheet per source with typed columns, and a Notes sheet listing sources and assumptions. Use live formulas for every total and ratio, apply number and date formats, and freeze header rows. Do not invent data; flag gaps. Re-open the workbook and confirm no formula shows an error."
+        "prompt": "{{target}} içindeki veri dosyalarını (CSV, Excel, dışa aktarımlar) toplayın. Yerleşik `officecli` komutunu kullanarak aynı klasöre {{output}} olarak kaydedilen bir Excel çalışma kitabı oluşturun: bir Summary sayfası (temel toplamlar, eğilimler ve kısa yorum), her kaynak için türü belirli sütunlara sahip temizlenmiş bir veri sayfası ve kaynakları ile varsayımları listeleyen bir Notes sayfası. Her toplam ve oran için canlı formüller kullanın, sayı ve tarih biçimlerini uygulayın ve başlık satırlarını dondurun. Veri uydurmayın; boşlukları işaretleyin. Çalışma kitabını yeniden açın ve hiçbir formülün hata göstermediğini doğrulayın."
       },
       "clientBriefs": {
         "name": "Müşteri özetleri (.docx)",
         "description": "Müşteri başına bir klasör (notlar ve materyaller) → her klasörde bir client-brief.docx.",
         "title": "Müşteri özetleri",
-        "prompt": "Review the notes, emails, and materials in {{target}}. Using the bundled `officecli` command, write a 1–2 page Word brief saved as {{output}} in that folder: client overview, current situation, goals, open issues and risks, recommended next steps with owners and dates, and key contacts. Use heading styles, short paragraphs, and a table where it helps. Only use facts from the folder and mark anything unconfirmed. Re-open the document to check its structure."
+        "prompt": "{{target}} içindeki notları, e-postaları ve materyalleri inceleyin. Yerleşik `officecli` komutunu kullanarak aynı klasöre {{output}} olarak kaydedilen 1–2 sayfalık bir Word özeti yazın: müşteri genel bakışı, mevcut durum, hedefler, açık konular ve riskler, sorumlu ve tarihleriyle önerilen sonraki adımlar ve önemli kişiler. Başlık stilleri, kısa paragraflar ve gerektiğinde bir tablo kullanın. Yalnızca klasördeki olguları kullanın ve doğrulanmamış her şeyi işaretleyin. Yapısını kontrol etmek için belgeyi yeniden açın."
       },
       "repoReview": {
         "name": "Depo incelemesi",
         "description": "Satır başına bir depo → her depoda bir REVIEW.md ve makinece okunabilir review-findings.json.",
         "title": "Depo incelemesi",
-        "prompt": "Review the repository at {{target}} for correctness, security, maintainability, and missing tests. Do not change source files. Write the human-readable report to {{output}} (summary, then findings ordered by severity with file and line references and a concrete fix) and the same findings to {{findings}} as JSON: {\"summary\": string, \"findings\": [{\"severity\": \"blocker\" | \"major\" | \"minor\" | \"info\", \"title\": string, \"file\"?: string, \"line\"?: integer, \"recommendation\"?: string}]}. Report only real, verifiable issues."
+        "prompt": "{{target}} konumundaki depoyu doğruluk, güvenlik, sürdürülebilirlik ve eksik testler açısından inceleyin. Kaynak dosyaları değiştirmeyin. İnsanların okuyacağı raporu {{output}} dosyasına (özet, ardından dosya ve satır referansları ile somut bir düzeltme içeren, önem derecesine göre sıralanmış bulgular), aynı bulguları da JSON olarak {{findings}} dosyasına yazın: {\"summary\": string, \"findings\": [{\"severity\": \"blocker\" | \"major\" | \"minor\" | \"info\", \"title\": string, \"file\"?: string, \"line\"?: integer, \"recommendation\"?: string}]}. Yalnızca gerçek ve doğrulanabilir sorunları bildirin."
       }
     }
   },
   "worktreeTerminal": {
     "title": "Terminal",
-    "start": "Start",
-    "stop": "Stop",
-    "show": "Show",
-    "hide": "Hide",
-    "attach": "Attach agent",
-    "detach": "Detach agent",
-    "openWorkspaceWarning": "Open a project workspace to start the worktree terminal",
-    "ptyUnavailable": "PTY unavailable",
-    "attachedHint": "Agent can read this terminal output while attached",
-    "detachedHint": "Agent attach removed — agent cannot read this terminal",
-    "desktopOnly": "Worktree terminal is desktop-only in this version. Open CSBU WorkMate desktop to use an embedded terminal for the current project worktree.",
-    "attachHelp": "Agent cannot read this terminal unless you click Attach agent. Uses the system shell via node-pty (MIT) + xterm.",
-    "selectWorkspace": "Select a workspace to choose the PTY working directory.",
+    "start": "Başlat",
+    "stop": "Durdur",
+    "show": "Göster",
+    "hide": "Gizle",
+    "attach": "Ajanı bağla",
+    "detach": "Ajanın bağlantısını kes",
+    "openWorkspaceWarning": "Çalışma ağacı terminalini başlatmak için bir proje çalışma alanı açın",
+    "ptyUnavailable": "PTY kullanılamıyor",
+    "attachedHint": "Ajan bağlıyken bu terminalin çıktısını okuyabilir",
+    "detachedHint": "Ajan bağlantısı kaldırıldı — ajan bu terminali okuyamaz",
+    "desktopOnly": "Bu sürümde çalışma ağacı terminali yalnızca masaüstü uygulamasında var. Geçerli projenin çalışma ağacı için gömülü terminali kullanmak üzere CSBU WorkMate masaüstünü açın.",
+    "attachHelp": "“Ajanı bağla”ya tıklamadığınız sürece ajan bu terminali okuyamaz. node-pty (MIT) + xterm üzerinden sistem kabuğunu kullanır.",
+    "selectWorkspace": "PTY çalışma dizinini belirlemek için bir çalışma alanı seçin.",
     "resize": "Terminali yeniden boyutlandır"
   },
   "header": {
