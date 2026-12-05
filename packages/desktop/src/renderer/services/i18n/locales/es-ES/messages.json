@@ -72,7 +72,7 @@
     "yesAllowAlways": "Sí, permitir siempre",
     "yesAlwaysAllowTool": "Sí, permitir siempre la herramienta \"{{toolName}}\" del servidor \"{{serverName}}\"",
     "yesAlwaysAllowServer": "Sí, permitir siempre todas las herramientas del servidor \"{{serverName}}\"",
-    "no": "No (esc)"
+    "no": "No (Esc)"
   },
   "fork": {
     "action": "Bifurcar desde aquí",

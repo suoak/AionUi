@@ -38,13 +38,13 @@
     "missingUrl": "URL de descarga faltante",
     "checkReturnedNull": "La verificación de actualización no devolvió resultado. Se requiere una app empaquetada o configuración de actualización forzada en desarrollo.",
     "missingDownloadId": "ID de descarga faltante",
-    "prepareInstallTimeout": "Preparing installation timed out. Please try again later.",
-    "prepareInstallFailed": "Preparing installation failed. Please try again later."
+    "prepareInstallTimeout": "Se agotó el tiempo al preparar la instalación. Inténtalo de nuevo más tarde.",
+    "prepareInstallFailed": "No se pudo preparar la instalación. Inténtalo de nuevo más tarde."
   },
   "releaseNotesLoading": "Obteniendo detalles de la actualización...",
   "releaseLog": "Registro de versiones",
   "cancel": "Cancelar",
   "minimize": "Minimizar",
   "restoreUpdateNotification": "Restaurar progreso de actualización",
-  "preparingInstall": "Preparing..."
+  "preparingInstall": "Preparando…"
 }

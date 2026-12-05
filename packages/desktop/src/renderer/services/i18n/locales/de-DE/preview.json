@@ -194,8 +194,8 @@
     }
   },
   "officeReview": {
-    "title": "Review",
-    "toggle": "Review ({{count}})",
+    "title": "Prüfung",
+    "toggle": "Prüfung ({{count}})",
     "unresolvedCount": "{{count}} unerledigt",
     "send": "An Agent senden ({{count}})",
     "close": "Review-Bereich schließen",

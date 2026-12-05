@@ -3,7 +3,7 @@
   "save": "Salvar",
   "delete": "Excluir",
   "confirm": "Confirmar",
-  "upload": "Upload",
+  "upload": "Enviar",
   "model": "Modelo",
   "settings": "Configurações",
   "back": "Voltar ao Chat",
@@ -118,16 +118,16 @@
       "runtimeComponentDescription": "Esta instalação não tem os componentes de runtime integrados necessários, portanto {{resource}} não pode iniciar. Reinstale o pacote mais recente do CSBU WorkMate. Se isso continuar após a reinstalação, verifique se algum software de segurança ou antivírus colocou componentes do CSBU WorkMate em quarentena."
     },
     "packageArchitectureMismatch": {
-      "title": "CSBU WorkMate package architecture mismatch",
-      "description": "This CSBU WorkMate package is for {{packageArch}}, but this Mac is {{deviceArch}}. You may have downloaded the wrong package. Please download and install the {{expectedArch}} package."
+      "title": "Arquitetura do pacote do CSBU WorkMate incompatível",
+      "description": "Este pacote do CSBU WorkMate é para {{packageArch}}, mas este Mac é {{deviceArch}}. Talvez você tenha baixado o pacote errado. Baixe e instale o pacote {{expectedArch}}."
     },
     "dataMigration": {
-      "title": "Local data migration failed",
-      "description": "CSBU WorkMate opened, but CSBU WorkMate backend stopped while initializing local data. Reinstalling CSBU WorkMate may not fix this. Send a diagnostics report or contact support so the local database migration can be inspected.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report"
+      "title": "Falha na migração dos dados locais",
+      "description": "O CSBU WorkMate foi aberto, mas o backend do CSBU WorkMate parou ao inicializar os dados locais. Reinstalar o CSBU WorkMate pode não resolver. Envie um relatório de diagnóstico ou entre em contato com o suporte para que a migração do banco de dados local seja analisada.",
+      "sendDiagnostics": "Enviar diagnóstico",
+      "diagnosticsSent": "Diagnóstico enviado",
+      "diagnosticsReportSuccess": "Relatório de diagnóstico enviado",
+      "diagnosticsReportFailed": "Falha ao enviar o relatório de diagnóstico"
     },
     "databaseNewerThanApp": {
       "title": "É necessária uma versão mais recente do CSBU WorkMate",
@@ -135,12 +135,12 @@
       "descriptionWithVersion": "Seus dados locais foram criados por uma versão do CSBU WorkMate mais recente do que a instalada agora (v{{currentVersion}}), então esta versão não consegue abri-los. Atualize o CSBU WorkMate para a versão mais recente para continuar; seus dados estão intactos e não é preciso reinstalar nem redefinir nada."
     },
     "localDataRepair": {
-      "title": "Local data repair failed",
+      "title": "Falha no reparo dos dados locais",
       "description": "O CSBU WorkMate abriu, mas o CSBU WorkMate backend parou ao preparar dados locais de inicialização, como registros de assistants ou agentes. Reinstalar o CSBU WorkMate pode não corrigir o problema. Envie um relatório de diagnóstico ou entre em contato com o suporte para que o banco de dados local possa ser inspecionado.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report"
+      "sendDiagnostics": "Enviar diagnóstico",
+      "diagnosticsSent": "Diagnóstico enviado",
+      "diagnosticsReportSuccess": "Relatório de diagnóstico enviado",
+      "diagnosticsReportFailed": "Falha ao enviar o relatório de diagnóstico"
     },
     "startupDirectory": {
       "title": "Diretório de inicialização indisponível",
@@ -170,10 +170,10 @@
     "transientConcurrentStartup": {
       "title": "O CSBU WorkMate está iniciando",
       "description": "Quando esta janela foi aberta, outra inicialização do CSBU WorkMate ainda estava usando os dados locais. Isso é temporário e seus dados estão seguros — não é necessário reinstalar. Aguarde um momento e tente novamente ou reinicie o CSBU WorkMate.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report",
+      "sendDiagnostics": "Enviar diagnóstico",
+      "diagnosticsSent": "Diagnóstico enviado",
+      "diagnosticsReportSuccess": "Relatório de diagnóstico enviado",
+      "diagnosticsReportFailed": "Falha ao enviar o relatório de diagnóstico",
       "diagnosticsHint": "Se isso continuar acontecendo, você pode enviar um relatório de diagnóstico."
     },
     "pendingSlow": {
@@ -230,9 +230,9 @@
     "restartFailed": "A reinicialização automática não está disponível no modo de desenvolvimento. Inicie manualmente com --safe-mode."
   },
   "appCrash": {
-    "title": "Something went wrong",
-    "description": "The page hit an unexpected error. Your conversation history is still saved. Reload to continue.",
-    "reload": "Reload"
+    "title": "Algo deu errado",
+    "description": "A página encontrou um erro inesperado. Seu histórico de conversas continua salvo. Recarregue para continuar.",
+    "reload": "Recarregar"
   },
   "viewMoreLines_one": "Ver Mais ({{count}} linha)",
   "viewMoreLines_other": "Ver Mais ({{count}} linhas)",

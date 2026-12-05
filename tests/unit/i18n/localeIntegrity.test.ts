@@ -10,18 +10,20 @@
  *    (i18next always reads the nested one, so the literal copy is dead and
  *    silently diverges);
  *  - guarded locales do not ship English copy: a value identical to en-US
- *    must be a product, protocol or credential name listed below. Locales are
- *    added to GUARDED_LOCALES as their backlog is translated.
+ *    must be a product, protocol or credential name listed below, or a
+ *    reviewed cognate for that locale in localeCognates.ts. Locales are added
+ *    to GUARDED_LOCALES as their backlog is translated.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { LOCALE_COGNATES } from './localeCognates';
 
 const localesDir = path.resolve(__dirname, '../../../packages/desktop/src/renderer/services/i18n/locales');
 const LOCALES = fs.readdirSync(localesDir).filter((entry) => fs.statSync(path.join(localesDir, entry)).isDirectory());
 
-const GUARDED_LOCALES = ['zh-CN', 'zh-TW', 'ja-JP', 'ko-KR'];
+const GUARDED_LOCALES = ['zh-CN', 'zh-TW', 'ja-JP', 'ko-KR', 'de-DE', 'fr-FR', 'es-ES', 'pt-BR'];
 
 /** Keys whose value may equal en-US in a guarded locale. */
 const SAME_AS_ENGLISH: Record<string, string[]> = {
@@ -159,7 +161,19 @@ describe('locale integrity (3.0 V10)', () => {
   );
 
   it.each(GUARDED_LOCALES)('%s has no untranslated English values', (locale) => {
-    expect(sameAsEnglish[locale].filter((key) => !ALLOWED.has(key))).toEqual([]);
+    const cognates = new Set(LOCALE_COGNATES[locale] ?? []);
+    expect(sameAsEnglish[locale].filter((key) => !ALLOWED.has(key) && !cognates.has(key))).toEqual([]);
+  });
+
+  it('every locale with cognates is guarded', () => {
+    expect(Object.keys(LOCALE_COGNATES).filter((locale) => !GUARDED_LOCALES.includes(locale))).toEqual([]);
+  });
+
+  it.each(Object.keys(LOCALE_COGNATES))('%s cognate list has no stale or duplicate entries', (locale) => {
+    const same = new Set(sameAsEnglish[locale]);
+    const listed = LOCALE_COGNATES[locale];
+    expect(listed.filter((key) => !same.has(key) || ALLOWED.has(key))).toEqual([]);
+    expect(listed.length).toBe(new Set(listed).size);
   });
 
   it('the same-as-English allowlist has no stale entries', () => {
