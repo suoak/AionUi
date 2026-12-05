@@ -11,71 +11,71 @@
     "count_many": "{{count}} ходів"
   },
   "trajectory": {
-    "searchPlaceholder": "Search trajectory",
-    "allCategories": "All categories",
-    "rawMode": "Raw events",
-    "settings": "Trajectory settings",
-    "newRecords": "{{count}} new records",
-    "detailLoadFailed": "Could not load trajectory details",
+    "searchPlaceholder": "Пошук у траєкторії",
+    "allCategories": "Усі категорії",
+    "rawMode": "Вихідні події",
+    "settings": "Налаштування траєкторії",
+    "newRecords": "Нових записів: {{count}}",
+    "detailLoadFailed": "Не вдалося завантажити деталі траєкторії",
     "category": {
-      "turn": "Turn",
-      "input": "Input",
-      "thinking": "Thinking",
-      "assistant": "Assistant",
-      "tool": "Tool",
-      "approval": "Approval",
-      "compaction": "Compaction",
-      "recovery": "Recovery",
-      "cancellation": "Cancellation",
-      "error": "Error",
-      "attachment": "Attachment",
-      "raw": "Raw event"
+      "turn": "Хід",
+      "input": "Введення",
+      "thinking": "Міркування",
+      "assistant": "Асистент",
+      "tool": "Інструмент",
+      "approval": "Погодження",
+      "compaction": "Стиснення контексту",
+      "recovery": "Відновлення",
+      "cancellation": "Скасування",
+      "error": "Помилка",
+      "attachment": "Вкладення",
+      "raw": "Вихідна подія"
     },
     "status": {
-      "running": "Running",
-      "waiting": "Waiting",
-      "failed": "Failed",
-      "error": "Error",
-      "canceled": "Canceled",
-      "rejected": "Rejected",
-      "recovered": "Recovered",
-      "degraded": "Degraded",
-      "pending": "Pending",
-      "held": "Held",
-      "dispatching": "Dispatching",
-      "accepted": "Accepted",
-      "applied": "Applied",
-      "completed": "Completed",
-      "raw": "Raw"
+      "running": "Виконується",
+      "waiting": "Очікування",
+      "failed": "Збій",
+      "error": "Помилка",
+      "canceled": "Скасовано",
+      "rejected": "Відхилено",
+      "recovered": "Відновлено",
+      "degraded": "З обмеженнями",
+      "pending": "Очікує",
+      "held": "Утримано",
+      "dispatching": "Надсилання",
+      "accepted": "Прийнято",
+      "applied": "Застосовано",
+      "completed": "Завершено",
+      "raw": "Вихідне"
     },
     "overview": {
-      "turns": "Turns",
-      "steps": "Steps",
-      "tools": "Tools",
-      "errors": "Errors",
-      "duration": "Duration",
-      "firstOutput": "First output",
-      "inputTokens": "Input tokens",
-      "outputTokens": "Output tokens",
-      "cachedTokens": "Cached tokens",
-      "thinkingTokens": "Thinking tokens"
+      "turns": "Ходи",
+      "steps": "Кроки",
+      "tools": "Інструменти",
+      "errors": "Помилки",
+      "duration": "Тривалість",
+      "firstOutput": "Перший вивід",
+      "inputTokens": "Вхідні токени",
+      "outputTokens": "Вихідні токени",
+      "cachedTokens": "Кешовані токени",
+      "thinkingTokens": "Токени міркування"
     },
     "inspector": {
-      "empty": "Select a trajectory record",
-      "status": "Status",
-      "timing": "Start / end / duration",
-      "tokens": "Input / output / cache / thinking tokens",
-      "turn": "Turn",
-      "step": "Step",
-      "sources": "Source sequences",
-      "input": "Input",
-      "output": "Output",
-      "errorCode": "Error code",
-      "truncation": "Truncation",
-      "retainedOutput": "Retained output reference",
-      "loadRetainedOutput": "Load complete output",
-      "structuredContent": "Structured result",
-      "detail": "Raw detail"
+      "empty": "Виберіть запис траєкторії",
+      "status": "Статус",
+      "timing": "Початок / кінець / тривалість",
+      "tokens": "Токени: введення / вивід / кеш / міркування",
+      "turn": "Хід",
+      "step": "Крок",
+      "sources": "Вихідні послідовності",
+      "input": "Введення",
+      "output": "Вивід",
+      "errorCode": "Код помилки",
+      "truncation": "Скорочення",
+      "retainedOutput": "Посилання на збережений вивід",
+      "loadRetainedOutput": "Завантажити повний вивід",
+      "structuredContent": "Структурований результат",
+      "detail": "Вихідні дані"
     },
     "title": "Траєкторія",
     "tooltip": "Переглянути траєкторію розмови",
@@ -146,13 +146,13 @@
     "archive": "Архівувати",
     "archiveSuccess": "Заархівовано",
     "archiveFailed": "Не вдалося заархівувати",
-    "batchArchive": "Batch archive",
-    "batchArchiveConfirm": "Archive {{count}} selected topics? You can restore or delete them from Archived in Settings.",
-    "batchArchiveSuccess": "Archived {{count}} topics",
-    "archiveProject": "Archive project",
-    "archiveProjectTitle": "Archive project",
-    "archiveProjectConfirm": "Archive project \"{{name}}\"? Its {{count}} conversation(s) will be archived too. You can restore or delete them from Archived in Settings.",
-    "archiving": "Archiving...",
+    "batchArchive": "Архівувати вибрані",
+    "batchArchiveConfirm": "Архівувати вибрані теми ({{count}})? Відновити або видалити їх можна в розділі «Архів» у налаштуваннях.",
+    "batchArchiveSuccess": "Архівовано тем: {{count}}",
+    "archiveProject": "Архівувати проєкт",
+    "archiveProjectTitle": "Архівувати проєкт",
+    "archiveProjectConfirm": "Архівувати проєкт «{{name}}»? Його розмови ({{count}}) теж буде архівовано. Відновити або видалити їх можна в розділі «Архів» у налаштуваннях.",
+    "archiving": "Архівування…",
     "evolveSkill": "Перетворити на навичку"
   },
   "agentError": {
@@ -173,12 +173,12 @@
         "title": "Час запиту до постачальника моделі минув"
       },
       "TEAM_SERVICE_UNAVAILABLE": {
-        "body": "The local team session is still starting or has been interrupted. Wait a moment and retry.",
-        "title": "Team service is not ready yet"
+        "body": "Локальний сеанс команди ще запускається або був перерваний. Зачекайте трохи й спробуйте ще раз.",
+        "title": "Сервіс команди ще не готовий"
       },
       "MCP_TCP_READ_FAILED": {
-        "body": "CSBU WorkMate could not read the local team helper TCP response. Retry once, and restart the app if it keeps failing.",
-        "title": "Failed to read from the local team helper"
+        "body": "CSBU WorkMate не вдалося прочитати TCP-відповідь локального помічника команди. Спробуйте ще раз і перезапустіть застосунок, якщо помилка не зникне.",
+        "title": "Не вдалося прочитати дані локального помічника команди"
       },
       "USER_LLM_PROVIDER_RATE_LIMITED": {
         "body": "Постачальник тимчасово обмежує запити. Зачекайте, зменште частоту запитів або перемкніть модель.",
@@ -190,8 +190,8 @@
         "body": "Переконайтеся, що поточний шлях робочого простору справді існує."
       },
       "MCP_HTTP_RESPONSE_READ_FAILED": {
-        "body": "CSBU WorkMate could not read the local team helper response. Retry once, and if it keeps happening, restart the app.",
-        "title": "Failed to read the team helper response"
+        "body": "CSBU WorkMate не вдалося прочитати відповідь локального помічника команди. Спробуйте ще раз, а якщо помилка повториться, перезапустіть застосунок.",
+        "title": "Не вдалося прочитати відповідь помічника команди"
       },
       "USER_LLM_PROVIDER_INVALID_REQUEST": {
         "body": "Постачальник повідомив, що запит недійсний. Спростіть повідомлення або перевірте налаштування моделі/постачальника.",
@@ -202,16 +202,16 @@
         "title": "Розмова зайнята"
       },
       "MCP_TOOL_RESPONSE_UNEXPECTED": {
-        "body": "CSBU WorkMate received an unexpected response from the local team helper. Retry once, and report it if the problem persists.",
-        "title": "The team helper returned an unexpected response"
+        "body": "CSBU WorkMate отримав неочікувану відповідь від локального помічника команди. Спробуйте ще раз і повідомте про проблему, якщо вона не зникне.",
+        "title": "Помічник команди повернув неочікувану відповідь"
       },
       "USER_LLM_PROVIDER_GATEWAY_ERROR": {
         "body": "Постачальник повернув помилку шлюзу або сервісу. Повторіть спробу пізніше або скористайтеся іншим постачальником.",
         "title": "Сервіс постачальника моделі недоступний"
       },
       "TEAM_ASSISTANT_FIELD_UNSUPPORTED": {
-        "body": "This team action must use assistant_id instead of legacy backend or agent fields.",
-        "title": "The request used a legacy team identity field"
+        "body": "Ця дія команди має використовувати assistant_id замість застарілих полів backend або agent.",
+        "title": "У запиті використано застаріле поле ідентифікації команди"
       },
       "USER_LLM_PROVIDER_CONFIG_ERROR": {
         "body": "Не вдалося сформувати запит до постачальника з поточних налаштувань. Перевірте облікові дані, регіон, Base URL і налаштування постачальника перед повторною спробою.",
@@ -250,8 +250,8 @@
         "title": "Постачальник моделі повернув порожню відповідь"
       },
       "MCP_TOOL_REMOTE_ERROR": {
-        "body": "The local team helper returned an error while processing this request. Review the details below and retry after adjusting the team action.",
-        "title": "The local team helper rejected the request"
+        "body": "Локальний помічник команди повернув помилку під час обробки запиту. Перегляньте подробиці нижче й спробуйте ще раз, змінивши дію команди.",
+        "title": "Локальний помічник команди відхилив запит"
       },
       "USER_LLM_PROVIDER_AUTH_FAILED": {
         "body": "Вибраний постачальник відхилив API-ключ або облікові дані. Перевірте налаштування постачальника та повторіть спробу.",
@@ -286,8 +286,8 @@
         "title": "Постачальник відхилив схему інструмента"
       },
       "TEAM_ASSISTANT_ID_REQUIRED": {
-        "body": "Choose a real assistant from the available assistant catalog before creating or spawning a teammate.",
-        "title": "A teammate assistant must be selected"
+        "body": "Перш ніж створювати або запускати учасника команди, виберіть справжнього асистента з каталогу доступних асистентів.",
+        "title": "Потрібно вибрати асистента для учасника команди"
       },
       "USER_AGENT_INVALID_REQUEST": {
         "body": "Вибраний Agent повідомив, що об’єкт запиту ACP/JSON-RPC недійсний.",
@@ -318,8 +318,8 @@
         "title": "Не вдалося запустити вибраного агента"
       },
       "TEAM_ASSISTANT_NOT_FOUND": {
-        "body": "Refresh the assistant catalog, then choose another assistant for this teammate.",
-        "title": "The selected assistant is no longer available"
+        "body": "Оновіть каталог асистентів і виберіть для цього учасника іншого асистента.",
+        "title": "Вибраний асистент більше недоступний"
       },
       "USER_AGENT_OPENCLAW_GATEWAY_UNREACHABLE": {
         "body": "OpenClaw Gateway не запущено або він недоступний за адресою 127.0.0.1:18789.\n\nЗапустіть OpenClaw Gateway і повторіть спробу. Можна виконати:\nopenclaw gateway status\nopenclaw gateway start",
@@ -346,8 +346,8 @@
         "title": "Сесію агента втрачено"
       },
       "RUNTIME_SESSION_NOT_FOUND": {
-        "body": "Codex could not resume this runtime thread. The task and history were preserved; start a new runtime session explicitly.",
-        "title": "Codex runtime session was not found"
+        "body": "Codex не вдалося відновити цей потік середовища виконання. Завдання й історію збережено; явно почніть новий сеанс середовища виконання.",
+        "title": "Сеанс середовища виконання Codex не знайдено"
       },
       "USER_LLM_PROVIDER_AWS_SSO_EXPIRED": {
         "body": "Термін дії сеансу AWS SSO минув. Виконайте 'aws sso login' для відповідного profile, а потім надішліть повідомлення ще раз.",
@@ -397,9 +397,9 @@
       "WORKSPACE_PATH_UNAVAILABLE": "Вибраний шлях робочого простору недоступний. Переконайтеся, що шлях робочого простору \"{{workspacePath}}\" справді існує та доступний."
     },
     "codes": {
-      "TEAM_ASSISTANT_NOT_FOUND": "Assistant {{assistantId}} is no longer available. Refresh the assistant list and choose another one.",
-      "TEAM_ASSISTANT_ID_REQUIRED": "Please select an assistant before creating the team.",
-      "TEAM_ASSISTANT_FIELD_UNSUPPORTED": "Use assistant_id instead of {{field}}."
+      "TEAM_ASSISTANT_NOT_FOUND": "Асистент {{assistantId}} більше недоступний. Оновіть список асистентів і виберіть іншого.",
+      "TEAM_ASSISTANT_ID_REQUIRED": "Перед створенням команди виберіть асистента.",
+      "TEAM_ASSISTANT_FIELD_UNSUPPORTED": "Використовуйте assistant_id замість {{field}}."
     }
   },
   "commandQueue": {
@@ -422,18 +422,18 @@
     "helpManual": ": зберігаються без надсилання; надішліть кожне кнопкою «Надіслати зараз».",
     "modeToggle": "Перемкнути режим надсилання",
     "clear": "Очистити чернетки",
-    "retry": "Retry",
-    "inputMode": "Input mode",
+    "retry": "Повторити",
+    "inputMode": "Режим введення",
     "followup": "Продовження",
     "steer": "Спрямувати поточний хід",
     "inject": "Вставити в поточний хід",
     "capabilityChanged": "Вибраний режим введення більше не підтримується. Увімкнено режим продовження.",
-    "statusHeld": "Queued",
-    "statusDispatching": "Dispatching",
-    "statusAccepted": "Accepted",
-    "statusApplied": "Applied",
-    "statusCanceled": "Canceled",
-    "statusFailed": "Failed",
+    "statusHeld": "У черзі",
+    "statusDispatching": "Надсилання",
+    "statusAccepted": "Прийнято",
+    "statusApplied": "Застосовано",
+    "statusCanceled": "Скасовано",
+    "statusFailed": "Помилка",
     "pendingSection": "В очікуванні",
     "recentSection": "Нещодавні",
     "mode": {
@@ -449,8 +449,8 @@
     "addToQueueShortcut": "⌘ + Enter / Ctrl + Enter",
     "midturnBlocked": "Втручання не підтримується, поки цей агент відповідає. Використайте «Додати до чернеток».",
     "enterShortcut": "Enter",
-    "midturnBlockedSendHint": "This agent is still working, so the message can’t be sent directly. Save it to Draft box and send it later.",
-    "addToQueueBusyHint": "Save to Draft box and send it later."
+    "midturnBlockedSendHint": "Агент ще працює, тому повідомлення не можна надіслати одразу. Збережіть його в чернетки й надішліть пізніше.",
+    "addToQueueBusyHint": "Збережіть у чернетки й надішліть пізніше."
   },
   "createFailed": "Не вдалося створити діалог",
   "agentTip": {
@@ -594,7 +594,7 @@
       "fileTooLarge": "Аудіофайл занадто великий",
       "processing": "Транскрибування аудіо...",
       "pickFileTooltip": "Вибрати аудіофайл",
-      "emptyTranscript": "No speech was detected",
+      "emptyTranscript": "Мовлення не розпізнано",
       "unsupported": "Голосове введення недоступне в цьому середовищі",
       "genericError": "Помилка голосового введення. Спробуйте ще раз",
       "transcriptionFailed": "Не вдалося транскрибувати аудіо",
@@ -646,20 +646,20 @@
   "explorer": {
     "imported": "Імпортовано файлів: {{count}}",
     "importFailed": "Не вдалося імпортувати файли",
-    "attachDuplicate": "This folder is already in the project",
+    "attachDuplicate": "Ця папка вже є в проєкті",
     "tabs": {
       "files": "Файли",
       "changes": "Зміни"
     },
     "deleteConfirm": "Видалити «{{name}}»? Цю дію не можна скасувати.",
     "copyFailed": "Не вдалося скопіювати шлях",
-    "removeFailed": "Couldn't remove the folder",
+    "removeFailed": "Не вдалося вилучити папку",
     "addedToChat": "{{name}} додано в чат",
     "pathCopied": "Шлях скопійовано",
-    "removeFolder": "Remove from project",
-    "attachFailed": "Couldn't add the folder",
+    "removeFolder": "Вилучити з проєкту",
+    "attachFailed": "Не вдалося додати папку",
     "namePlaceholder": "Назва",
-    "addFolder": "Add folder to project",
+    "addFolder": "Додати папку до проєкту",
     "refreshFiles": "Оновити файли",
     "refreshChanges": "Оновити зміни",
     "collapseAll": "Згорнути все",
@@ -760,7 +760,7 @@
         "stageAllContent": "В індексі нічого немає. Додати всі зміни ({{count}}) і закомітити?",
         "stageAllOk": "Додати все і закомітити",
         "committed": "Створено коміт {{sha}}",
-        "push": "Push",
+        "push": "Надіслати (push)",
         "publishBranch": "Опублікувати гілку",
         "pushing": "Надсилання…",
         "pushed": "Надіслано в {{remote}}/{{branch}}",
@@ -828,7 +828,7 @@
         }
       }
     },
-    "attachOverlap": "This folder overlaps a folder already in the project",
+    "attachOverlap": "Ця папка перетинається з папкою, уже доданою до проєкту",
     "renameFailed": "Не вдалося перейменувати",
     "importPartialFailed": "Скопійовано: {{copied}}, з помилкою: {{failed}} (конфлікти імен або не підтримується)",
     "search": {
@@ -864,10 +864,10 @@
     "newConversation": "Новий чат"
   },
   "retainedOutput": {
-    "loadFull": "Load full output ({{size}})",
-    "loading": "Loading full output...",
-    "loadFailed": "Failed to load full output",
-    "previewNote": "Showing a preview of the retained tool output ({{size}} total)"
+    "loadFull": "Завантажити повний вивід ({{size}})",
+    "loading": "Завантаження повного виводу…",
+    "loadFailed": "Не вдалося завантажити повний вивід",
+    "previewNote": "Показано фрагмент збереженого виводу інструмента (усього {{size}})"
   },
   "emptyState": {
     "greeting": "Вітаю! Розкажіть, що потрібно, і я почну."
@@ -965,32 +965,32 @@
         "details": "Зафіксовано: {{time}} · Розмір: {{size}}"
       },
       "noArtifacts": "Із цим запуском не пов’язано плану чи цілі",
-      "open": "Review",
-      "title": "Execution review",
-      "run": "Run",
-      "loadFailed": "Could not load execution review",
-      "noRuns": "No execution runs yet",
-      "overview": "Overview",
-      "changes": "Changes",
-      "tools": "Tools",
-      "policy": "Policy",
-      "approvals": "Approvals",
-      "verification": "Verification",
-      "noChanges": "Workspace changes: None",
-      "viewDiff": "View diff",
-      "mode": "Mode",
-      "agent": "Agent",
-      "runtime": "Runtime",
-      "runtimeSession": "Runtime session",
-      "runtimeState": "Runtime state",
-      "runtimeVersion": "Runtime version",
-      "isolation": "Planning isolation",
-      "started": "Started",
-      "finished": "Finished",
-      "duration": "Duration",
-      "artifact": "Plan / Goal artifact",
-      "usage": "Usage",
-      "result": "Result"
+      "open": "Огляд",
+      "title": "Огляд виконання",
+      "run": "Запуск",
+      "loadFailed": "Не вдалося завантажити огляд виконання",
+      "noRuns": "Запусків поки немає",
+      "overview": "Зведення",
+      "changes": "Зміни",
+      "tools": "Інструменти",
+      "policy": "Політика",
+      "approvals": "Погодження",
+      "verification": "Перевірка",
+      "noChanges": "Зміни в робочому просторі: немає",
+      "viewDiff": "Показати diff",
+      "mode": "Режим",
+      "agent": "Агент",
+      "runtime": "Середовище виконання",
+      "runtimeSession": "Сеанс середовища виконання",
+      "runtimeState": "Стан середовища виконання",
+      "runtimeVersion": "Версія середовища виконання",
+      "isolation": "Ізоляція планування",
+      "started": "Розпочато",
+      "finished": "Завершено",
+      "duration": "Тривалість",
+      "artifact": "Артефакт плану / мети",
+      "usage": "Використання",
+      "result": "Результат"
     },
     "planning": {
       "guaranteed": "🛡 Суворе планування лише для читання",
@@ -1056,7 +1056,7 @@
   },
   "worktree": {
     "modeLocal": "Локально",
-    "modeWorktree": "Worktree",
+    "modeWorktree": "Робоче дерево",
     "modeWorktreeTip": "Працюйте в ізольованому Git worktree на новій гілці — поточний checkout не змінюється.",
     "startFrom": "Почати з",
     "startFromPlaceholder": "origin/HEAD (типово)",
@@ -1122,7 +1122,7 @@
       "unbound": "Не пов’язано",
       "orphaned": "Осиротілий"
     },
-    "badgeFallback": "Worktree",
+    "badgeFallback": "Робоче дерево",
     "repository": "Репозиторій",
     "pathLabel": "Шлях",
     "baseLabel": "На основі",
@@ -1210,7 +1210,7 @@
     },
     "estimateSize": "Буде створено {{count}} worktree; близько {{size}} на диску ({{files}} відстежуваних файлів × {{count}}).",
     "estimateSizeAtLeast": "Буде створено {{count}} worktree; щонайменше {{size}} на диску (великий репозиторій, оцінку обмежено).",
-    "siderTitle": "Fan-out",
+    "siderTitle": "Паралельне розсилання",
     "viewDiff": "Слот {{slot}} ({{status}}): показати diff",
     "diffUnavailable": "Цей diff недоступний.",
     "diffBinary": "Двійковий файл: текстового diff немає.",
@@ -1744,43 +1744,43 @@
         "name": "Щотижневі презентації (.pptx)",
         "description": "Тека на команду з нотатками й даними за тиждень → weekly-report.pptx у кожній теці.",
         "title": "Щотижневі звітні презентації",
-        "prompt": "Read this week's notes, metrics, and documents in {{target}}. Using the bundled `officecli` command, create a 6–10 slide PowerPoint deck saved as {{output}} in that folder: title slide, highlights, key metrics (chart or table), progress against plan, risks and blockers, decisions needed, and next week's priorities. One idea per slide with an action title, at most 5 short bullets, and only facts from the folder. Re-open the deck to check that no slide is empty or overflowing."
+        "prompt": "Прочитайте нотатки, метрики й документи за цей тиждень у {{target}}. За допомогою вбудованої команди `officecli` створіть презентацію PowerPoint на 6–10 слайдів і збережіть її як {{output}} у тій самій папці: титульний слайд, головне, ключові метрики (діаграма або таблиця), прогрес відносно плану, ризики й блокери, потрібні рішення та пріоритети на наступний тиждень. Одна ідея на слайд із заголовком-висновком, щонайбільше 5 коротких пунктів і лише факти з папки. Відкрийте презентацію знову й переконайтеся, що немає порожніх або переповнених слайдів."
       },
       "departmentWorkbooks": {
         "name": "Книги за відділами (.xlsx)",
         "description": "Тека на відділ із вихідними даними → department-summary.xlsx з формулами в кожній теці.",
         "title": "Зведені книги за відділами",
-        "prompt": "Collect the data files (CSV, Excel, exports) in {{target}}. Using the bundled `officecli` command, build an Excel workbook saved as {{output}} in that folder with: a Summary sheet (key totals, trends, and short commentary), one cleaned data sheet per source with typed columns, and a Notes sheet listing sources and assumptions. Use live formulas for every total and ratio, apply number and date formats, and freeze header rows. Do not invent data; flag gaps. Re-open the workbook and confirm no formula shows an error."
+        "prompt": "Зберіть файли даних (CSV, Excel, вивантаження) у {{target}}. За допомогою вбудованої команди `officecli` створіть книгу Excel і збережіть її як {{output}} у тій самій папці: аркуш Summary (ключові підсумки, тенденції й короткий коментар), по очищеному аркушу даних на кожне джерело з типізованими стовпцями та аркуш Notes зі списком джерел і припущень. Використовуйте живі формули для всіх підсумків і коефіцієнтів, застосуйте числові формати й формати дат, закріпіть рядки заголовків. Не вигадуйте дані; позначайте прогалини. Відкрийте книгу знову й переконайтеся, що жодна формула не показує помилку."
       },
       "clientBriefs": {
         "name": "Довідки щодо клієнтів (.docx)",
         "description": "Тека на клієнта з нотатками й матеріалами → client-brief.docx у кожній теці.",
         "title": "Довідки щодо клієнтів",
-        "prompt": "Review the notes, emails, and materials in {{target}}. Using the bundled `officecli` command, write a 1–2 page Word brief saved as {{output}} in that folder: client overview, current situation, goals, open issues and risks, recommended next steps with owners and dates, and key contacts. Use heading styles, short paragraphs, and a table where it helps. Only use facts from the folder and mark anything unconfirmed. Re-open the document to check its structure."
+        "prompt": "Перегляньте нотатки, листи й матеріали в {{target}}. За допомогою вбудованої команди `officecli` напишіть довідку Word на 1–2 сторінки та збережіть її як {{output}} у тій самій папці: огляд клієнта, поточна ситуація, цілі, відкриті питання й ризики, рекомендовані наступні кроки з відповідальними й термінами, ключові контакти. Використовуйте стилі заголовків, короткі абзаци й таблицю там, де вона доречна. Використовуйте лише факти з папки й позначайте все непідтверджене. Відкрийте документ знову й перевірте його структуру."
       },
       "repoReview": {
         "name": "Рев’ю репозиторіїв",
         "description": "Один репозиторій на рядок → REVIEW.md і машиночитний review-findings.json у кожному репозиторії.",
         "title": "Рев’ю репозиторіїв",
-        "prompt": "Review the repository at {{target}} for correctness, security, maintainability, and missing tests. Do not change source files. Write the human-readable report to {{output}} (summary, then findings ordered by severity with file and line references and a concrete fix) and the same findings to {{findings}} as JSON: {\"summary\": string, \"findings\": [{\"severity\": \"blocker\" | \"major\" | \"minor\" | \"info\", \"title\": string, \"file\"?: string, \"line\"?: integer, \"recommendation\"?: string}]}. Report only real, verifiable issues."
+        "prompt": "Перевірте репозиторій у {{target}} на коректність, безпеку, зручність супроводу й відсутні тести. Не змінюйте вихідні файли. Запишіть звіт для людей у {{output}} (підсумок, далі зауваження за рівнем важливості з посиланнями на файли й рядки та конкретним виправленням), а ті самі зауваження — у {{findings}} у форматі JSON: {\"summary\": string, \"findings\": [{\"severity\": \"blocker\" | \"major\" | \"minor\" | \"info\", \"title\": string, \"file\"?: string, \"line\"?: integer, \"recommendation\"?: string}]}. Повідомляйте лише про реальні проблеми, які можна перевірити."
       }
     }
   },
   "worktreeTerminal": {
-    "title": "Terminal",
-    "start": "Start",
-    "stop": "Stop",
-    "show": "Show",
-    "hide": "Hide",
-    "attach": "Attach agent",
-    "detach": "Detach agent",
-    "openWorkspaceWarning": "Open a project workspace to start the worktree terminal",
-    "ptyUnavailable": "PTY unavailable",
-    "attachedHint": "Agent can read this terminal output while attached",
-    "detachedHint": "Agent attach removed — agent cannot read this terminal",
-    "desktopOnly": "Worktree terminal is desktop-only in this version. Open CSBU WorkMate desktop to use an embedded terminal for the current project worktree.",
-    "attachHelp": "Agent cannot read this terminal unless you click Attach agent. Uses the system shell via node-pty (MIT) + xterm.",
-    "selectWorkspace": "Select a workspace to choose the PTY working directory.",
+    "title": "Термінал",
+    "start": "Запустити",
+    "stop": "Зупинити",
+    "show": "Показати",
+    "hide": "Сховати",
+    "attach": "Підключити агента",
+    "detach": "Відключити агента",
+    "openWorkspaceWarning": "Відкрийте робочий простір проєкту, щоб запустити термінал робочого дерева",
+    "ptyUnavailable": "PTY недоступний",
+    "attachedHint": "Поки агента підключено, він може читати вивід цього термінала",
+    "detachedHint": "Агента відключено, і він не може читати цей термінал",
+    "desktopOnly": "У цій версії термінал робочого дерева доступний лише в настільному застосунку. Відкрийте CSBU WorkMate для комп’ютера, щоб використовувати вбудований термінал для робочого дерева поточного проєкту.",
+    "attachHelp": "Агент не може читати цей термінал, доки ви не натиснете «Підключити агента». Використовується системна оболонка через node-pty (MIT) + xterm.",
+    "selectWorkspace": "Виберіть робочий простір, щоб задати робочий каталог PTY.",
     "resize": "Змінити висоту термінала"
   },
   "header": {

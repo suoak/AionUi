@@ -230,9 +230,9 @@
     "restartFailed": "Автоматический перезапуск недоступен в режиме разработки. Запустите вручную с --safe-mode."
   },
   "appCrash": {
-    "title": "Something went wrong",
-    "description": "The page hit an unexpected error. Your conversation history is still saved. Reload to continue.",
-    "reload": "Reload"
+    "title": "Что-то пошло не так",
+    "description": "На странице произошла непредвиденная ошибка. История переписки сохранена. Перезагрузите страницу, чтобы продолжить.",
+    "reload": "Перезагрузить"
   },
   "viewMoreLines_one": "Показать ещё ({{count}} строка)",
   "viewMoreLines_other": "Показать ещё ({{count}} строк)",

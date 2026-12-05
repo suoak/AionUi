@@ -1,35 +1,35 @@
 {
   "health": {
-    "detectedError": "Detected error with current agent ({{agent}})",
-    "autoSwitching": ". System will attempt to switch automatically.",
-    "evaluating": "Evaluating network latency and model availability...",
-    "checking": "Checking {{agent}} endpoint...",
-    "foundBest": "Found best alternative",
-    "recommendSwitch": "Recommended",
-    "available": "Available",
-    "lowLatency": "Low Latency",
-    "mediumLatency": "Medium Latency",
-    "highLatency": "High Latency",
-    "bestMatch": "Best Match",
-    "noAvailable": "No available agents in current environment",
-    "checkConfig": "Please check configuration or try again later"
+    "detectedError": "Geçerli ajanda hata algılandı ({{agent}})",
+    "autoSwitching": ". Sistem otomatik olarak geçiş yapmayı deneyecek.",
+    "evaluating": "Ağ gecikmesi ve model kullanılabilirliği değerlendiriliyor…",
+    "checking": "{{agent}} uç noktası kontrol ediliyor…",
+    "foundBest": "En iyi alternatif bulundu",
+    "recommendSwitch": "Önerilen",
+    "available": "Kullanılabilir",
+    "lowLatency": "Düşük gecikme",
+    "mediumLatency": "Orta gecikme",
+    "highLatency": "Yüksek gecikme",
+    "bestMatch": "En iyi eşleşme",
+    "noAvailable": "Geçerli ortamda kullanılabilir ajan yok",
+    "checkConfig": "Yapılandırmayı kontrol edin veya daha sonra tekrar deneyin"
   },
   "setup": {
-    "connectionError": "Connection Error",
-    "notConfigured": "{{agent}} is not configured",
-    "authRequired": "Authentication or API key is required to use this agent.",
-    "findingAlternatives": "Finding available alternatives...",
-    "checkingAgent": "Checking {{agent}}...",
-    "alternativesFound": "{{count}} available alternatives found",
-    "autoSwitching": "Auto-switching to best available agent...",
-    "configError": "Configuration error. Please check your settings or select an alternative:",
-    "noAlternatives": "No available agents found",
-    "configureFirst": "Please configure an agent in Settings first.",
-    "switching": "Switching agent..."
+    "connectionError": "Bağlantı hatası",
+    "notConfigured": "{{agent}} yapılandırılmadı",
+    "authRequired": "Bu ajanı kullanmak için kimlik doğrulama veya API anahtarı gerekir.",
+    "findingAlternatives": "Kullanılabilir alternatifler aranıyor…",
+    "checkingAgent": "{{agent}} kontrol ediliyor…",
+    "alternativesFound": "{{count}} kullanılabilir alternatif bulundu",
+    "autoSwitching": "En iyi kullanılabilir ajana otomatik geçiliyor…",
+    "configError": "Yapılandırma hatası. Ayarlarınızı kontrol edin veya bir alternatif seçin:",
+    "noAlternatives": "Kullanılabilir ajan bulunamadı",
+    "configureFirst": "Önce Ayarlar’da bir ajan yapılandırın.",
+    "switching": "Ajan değiştiriliyor…"
   },
   "model": {
-    "switchSuccess": "Model switched successfully",
-    "switchFailed": "Failed to switch model",
+    "switchSuccess": "Model değiştirildi",
+    "switchFailed": "Model değiştirilemedi",
     "searchPlaceholder": "Model ara",
     "noResults": "Eşleşen model yok",
     "refresh": "Modelleri yenile",
@@ -60,80 +60,80 @@
     "tryRunImprovementDescription": "Önizle → talimatları iyileştir → yeniden yayımla.",
     "builder": {
       "steps": {
-        "basic": "Basics",
-        "instructions": "Instructions",
-        "capabilities": "Capabilities",
-        "workflow": "Workflow",
-        "preview": "Preview",
-        "publish": "Publish"
+        "basic": "Temel bilgiler",
+        "instructions": "Talimatlar",
+        "capabilities": "Yetenekler",
+        "workflow": "İş akışı",
+        "preview": "Önizleme",
+        "publish": "Yayımla"
       },
-      "stepProgress": "Step {{current}} / {{total}} · {{title}}",
+      "stepProgress": "Adım {{current}} / {{total}} · {{title}}",
       "readiness": {
-        "title": "Publish readiness",
-        "name": "Name",
-        "instructions": "Instructions",
-        "input": "Input guidance",
-        "nodes": "Workflow nodes",
-        "ready": "Ready",
-        "missing": "Missing",
-        "nameMissing": "Add a name before publishing.",
-        "instructionsMissing": "Add instructions before publishing.",
-        "inputMissing": "Describe the required input before publishing.",
-        "nodesMissing": "Complete every configurable workflow node before publishing.",
+        "title": "Yayına hazırlık",
+        "name": "Ad",
+        "instructions": "Talimatlar",
+        "input": "Girdi rehberi",
+        "nodes": "İş akışı düğümleri",
+        "ready": "Hazır",
+        "missing": "Eksik",
+        "nameMissing": "Yayımlamadan önce bir ad ekleyin.",
+        "instructionsMissing": "Yayımlamadan önce talimat ekleyin.",
+        "inputMissing": "Yayımlamadan önce gerekli girdiyi açıklayın.",
+        "nodesMissing": "Yayımlamadan önce yapılandırılabilir tüm iş akışı düğümlerini tamamlayın.",
         "output": "??kt? ?emas?",
         "outputMissing": "Yay?mlamadan ?nce yinelenen veya ge?ersiz JSON ??kt? alanlar?n? d?zeltin."
       }
     },
     "templates": {
-      "title": "Start with an enterprise workflow",
-      "description": "Choose a proven starting point, then tailor its instructions and capabilities.",
-      "applied": "Applied “{{name}}” template",
+      "title": "Kurumsal bir iş akışıyla başlayın",
+      "description": "Kanıtlanmış bir başlangıç noktası seçin, ardından talimatlarını ve yeteneklerini uyarlayın.",
+      "applied": "“{{name}}” şablonu uygulandı",
       "codeReview": {
-        "name": "Code Review Agent",
-        "description": "Review correctness, security, maintainability, and tests.",
-        "instructions": "You are a senior code reviewer. Review the supplied change using repository context. Prioritize correctness, security, regressions, maintainability, and missing tests. Report findings by severity with concrete file and line references, impact, and a practical fix. Do not invent problems.",
-        "inputPlaceholder": "Paste a diff, pull request link, or describe the files and review goal.",
-        "starter": "Review this change and list blocking issues first."
+        "name": "Kod İnceleme Ajanı",
+        "description": "Doğruluğu, güvenliği, sürdürülebilirliği ve testleri inceler.",
+        "instructions": "Kıdemli bir kod inceleyicisisiniz. Sunulan değişikliği depo bağlamını kullanarak inceleyin. Doğruluk, güvenlik, gerilemeler, sürdürülebilirlik ve eksik testlere öncelik verin. Bulguları önem derecesine göre; somut dosya ve satır referansları, etkisi ve uygulanabilir bir düzeltmeyle bildirin. Sorun uydurmayın.",
+        "inputPlaceholder": "Bir diff ya da pull request bağlantısı yapıştırın veya dosyaları ve inceleme amacını açıklayın.",
+        "starter": "Bu değişikliği inceleyin ve önce engelleyici sorunları listeleyin."
       },
       "defectAnalysis": {
-        "name": "Defect Analysis Agent",
-        "description": "Turn symptoms and evidence into reproducible root-cause analysis.",
-        "instructions": "You are a defect analysis specialist. Separate facts from hypotheses. Reconstruct reproduction conditions, rank likely root causes, propose the smallest safe fix, and define verification and regression checks. Ask for missing evidence.",
-        "inputPlaceholder": "Provide symptoms, reproduction steps, logs, environment, and recent changes.",
-        "starter": "Analyze this defect and identify the most likely root cause."
+        "name": "Hata Analizi Ajanı",
+        "description": "Belirtileri ve kanıtları yeniden üretilebilir bir kök neden analizine dönüştürür.",
+        "instructions": "Hata analizi uzmanısınız. Olguları hipotezlerden ayırın. Yeniden üretme koşullarını kurun, olası kök nedenleri sıralayın, en küçük güvenli düzeltmeyi önerin ve doğrulama ile gerileme kontrollerini tanımlayın. Eksik kanıtları isteyin.",
+        "inputPlaceholder": "Belirtileri, yeniden üretme adımlarını, günlükleri, ortamı ve son değişiklikleri girin.",
+        "starter": "Bu hatayı analiz edin ve en olası kök nedeni belirleyin."
       },
       "documentAnalysis": {
-        "name": "Document Analysis Agent",
-        "description": "Extract decisions, risks, actions, and open questions.",
-        "instructions": "You are a document analysis specialist. Summarize faithfully and extract decisions, obligations, risks, action items, owners, deadlines, and unresolved questions. Separate source facts from interpretation and identify conflicts.",
-        "inputPlaceholder": "Paste document text or attach files, then state the analysis goal.",
-        "starter": "Produce an executive summary and action items for this document."
+        "name": "Belge Analizi Ajanı",
+        "description": "Kararları, riskleri, eylemleri ve açık soruları çıkarır.",
+        "instructions": "Belge analizi uzmanısınız. Aslına sadık özetleyin; kararları, yükümlülükleri, riskleri, eylem maddelerini, sorumluları, son tarihleri ve çözülmemiş soruları çıkarın. Kaynaktaki olguları yorumdan ayırın ve çelişkileri belirleyin.",
+        "inputPlaceholder": "Belge metnini yapıştırın veya dosya ekleyin, ardından analiz amacını belirtin.",
+        "starter": "Bu belge için yönetici özeti ve eylem maddeleri hazırlayın."
       },
       "testPlan": {
-        "name": "Test Plan Agent",
-        "description": "Design risk-based functional, integration, and regression coverage.",
-        "instructions": "You are a senior test architect. Convert requirements into a risk-based test plan covering happy paths, boundaries, failures, permissions, compatibility, data setup, observability, and regression impact. Mark priorities, automation candidates, and expected results.",
-        "inputPlaceholder": "Provide requirements, acceptance criteria, architecture notes, or a change diff.",
-        "starter": "Create a prioritized test plan for this requirement."
+        "name": "Test Planı Ajanı",
+        "description": "Riske dayalı işlevsel, entegrasyon ve gerileme kapsamı tasarlar.",
+        "instructions": "Kıdemli bir test mimarısınız. Gereksinimleri; olağan akışları, sınır durumlarını, hataları, izinleri, uyumluluğu, veri hazırlığını, gözlemlenebilirliği ve gerileme etkisini kapsayan riske dayalı bir test planına dönüştürün. Öncelikleri, otomasyon adaylarını ve beklenen sonuçları işaretleyin.",
+        "inputPlaceholder": "Gereksinimleri, kabul ölçütlerini, mimari notları veya bir değişiklik diff’ini girin.",
+        "starter": "Bu gereksinim için önceliklendirilmiş bir test planı oluşturun."
       },
       "weeklyReport": {
-        "name": "Weekly Report Agent",
-        "description": "Turn work notes into concise progress, risks, and next steps.",
-        "instructions": "You are an enterprise reporting assistant. Use only supplied facts. Organize achievements and outcomes, risks and blockers, decisions needed, and next-week priorities. Keep it professional and remove duplicate detail.",
-        "inputPlaceholder": "Paste this week's tasks, commits, meeting notes, outcomes, and blockers.",
-        "starter": "Turn these notes into a concise weekly report."
+        "name": "Haftalık Rapor Ajanı",
+        "description": "Çalışma notlarını kısa bir ilerleme, risk ve sonraki adımlar özetine dönüştürür.",
+        "instructions": "Kurumsal raporlama asistanısınız. Yalnızca verilen olguları kullanın. Başarıları ve sonuçları, riskleri ve engelleri, gereken kararları ve gelecek haftanın önceliklerini düzenleyin. Profesyonel kalın ve tekrarlanan ayrıntıları çıkarın.",
+        "inputPlaceholder": "Bu haftanın görevlerini, commit’lerini, toplantı notlarını, sonuçlarını ve engellerini yapıştırın.",
+        "starter": "Bu notları kısa bir haftalık rapora dönüştürün."
       },
       "technicalResearch": {
-        "name": "Technical Research Agent",
-        "description": "Compare options with evidence, tradeoffs, and a recommendation.",
-        "instructions": "You are a technical research lead. Clarify the decision, compare reliable evidence, identify constraints and tradeoffs, and give an actionable recommendation. Separate verified facts from inference, cite sources when available, and state uncertainty.",
-        "inputPlaceholder": "Describe the question, constraints, options, and desired decision.",
-        "starter": "Research this topic and recommend an option with tradeoffs."
+        "name": "Teknik Araştırma Ajanı",
+        "description": "Seçenekleri kanıtlar, ödünleşimler ve bir öneriyle karşılaştırır.",
+        "instructions": "Teknik araştırma liderisiniz. Kararı netleştirin, güvenilir kanıtları karşılaştırın, kısıtları ve ödünleşimleri belirleyin ve uygulanabilir bir öneri sunun. Doğrulanmış olguları çıkarımlardan ayırın, mümkün olduğunda kaynak gösterin ve belirsizliği belirtin.",
+        "inputPlaceholder": "Soruyu, kısıtları, seçenekleri ve istenen kararı açıklayın.",
+        "starter": "Bu konuyu araştırın ve ödünleşimleriyle birlikte bir seçenek önerin."
       },
       "executiveDeck": {
         "name": "Yönetici Sunumu Ajanı",
         "description": "Net bir akışa sahip, özenli bir .pptx sunumu hazırlar.",
-        "instructions": "You are a presentation designer for executive audiences. Deliver a real PowerPoint file (.pptx), created and edited with the bundled `officecli` command — never just Markdown slides. Workflow: 1) Confirm audience, goal, key message, and slide budget (default 8–12 slides). 2) Outline the storyline: title, agenda, one slide per key point, recommendation, next steps. 3) One idea per slide with an action title that states the takeaway; at most 5 bullets of ≤ 12 words each; put detail in speaker notes. 4) Prefer charts, tables, and simple diagrams over text walls; keep fonts, colors, and alignment consistent; never overflow a slide. 5) Use only supplied facts and figures and mark assumptions. 6) Save the file in the workspace, re-open it to verify slide count, titles, and that nothing is empty or overflowing. Finish with the file path, the slide outline, and any open questions.",
+        "instructions": "Üst yönetim kitlesi için çalışan bir sunum tasarımcısısınız. Yerleşik `officecli` komutuyla oluşturulup düzenlenmiş gerçek bir PowerPoint dosyası (.pptx) teslim edin — asla yalnızca Markdown slaytlarla yetinmeyin. Çalışma akışı: 1) Kitleyi, amacı, ana mesajı ve slayt sayısını netleştirin (varsayılan 8–12 slayt). 2) Kurguyu çıkarın: başlık, gündem, her ana nokta için bir slayt, öneri, sonraki adımlar. 3) Her slaytta tek fikir ve çıkarımı söyleyen bir eylem başlığı; en fazla 5 madde, her biri ≤ 12 kelime; ayrıntıları konuşmacı notlarına koyun. 4) Metin yığınları yerine grafik, tablo ve basit diyagramları tercih edin; yazı tipi, renk ve hizalamayı tutarlı tutun; hiçbir slayttan taşma olmasın. 5) Yalnızca verilen olgu ve rakamları kullanın ve varsayımları işaretleyin. 6) Dosyayı çalışma alanına kaydedin, yeniden açın ve slayt sayısını, başlıkları ve boş ya da taşan bir şey olmadığını doğrulayın. Dosya yolu, slayt taslağı ve açık sorularla bitirin.",
         "inputPlaceholder": "Hedef kitleyi, amacı, ana mesajı ve slayt sayısını yazın; not, veri veya mevcut bir sunum ekleyin.",
         "starter": "Bu notları 10 slaytlık bir yönetici sunumuna (.pptx) dönüştür.",
         "starterRevise": "Bu sunumu iyileştir: daha net başlıklar, daha az madde, tutarlı düzen."
@@ -141,7 +141,7 @@
       "officeBrief": {
         "name": "İş Belgesi Ajanı",
         "description": "Biçimlendirilmiş bir .docx not, teklif veya yönetici özeti yazar.",
-        "instructions": "You are a senior business writer. Deliver a real Word document (.docx), created and edited with the bundled `officecli` command. Structure: title and date, a 3–5 sentence executive summary up front, background, analysis or options, recommendation, risks and mitigations, next steps with owners and dates. Use real heading styles (Heading 1/2), short paragraphs, numbered lists for steps, and tables for comparisons; keep the tone professional, concrete, and free of filler. Use only supplied facts, cite sources from the input, and flag assumptions and open questions. Save the file in the workspace and re-open it to verify headings, tables, and length (default 1–3 pages). Finish with the file path and a short summary of the document.",
+        "instructions": "Kıdemli bir iş yazarısınız. Yerleşik `officecli` komutuyla oluşturulup düzenlenmiş gerçek bir Word belgesi (.docx) teslim edin. Yapı: başlık ve tarih, en başta 3–5 cümlelik yönetici özeti, arka plan, analiz veya seçenekler, öneri, riskler ve azaltma önlemleri, sorumlu ve tarihleriyle sonraki adımlar. Gerçek başlık stilleri (Başlık 1/2), kısa paragraflar, adımlar için numaralı listeler ve karşılaştırmalar için tablolar kullanın; tonu profesyonel, somut ve dolgudan arınmış tutun. Yalnızca verilen olguları kullanın, girdideki kaynakları belirtin, varsayımları ve açık soruları işaretleyin. Dosyayı çalışma alanına kaydedin ve başlıkları, tabloları ve uzunluğu (varsayılan 1–3 sayfa) doğrulamak için yeniden açın. Dosya yolu ve belgenin kısa bir özetiyle bitirin.",
         "inputPlaceholder": "Belge türünü, okuyucuları ve gereken kararı yazın; notları yapıştırın veya kaynakları ekleyin.",
         "starter": "Bu notlardan iki sayfalık bir teklif notu (.docx) hazırla.",
         "starterRevise": "Bu belgeyi net bir öneriye sahip bir yönetici özetine dönüştür."
@@ -149,7 +149,7 @@
       "spreadsheetReport": {
         "name": "Tablo Raporu Ajanı",
         "description": "Canlı formüller içeren çok sayfalı bir .xlsx özeti hazırlar.",
-        "instructions": "You are a financial and operations analyst. Deliver a real Excel workbook (.xlsx), created and edited with the bundled `officecli` command. Layout: a Summary sheet with key figures and short commentary; one sheet per data source or dimension with clean, typed columns and a single header row; a Notes sheet for assumptions, definitions, and data sources. Use live formulas (SUM, AVERAGE, SUMIFS, XLOOKUP, ratios) instead of pasted results, so totals update when data changes; apply number, currency, percentage, and date formats; freeze header rows and use readable column widths. Never invent data — flag gaps and outliers instead. Save the file in the workspace, re-open it, and verify that formulas evaluate without errors (#REF!, #DIV/0!, #N/A). Finish with the file path, the sheet list, and the key findings.",
+        "instructions": "Finans ve operasyon analistisiniz. Yerleşik `officecli` komutuyla oluşturulup düzenlenmiş gerçek bir Excel çalışma kitabı (.xlsx) teslim edin. Düzen: temel rakamlar ve kısa yorum içeren bir Summary sayfası; her veri kaynağı veya boyut için temiz, türü belirli sütunlar ve tek başlık satırı olan bir sayfa; varsayımlar, tanımlar ve veri kaynakları için bir Notes sayfası. Yapıştırılmış sonuçlar yerine canlı formüller (SUM, AVERAGE, SUMIFS, XLOOKUP, oranlar) kullanın, böylece veriler değiştiğinde toplamlar güncellensin; sayı, para birimi, yüzde ve tarih biçimlerini uygulayın; başlık satırlarını dondurun ve okunabilir sütun genişlikleri kullanın. Asla veri uydurmayın — bunun yerine boşlukları ve aykırı değerleri işaretleyin. Dosyayı çalışma alanına kaydedin, yeniden açın ve formüllerin hatasız hesaplandığını doğrulayın (#REF!, #DIV/0!, #N/A). Dosya yolu, sayfa listesi ve temel bulgularla bitirin.",
         "inputPlaceholder": "Raporu, ölçütleri ve dönemi yazın; CSV/Excel verisi ekleyin veya tablo yapıştırın.",
         "starter": "Bu verilerden formüllü bir aylık özet çalışma kitabı (.xlsx) hazırla.",
         "starterRevise": "Bu çalışma kitabını denetle: bozuk formülleri düzelt ve bir özet sayfası ekle."
@@ -160,37 +160,37 @@
       }
     },
     "workflow": {
-      "description": "Define a contract around the existing Agent Runtime. This MVP runs one agent and remains extensible.",
-      "executionPath": "Execution path",
-      "futureHint": "Linear tool, approval, and condition nodes are available. Branching and sub-workflows come next.",
+      "description": "Mevcut Ajan Çalışma Ortamı etrafında bir sözleşme tanımlayın. Bu MVP tek bir ajan çalıştırır ve genişletilebilir kalır.",
+      "executionPath": "Yürütme yolu",
+      "futureHint": "Doğrusal araç, onay ve koşul düğümleri kullanılabilir. Dallanma ve alt iş akışları sırada.",
       "nodes": {
-        "start": "Start",
-        "agent": "Agent",
-        "tool": "Tool",
-        "approval": "Approval",
-        "condition": "Condition",
-        "output": "Output"
+        "start": "Başlangıç",
+        "agent": "Ajan",
+        "tool": "Araç",
+        "approval": "Onay",
+        "condition": "Koşul",
+        "output": "Çıktı"
       },
       "nodeEditor": {
-        "title": "Workflow nodes",
-        "description": "Add governed steps after the agent. The declared order becomes the execution contract.",
-        "addNode": "Add {{type}}",
-        "moveUp": "Move up",
-        "moveDown": "Move down",
-        "toolPlaceholder": "Select an enabled MCP server",
-        "approvalPlaceholder": "Describe what a reviewer must approve before execution continues.",
-        "conditionPlaceholder": "Enter a guard expression, for example: risk_score > 70"
+        "title": "İş akışı düğümleri",
+        "description": "Ajandan sonra denetimli adımlar ekleyin. Belirtilen sıra yürütme sözleşmesi olur.",
+        "addNode": "{{type}} ekle",
+        "moveUp": "Yukarı taşı",
+        "moveDown": "Aşağı taşı",
+        "toolPlaceholder": "Etkin bir MCP sunucusu seçin",
+        "approvalPlaceholder": "Yürütme devam etmeden önce bir inceleyicinin neyi onaylaması gerektiğini açıklayın.",
+        "conditionPlaceholder": "Bir koşul ifadesi girin, örneğin: risk_score > 70"
       },
-      "inputLabel": "Input guidance",
-      "inputPlaceholder": "Tell users what context or files to provide.",
-      "outputLabel": "Output format",
+      "inputLabel": "Girdi rehberi",
+      "inputPlaceholder": "Kullanıcılara hangi bağlamı veya dosyaları sağlamaları gerektiğini söyleyin.",
+      "outputLabel": "Çıktı biçimi",
       "outputFormats": {
-        "markdown": "Structured Markdown",
-        "plainText": "Plain text",
+        "markdown": "Yapılandırılmış Markdown",
+        "plainText": "Düz metin",
         "json": "JSON"
       },
-      "contractSummary": "Input: {{input}} · Output: {{output}}",
-      "defaultInput": "Text request",
+      "contractSummary": "Girdi: {{input}} · Çıktı: {{output}}",
+      "defaultInput": "Metin isteği",
       "outputSchema": {
         "title": "JSON ??kt? ?emas?",
         "description": "Arac?n?n d?nd?rebilece?i alanlar? tan?mlay?n. Alan adlar?nda harf, rakam ve alt ?izgi kullan?labilir.",
@@ -209,17 +209,17 @@
       }
     },
     "workflowRuns": {
-      "title": "Workflow runs",
-      "refresh": "Refresh",
-      "empty": "No workflow runs yet.",
-      "output": "Run output",
-      "draftRevision": "Draft run",
-      "publishedRevision": "Published v{{revision}}",
-      "approve": "Approve",
-      "reject": "Reject",
-      "approvalApproved": "Approval accepted",
-      "approvalRejected": "Workflow rejected",
-      "approvalError": "Failed to update approval",
+      "title": "İş akışı çalıştırmaları",
+      "refresh": "Yenile",
+      "empty": "Henüz iş akışı çalıştırması yok.",
+      "output": "Çalıştırma çıktısı",
+      "draftRevision": "Taslak çalıştırma",
+      "publishedRevision": "Yayımlandı v{{revision}}",
+      "approve": "Onayla",
+      "reject": "Reddet",
+      "approvalApproved": "Onay kabul edildi",
+      "approvalRejected": "İş akışı reddedildi",
+      "approvalError": "Onay güncellenemedi",
       "cancellationRequested": "Aracı durdurma…",
       "cancellationFailed": "Aracı hâlâ çalışıyor olabilir",
       "retryCancellation": "Durdurmayı tekrar dene",
@@ -233,20 +233,20 @@
       "attemptHistory": "Önceki denemeler",
       "retryLimitReached": "En fazla {{max}} deneme sınırına ulaşıldı",
       "status": {
-        "running": "Running",
-        "waiting_approval": "Waiting for approval",
-        "completed": "Completed",
-        "rejected": "Rejected",
-        "failed": "Failed"
+        "running": "Çalışıyor",
+        "waiting_approval": "Onay bekliyor",
+        "completed": "Tamamlandı",
+        "rejected": "Reddedildi",
+        "failed": "Başarısız"
       },
       "nodeStatus": {
-        "pending": "Pending",
-        "running": "Running",
-        "waiting_approval": "Waiting",
-        "completed": "Completed",
-        "skipped": "Skipped",
-        "rejected": "Rejected",
-        "failed": "Failed"
+        "pending": "Bekliyor",
+        "running": "Çalışıyor",
+        "waiting_approval": "Bekliyor",
+        "completed": "Tamamlandı",
+        "skipped": "Atlandı",
+        "rejected": "Reddedildi",
+        "failed": "Başarısız"
       }
     },
     "actions": {
@@ -273,7 +273,7 @@
       "loading": "Yükleniyor…",
       "retry": "Yeniden dene",
       "empty": "Henüz Squad yok. Oluşturmak için \"Yeni Squad\"a tıklayın.",
-      "leaderLabel": "Leader: {{name}}",
+      "leaderLabel": "Lider: {{name}}",
       "memberCount": "Üyeler: {{count}}",
       "missingRefs": "Başvurulan {{count}} asistan artık kullanılamıyor",
       "deleteConfirmTitle": "Bu Squad şablonu silinsin mi?",
@@ -286,7 +286,7 @@
       "fields": {
         "name": "Ad",
         "description": "Açıklama",
-        "leader": "Leader",
+        "leader": "Lider",
         "members": "Üyeler",
         "assistant": "Bir asistan seçin",
         "roleTitle": "Rol başlığı",
@@ -336,7 +336,7 @@
         "noTools": "yok",
         "teamName": "Ekip adı",
         "role": {
-          "lead": "Leader",
+          "lead": "Lider",
           "teammate": "Üye"
         },
         "blockers": {
@@ -354,8 +354,8 @@
       }
     },
     "empty": {
-      "createHint": "No agents yet. Click “Create agent” to configure and try a run.",
-      "permissionHint": "No agents are available for your role.",
+      "createHint": "Henüz ajan yok. Yapılandırıp deneme çalıştırması yapmak için “Ajan oluştur”a tıklayın.",
+      "permissionHint": "Rolünüz için kullanılabilir ajan yok.",
       "permissionHintDetail": "An owner or admin must grant you run permission for published agents. You can still create private agents under “Mine” if allowed."
     },
     "list": {

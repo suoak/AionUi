@@ -60,80 +60,80 @@
     "tryRunImprovementDescription": "Предпросмотр → улучшение инструкций → повторная публикация.",
     "builder": {
       "steps": {
-        "basic": "Basics",
-        "instructions": "Instructions",
-        "capabilities": "Capabilities",
-        "workflow": "Workflow",
-        "preview": "Preview",
-        "publish": "Publish"
+        "basic": "Основное",
+        "instructions": "Инструкции",
+        "capabilities": "Возможности",
+        "workflow": "Процесс",
+        "preview": "Предпросмотр",
+        "publish": "Публикация"
       },
-      "stepProgress": "Step {{current}} / {{total}} · {{title}}",
+      "stepProgress": "Шаг {{current}} из {{total}} · {{title}}",
       "readiness": {
-        "title": "Publish readiness",
-        "name": "Name",
-        "instructions": "Instructions",
-        "input": "Input guidance",
-        "nodes": "Workflow nodes",
-        "ready": "Ready",
-        "missing": "Missing",
-        "nameMissing": "Add a name before publishing.",
-        "instructionsMissing": "Add instructions before publishing.",
-        "inputMissing": "Describe the required input before publishing.",
-        "nodesMissing": "Complete every configurable workflow node before publishing.",
+        "title": "Готовность к публикации",
+        "name": "Название",
+        "instructions": "Инструкции",
+        "input": "Описание входных данных",
+        "nodes": "Узлы процесса",
+        "ready": "Готово",
+        "missing": "Не заполнено",
+        "nameMissing": "Перед публикацией добавьте название.",
+        "instructionsMissing": "Перед публикацией добавьте инструкции.",
+        "inputMissing": "Перед публикацией опишите необходимые входные данные.",
+        "nodesMissing": "Перед публикацией настройте все настраиваемые узлы процесса.",
         "output": "????? ??????",
         "outputMissing": "????? ??????????? ????????? ????????????? ??? ???????????? ???? ?????? JSON."
       }
     },
     "templates": {
-      "title": "Start with an enterprise workflow",
-      "description": "Choose a proven starting point, then tailor its instructions and capabilities.",
-      "applied": "Applied “{{name}}” template",
+      "title": "Начните с корпоративного процесса",
+      "description": "Выберите проверенную отправную точку, затем адаптируйте её инструкции и возможности.",
+      "applied": "Шаблон «{{name}}» применён",
       "codeReview": {
-        "name": "Code Review Agent",
-        "description": "Review correctness, security, maintainability, and tests.",
-        "instructions": "You are a senior code reviewer. Review the supplied change using repository context. Prioritize correctness, security, regressions, maintainability, and missing tests. Report findings by severity with concrete file and line references, impact, and a practical fix. Do not invent problems.",
-        "inputPlaceholder": "Paste a diff, pull request link, or describe the files and review goal.",
-        "starter": "Review this change and list blocking issues first."
+        "name": "Агент ревью кода",
+        "description": "Проверка корректности, безопасности, сопровождаемости и тестов.",
+        "instructions": "Вы — опытный ревьюер кода. Проверьте предложенное изменение с учётом контекста репозитория. В приоритете — корректность, безопасность, регрессии, сопровождаемость и недостающие тесты. Излагайте замечания по степени важности с конкретными ссылками на файлы и строки, описанием последствий и практичным исправлением. Не выдумывайте проблем.",
+        "inputPlaceholder": "Вставьте diff, ссылку на pull request или опишите файлы и цель проверки.",
+        "starter": "Проверьте это изменение и сначала перечислите блокирующие проблемы."
       },
       "defectAnalysis": {
-        "name": "Defect Analysis Agent",
-        "description": "Turn symptoms and evidence into reproducible root-cause analysis.",
-        "instructions": "You are a defect analysis specialist. Separate facts from hypotheses. Reconstruct reproduction conditions, rank likely root causes, propose the smallest safe fix, and define verification and regression checks. Ask for missing evidence.",
-        "inputPlaceholder": "Provide symptoms, reproduction steps, logs, environment, and recent changes.",
-        "starter": "Analyze this defect and identify the most likely root cause."
+        "name": "Агент анализа дефектов",
+        "description": "Превращает симптомы и данные в воспроизводимый анализ первопричины.",
+        "instructions": "Вы — специалист по анализу дефектов. Отделяйте факты от гипотез. Восстановите условия воспроизведения, ранжируйте вероятные первопричины, предложите минимальное безопасное исправление и определите проверки и регрессионные тесты. Запрашивайте недостающие данные.",
+        "inputPlaceholder": "Укажите симптомы, шаги воспроизведения, логи, окружение и недавние изменения.",
+        "starter": "Проанализируйте этот дефект и определите наиболее вероятную первопричину."
       },
       "documentAnalysis": {
-        "name": "Document Analysis Agent",
-        "description": "Extract decisions, risks, actions, and open questions.",
-        "instructions": "You are a document analysis specialist. Summarize faithfully and extract decisions, obligations, risks, action items, owners, deadlines, and unresolved questions. Separate source facts from interpretation and identify conflicts.",
-        "inputPlaceholder": "Paste document text or attach files, then state the analysis goal.",
-        "starter": "Produce an executive summary and action items for this document."
+        "name": "Агент анализа документов",
+        "description": "Извлекает решения, риски, действия и открытые вопросы.",
+        "instructions": "Вы — специалист по анализу документов. Резюмируйте точно и извлекайте решения, обязательства, риски, задачи, ответственных, сроки и нерешённые вопросы. Отделяйте факты из источника от интерпретации и выявляйте противоречия.",
+        "inputPlaceholder": "Вставьте текст документа или прикрепите файлы, затем укажите цель анализа.",
+        "starter": "Подготовьте краткое резюме для руководства и список задач по этому документу."
       },
       "testPlan": {
-        "name": "Test Plan Agent",
-        "description": "Design risk-based functional, integration, and regression coverage.",
-        "instructions": "You are a senior test architect. Convert requirements into a risk-based test plan covering happy paths, boundaries, failures, permissions, compatibility, data setup, observability, and regression impact. Mark priorities, automation candidates, and expected results.",
-        "inputPlaceholder": "Provide requirements, acceptance criteria, architecture notes, or a change diff.",
-        "starter": "Create a prioritized test plan for this requirement."
+        "name": "Агент плана тестирования",
+        "description": "Проектирует функциональное, интеграционное и регрессионное покрытие с учётом рисков.",
+        "instructions": "Вы — старший архитектор тестирования. Превратите требования в план тестирования на основе рисков: основные сценарии, граничные случаи, сбои, права доступа, совместимость, подготовка данных, наблюдаемость и влияние на регрессию. Отметьте приоритеты, кандидатов на автоматизацию и ожидаемые результаты.",
+        "inputPlaceholder": "Укажите требования, критерии приёмки, заметки об архитектуре или diff изменения.",
+        "starter": "Составьте приоритизированный план тестирования для этого требования."
       },
       "weeklyReport": {
-        "name": "Weekly Report Agent",
-        "description": "Turn work notes into concise progress, risks, and next steps.",
-        "instructions": "You are an enterprise reporting assistant. Use only supplied facts. Organize achievements and outcomes, risks and blockers, decisions needed, and next-week priorities. Keep it professional and remove duplicate detail.",
-        "inputPlaceholder": "Paste this week's tasks, commits, meeting notes, outcomes, and blockers.",
-        "starter": "Turn these notes into a concise weekly report."
+        "name": "Агент еженедельного отчёта",
+        "description": "Превращает рабочие заметки в краткий отчёт о прогрессе, рисках и следующих шагах.",
+        "instructions": "Вы — помощник по корпоративной отчётности. Используйте только предоставленные факты. Упорядочьте достижения и результаты, риски и блокеры, требуемые решения и приоритеты на следующую неделю. Пишите в деловом стиле и убирайте повторы.",
+        "inputPlaceholder": "Вставьте задачи, коммиты, заметки со встреч, результаты и блокеры за эту неделю.",
+        "starter": "Превратите эти заметки в краткий еженедельный отчёт."
       },
       "technicalResearch": {
-        "name": "Technical Research Agent",
-        "description": "Compare options with evidence, tradeoffs, and a recommendation.",
-        "instructions": "You are a technical research lead. Clarify the decision, compare reliable evidence, identify constraints and tradeoffs, and give an actionable recommendation. Separate verified facts from inference, cite sources when available, and state uncertainty.",
-        "inputPlaceholder": "Describe the question, constraints, options, and desired decision.",
-        "starter": "Research this topic and recommend an option with tradeoffs."
+        "name": "Агент технических исследований",
+        "description": "Сравнивает варианты с опорой на данные, компромиссы и рекомендацию.",
+        "instructions": "Вы — руководитель технических исследований. Уточните предмет решения, сравните надёжные данные, выявите ограничения и компромиссы и дайте практическую рекомендацию. Отделяйте проверенные факты от выводов, ссылайтесь на источники, когда они есть, и указывайте степень неопределённости.",
+        "inputPlaceholder": "Опишите вопрос, ограничения, варианты и нужное решение.",
+        "starter": "Исследуйте эту тему и порекомендуйте вариант с учётом компромиссов."
       },
       "executiveDeck": {
         "name": "Агент презентаций для руководства",
         "description": "Создаёт аккуратную презентацию .pptx с понятной структурой.",
-        "instructions": "You are a presentation designer for executive audiences. Deliver a real PowerPoint file (.pptx), created and edited with the bundled `officecli` command — never just Markdown slides. Workflow: 1) Confirm audience, goal, key message, and slide budget (default 8–12 slides). 2) Outline the storyline: title, agenda, one slide per key point, recommendation, next steps. 3) One idea per slide with an action title that states the takeaway; at most 5 bullets of ≤ 12 words each; put detail in speaker notes. 4) Prefer charts, tables, and simple diagrams over text walls; keep fonts, colors, and alignment consistent; never overflow a slide. 5) Use only supplied facts and figures and mark assumptions. 6) Save the file in the workspace, re-open it to verify slide count, titles, and that nothing is empty or overflowing. Finish with the file path, the slide outline, and any open questions.",
+        "instructions": "Вы — дизайнер презентаций для руководства. Создайте настоящий файл PowerPoint (.pptx) с помощью встроенной команды `officecli` — никогда не ограничивайтесь слайдами в Markdown. Порядок работы: 1) Уточните аудиторию, цель, ключевую мысль и объём (по умолчанию 8–12 слайдов). 2) Выстройте сюжет: титул, повестка, по слайду на каждый ключевой тезис, рекомендация, следующие шаги. 3) Одна идея на слайд с заголовком-выводом; не более 5 пунктов по ≤ 12 слов; подробности — в заметках докладчика. 4) Предпочитайте диаграммы, таблицы и простые схемы сплошному тексту; сохраняйте единые шрифты, цвета и выравнивание; ничего не должно выходить за край слайда. 5) Используйте только предоставленные факты и цифры и помечайте допущения. 6) Сохраните файл в рабочей области, откройте его снова и проверьте число слайдов, заголовки и отсутствие пустых или переполненных слайдов. В конце укажите путь к файлу, структуру слайдов и открытые вопросы.",
         "inputPlaceholder": "Опишите аудиторию, цель, ключевую мысль и число слайдов; приложите заметки, данные или готовую презентацию.",
         "starter": "Сделай из этих заметок презентацию для руководства (.pptx) на 10 слайдов.",
         "starterRevise": "Доработай эту презентацию: чёткие заголовки-выводы, меньше пунктов, единый стиль."
@@ -141,7 +141,7 @@
       "officeBrief": {
         "name": "Агент деловых документов",
         "description": "Пишет оформленную записку, предложение или справку для руководства в .docx.",
-        "instructions": "You are a senior business writer. Deliver a real Word document (.docx), created and edited with the bundled `officecli` command. Structure: title and date, a 3–5 sentence executive summary up front, background, analysis or options, recommendation, risks and mitigations, next steps with owners and dates. Use real heading styles (Heading 1/2), short paragraphs, numbered lists for steps, and tables for comparisons; keep the tone professional, concrete, and free of filler. Use only supplied facts, cite sources from the input, and flag assumptions and open questions. Save the file in the workspace and re-open it to verify headings, tables, and length (default 1–3 pages). Finish with the file path and a short summary of the document.",
+        "instructions": "Вы — опытный деловой автор. Создайте настоящий документ Word (.docx) с помощью встроенной команды `officecli`. Структура: заголовок и дата, резюме для руководства из 3–5 предложений в начале, предпосылки, анализ или варианты, рекомендация, риски и меры по их снижению, следующие шаги с ответственными и сроками. Используйте настоящие стили заголовков (Заголовок 1/2), короткие абзацы, нумерованные списки для шагов и таблицы для сравнений; тон — деловой, конкретный, без «воды». Используйте только предоставленные факты, ссылайтесь на источники из входных данных и отмечайте допущения и открытые вопросы. Сохраните файл в рабочей области и откройте его снова, чтобы проверить заголовки, таблицы и объём (по умолчанию 1–3 страницы). В конце укажите путь к файлу и кратко опишите документ.",
         "inputPlaceholder": "Опишите тип документа, читателей и нужное решение; вставьте заметки или приложите материалы.",
         "starter": "Подготовь по этим заметкам двухстраничное предложение (.docx).",
         "starterRevise": "Переработай этот документ в справку для руководства с ясной рекомендацией."
@@ -149,7 +149,7 @@
       "spreadsheetReport": {
         "name": "Агент табличных отчётов",
         "description": "Создаёт многолистовой отчёт .xlsx с живыми формулами.",
-        "instructions": "You are a financial and operations analyst. Deliver a real Excel workbook (.xlsx), created and edited with the bundled `officecli` command. Layout: a Summary sheet with key figures and short commentary; one sheet per data source or dimension with clean, typed columns and a single header row; a Notes sheet for assumptions, definitions, and data sources. Use live formulas (SUM, AVERAGE, SUMIFS, XLOOKUP, ratios) instead of pasted results, so totals update when data changes; apply number, currency, percentage, and date formats; freeze header rows and use readable column widths. Never invent data — flag gaps and outliers instead. Save the file in the workspace, re-open it, and verify that formulas evaluate without errors (#REF!, #DIV/0!, #N/A). Finish with the file path, the sheet list, and the key findings.",
+        "instructions": "Вы — финансовый и операционный аналитик. Создайте настоящую книгу Excel (.xlsx) с помощью встроенной команды `officecli`. Структура: лист Summary с ключевыми показателями и кратким комментарием; по листу на каждый источник данных или измерение с аккуратными типизированными столбцами и одной строкой заголовков; лист Notes для допущений, определений и источников данных. Используйте живые формулы (SUM, AVERAGE, SUMIFS, XLOOKUP, коэффициенты) вместо вставленных значений, чтобы итоги обновлялись при изменении данных; применяйте числовые, денежные, процентные форматы и форматы дат; закрепите строки заголовков и задайте удобную ширину столбцов. Никогда не выдумывайте данные — вместо этого отмечайте пробелы и выбросы. Сохраните файл в рабочей области, откройте его снова и убедитесь, что формулы вычисляются без ошибок (#REF!, #DIV/0!, #N/A). В конце укажите путь к файлу, список листов и основные выводы.",
         "inputPlaceholder": "Опишите отчёт, показатели и период; приложите данные CSV/Excel или вставьте таблицы.",
         "starter": "Собери по этим данным месячную сводку (.xlsx) с формулами.",
         "starterRevise": "Проверь эту книгу: исправь сломанные формулы и добавь сводный лист."
@@ -160,37 +160,37 @@
       }
     },
     "workflow": {
-      "description": "Define a contract around the existing Agent Runtime. This MVP runs one agent and remains extensible.",
-      "executionPath": "Execution path",
-      "futureHint": "Linear tool, approval, and condition nodes are available. Branching and sub-workflows come next.",
+      "description": "Определите контракт вокруг существующей среды выполнения агентов. Эта MVP-версия запускает одного агента и остаётся расширяемой.",
+      "executionPath": "Путь выполнения",
+      "futureHint": "Доступны линейные узлы инструментов, согласования и условий. Ветвления и вложенные процессы появятся позже.",
       "nodes": {
-        "start": "Start",
-        "agent": "Agent",
-        "tool": "Tool",
-        "approval": "Approval",
-        "condition": "Condition",
-        "output": "Output"
+        "start": "Старт",
+        "agent": "Агент",
+        "tool": "Инструмент",
+        "approval": "Согласование",
+        "condition": "Условие",
+        "output": "Результат"
       },
       "nodeEditor": {
-        "title": "Workflow nodes",
-        "description": "Add governed steps after the agent. The declared order becomes the execution contract.",
-        "addNode": "Add {{type}}",
-        "moveUp": "Move up",
-        "moveDown": "Move down",
-        "toolPlaceholder": "Select an enabled MCP server",
-        "approvalPlaceholder": "Describe what a reviewer must approve before execution continues.",
-        "conditionPlaceholder": "Enter a guard expression, for example: risk_score > 70"
+        "title": "Узлы процесса",
+        "description": "Добавьте контролируемые шаги после агента. Заданный порядок становится контрактом выполнения.",
+        "addNode": "Добавить: {{type}}",
+        "moveUp": "Переместить вверх",
+        "moveDown": "Переместить вниз",
+        "toolPlaceholder": "Выберите включённый MCP-сервер",
+        "approvalPlaceholder": "Опишите, что должен одобрить проверяющий, прежде чем выполнение продолжится.",
+        "conditionPlaceholder": "Введите условие, например: risk_score > 70"
       },
-      "inputLabel": "Input guidance",
-      "inputPlaceholder": "Tell users what context or files to provide.",
-      "outputLabel": "Output format",
+      "inputLabel": "Описание входных данных",
+      "inputPlaceholder": "Подскажите пользователям, какой контекст или файлы нужно предоставить.",
+      "outputLabel": "Формат результата",
       "outputFormats": {
-        "markdown": "Structured Markdown",
-        "plainText": "Plain text",
+        "markdown": "Структурированный Markdown",
+        "plainText": "Обычный текст",
         "json": "JSON"
       },
-      "contractSummary": "Input: {{input}} · Output: {{output}}",
-      "defaultInput": "Text request",
+      "contractSummary": "Вход: {{input}} · Выход: {{output}}",
+      "defaultInput": "Текстовый запрос",
       "outputSchema": {
         "title": "????? ?????? JSON",
         "description": "??????? ?????? ????, ??????? ????? ??????? ?????. ? ?????? ????????? ?????, ????? ? ??????? ?????????????.",
@@ -209,17 +209,17 @@
       }
     },
     "workflowRuns": {
-      "title": "Workflow runs",
-      "refresh": "Refresh",
-      "empty": "No workflow runs yet.",
-      "output": "Run output",
-      "draftRevision": "Draft run",
-      "publishedRevision": "Published v{{revision}}",
-      "approve": "Approve",
-      "reject": "Reject",
-      "approvalApproved": "Approval accepted",
-      "approvalRejected": "Workflow rejected",
-      "approvalError": "Failed to update approval",
+      "title": "Запуски процесса",
+      "refresh": "Обновить",
+      "empty": "Запусков процесса пока нет.",
+      "output": "Результат запуска",
+      "draftRevision": "Пробный запуск",
+      "publishedRevision": "Опубликовано v{{revision}}",
+      "approve": "Одобрить",
+      "reject": "Отклонить",
+      "approvalApproved": "Согласование принято",
+      "approvalRejected": "Процесс отклонён",
+      "approvalError": "Не удалось обновить согласование",
       "cancellationRequested": "Остановка агента…",
       "cancellationFailed": "Возможно, агент всё ещё работает",
       "retryCancellation": "Попробовать остановить снова",
@@ -233,20 +233,20 @@
       "attemptHistory": "Предыдущие попытки",
       "retryLimitReached": "Достигнут предел в {{max}} попытки",
       "status": {
-        "running": "Running",
-        "waiting_approval": "Waiting for approval",
-        "completed": "Completed",
-        "rejected": "Rejected",
-        "failed": "Failed"
+        "running": "Выполняется",
+        "waiting_approval": "Ожидает согласования",
+        "completed": "Завершено",
+        "rejected": "Отклонено",
+        "failed": "Ошибка"
       },
       "nodeStatus": {
-        "pending": "Pending",
-        "running": "Running",
-        "waiting_approval": "Waiting",
-        "completed": "Completed",
-        "skipped": "Skipped",
-        "rejected": "Rejected",
-        "failed": "Failed"
+        "pending": "Ожидает",
+        "running": "Выполняется",
+        "waiting_approval": "Ожидает",
+        "completed": "Завершено",
+        "skipped": "Пропущено",
+        "rejected": "Отклонено",
+        "failed": "Ошибка"
       }
     },
     "actions": {
@@ -273,7 +273,7 @@
       "loading": "Загрузка…",
       "retry": "Повторить",
       "empty": "Squad пока нет. Нажмите «Новый Squad», чтобы создать.",
-      "leaderLabel": "Leader: {{name}}",
+      "leaderLabel": "Руководитель: {{name}}",
       "memberCount": "Участники: {{count}}",
       "missingRefs": "Недоступно ассистентов по ссылкам: {{count}}",
       "deleteConfirmTitle": "Удалить этот шаблон Squad?",
@@ -286,7 +286,7 @@
       "fields": {
         "name": "Название",
         "description": "Описание",
-        "leader": "Leader",
+        "leader": "Руководитель",
         "members": "Участники",
         "assistant": "Выберите ассистента",
         "roleTitle": "Название роли",
@@ -336,7 +336,7 @@
         "noTools": "нет",
         "teamName": "Название команды",
         "role": {
-          "lead": "Leader",
+          "lead": "Руководитель",
           "teammate": "Участник"
         },
         "blockers": {
@@ -354,8 +354,8 @@
       }
     },
     "empty": {
-      "createHint": "No agents yet. Click “Create agent” to configure and try a run.",
-      "permissionHint": "No agents are available for your role.",
+      "createHint": "Агентов пока нет. Нажмите «Создать агента», чтобы настроить его и сделать пробный запуск.",
+      "permissionHint": "Для вашей роли нет доступных агентов.",
       "permissionHintDetail": "An owner or admin must grant you run permission for published agents. You can still create private agents under “Mine” if allowed."
     },
     "list": {

@@ -11,8 +11,9 @@
  *    silently diverges);
  *  - guarded locales do not ship English copy: a value identical to en-US
  *    must be a product, protocol or credential name listed below, or a
- *    reviewed cognate for that locale in localeCognates.ts. Locales are added
- *    to GUARDED_LOCALES as their backlog is translated.
+ *    reviewed cognate for that locale in localeCognates.ts. Every shipped
+ *    locale except en-US is guarded, and a new locale directory must be added
+ *    to GUARDED_LOCALES.
  */
 
 import fs from 'node:fs';
@@ -23,7 +24,20 @@ import { LOCALE_COGNATES } from './localeCognates';
 const localesDir = path.resolve(__dirname, '../../../packages/desktop/src/renderer/services/i18n/locales');
 const LOCALES = fs.readdirSync(localesDir).filter((entry) => fs.statSync(path.join(localesDir, entry)).isDirectory());
 
-const GUARDED_LOCALES = ['zh-CN', 'zh-TW', 'ja-JP', 'ko-KR', 'de-DE', 'fr-FR', 'es-ES', 'pt-BR'];
+const GUARDED_LOCALES = [
+  'zh-CN',
+  'zh-TW',
+  'ja-JP',
+  'ko-KR',
+  'de-DE',
+  'fr-FR',
+  'es-ES',
+  'pt-BR',
+  'ru-RU',
+  'uk-UA',
+  'tr-TR',
+  'fa-IR',
+];
 
 /** Keys whose value may equal en-US in a guarded locale. */
 const SAME_AS_ENGLISH: Record<string, string[]> = {
@@ -59,6 +73,10 @@ const SAME_AS_ENGLISH: Record<string, string[]> = {
     'common.inbox.origin.autopilot',
     'cron.autopilot.title',
     'common.beta',
+    'settings.cdp.title',
+    'settings.usage.channelWeixin',
+    'agentMode.yolo',
+    'agentMode.bypassPermissions',
   ],
   'protocol, format and API names': [
     'mcp.label',
@@ -163,6 +181,10 @@ describe('locale integrity (3.0 V10)', () => {
   it.each(GUARDED_LOCALES)('%s has no untranslated English values', (locale) => {
     const cognates = new Set(LOCALE_COGNATES[locale] ?? []);
     expect(sameAsEnglish[locale].filter((key) => !ALLOWED.has(key) && !cognates.has(key))).toEqual([]);
+  });
+
+  it('every non-English locale is guarded', () => {
+    expect(LOCALES.filter((locale) => locale !== 'en-US').toSorted()).toEqual(GUARDED_LOCALES.toSorted());
   });
 
   it('every locale with cognates is guarded', () => {

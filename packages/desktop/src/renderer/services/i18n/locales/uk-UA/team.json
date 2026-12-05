@@ -10,9 +10,9 @@
     "renameOk": "Зберегти",
     "renameCancel": "Скасувати",
     "renameSuccess": "Команду перейменовано",
-    "archive": "Archive",
-    "archiveSuccess": "Team archived",
-    "archiveFailed": "Failed to archive team"
+    "archive": "Архівувати",
+    "archiveSuccess": "Команду архівовано",
+    "archiveFailed": "Не вдалося архівувати команду"
   },
   "stopAgentFailed": "Не вдалося зупинити цього асистента. Спробуйте ще раз.",
   "work": {
@@ -24,70 +24,70 @@
     "retryStart": "Повторити запуск"
   },
   "create": {
-    "title": "New Team",
+    "title": "Нова команда",
     "namePlaceholder": "Назва команди",
-    "confirm": "Confirm Create",
+    "confirm": "Створити",
     "noSupportedAgents": "Немає доступних підтримуваних асистентів",
-    "searchPlaceholder": "Search",
+    "searchPlaceholder": "Пошук",
     "noSearchResults": "Нічого не знайдено",
     "nameRequired": "Будь ласка, введіть назву команди",
-    "selectFolder": "Select folder",
+    "selectFolder": "Вибрати папку",
     "recentLabel": "Недавні",
     "chooseDifferentFolder": "Виберіть іншу папку",
     "error": "Не вдалося створити команду",
-    "currentLeader": "Current Leader",
-    "setAsLeader": "Set as Leader",
-    "selectAtLeastOneMember": "Select at least one assistant as the Team Leader.",
-    "selectOneLeader": "Select one Team Leader",
-    "subtitle": "Let multiple AI assistants team up and collaborate. We suggest one team focuses on a single goal — create separate teams for different tasks.",
-    "nameLabel": "Team name",
-    "workspaceLabel": "Workspace",
-    "allAssistantsWithCount": "All assistants ({{count}})",
-    "selectedMembersTitleWithCount": "Selected members {{count}}",
+    "currentLeader": "Поточний керівник",
+    "setAsLeader": "Призначити керівником",
+    "selectAtLeastOneMember": "Виберіть щонайменше одного асистента керівником команди.",
+    "selectOneLeader": "Виберіть одного керівника команди",
+    "subtitle": "Об’єднайте кількох ШІ-асистентів у команду для спільної роботи. Радимо, щоб кожна команда мала одну мету — для різних завдань створюйте окремі команди.",
+    "nameLabel": "Назва команди",
+    "workspaceLabel": "Робочий простір",
+    "allAssistantsWithCount": "Усі асистенти ({{count}})",
+    "selectedMembersTitleWithCount": "Вибрані учасники: {{count}}",
     "leaderLegend": "= Керівник",
-    "membersHelper": "Choose team members and assign one Leader. The same assistant can be selected multiple times.",
-    "memberHint": "No suitable assistant as a member? After creation, let the Leader create temporary team members in chat."
+    "membersHelper": "Виберіть учасників команди й призначте одного керівника. Того самого асистента можна вибрати кілька разів.",
+    "memberHint": "Немає відповідного асистента? Після створення попросіть керівника створити тимчасових учасників у чаті."
   },
   "removeAgent": {
     "confirmTitle": "Видалити учасника команди",
-    "confirmContent": "Remove this member from the team?",
-    "confirmContentActive": "This member is working. Remove it anyway? Its current work will be interrupted."
+    "confirmContent": "Вилучити цього учасника з команди?",
+    "confirmContentActive": "Цей учасник зараз працює. Усе одно вилучити? Його поточну роботу буде перервано."
   },
   "emptyState": {
     "suggestions": {
       "debate": "Організувати дебати між асистентами з різними точками зору",
       "interview": "Спланувати глибоке інтерв'ю між асистентами",
       "expert_review": "Залучити кількох експертів до аналізу однієї проблеми",
-      "add_member": "Help me add a member good at ___ to the team"
+      "add_member": "Допоможи додати до команди учасника, який добре знається на ___"
     },
-    "leaderGreeting": "Hi, I'm the Leader. I understand your goal and coordinate the team — describe what you want and I'll arrange it.",
-    "memberGreeting": "Hi, I'm a team member. I take direction from the Leader and you."
+    "leaderGreeting": "Привіт, я керівник. Я розумію вашу мету й координую команду — опишіть, що потрібно, і я все організую.",
+    "memberGreeting": "Привіт, я учасник команди. Я отримую вказівки від керівника й від вас."
   },
   "addMember": {
-    "title": "Add member",
-    "subtitle": "The same assistant can be added repeatedly",
-    "tellLeaderHint": "Not a good fit? You can also ask the Leader to arrange it.",
-    "tellLeaderCta": "Tell the Leader →",
-    "tellLeaderPrefill": "Help me add a member good at ___ to the team"
+    "title": "Додати учасника",
+    "subtitle": "Того самого асистента можна додати кілька разів",
+    "tellLeaderHint": "Не підходить? Можна попросити керівника все влаштувати.",
+    "tellLeaderCta": "Сказати керівникові →",
+    "tellLeaderPrefill": "Допоможи додати до команди учасника, який добре знається на ___"
   },
   "view": {
-    "label": "View",
-    "parallel": "Parallel",
-    "single": "Single",
+    "label": "Вигляд",
+    "parallel": "Паралельно",
+    "single": "По одному",
     "board": "Дошка"
   },
   "warmup": {
-    "title": "Waking up the team…",
+    "title": "Пробуджуємо команду…",
     "subtitle": "Підготовка учасників",
-    "memberFailedTitle": "Member {{name}} failed to start",
-    "leaderFailedTitle": "Lead {{name}} failed to start",
-    "genericFailedTitle": "The team could not start",
-    "multiFailedTitle": "{{count}} members failed to start",
-    "leaderSuffix": " (Lead)",
-    "unknownError": "failed to start",
-    "memberFailedHint": "Switch its model above, or remove it from the bar on top, then retry.",
-    "leaderFailedHint": "Switch its model above, then retry.",
-    "retry": "Retry"
+    "memberFailedTitle": "Учасник {{name}} не запустився",
+    "leaderFailedTitle": "Керівник {{name}} не запустився",
+    "genericFailedTitle": "Не вдалося запустити команду",
+    "multiFailedTitle": "Не запустилися учасники: {{count}}",
+    "leaderSuffix": " (керівник)",
+    "unknownError": "не вдалося запустити",
+    "memberFailedHint": "Змініть модель вище або приберіть учасника з верхньої панелі й спробуйте ще раз.",
+    "leaderFailedHint": "Змініть модель вище й спробуйте ще раз.",
+    "retry": "Повторити"
   },
   "reorderMember": "Перетягніть, щоб змінити порядок учасників",
   "agentActions": {
