@@ -2058,5 +2058,7 @@
   "chatWidthWide": "Large",
   "chatWidthFull": "Pleine largeur",
   "appBadgeEnabled": "Afficher les éléments à traiter sur l’icône de l’app",
-  "appBadgeEnabledDesc": "Un nombre sur l’icône du Dock ou du lanceur : validations, tâches bloquées et discussions en attente."
+  "appBadgeEnabledDesc": "Un nombre sur l’icône du Dock ou du lanceur : validations, tâches bloquées et discussions en attente.",
+  "unifiedComposer": "Nouvelle zone de saisie (aperçu)",
+  "unifiedComposerDesc": "Une seule zone de saisie pour tous les agents : modèle, effort et autorisation derrière un bouton, mise en file ou envoi immédiat pendant le travail, et le lieu d’exécution sous la zone. Les conversations d’équipe et les téléphones gardent la zone actuelle."
 }

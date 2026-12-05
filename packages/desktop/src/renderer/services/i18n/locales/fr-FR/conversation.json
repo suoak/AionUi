@@ -1927,5 +1927,29 @@
     "plan": "Plan",
     "messages": "Messages",
     "preview": "Aperçu"
+  },
+  "composer": {
+    "send": "Envoyer",
+    "sendMenu": "Autres façons d’envoyer",
+    "startAsTask": "Démarrer comme tâche",
+    "stop": "Arrêter",
+    "queue": "File d’attente",
+    "queueHint": "Envoyer après la réponse en cours",
+    "interject": "Envoyer maintenant",
+    "interjectUnsupported": "Cet agent ne peut pas recevoir de message pendant qu’il répond. Mettez-le en file d’attente.",
+    "queued": "Mis en file d’attente. Il sera envoyé après la réponse en cours.",
+    "plus": "Ajouter",
+    "commands": "Commandes",
+    "agentLocked": "{{name}} · fixé pour cette conversation",
+    "runtime": {
+      "button": "Modèle, effort et autorisation",
+      "model": "Modèle",
+      "tier": "Effort",
+      "permission": "Autorisation"
+    },
+    "chips": {
+      "worktree": "copie de travail séparée",
+      "local": "Cet ordinateur"
+    }
   }
 }

@@ -2058,5 +2058,7 @@
   "chatWidthWide": "Wide",
   "chatWidthFull": "Full",
   "appBadgeEnabled": "Show what needs you on the app icon",
-  "appBadgeEnabledDesc": "A count on the Dock or launcher icon: approvals, blocked tasks and conversations waiting for you."
+  "appBadgeEnabledDesc": "A count on the Dock or launcher icon: approvals, blocked tasks and conversations waiting for you.",
+  "unifiedComposer": "New composer (preview)",
+  "unifiedComposerDesc": "One input box for every agent: model, effort and permission behind one button, queue or send now while the agent works, and where the conversation runs below the box. Team conversations and phones keep the current box."
 }

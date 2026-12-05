@@ -240,6 +240,21 @@ function extractBtwQuestion(value: string): string | null {
   return match ? match[1] || '' : null;
 }
 
+/** What a custom action control (V5 Composer) can do; same handlers as the built-in buttons. */
+export type SendBoxActionsApi = {
+  /** Submit the draft through the box (reply quote, DOM snippets, clearing). */
+  send: () => void;
+  stop: () => Promise<void>;
+  /** The caller's `onAddToDraft`, with the box's own guards. */
+  queue: () => void;
+  hasDraft: boolean;
+  /** The box is waiting for its own `onSend` to settle. */
+  sending: boolean;
+  uploading: boolean;
+  sendDisabled: boolean;
+  queueDisabled: boolean;
+};
+
 const SendBox: React.FC<{
   value?: string;
   onChange?: (value: string) => void;
@@ -307,6 +322,12 @@ const SendBox: React.FC<{
    * sits above both the box's surface and a preceding ThoughtDisplay bar.
    */
   topRightOverlay?: React.ReactNode;
+  /**
+   * 3.0 V5 Composer only: replaces the built-in send / stop / "add to draft"
+   * buttons with the caller's own control, wired to the same handlers. When
+   * absent (every existing caller) the box renders exactly as before.
+   */
+  renderActions?: (api: SendBoxActionsApi) => React.ReactNode;
 }> = ({
   onSend,
   onStop,
@@ -349,6 +370,7 @@ const SendBox: React.FC<{
   active = true,
   onFocused,
   topRightOverlay,
+  renderActions,
 }) => {
   const layout = useLayoutContext();
   const isMobile = layout?.isMobile ?? false;
@@ -1805,24 +1827,25 @@ const SendBox: React.FC<{
       : draftActionBaseTooltip;
   const draftActionTitle = typeof draftActionTooltip === 'string' ? draftActionTooltip : addToDraftLabel;
   const draftActionIcon = <DraftBoxActionIcon size={20} strokeWidth={1.25} />;
-  const draftActionButton = hasDraftAction ? (
-    <Tooltip content={draftActionTooltip} position='top'>
-      <span className='sendbox-draft-tooltip-anchor'>
-        <Button
-          shape='circle'
-          type='secondary'
-          disabled={isDraftActionDisabled}
-          className={`sendbox-draft-tool-action ${
-            isDraftActionDisabled ? 'sendbox-draft-tool-action--disabled' : 'sendbox-draft-tool-action--enabled'
-          }`}
-          icon={draftActionIcon}
-          onClick={handleAddToDraftClick}
-          data-testid='sendbox-add-to-draft-btn'
-          aria-label={draftActionTitle}
-        />
-      </span>
-    </Tooltip>
-  ) : null;
+  const draftActionButton =
+    hasDraftAction && !renderActions ? (
+      <Tooltip content={draftActionTooltip} position='top'>
+        <span className='sendbox-draft-tooltip-anchor'>
+          <Button
+            shape='circle'
+            type='secondary'
+            disabled={isDraftActionDisabled}
+            className={`sendbox-draft-tool-action ${
+              isDraftActionDisabled ? 'sendbox-draft-tool-action--disabled' : 'sendbox-draft-tool-action--enabled'
+            }`}
+            icon={draftActionIcon}
+            onClick={handleAddToDraftClick}
+            data-testid='sendbox-add-to-draft-btn'
+            aria-label={draftActionTitle}
+          />
+        </span>
+      </Tooltip>
+    ) : null;
 
   const stopButton = (
     <Button
@@ -1835,6 +1858,18 @@ const SendBox: React.FC<{
   );
 
   const renderActionButtons = () => {
+    if (renderActions) {
+      return renderActions({
+        send: handlePrimaryAction,
+        stop: stopHandler,
+        queue: handleAddToDraftClick,
+        hasDraft: hasDraftToSend,
+        sending: isLoading,
+        uploading: isUploading,
+        sendDisabled: isSendActionDisabled,
+        queueDisabled: isDraftActionDisabled,
+      });
+    }
     if (allowSendWhileLoading && (isLoading || loading)) {
       // Keep a single action slot while processing: show stop when the draft is empty,
       // and only switch back to send once the user has prepared a queued message.

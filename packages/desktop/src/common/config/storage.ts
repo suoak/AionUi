@@ -33,6 +33,8 @@ export interface IConfigStorageRefer {
   'ui.fontWeight.chat'?: string;
   'ui.fontWeight.markdown'?: string;
   'ui.fontWeight.code'?: string;
+  /** 3.0 V5 preview: the unified Composer in conversations (off by default). */
+  'ui.unifiedComposer'?: boolean;
   /** Last-known main window size and position, restored on next launch */
   'window.bounds'?: { x?: number; y?: number; width: number; height: number };
   /** 桌面模式下是否自动启用 WebUI / Auto-enable WebUI in desktop mode */

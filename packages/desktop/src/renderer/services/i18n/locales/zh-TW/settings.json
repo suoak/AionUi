@@ -2060,5 +2060,7 @@
   "chatWidthWide": "寬",
   "chatWidthFull": "全寬",
   "appBadgeEnabled": "在應用程式圖示上顯示待你處理的數量",
-  "appBadgeEnabledDesc": "在 Dock 或啟動器圖示上顯示數量：待核准、受阻的任務和等待你確認的對話。"
+  "appBadgeEnabledDesc": "在 Dock 或啟動器圖示上顯示數量：待核准、受阻的任務和等待你確認的對話。",
+  "unifiedComposer": "新輸入框（預覽）",
+  "unifiedComposerDesc": "所有智慧體共用一個輸入框：模型、檔位、權限一個按鈕改完；執行中可排隊或立即插話；框下顯示對話執行位置。團隊對話和手機端仍用現有輸入框。"
 }

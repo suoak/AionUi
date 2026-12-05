@@ -2058,5 +2058,7 @@
   "chatWidthWide": "Larga",
   "chatWidthFull": "Total",
   "appBadgeEnabled": "Mostrar no ícone do app o que precisa de você",
-  "appBadgeEnabledDesc": "Um número no ícone do Dock ou do lançador: aprovações, tarefas bloqueadas e conversas aguardando você."
+  "appBadgeEnabledDesc": "Um número no ícone do Dock ou do lançador: aprovações, tarefas bloqueadas e conversas aguardando você.",
+  "unifiedComposer": "Nova caixa de entrada (prévia)",
+  "unifiedComposerDesc": "Uma caixa para todos os agentes: modelo, esforço e permissão em um botão, enfileirar ou enviar agora durante a execução e onde a conversa roda abaixo da caixa. Conversas de equipe e celulares mantêm a caixa atual."
 }

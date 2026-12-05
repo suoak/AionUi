@@ -2058,5 +2058,7 @@
   "chatWidthWide": "Geniş",
   "chatWidthFull": "Tam",
   "appBadgeEnabled": "Sizi bekleyenleri uygulama simgesinde göster",
-  "appBadgeEnabledDesc": "Dock veya başlatıcı simgesinde bir sayı: onaylar, engellenen görevler ve sizi bekleyen sohbetler."
+  "appBadgeEnabledDesc": "Dock veya başlatıcı simgesinde bir sayı: onaylar, engellenen görevler ve sizi bekleyen sohbetler.",
+  "unifiedComposer": "Yeni giriş kutusu (önizleme)",
+  "unifiedComposerDesc": "Tüm ajanlar için tek giriş kutusu: model, efor ve izin tek düğmede, çalışırken sıraya alma veya hemen gönderme, kutunun altında çalıştığı yer. Ekip sohbetleri ve telefonlar mevcut kutuyu kullanır."
 }

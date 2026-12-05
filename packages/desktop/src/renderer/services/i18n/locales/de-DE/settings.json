@@ -2058,5 +2058,7 @@
   "chatWidthWide": "Breit",
   "chatWidthFull": "Volle Breite",
   "appBadgeEnabled": "Offene Punkte am App-Symbol anzeigen",
-  "appBadgeEnabledDesc": "Eine Zahl am Dock- oder Starter-Symbol: Freigaben, blockierte Aufgaben und wartende Unterhaltungen."
+  "appBadgeEnabledDesc": "Eine Zahl am Dock- oder Starter-Symbol: Freigaben, blockierte Aufgaben und wartende Unterhaltungen.",
+  "unifiedComposer": "Neues Eingabefeld (Vorschau)",
+  "unifiedComposerDesc": "Ein Eingabefeld für alle Agenten: Modell, Aufwand und Berechtigung hinter einer Schaltfläche, während der Arbeit einreihen oder sofort senden, darunter der Ausführungsort. Team-Gespräche und Telefone behalten das aktuelle Feld."
 }

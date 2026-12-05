@@ -1927,5 +1927,29 @@
     "plan": "Plan",
     "messages": "Mensajes",
     "preview": "Vista previa"
+  },
+  "composer": {
+    "send": "Enviar",
+    "sendMenu": "Más formas de enviar",
+    "startAsTask": "Iniciar como tarea",
+    "stop": "Detener",
+    "queue": "Poner en cola",
+    "queueHint": "Enviar después de la respuesta actual",
+    "interject": "Enviar ahora",
+    "interjectUnsupported": "Este agente no puede recibir mensajes mientras responde. Ponlo en cola.",
+    "queued": "En cola. Se enviará después de la respuesta actual.",
+    "plus": "Añadir",
+    "commands": "Comandos",
+    "agentLocked": "{{name}} · fijo en esta conversación",
+    "runtime": {
+      "button": "Modelo, esfuerzo y permiso",
+      "model": "Modelo",
+      "tier": "Esfuerzo",
+      "permission": "Permiso"
+    },
+    "chips": {
+      "worktree": "copia de trabajo separada",
+      "local": "Este equipo"
+    }
   }
 }
