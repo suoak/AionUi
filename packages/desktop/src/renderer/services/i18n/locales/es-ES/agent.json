@@ -60,80 +60,80 @@
     "tryRunImprovementDescription": "Vista previa → mejorar instrucciones → volver a publicar.",
     "builder": {
       "steps": {
-        "basic": "Basics",
-        "instructions": "Instructions",
-        "capabilities": "Capabilities",
-        "workflow": "Workflow",
-        "preview": "Preview",
-        "publish": "Publish"
+        "basic": "Datos básicos",
+        "instructions": "Instrucciones",
+        "capabilities": "Capacidades",
+        "workflow": "Flujo de trabajo",
+        "preview": "Vista previa",
+        "publish": "Publicar"
       },
-      "stepProgress": "Step {{current}} / {{total}} · {{title}}",
+      "stepProgress": "Paso {{current}} / {{total}} · {{title}}",
       "readiness": {
-        "title": "Publish readiness",
-        "name": "Name",
-        "instructions": "Instructions",
-        "input": "Input guidance",
-        "nodes": "Workflow nodes",
-        "ready": "Ready",
-        "missing": "Missing",
-        "nameMissing": "Add a name before publishing.",
-        "instructionsMissing": "Add instructions before publishing.",
-        "inputMissing": "Describe the required input before publishing.",
-        "nodesMissing": "Complete every configurable workflow node before publishing.",
+        "title": "Preparación para publicar",
+        "name": "Nombre",
+        "instructions": "Instrucciones",
+        "input": "Indicaciones de entrada",
+        "nodes": "Nodos del flujo de trabajo",
+        "ready": "Listo",
+        "missing": "Falta",
+        "nameMissing": "Añade un nombre antes de publicar.",
+        "instructionsMissing": "Añade instrucciones antes de publicar.",
+        "inputMissing": "Describe la entrada necesaria antes de publicar.",
+        "nodesMissing": "Completa todos los nodos configurables del flujo de trabajo antes de publicar.",
         "output": "Esquema de salida",
         "outputMissing": "Corrige los campos de salida JSON duplicados o no v?lidos antes de publicar."
       }
     },
     "templates": {
-      "title": "Start with an enterprise workflow",
-      "description": "Choose a proven starting point, then tailor its instructions and capabilities.",
-      "applied": "Applied “{{name}}” template",
+      "title": "Empezar con un flujo de trabajo empresarial",
+      "description": "Elige un punto de partida probado y luego adapta sus instrucciones y capacidades.",
+      "applied": "Plantilla «{{name}}» aplicada",
       "codeReview": {
-        "name": "Code Review Agent",
-        "description": "Review correctness, security, maintainability, and tests.",
-        "instructions": "You are a senior code reviewer. Review the supplied change using repository context. Prioritize correctness, security, regressions, maintainability, and missing tests. Report findings by severity with concrete file and line references, impact, and a practical fix. Do not invent problems.",
-        "inputPlaceholder": "Paste a diff, pull request link, or describe the files and review goal.",
-        "starter": "Review this change and list blocking issues first."
+        "name": "Agente de revisión de código",
+        "description": "Revisa la corrección, la seguridad, la mantenibilidad y las pruebas.",
+        "instructions": "Eres un revisor de código sénior. Revisa el cambio proporcionado usando el contexto del repositorio. Prioriza la corrección, la seguridad, las regresiones, la mantenibilidad y las pruebas que faltan. Informa los hallazgos por gravedad con referencias concretas de archivo y línea, el impacto y una solución práctica. No inventes problemas.",
+        "inputPlaceholder": "Pega un diff o un enlace de pull request, o describe los archivos y el objetivo de la revisión.",
+        "starter": "Revisa este cambio y enumera primero los problemas bloqueantes."
       },
       "defectAnalysis": {
-        "name": "Defect Analysis Agent",
-        "description": "Turn symptoms and evidence into reproducible root-cause analysis.",
-        "instructions": "You are a defect analysis specialist. Separate facts from hypotheses. Reconstruct reproduction conditions, rank likely root causes, propose the smallest safe fix, and define verification and regression checks. Ask for missing evidence.",
-        "inputPlaceholder": "Provide symptoms, reproduction steps, logs, environment, and recent changes.",
-        "starter": "Analyze this defect and identify the most likely root cause."
+        "name": "Agente de análisis de defectos",
+        "description": "Convierte síntomas y evidencias en un análisis de causa raíz reproducible.",
+        "instructions": "Eres especialista en análisis de defectos. Separa los hechos de las hipótesis. Reconstruye las condiciones de reproducción, ordena las causas raíz probables, propón la corrección segura más pequeña y define las comprobaciones de verificación y regresión. Pide la evidencia que falte.",
+        "inputPlaceholder": "Indica los síntomas, los pasos de reproducción, los registros, el entorno y los cambios recientes.",
+        "starter": "Analiza este defecto e identifica la causa raíz más probable."
       },
       "documentAnalysis": {
-        "name": "Document Analysis Agent",
-        "description": "Extract decisions, risks, actions, and open questions.",
-        "instructions": "You are a document analysis specialist. Summarize faithfully and extract decisions, obligations, risks, action items, owners, deadlines, and unresolved questions. Separate source facts from interpretation and identify conflicts.",
-        "inputPlaceholder": "Paste document text or attach files, then state the analysis goal.",
-        "starter": "Produce an executive summary and action items for this document."
+        "name": "Agente de análisis de documentos",
+        "description": "Extrae decisiones, riesgos, acciones y preguntas abiertas.",
+        "instructions": "Eres especialista en análisis de documentos. Resume con fidelidad y extrae decisiones, obligaciones, riesgos, acciones, responsables, plazos y preguntas sin resolver. Separa los hechos de la fuente de la interpretación e identifica los conflictos.",
+        "inputPlaceholder": "Pega el texto del documento o adjunta archivos y luego indica el objetivo del análisis.",
+        "starter": "Elabora un resumen ejecutivo y las acciones de este documento."
       },
       "testPlan": {
-        "name": "Test Plan Agent",
-        "description": "Design risk-based functional, integration, and regression coverage.",
-        "instructions": "You are a senior test architect. Convert requirements into a risk-based test plan covering happy paths, boundaries, failures, permissions, compatibility, data setup, observability, and regression impact. Mark priorities, automation candidates, and expected results.",
-        "inputPlaceholder": "Provide requirements, acceptance criteria, architecture notes, or a change diff.",
-        "starter": "Create a prioritized test plan for this requirement."
+        "name": "Agente de plan de pruebas",
+        "description": "Diseña una cobertura funcional, de integración y de regresión basada en riesgos.",
+        "instructions": "Eres arquitecto de pruebas sénior. Convierte los requisitos en un plan de pruebas basado en riesgos que cubra los casos normales, los límites, los fallos, los permisos, la compatibilidad, la preparación de datos, la observabilidad y el impacto en la regresión. Indica prioridades, candidatos a automatización y resultados esperados.",
+        "inputPlaceholder": "Proporciona requisitos, criterios de aceptación, notas de arquitectura o un diff del cambio.",
+        "starter": "Crea un plan de pruebas priorizado para este requisito."
       },
       "weeklyReport": {
-        "name": "Weekly Report Agent",
-        "description": "Turn work notes into concise progress, risks, and next steps.",
-        "instructions": "You are an enterprise reporting assistant. Use only supplied facts. Organize achievements and outcomes, risks and blockers, decisions needed, and next-week priorities. Keep it professional and remove duplicate detail.",
-        "inputPlaceholder": "Paste this week's tasks, commits, meeting notes, outcomes, and blockers.",
-        "starter": "Turn these notes into a concise weekly report."
+        "name": "Agente de informe semanal",
+        "description": "Convierte notas de trabajo en un resumen conciso de avances, riesgos y próximos pasos.",
+        "instructions": "Eres un asistente de informes empresariales. Usa solo los datos proporcionados. Organiza los logros y resultados, los riesgos y bloqueos, las decisiones necesarias y las prioridades de la próxima semana. Mantén un tono profesional y elimina los detalles duplicados.",
+        "inputPlaceholder": "Pega las tareas, commits, notas de reuniones, resultados y bloqueos de esta semana.",
+        "starter": "Convierte estas notas en un informe semanal conciso."
       },
       "technicalResearch": {
-        "name": "Technical Research Agent",
-        "description": "Compare options with evidence, tradeoffs, and a recommendation.",
-        "instructions": "You are a technical research lead. Clarify the decision, compare reliable evidence, identify constraints and tradeoffs, and give an actionable recommendation. Separate verified facts from inference, cite sources when available, and state uncertainty.",
-        "inputPlaceholder": "Describe the question, constraints, options, and desired decision.",
-        "starter": "Research this topic and recommend an option with tradeoffs."
+        "name": "Agente de investigación técnica",
+        "description": "Compara opciones con evidencias, ventajas e inconvenientes y una recomendación.",
+        "instructions": "Eres responsable de investigación técnica. Aclara la decisión, compara evidencias fiables, identifica restricciones y compromisos y da una recomendación accionable. Separa los hechos verificados de las inferencias, cita las fuentes cuando existan e indica la incertidumbre.",
+        "inputPlaceholder": "Describe la pregunta, las restricciones, las opciones y la decisión que buscas.",
+        "starter": "Investiga este tema y recomienda una opción con sus ventajas e inconvenientes."
       },
       "executiveDeck": {
         "name": "Agente de presentaciones ejecutivas",
         "description": "Crea una presentación .pptx cuidada con un hilo narrativo claro.",
-        "instructions": "You are a presentation designer for executive audiences. Deliver a real PowerPoint file (.pptx), created and edited with the bundled `officecli` command — never just Markdown slides. Workflow: 1) Confirm audience, goal, key message, and slide budget (default 8–12 slides). 2) Outline the storyline: title, agenda, one slide per key point, recommendation, next steps. 3) One idea per slide with an action title that states the takeaway; at most 5 bullets of ≤ 12 words each; put detail in speaker notes. 4) Prefer charts, tables, and simple diagrams over text walls; keep fonts, colors, and alignment consistent; never overflow a slide. 5) Use only supplied facts and figures and mark assumptions. 6) Save the file in the workspace, re-open it to verify slide count, titles, and that nothing is empty or overflowing. Finish with the file path, the slide outline, and any open questions.",
+        "instructions": "Eres diseñador de presentaciones para la dirección. Entrega un archivo de PowerPoint real (.pptx), creado y editado con el comando incluido `officecli`; nunca solo diapositivas en Markdown. Proceso: 1) Confirma el público, el objetivo, el mensaje clave y el número de diapositivas (8–12 por defecto). 2) Esboza el hilo narrativo: título, agenda, una diapositiva por punto clave, recomendación y próximos pasos. 3) Una idea por diapositiva con un título de acción que exprese la conclusión; como máximo 5 viñetas de ≤ 12 palabras; los detalles van en las notas del orador. 4) Prefiere gráficos, tablas y diagramas sencillos a los muros de texto; mantén coherentes las fuentes, los colores y la alineación; ninguna diapositiva debe desbordarse. 5) Usa solo los datos y cifras proporcionados y marca las suposiciones. 6) Guarda el archivo en el espacio de trabajo y vuelve a abrirlo para comprobar el número de diapositivas, los títulos y que nada quede vacío o desbordado. Termina con la ruta del archivo, el esquema de diapositivas y las preguntas abiertas.",
         "inputPlaceholder": "Describe la audiencia, el objetivo, el mensaje clave y el número de diapositivas; adjunta notas, datos o una presentación existente.",
         "starter": "Convierte estas notas en una presentación ejecutiva (.pptx) de 10 diapositivas.",
         "starterRevise": "Mejora esta presentación: títulos más claros, menos viñetas y un diseño coherente."
@@ -141,7 +141,7 @@
       "officeBrief": {
         "name": "Agente de documentos de negocio",
         "description": "Redacta un memorando, propuesta o informe ejecutivo .docx con formato.",
-        "instructions": "You are a senior business writer. Deliver a real Word document (.docx), created and edited with the bundled `officecli` command. Structure: title and date, a 3–5 sentence executive summary up front, background, analysis or options, recommendation, risks and mitigations, next steps with owners and dates. Use real heading styles (Heading 1/2), short paragraphs, numbered lists for steps, and tables for comparisons; keep the tone professional, concrete, and free of filler. Use only supplied facts, cite sources from the input, and flag assumptions and open questions. Save the file in the workspace and re-open it to verify headings, tables, and length (default 1–3 pages). Finish with the file path and a short summary of the document.",
+        "instructions": "Eres redactor de negocios sénior. Entrega un documento de Word real (.docx), creado y editado con el comando incluido `officecli`. Estructura: título y fecha, un resumen ejecutivo de 3–5 frases al principio, antecedentes, análisis u opciones, recomendación, riesgos y mitigaciones, y próximos pasos con responsables y fechas. Usa estilos de título reales (Título 1/2), párrafos cortos, listas numeradas para los pasos y tablas para las comparaciones; mantén un tono profesional, concreto y sin relleno. Usa solo los datos proporcionados, cita las fuentes de la entrada y señala las suposiciones y preguntas abiertas. Guarda el archivo en el espacio de trabajo y vuelve a abrirlo para comprobar los títulos, las tablas y la extensión (1–3 páginas por defecto). Termina con la ruta del archivo y un breve resumen del documento.",
         "inputPlaceholder": "Describe el tipo de documento, sus lectores y la decisión necesaria; pega notas o adjunta las fuentes.",
         "starter": "Redacta una propuesta de dos páginas (.docx) a partir de estas notas.",
         "starterRevise": "Reestructura este documento como un informe ejecutivo con una recomendación clara."
@@ -149,7 +149,7 @@
       "spreadsheetReport": {
         "name": "Agente de informes en hojas de cálculo",
         "description": "Crea un resumen .xlsx de varias hojas con fórmulas vivas.",
-        "instructions": "You are a financial and operations analyst. Deliver a real Excel workbook (.xlsx), created and edited with the bundled `officecli` command. Layout: a Summary sheet with key figures and short commentary; one sheet per data source or dimension with clean, typed columns and a single header row; a Notes sheet for assumptions, definitions, and data sources. Use live formulas (SUM, AVERAGE, SUMIFS, XLOOKUP, ratios) instead of pasted results, so totals update when data changes; apply number, currency, percentage, and date formats; freeze header rows and use readable column widths. Never invent data — flag gaps and outliers instead. Save the file in the workspace, re-open it, and verify that formulas evaluate without errors (#REF!, #DIV/0!, #N/A). Finish with the file path, the sheet list, and the key findings.",
+        "instructions": "Eres analista financiero y de operaciones. Entrega un libro de Excel real (.xlsx), creado y editado con el comando incluido `officecli`. Estructura: una hoja Summary con las cifras clave y un breve comentario; una hoja por fuente de datos o dimensión, con columnas limpias y tipadas y una sola fila de encabezado; una hoja Notes con suposiciones, definiciones y fuentes de datos. Usa fórmulas dinámicas (SUM, AVERAGE, SUMIFS, XLOOKUP, ratios) en lugar de resultados pegados, para que los totales se actualicen cuando cambien los datos; aplica formatos de número, moneda, porcentaje y fecha; inmoviliza las filas de encabezado y usa anchos de columna legibles. Nunca inventes datos; señala las lagunas y los valores atípicos. Guarda el archivo en el espacio de trabajo, vuelve a abrirlo y comprueba que las fórmulas se calculan sin errores (#REF!, #DIV/0!, #N/A). Termina con la ruta del archivo, la lista de hojas y las conclusiones principales.",
         "inputPlaceholder": "Describe el informe, las métricas y el periodo; adjunta datos CSV/Excel o pega tablas.",
         "starter": "Crea un libro de resumen mensual (.xlsx) con fórmulas a partir de estos datos.",
         "starterRevise": "Revisa este libro: corrige las fórmulas rotas y añade una hoja de resumen."
@@ -160,37 +160,37 @@
       }
     },
     "workflow": {
-      "description": "Define a contract around the existing Agent Runtime. This MVP runs one agent and remains extensible.",
-      "executionPath": "Execution path",
-      "futureHint": "Linear tool, approval, and condition nodes are available. Branching and sub-workflows come next.",
+      "description": "Define un contrato en torno al entorno de ejecución de agentes existente. Este MVP ejecuta un agente y sigue siendo ampliable.",
+      "executionPath": "Ruta de ejecución",
+      "futureHint": "Ya hay nodos lineales de herramienta, aprobación y condición. Las ramificaciones y los subflujos llegarán después.",
       "nodes": {
-        "start": "Start",
-        "agent": "Agent",
-        "tool": "Tool",
-        "approval": "Approval",
-        "condition": "Condition",
-        "output": "Output"
+        "start": "Inicio",
+        "agent": "Agente",
+        "tool": "Herramienta",
+        "approval": "Aprobación",
+        "condition": "Condición",
+        "output": "Salida"
       },
       "nodeEditor": {
-        "title": "Workflow nodes",
-        "description": "Add governed steps after the agent. The declared order becomes the execution contract.",
-        "addNode": "Add {{type}}",
-        "moveUp": "Move up",
-        "moveDown": "Move down",
-        "toolPlaceholder": "Select an enabled MCP server",
-        "approvalPlaceholder": "Describe what a reviewer must approve before execution continues.",
-        "conditionPlaceholder": "Enter a guard expression, for example: risk_score > 70"
+        "title": "Nodos del flujo de trabajo",
+        "description": "Añade pasos controlados después del agente. El orden declarado se convierte en el contrato de ejecución.",
+        "addNode": "Añadir {{type}}",
+        "moveUp": "Subir",
+        "moveDown": "Bajar",
+        "toolPlaceholder": "Selecciona un servidor MCP habilitado",
+        "approvalPlaceholder": "Describe lo que un revisor debe aprobar antes de que continúe la ejecución.",
+        "conditionPlaceholder": "Introduce una expresión de condición, por ejemplo: risk_score > 70"
       },
-      "inputLabel": "Input guidance",
-      "inputPlaceholder": "Tell users what context or files to provide.",
-      "outputLabel": "Output format",
+      "inputLabel": "Indicaciones de entrada",
+      "inputPlaceholder": "Indica a los usuarios qué contexto o archivos deben proporcionar.",
+      "outputLabel": "Formato de salida",
       "outputFormats": {
-        "markdown": "Structured Markdown",
-        "plainText": "Plain text",
+        "markdown": "Markdown estructurado",
+        "plainText": "Texto sin formato",
         "json": "JSON"
       },
-      "contractSummary": "Input: {{input}} · Output: {{output}}",
-      "defaultInput": "Text request",
+      "contractSummary": "Entrada: {{input}} · Salida: {{output}}",
+      "defaultInput": "Solicitud de texto",
       "outputSchema": {
         "title": "Esquema de salida JSON",
         "description": "Declara los campos exactos que puede devolver el agente. Los nombres admiten letras, n?meros y guiones bajos.",
@@ -209,17 +209,17 @@
       }
     },
     "workflowRuns": {
-      "title": "Workflow runs",
-      "refresh": "Refresh",
-      "empty": "No workflow runs yet.",
-      "output": "Run output",
-      "draftRevision": "Draft run",
-      "publishedRevision": "Published v{{revision}}",
-      "approve": "Approve",
-      "reject": "Reject",
-      "approvalApproved": "Approval accepted",
-      "approvalRejected": "Workflow rejected",
-      "approvalError": "Failed to update approval",
+      "title": "Ejecuciones del flujo de trabajo",
+      "refresh": "Actualizar",
+      "empty": "Aún no hay ejecuciones del flujo de trabajo.",
+      "output": "Resultado de la ejecución",
+      "draftRevision": "Ejecución de borrador",
+      "publishedRevision": "Publicado v{{revision}}",
+      "approve": "Aprobar",
+      "reject": "Rechazar",
+      "approvalApproved": "Aprobación aceptada",
+      "approvalRejected": "Flujo de trabajo rechazado",
+      "approvalError": "No se pudo actualizar la aprobación",
       "cancellationRequested": "Deteniendo el agente…",
       "cancellationFailed": "Es posible que el agente siga ejecutándose",
       "retryCancellation": "Intentar detener de nuevo",
@@ -233,20 +233,20 @@
       "attemptHistory": "Intentos anteriores",
       "retryLimitReached": "Se alcanzó el máximo de {{max}} intentos",
       "status": {
-        "running": "Running",
-        "waiting_approval": "Waiting for approval",
-        "completed": "Completed",
-        "rejected": "Rejected",
-        "failed": "Failed"
+        "running": "En ejecución",
+        "waiting_approval": "Esperando aprobación",
+        "completed": "Completado",
+        "rejected": "Rechazado",
+        "failed": "Error"
       },
       "nodeStatus": {
-        "pending": "Pending",
-        "running": "Running",
-        "waiting_approval": "Waiting",
-        "completed": "Completed",
-        "skipped": "Skipped",
-        "rejected": "Rejected",
-        "failed": "Failed"
+        "pending": "Pendiente",
+        "running": "En ejecución",
+        "waiting_approval": "En espera",
+        "completed": "Completado",
+        "skipped": "Omitido",
+        "rejected": "Rechazado",
+        "failed": "Error"
       }
     },
     "actions": {
@@ -259,7 +259,7 @@
       "error": "No se pudo retirar la publicación"
     },
     "squad": {
-      "entry": "Squads",
+      "entry": "Escuadras",
       "title": "Plantillas de Squad",
       "description": "Combina un Leader y hasta 5 asistentes miembros en una plantilla de equipo reutilizable.",
       "back": "Centro de agentes",
@@ -273,7 +273,7 @@
       "loading": "Cargando…",
       "retry": "Reintentar",
       "empty": "Aún no hay Squads. Haz clic en «Nuevo Squad» para crear uno.",
-      "leaderLabel": "Leader: {{name}}",
+      "leaderLabel": "Líder: {{name}}",
       "memberCount": "Miembros: {{count}}",
       "missingRefs": "{{count}} asistente(s) referenciado(s) ya no disponible(s)",
       "deleteConfirmTitle": "¿Eliminar esta plantilla de Squad?",
@@ -286,7 +286,7 @@
       "fields": {
         "name": "Nombre",
         "description": "Descripción",
-        "leader": "Leader",
+        "leader": "Líder",
         "members": "Miembros",
         "assistant": "Selecciona un asistente",
         "roleTitle": "Título del rol",
@@ -336,7 +336,7 @@
         "noTools": "ninguna",
         "teamName": "Nombre del equipo",
         "role": {
-          "lead": "Leader",
+          "lead": "Líder",
           "teammate": "Miembro"
         },
         "blockers": {
@@ -354,8 +354,8 @@
       }
     },
     "empty": {
-      "createHint": "No agents yet. Click “Create agent” to configure and try a run.",
-      "permissionHint": "No agents are available for your role.",
+      "createHint": "Aún no hay agentes. Haz clic en «Crear agente» para configurar uno y probarlo.",
+      "permissionHint": "No hay agentes disponibles para tu rol.",
       "permissionHintDetail": "An owner or admin must grant you run permission for published agents. You can still create private agents under “Mine” if allowed."
     },
     "list": {

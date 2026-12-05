@@ -121,12 +121,12 @@
       "description": "Este paquete de CSBU WorkMate es para {{packageArch}}, pero esta Mac es {{deviceArch}}. Es posible que hayas descargado el paquete incorrecto. Descarga e instala el paquete {{expectedArch}}."
     },
     "dataMigration": {
-      "title": "Local data migration failed",
-      "description": "CSBU WorkMate opened, but CSBU WorkMate backend stopped while initializing local data. Reinstalling CSBU WorkMate may not fix this. Send a diagnostics report or contact support so the local database migration can be inspected.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report"
+      "title": "Error en la migración de datos locales",
+      "description": "CSBU WorkMate se abrió, pero su backend se detuvo al inicializar los datos locales. Es posible que reinstalar CSBU WorkMate no lo solucione. Envía un informe de diagnóstico o contacta con soporte para que se pueda revisar la migración de la base de datos local.",
+      "sendDiagnostics": "Enviar diagnóstico",
+      "diagnosticsSent": "Diagnóstico enviado",
+      "diagnosticsReportSuccess": "Informe de diagnóstico enviado",
+      "diagnosticsReportFailed": "No se pudo enviar el informe de diagnóstico"
     },
     "databaseNewerThanApp": {
       "title": "Se requiere una versión más reciente de CSBU WorkMate",
@@ -134,31 +134,31 @@
       "descriptionWithVersion": "Tus datos locales fueron creados por una versión de CSBU WorkMate más reciente que la instalada ahora (v{{currentVersion}}), por lo que esta versión no puede abrirlos. Actualiza CSBU WorkMate a la última versión para continuar; tus datos están intactos y no es necesario reinstalar ni restablecer nada."
     },
     "localDataRepair": {
-      "title": "Local data repair failed",
+      "title": "Error al reparar los datos locales",
       "description": "CSBU WorkMate se abrió, pero CSBU WorkMate backend se detuvo al preparar datos locales de inicio, como registros de asistentes o agentes. Reinstalar CSBU WorkMate puede no solucionar este problema. Envía un informe de diagnóstico o contacta con soporte para que se pueda inspeccionar la base de datos local.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report"
+      "sendDiagnostics": "Enviar diagnóstico",
+      "diagnosticsSent": "Diagnóstico enviado",
+      "diagnosticsReportSuccess": "Informe de diagnóstico enviado",
+      "diagnosticsReportFailed": "No se pudo enviar el informe de diagnóstico"
     },
     "startupDirectory": {
-      "title": "Startup directory is unavailable",
-      "description": "CSBU WorkMate opened, but CSBU WorkMate backend could not start because the configured work or log directory is missing, unavailable, or blocked by permissions. Check that the configured directories exist and are writable, then restart CSBU WorkMate.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report"
+      "title": "El directorio de inicio no está disponible",
+      "description": "CSBU WorkMate se abrió, pero su backend no pudo iniciarse porque el directorio de trabajo o de registros configurado no existe, no está disponible o está bloqueado por permisos. Comprueba que los directorios configurados existen y se pueden escribir, y reinicia CSBU WorkMate.",
+      "sendDiagnostics": "Enviar diagnóstico",
+      "diagnosticsSent": "Diagnóstico enviado",
+      "diagnosticsReportSuccess": "Informe de diagnóstico enviado",
+      "diagnosticsReportFailed": "No se pudo enviar el informe de diagnóstico"
     },
     "recoverableDatabaseCorruption": {
-      "title": "Local data is corrupted",
-      "description": "CSBU WorkMate detected that the local database is corrupted and cannot continue startup. After confirmation, CSBU WorkMate will back up the old database and create a new local database to continue startup. Historical local data will not be shown for now, and the old database will be kept as a backup.",
-      "confirmRebuild": "Back up old DB and rebuild new DB",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsHint": "Sending diagnostics will not modify the local database.",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report",
-      "rebuildFailed": "Failed to back up old DB and rebuild new DB",
+      "title": "Los datos locales están dañados",
+      "description": "CSBU WorkMate detectó que la base de datos local está dañada y no puede continuar el inicio. Tras confirmar, CSBU WorkMate hará una copia de seguridad de la base de datos antigua y creará una nueva base de datos local para continuar. Los datos locales anteriores no se mostrarán por ahora y la base de datos antigua se conservará como copia de seguridad.",
+      "confirmRebuild": "Hacer copia de la BD antigua y crear una nueva",
+      "sendDiagnostics": "Enviar diagnóstico",
+      "diagnosticsHint": "Enviar el diagnóstico no modifica la base de datos local.",
+      "diagnosticsSent": "Diagnóstico enviado",
+      "diagnosticsReportSuccess": "Informe de diagnóstico enviado",
+      "diagnosticsReportFailed": "No se pudo enviar el informe de diagnóstico",
+      "rebuildFailed": "No se pudo hacer la copia de la BD antigua ni crear una nueva",
       "confirmDialog": {
         "title": "¿Reconstruir la base de datos?",
         "content": "Esta acción hará una copia de seguridad de la base de datos dañada actual y creará una totalmente nueva y vacía. Las conversaciones anteriores ya no se mostrarán (la base de datos antigua se conserva como archivo de copia de seguridad). ¿Desea continuar?",
@@ -169,10 +169,10 @@
     "transientConcurrentStartup": {
       "title": "CSBU WorkMate se está iniciando",
       "description": "Cuando se abrió esta ventana, otro proceso de inicio de CSBU WorkMate todavía estaba usando los datos locales. Esto es temporal y tus datos están seguros: no es necesario reinstalar. Espera un momento e inténtalo de nuevo, o reinicia CSBU WorkMate.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report",
+      "sendDiagnostics": "Enviar diagnóstico",
+      "diagnosticsSent": "Diagnóstico enviado",
+      "diagnosticsReportSuccess": "Informe de diagnóstico enviado",
+      "diagnosticsReportFailed": "No se pudo enviar el informe de diagnóstico",
       "diagnosticsHint": "Si esto sigue ocurriendo, puedes enviar un informe de diagnóstico."
     },
     "pendingSlow": {
@@ -216,7 +216,7 @@
     "minute_short": "m",
     "second_short": "s"
   },
-  "goBack": "Back",
+  "goBack": "Atrás",
   "selectedCount": "{{count}} seleccionado(s)",
   "selectedSkills": "Habilidades seleccionadas",
   "crashRecovery": {
@@ -230,9 +230,9 @@
     "restartFailed": "El reinicio automático no está disponible en modo de desarrollo. Inicia manualmente con --safe-mode."
   },
   "appCrash": {
-    "title": "Something went wrong",
-    "description": "The page hit an unexpected error. Your conversation history is still saved. Reload to continue.",
-    "reload": "Reload"
+    "title": "Algo salió mal",
+    "description": "La página encontró un error inesperado. Tu historial de conversaciones sigue guardado. Recarga para continuar.",
+    "reload": "Recargar"
   },
   "viewMoreLines_one": "Ver más ({{count}} línea)",
   "viewMoreLines_other": "Ver más ({{count}} líneas)",

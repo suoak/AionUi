@@ -4,7 +4,7 @@
   "lastError": "Erreur",
   "lastErrorWithDetail": "Dernière erreur : {{error}}",
   "status": {
-    "active": "Active",
+    "active": "Actif",
     "paused": "En pause",
     "error": "Erreur",
     "unread": "Nouvelle exécution",
@@ -56,7 +56,7 @@
       "name": "Nom",
       "nameRequired": "Le nom est requis",
       "namePlaceholder": "Entrer le nom de la tâche",
-      "prompt": "Prompt",
+      "prompt": "Invite",
       "promptRequired": "Le prompt est requis",
       "promptPlaceholder": "Instructions pour l'agent à exécuter",
       "queue": "Protection de file d'attente",
