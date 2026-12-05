@@ -13,6 +13,10 @@ import { resolveLocaleKey } from '@/common/utils';
 import { resolveAssistantName } from '@/renderer/utils/model/assistantDisplay';
 import { selectableAssistants } from '@/renderer/utils/model/assistantSelection';
 import { Checkbox, Input, Message, Modal, Select, Switch } from '@arco-design/web-react';
+import { ComposerFolderChip, ComposerHostChip } from '@/renderer/components/composer/ComposerContextChips';
+import { useUnifiedComposerEnabled } from '@/renderer/components/composer/composerSetting';
+import { useAgentPreflight } from '@/renderer/pages/agent-center/useAgentPreflight';
+import GuidAgentPicker from '@/renderer/pages/guid/components/GuidAgentPicker';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -87,6 +91,12 @@ const errorReason = (error: unknown): string => {
   return error instanceof Error ? error.message : String(error);
 };
 
+/** The changeable agent pill with its readiness badge; preflight is read only while it is shown. */
+const TaskAgentPill: React.FC<Omit<React.ComponentProps<typeof GuidAgentPicker>, 'preflightByAgent'>> = (props) => {
+  const { byAgentId } = useAgentPreflight();
+  return <GuidAgentPicker {...props} preflightByAgent={byAgentId} />;
+};
+
 const NewTaskDialog: React.FC<Props> = ({ visible, prefill, onClose, onCreated }) => {
   const { t, i18n } = useTranslation();
   const localeKey = resolveLocaleKey(i18n.language);
@@ -98,6 +108,8 @@ const NewTaskDialog: React.FC<Props> = ({ visible, prefill, onClose, onCreated }
   // D5: a new task starts right away unless the user unticks this.
   const [startNow, setStartNow] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  // 3.0 V5 composer preview: the prompt and the agent pill share one card.
+  const [unifiedComposer] = useUnifiedComposerEnabled();
 
   // Callers may pass a fresh prefill object each render; read it once per open.
   const prefillRef = useRef(prefill);
@@ -184,23 +196,58 @@ const NewTaskDialog: React.FC<Props> = ({ visible, prefill, onClose, onCreated }
       data-testid='new-task-dialog'
     >
       <div className='flex flex-col gap-14px' data-testid='new-task-form'>
-        <label className='flex flex-col gap-6px'>
-          <span className='text-13px text-t-secondary'>{t('conversation.taskBoard.newTask.prompt')}</span>
-          <Input.TextArea
-            autoFocus
-            value={prompt}
-            onChange={setPrompt}
-            autoSize={{ minRows: 4, maxRows: 12 }}
-            placeholder={t('conversation.taskBoard.newTask.promptPlaceholder')}
-            data-testid='new-task-prompt'
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
-                e.preventDefault();
-                void submit();
-              }
-            }}
-          />
-        </label>
+        {unifiedComposer ? (
+          <div className='flex flex-col gap-6px' data-testid='new-task-composer'>
+            <span className='text-13px text-t-secondary'>{t('conversation.taskBoard.newTask.prompt')}</span>
+            <div className='rd-12px b-1 b-solid b-[var(--color-border-2)] bg-dialog-fill-0 px-12px pt-10px pb-8px flex flex-col gap-8px focus-within:b-[var(--wm-accent)]'>
+              <Input.TextArea
+                autoFocus
+                value={prompt}
+                onChange={setPrompt}
+                autoSize={{ minRows: 3, maxRows: 12 }}
+                className='!bg-transparent !b-none !resize-none !px-0'
+                placeholder={t('conversation.taskBoard.newTask.promptPlaceholder')}
+                data-testid='new-task-prompt'
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+                    e.preventDefault();
+                    void submit();
+                  }
+                }}
+              />
+              <div className='flex items-center gap-8px min-w-0'>
+                <TaskAgentPill
+                  assistants={assistants}
+                  selectedAssistantId={assistantId}
+                  localeKey={localeKey}
+                  onSelectAssistant={setAssistantId}
+                />
+              </div>
+            </div>
+            <div className='flex flex-wrap items-center gap-x-12px gap-y-2px px-4px min-w-0'>
+              {prefill?.repoPath ? <ComposerFolderChip path={prefill.repoPath} /> : null}
+              <ComposerHostChip />
+            </div>
+          </div>
+        ) : (
+          <label className='flex flex-col gap-6px'>
+            <span className='text-13px text-t-secondary'>{t('conversation.taskBoard.newTask.prompt')}</span>
+            <Input.TextArea
+              autoFocus
+              value={prompt}
+              onChange={setPrompt}
+              autoSize={{ minRows: 4, maxRows: 12 }}
+              placeholder={t('conversation.taskBoard.newTask.promptPlaceholder')}
+              data-testid='new-task-prompt'
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+                  e.preventDefault();
+                  void submit();
+                }
+              }}
+            />
+          </label>
+        )}
         <label className='flex flex-col gap-6px'>
           <span className='text-13px text-t-secondary'>{t('conversation.taskBoard.newTask.taskTitle')}</span>
           <Input
@@ -211,27 +258,29 @@ const NewTaskDialog: React.FC<Props> = ({ visible, prefill, onClose, onCreated }
             data-testid='new-task-title'
           />
         </label>
-        <label className='flex flex-col gap-6px'>
-          <span className='text-13px text-t-secondary'>{t('conversation.taskBoard.newTask.assistant')}</span>
-          <Select
-            value={assistantId}
-            onChange={setAssistantId}
-            placeholder={t('conversation.taskBoard.newTask.assistantPlaceholder')}
-            data-testid='new-task-assistant'
-            showSearch
-            filterOption={(input, option) =>
-              String((option as { props?: { children?: unknown } })?.props?.children ?? '')
-                .toLowerCase()
-                .includes(input.toLowerCase())
-            }
-          >
-            {assistants.map((item) => (
-              <Select.Option key={item.id} value={item.id}>
-                {resolveAssistantName(item, localeKey, item.id)}
-              </Select.Option>
-            ))}
-          </Select>
-        </label>
+        {unifiedComposer ? null : (
+          <label className='flex flex-col gap-6px'>
+            <span className='text-13px text-t-secondary'>{t('conversation.taskBoard.newTask.assistant')}</span>
+            <Select
+              value={assistantId}
+              onChange={setAssistantId}
+              placeholder={t('conversation.taskBoard.newTask.assistantPlaceholder')}
+              data-testid='new-task-assistant'
+              showSearch
+              filterOption={(input, option) =>
+                String((option as { props?: { children?: unknown } })?.props?.children ?? '')
+                  .toLowerCase()
+                  .includes(input.toLowerCase())
+              }
+            >
+              {assistants.map((item) => (
+                <Select.Option key={item.id} value={item.id}>
+                  {resolveAssistantName(item, localeKey, item.id)}
+                </Select.Option>
+              ))}
+            </Select>
+          </label>
+        )}
         <div className='flex flex-wrap items-center gap-16px'>
           <label className='flex items-center gap-8px text-13px text-t-primary cursor-pointer'>
             <Switch size='small' checked={planFirst} onChange={setPlanFirst} data-testid='new-task-plan-first' />

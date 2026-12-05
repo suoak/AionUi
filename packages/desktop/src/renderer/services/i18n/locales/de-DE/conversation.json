@@ -1950,6 +1950,8 @@
     "chips": {
       "worktree": "separate Arbeitskopie",
       "local": "Dieser Computer"
-    }
+    },
+    "compare": "Agenten vergleichen",
+    "remoteRunsInFolder": "Ein Remote-Host arbeitet im Projektordner, daher gibt es keine separate Arbeitskopie."
   }
 }

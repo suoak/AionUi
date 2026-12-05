@@ -1950,6 +1950,8 @@
     "chips": {
       "worktree": "獨立工作副本",
       "local": "本機"
-    }
+    },
+    "compare": "多智慧體對比",
+    "remoteRunsInFolder": "遠端模式在專案資料夾執行，沒有獨立工作副本。"
   }
 }

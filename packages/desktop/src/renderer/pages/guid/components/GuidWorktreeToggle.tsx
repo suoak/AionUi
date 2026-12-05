@@ -33,6 +33,8 @@ type GuidWorktreeToggleProps = {
   onFanoutAssistantIdsChange?: (ids: string[]) => void;
   /** Core's tracked-size estimate for the repo (`null`: unknown, generic text). */
   fanoutEstimate?: WorktreeEstimate | null;
+  /** Set when a separate working copy is impossible (remote Host runs in the project folder). */
+  isolationDisabledReason?: string;
 };
 
 /**
@@ -53,6 +55,7 @@ const GuidWorktreeToggle: React.FC<GuidWorktreeToggleProps> = ({
   fanoutAssistantIds = [],
   fanoutEstimate,
   onFanoutAssistantIdsChange,
+  isolationDisabledReason,
 }) => {
   const { t } = useTranslation();
   const isWorktree = mode === 'worktree';
@@ -157,8 +160,8 @@ const GuidWorktreeToggle: React.FC<GuidWorktreeToggleProps> = ({
         onChange={(value: GuidWorkspaceMode) => onModeChange(value)}
       >
         <Radio value='local'>{t('conversation.worktree.modeLocal')}</Radio>
-        <Radio value='worktree'>
-          <Tooltip content={t('conversation.worktree.modeWorktreeTip')} position='top'>
+        <Radio value='worktree' disabled={Boolean(isolationDisabledReason)}>
+          <Tooltip content={isolationDisabledReason ?? t('conversation.worktree.modeWorktreeTip')} position='top'>
             <span className='inline-flex items-center gap-4px'>
               <BranchOne theme='outline' size='12' fill='currentColor' />
               {t('conversation.worktree.modeWorktree')}
@@ -166,8 +169,8 @@ const GuidWorktreeToggle: React.FC<GuidWorktreeToggleProps> = ({
           </Tooltip>
         </Radio>
         {fanoutSupported && (
-          <Radio value='fanout'>
-            <Tooltip content={t('conversation.fanout.modeTip')} position='top'>
+          <Radio value='fanout' disabled={Boolean(isolationDisabledReason)}>
+            <Tooltip content={isolationDisabledReason ?? t('conversation.fanout.modeTip')} position='top'>
               <span className='inline-flex items-center gap-4px'>
                 <SplitBranch theme='outline' size='12' fill='currentColor' />
                 {t('conversation.fanout.mode')}

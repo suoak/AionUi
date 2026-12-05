@@ -302,4 +302,41 @@ describe('GuidActionRow skill/MCP submenu search', () => {
 
     expect(onToggleSkill).toHaveBeenCalledWith('skill-3', false);
   });
+
+  describe('3.0 V5 composer slots', () => {
+    it('one runtime button replaces the model selector and mode switch on desktop', () => {
+      renderActionRow({
+        modelSelectorNode: <div data-testid='old-model-selector' />,
+        dynamicModes: [{ value: 'default', label: 'Default' }],
+        runtimeNode: <div data-testid='runtime-node' />,
+        sendNode: <button type='button' data-testid='send-node' />,
+      });
+      expect(screen.getByTestId('runtime-node')).toBeTruthy();
+      expect(screen.queryByTestId('old-model-selector')).toBeNull();
+      expect(screen.queryByTestId('agent-mode-selector')).toBeNull();
+      expect(screen.getByTestId('send-node')).toBeTruthy();
+      expect(screen.queryByTestId('guid-send-btn')).toBeNull();
+    });
+
+    it('keeps the existing controls without the slots', () => {
+      renderActionRow({
+        modelSelectorNode: <div data-testid='old-model-selector' />,
+        dynamicModes: [{ value: 'default', label: 'Default' }],
+      });
+      expect(screen.getByTestId('old-model-selector')).toBeTruthy();
+      expect(screen.getByTestId('agent-mode-selector')).toBeTruthy();
+      expect(screen.getByTestId('guid-send-btn')).toBeTruthy();
+    });
+
+    it('mobile keeps its own send button and sheet', () => {
+      environment.isMobile = true;
+      renderActionRow({
+        runtimeNode: <div data-testid='runtime-node' />,
+        sendNode: <button type='button' data-testid='send-node' />,
+      });
+      expect(screen.queryByTestId('runtime-node')).toBeNull();
+      expect(screen.queryByTestId('send-node')).toBeNull();
+      expect(screen.getByTestId('guid-send-btn')).toBeTruthy();
+    });
+  });
 });

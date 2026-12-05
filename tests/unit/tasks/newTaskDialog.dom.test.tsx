@@ -14,6 +14,30 @@ const mocks = vi.hoisted(() => ({
   create: vi.fn(),
   start: vi.fn(),
   assistants: vi.fn(),
+  unifiedComposer: false,
+}));
+
+vi.mock('@/renderer/components/composer/composerSetting', () => ({
+  useUnifiedComposerEnabled: () => [mocks.unifiedComposer, vi.fn()],
+}));
+vi.mock('@/renderer/pages/agent-center/useAgentPreflight', () => ({
+  useAgentPreflight: () => ({ byAgentId: new Map(), reload: vi.fn(), loaded: true }),
+}));
+vi.mock('@/renderer/components/layout/StatusBar/useStatusBarSignals', () => ({
+  useHostSignal: () => ({ mode: 'remote', host: 'build-box' }),
+}));
+vi.mock('@/renderer/pages/guid/components/GuidAgentPicker', () => ({
+  default: ({
+    selectedAssistantId,
+    onSelectAssistant,
+  }: {
+    selectedAssistantId?: string;
+    onSelectAssistant: (id: string) => void;
+  }) => (
+    <button type='button' data-testid='task-agent-pill' onClick={() => onSelectAssistant('claude-1')}>
+      {selectedAssistantId}
+    </button>
+  ),
 }));
 
 vi.mock('@/common', () => ({
@@ -48,6 +72,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  mocks.unifiedComposer = false;
   cleanup();
   vi.clearAllMocks();
   vi.restoreAllMocks();
@@ -173,5 +198,30 @@ describe('NewTaskDialog', () => {
     fireEvent.click(submitButton());
     await waitFor(() => expect(Message.error).toHaveBeenCalled());
     expect(onClose).not.toHaveBeenCalled();
+  });
+
+  it('3.0 V5: with the new composer the prompt and a changeable agent pill share one card', async () => {
+    mocks.unifiedComposer = true;
+    render(<NewTaskDialog visible onClose={vi.fn()} prefill={{ prompt: 'Fix login', repoPath: '/repo/alpha' }} />);
+    await waitFor(() => expect(mocks.assistants).toHaveBeenCalled());
+    expect(screen.getByTestId('new-task-composer')).toBeTruthy();
+    expect(screen.queryByTestId('new-task-assistant')).toBeNull();
+    expect(screen.getByTestId('composer-chip-folder').textContent).toContain('alpha');
+    expect(screen.getByTestId('composer-chip-host').textContent).toContain('build-box');
+    await waitFor(() => expect(screen.getByTestId('task-agent-pill').textContent).toBe('bare:1'));
+    fireEvent.click(screen.getByTestId('task-agent-pill'));
+    fireEvent.click(submitButton());
+    await waitFor(() =>
+      expect(mocks.create).toHaveBeenCalledWith(
+        expect.objectContaining({ assistant_id: 'claude-1', repo_path: '/repo/alpha' })
+      )
+    );
+  });
+
+  it('keeps the assistant select with the setting off', async () => {
+    render(<NewTaskDialog visible onClose={vi.fn()} />);
+    await waitFor(() => expect(mocks.assistants).toHaveBeenCalled());
+    expect(screen.getByTestId('new-task-assistant')).toBeTruthy();
+    expect(screen.queryByTestId('new-task-composer')).toBeNull();
   });
 });

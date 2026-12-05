@@ -1950,6 +1950,8 @@
     "chips": {
       "worktree": "ayrı çalışma kopyası",
       "local": "Bu bilgisayar"
-    }
+    },
+    "compare": "Ajanları karşılaştır",
+    "remoteRunsInFolder": "Uzak Host proje klasöründe çalışır, bu yüzden ayrı çalışma kopyası yoktur."
   }
 }

@@ -106,4 +106,25 @@ const ComposerContextChips: React.FC<{ conversationId: string }> = ({ conversati
   );
 };
 
+/** A folder chip on its own (new-task box: the repository the task will run in). */
+export const ComposerFolderChip: React.FC<{ path: string }> = ({ path }) => (
+  <ChipText icon={FolderClose} label={repoDisplayName(path)} title={path} testId='composer-chip-folder' />
+);
+
+/** The Host on its own, for boxes that start a new conversation (home). Hidden in WebUI. */
+export const ComposerHostChip: React.FC = () => {
+  const { t } = useTranslation();
+  const host = useHostSignal();
+  if (!host) return null;
+  const label = host.mode === 'remote' ? host.host : t('conversation.composer.chips.local');
+  return (
+    <ChipText
+      icon={host.mode === 'remote' ? Server : Computer}
+      label={label}
+      title={label}
+      testId='composer-chip-host'
+    />
+  );
+};
+
 export default ComposerContextChips;

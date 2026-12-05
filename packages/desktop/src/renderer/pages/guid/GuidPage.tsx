@@ -34,6 +34,14 @@ import { useGuidInput } from './hooks/useGuidInput';
 import { useGuidModelSelection } from './hooks/useGuidModelSelection';
 import { useGuidSend, type GuidWorkspaceMode } from './hooks/useGuidSend';
 import GuidWorktreeToggle from './components/GuidWorktreeToggle';
+import ComposerRuntimeButton from '@/renderer/components/composer/ComposerRuntimeButton';
+import ComposerSendControl, { type ComposerSendAction } from '@/renderer/components/composer/ComposerSendControl';
+import { ComposerHostChip } from '@/renderer/components/composer/ComposerContextChips';
+import { useUnifiedComposerEnabled } from '@/renderer/components/composer/composerSetting';
+import { useHostSignal } from '@/renderer/components/layout/StatusBar/useStatusBarSignals';
+import NewTaskDialog, { titleFromPrompt } from '@/renderer/pages/tasks/NewTaskDialog';
+import { buildGuidRuntimeSections } from './utils/guidRuntimeSections';
+import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
 import { useWorktreeAvailability } from '@/renderer/pages/conversation/fanout/useWorktreeCapability';
 import { useWorktreePreparation } from '@/renderer/pages/conversation/fanout/useWorktreePreparation';
 import { useFanoutSupported } from '@/renderer/pages/conversation/fanout/useFanoutSupported';
@@ -86,6 +94,7 @@ const GuidPage: React.FC = () => {
   const { activeBorderColor, inactiveBorderColor, activeShadow } = useInputFocusRing();
 
   const localeKey = resolveLocaleKey(i18n.language);
+  const isGuidMobile = Boolean(useLayoutContext()?.isMobile);
 
   // --- Skills state ---
   // Skill metadata comes from the database-backed catalog. Built-in auto-inject
@@ -276,8 +285,14 @@ const GuidPage: React.FC = () => {
   // Fan-out (M7 E3-5): several worktrees at once, offered only when Core ships the API.
   const fanoutSupported = useFanoutSupported(worktreeAvailability.canUseWorktree);
   const [fanoutAssistantIds, setFanoutAssistantIds] = useState<string[]>([]);
+  // 3.0 V5 composer preview (desktop widths): one runtime button, send ▾, Host chip.
+  const [unifiedComposerSetting] = useUnifiedComposerEnabled();
+  const unifiedComposer = unifiedComposerSetting && !isGuidMobile;
+  const host = useHostSignal(unifiedComposer);
+  // A remote Host runs in the project folder: no separate working copy (D7).
+  const isolationBlocked = unifiedComposer && host?.mode === 'remote';
   const effectiveModeChoice: GuidWorkspaceMode =
-    workspaceModeChoice === 'fanout' && !fanoutSupported ? 'local' : workspaceModeChoice;
+    isolationBlocked || (workspaceModeChoice === 'fanout' && !fanoutSupported) ? 'local' : workspaceModeChoice;
   const workspaceMode: GuidWorkspaceMode = worktreeAvailability.canUseWorktree ? effectiveModeChoice : 'local';
   const fanoutRepo = workspaceMode === 'fanout' ? guidInput.dir : '';
   const { data: fanoutEstimate } = useSWR(
@@ -750,6 +765,55 @@ const GuidPage: React.FC = () => {
   );
   const { handleLiveTranscript } = useLiveTranscriptInsertion(guidInput.setInput);
 
+  // 3.0 V5: 「模型 · 档位 · 权限」 in one panel, and send ▾ with the other ways to start.
+  const guidRuntime = unifiedComposer
+    ? buildGuidRuntimeSections({
+        providerBased: isGeminiMode,
+        modelList: modelSelection.modelList,
+        currentModel: modelSelection.current_model,
+        onSelectProviderModel: setGuidCurrentModel,
+        acpModelInfo: agentSelection.currentAcpCachedModelInfo,
+        selectedAcpModel: agentSelection.selectedAcpModel,
+        onSelectAcpModel: (id) => setGuidSelectedAcpModel(id),
+        thoughtLevel: agentSelection.currentThoughtLevelOption,
+        onSelectThoughtLevel: setGuidSelectedThoughtLevel,
+        modes: agentSelection.currentAgentModeOptions ?? [],
+        selectedMode: agentSelection.selectedMode,
+        onSelectMode: setGuidSelectedMode,
+        onAddModel: () => navigate('/settings/model'),
+        labels: {
+          model: t('conversation.composer.runtime.model'),
+          tier: t('conversation.composer.runtime.tier'),
+          permission: t('conversation.composer.runtime.permission'),
+          addModel: t('settings.addModel'),
+          modeLabel: (mode) => t(`agentMode.${mode.value}`, { defaultValue: mode.label }),
+        },
+      })
+    : null;
+  const [taskPrompt, setTaskPrompt] = useState<string | null>(null);
+  const draftText = guidInput.input.trim();
+  const canCompare =
+    fanoutSupported && worktreeAvailability.canUseWorktree && !isolationBlocked && workspaceMode !== 'fanout';
+  const guidSendActions: ComposerSendAction[] = unifiedComposer
+    ? [
+        {
+          key: 'task',
+          label: t('conversation.composer.startAsTask'),
+          disabled: !draftText,
+          onSelect: () => setTaskPrompt(guidInput.input),
+        },
+        ...(canCompare
+          ? [
+              {
+                key: 'compare',
+                label: t('conversation.composer.compare'),
+                onSelect: () => handleWorkspaceModeChange('fanout'),
+              },
+            ]
+          : []),
+      ]
+    : [];
+
   // Build the action row
   const actionRowNode = (
     <GuidActionRow
@@ -785,6 +849,29 @@ const GuidPage: React.FC = () => {
       loading={guidInput.loading}
       isButtonDisabled={send.isButtonDisabled}
       onSend={send.sendMessageHandler}
+      runtimeNode={
+        guidRuntime ? (
+          <ComposerRuntimeButton sections={guidRuntime.sections} summary={guidRuntime.summary} />
+        ) : undefined
+      }
+      sendNode={
+        unifiedComposer ? (
+          <ComposerSendControl
+            state={{ kind: 'send' }}
+            actions={guidSendActions}
+            api={{
+              send: send.sendMessageHandler,
+              stop: async () => {},
+              queue: () => {},
+              hasDraft: Boolean(draftText),
+              sending: guidInput.loading,
+              uploading: false,
+              sendDisabled: send.isButtonDisabled,
+              queueDisabled: true,
+            }}
+          />
+        ) : undefined
+      }
       agentPickerNode={
         <GuidAgentPicker
           assistants={agentSelection.assistants}
@@ -796,6 +883,24 @@ const GuidPage: React.FC = () => {
       }
     />
   );
+  const worktreeToggleNode = worktreeAvailability.canUseWorktree ? (
+    <GuidWorktreeToggle
+      isolationDisabledReason={isolationBlocked ? t('conversation.composer.remoteRunsInFolder') : undefined}
+      mode={workspaceMode}
+      onModeChange={handleWorkspaceModeChange}
+      baseRef={worktreeBaseRef}
+      onBaseRefChange={setWorktreeBaseRef}
+      branch={worktreeBranch}
+      onBranchChange={setWorktreeBranch}
+      branchPlaceholder={t('conversation.worktree.branchPlaceholder')}
+      disabled={worktreeBusy}
+      fanoutSupported={fanoutSupported}
+      fanoutCandidates={fanoutCandidates}
+      fanoutAssistantIds={fanoutAssistantIds}
+      onFanoutAssistantIdsChange={setFanoutAssistantIds}
+      fanoutEstimate={fanoutEstimate ?? null}
+    />
+  ) : null;
   const slashCommandMenuNode = slashController.isOpen ? (
     <SlashCommandMenu
       title={t('messages.slash.title', { defaultValue: 'Commands' })}
@@ -885,23 +990,14 @@ const GuidPage: React.FC = () => {
             onSelectWorkspace={(dir) => guidInput.setDir(dir)}
             onClearWorkspace={() => guidInput.setDir('')}
             workspaceAccessory={
-              worktreeAvailability.canUseWorktree ? (
-                <GuidWorktreeToggle
-                  mode={workspaceMode}
-                  onModeChange={handleWorkspaceModeChange}
-                  baseRef={worktreeBaseRef}
-                  onBaseRefChange={setWorktreeBaseRef}
-                  branch={worktreeBranch}
-                  onBranchChange={setWorktreeBranch}
-                  branchPlaceholder={t('conversation.worktree.branchPlaceholder')}
-                  disabled={worktreeBusy}
-                  fanoutSupported={fanoutSupported}
-                  fanoutCandidates={fanoutCandidates}
-                  fanoutAssistantIds={fanoutAssistantIds}
-                  onFanoutAssistantIdsChange={setFanoutAssistantIds}
-                  fanoutEstimate={fanoutEstimate ?? null}
-                />
-              ) : undefined
+              unifiedComposer ? (
+                <>
+                  {worktreeToggleNode}
+                  <ComposerHostChip />
+                </>
+              ) : (
+                (worktreeToggleNode ?? undefined)
+              )
             }
             footer={
               <WorktreePreparingCard
@@ -941,6 +1037,22 @@ const GuidPage: React.FC = () => {
         onFinish={firstRun.finish}
       />
       <WhatsNewDialog visible={firstRun.mode === 'whatsNew'} onFinish={firstRun.finish} />
+      {taskPrompt !== null ? (
+        <NewTaskDialog
+          visible
+          prefill={{
+            prompt: taskPrompt,
+            title: titleFromPrompt(taskPrompt),
+            assistantId: agentSelection.selectedAssistantId ?? undefined,
+            repoPath: guidInput.dir || undefined,
+          }}
+          onClose={() => setTaskPrompt(null)}
+          onCreated={() => {
+            if (guidInput.input === taskPrompt) guidInput.setInput('');
+            setTaskPrompt(null);
+          }}
+        />
+      ) : null}
     </ConfigProvider>
   );
 };
