@@ -1920,5 +1920,12 @@
   "header": {
     "more": "Mais",
     "schedule": "Agendamento"
+  },
+  "details": {
+    "title": "Detalhes",
+    "task": "Tarefa",
+    "plan": "Plano",
+    "messages": "Mensagens",
+    "preview": "Pré-visualização"
   }
 }

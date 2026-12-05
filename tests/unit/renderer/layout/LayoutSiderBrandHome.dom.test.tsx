@@ -79,6 +79,7 @@ vi.mock('@renderer/utils/platform', () => ({
 }));
 vi.mock('@renderer/pages/conversation/Preview/context/PreviewContext', () => ({
   usePreviewContext: () => ({ closePreview: () => {} }),
+  useOptionalPreviewContext: () => null,
 }));
 
 import Layout from '@renderer/components/layout/Layout';

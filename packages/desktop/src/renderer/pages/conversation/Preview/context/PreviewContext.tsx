@@ -137,6 +137,8 @@ export interface PreviewContextValue {
    */
   openBrowserTab: (url?: string) => void;
   closePreview: () => void;
+  /** Show the panel again with the tabs {@link closePreview} kept; no-op without tabs. */
+  reopenPreview: () => void;
   /** 切换最大化 / Toggle maximized. */
   toggleMaximized: () => void;
   /** Discard this scope's tabs entirely (see closePreview for the difference). */
@@ -920,6 +922,12 @@ export const PreviewProvider: React.FC<{ children: React.ReactNode }> = ({ child
    */
   const toggleMaximized = useCallback(() => setIsMaximized((prev) => !prev), []);
 
+  const reopenPreview = useCallback(() => {
+    if (tabs.length === 0) return;
+    setActiveTabId((current) => (current && tabs.some((tab) => tab.id === current) ? current : tabs[0].id));
+    setIsOpen(true);
+  }, [tabs]);
+
   const clearPreviewForScope = useCallback(() => {
     setIsMaximized(false);
     setIsOpen(false);
@@ -1366,6 +1374,7 @@ export const PreviewProvider: React.FC<{ children: React.ReactNode }> = ({ child
       activeTab,
       openPreview,
       closePreview,
+      reopenPreview,
       toggleMaximized,
       clearPreviewForScope,
       closeTab,
@@ -1397,6 +1406,7 @@ export const PreviewProvider: React.FC<{ children: React.ReactNode }> = ({ child
     activeTab,
     openPreview,
     closePreview,
+    reopenPreview,
     toggleMaximized,
     clearPreviewForScope,
     closeTab,
