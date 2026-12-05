@@ -54,6 +54,6 @@ describe('ProjectPanelHost (Layout-level host chrome)', () => {
   it('does not render a duplicate collapse control inside the explorer column', () => {
     setCurrentProject('proj-9');
     render(<ProjectPanelHost widthPx={280} collapsed={false} />);
-    expect(screen.queryByLabelText('Collapse explorer')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('common.collapseProjectPanel')).not.toBeInTheDocument();
   });
 });

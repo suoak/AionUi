@@ -706,7 +706,7 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
             thoughtLevelOptions={thoughtLevelOptions}
           />
           <div className='flex flex-col gap-8px'>
-            <Text bold>Skills</Text>
+            <Text bold>{t('agent.agentCenter.wizard.skillsLabel')}</Text>
             <Text type='secondary'>{t('agent.agentCenter.wizard.skillsHint')}</Text>
             <CapabilityTogglePicker
               items={skillToggleItemsWithOrphans}
@@ -793,8 +793,8 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
                         : t('agent.agentCenter.wizard.auto'),
                   })
                 : ''}
-              {' · Skills '}
-              {skillRefs.length} · MCP{' '}
+              {t('agent.agentCenter.wizard.skillsCountLine', { count: skillRefs.length })}
+              {t('agent.agentCenter.wizard.mcpPrefix')}
               {mcpPolicy === 'allowlist'
                 ? t('agent.agentCenter.wizard.allowlistCount', { count: selectedMcpIds.length })
                 : t(INHERIT_MCP_COPY_KEYS.short)}
@@ -912,7 +912,7 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
               })}
             </Text>
             <Text type='secondary' className='text-12px block'>
-              MCP：
+              {t('agent.agentCenter.wizard.mcpReviewPrefix')}
               {mcpPolicy === 'allowlist'
                 ? selectedMcpIds.length
                   ? t('agent.agentCenter.wizard.allowlistItems', { count: selectedMcpIds.length })

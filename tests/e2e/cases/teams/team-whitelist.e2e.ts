@@ -40,7 +40,7 @@ test.describe('Team Assistant Leader Options', () => {
     await navigateTo(page, '#/team');
 
     // Close any leftover modal from previous tests before interacting with the page
-    const existingModal = page.locator('.arco-modal button[aria-label="Close"]');
+    const existingModal = page.locator('.arco-modal button[data-testid="workmate-modal-close"]');
     if (await existingModal.isVisible({ timeout: 1000 }).catch(() => false)) {
       await existingModal.first().click({ force: true });
       await expect(page.locator('.arco-modal')).toBeHidden({ timeout: 5000 });
@@ -98,7 +98,7 @@ test.describe('Team Assistant Leader Options', () => {
     expect(testIds.every((id) => !id.includes('cli::') && !id.includes('preset::'))).toBeTruthy();
     expect(optionAssistantIds.every((id) => assistantIds.has(id))).toBeTruthy();
 
-    await page.locator('.arco-modal button[aria-label="Close"]').first().click();
+    await page.locator('.arco-modal button[data-testid="workmate-modal-close"]').first().click();
     await expect(page.locator('.arco-modal')).toBeHidden({ timeout: 5000 });
   });
 

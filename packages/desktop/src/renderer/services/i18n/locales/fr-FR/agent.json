@@ -541,7 +541,11 @@
       "saveDraftAndBack": "Enregistrer le brouillon et revenir",
       "next": "Suivant",
       "saveDraft": "Enregistrer le brouillon",
-      "publishAs": "Publier en tant que v{{version}}"
+      "publishAs": "Publier en tant que v{{version}}",
+      "skillsLabel": "Compétences",
+      "skillsCountLine": " · Compétences {{count}}",
+      "mcpPrefix": " · MCP ",
+      "mcpReviewPrefix": "MCP : "
     }
   },
   "skillEvolution": {
@@ -694,7 +698,10 @@
       "needTitle": "Saisissez un titre",
       "createdSubmitted": "Proposition créée et soumise pour revue",
       "draftSaved": "Brouillon de proposition enregistré",
-      "createFailed": "Création impossible (vérifiez la propriété de la conversation et la version du Core)"
+      "createFailed": "Création impossible (vérifiez la propriété de la conversation et la version du Core)",
+      "assistantPlaceholder": "ID de l'agent",
+      "overviewLine": "Tours {{turns}} · Étapes {{steps}} · Outils {{tools}} · Erreurs {{errors}}",
+      "recordsSuffix": " · Enregistrements {{count}}"
     }
   },
   "runtimeRestart": {

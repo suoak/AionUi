@@ -2,7 +2,7 @@
   "wavedromTitle": "WaveDrom 波形图",
   "zoomIn": "放大",
   "zoomOut": "缩小",
-  "zoomReset": "重置视图",
+  "zoomReset": "重置缩放",
   "diagramZoomHint": "滚轮缩放 • 拖拽平移 • ESC 关闭",
   "noTabs": "暂无标签页",
   "ppt": {
@@ -212,5 +212,9 @@
     "commentSubmit": "评论",
     "empty": "暂无审阅评论",
     "threads": "评论"
-  }
+  },
+  "zoomFit": "适应窗口",
+  "zoomFitShort": "适应",
+  "htmlFrameTitle": "HTML 预览",
+  "diffSideBySide": "并排显示"
 }

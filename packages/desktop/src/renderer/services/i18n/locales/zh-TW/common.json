@@ -18,16 +18,16 @@
   "copySuccess": "已複製",
   "copyFailed": "複製失敗",
   "download": "下載",
-  "close": "Close",
+  "close": "關閉",
   "retry": "重試",
   "technical_details": "技術詳情",
   "expandMore": "展開更多",
   "collapse": "收起",
   "viewMoreLines": "檢視更多 ({{count}} 行)",
-  "success": "Success",
-  "error": "Error",
-  "saveSuccess": "Saved successfully",
-  "saveFailed": "Failed to save",
+  "success": "成功",
+  "error": "錯誤",
+  "saveSuccess": "儲存成功",
+  "saveFailed": "儲存失敗",
   "unknownError": "未知錯誤",
   "confirmDelete": "確認刪除",
   "deleteSuccess": "刪除成功",
@@ -136,7 +136,7 @@
     },
     "localDataRepair": {
       "title": "本機資料修復失敗",
-      "description": "CSBU WorkMate 已開啟，但 CSBU WorkMate backend 在準備本機啟動資料時停止，例如 assistant 或代理記錄。重新安裝 CSBU WorkMate 可能無法解決此問題。請傳送診斷報告或聯絡支援，以便檢查本機資料庫。",
+      "description": "CSBU WorkMate 已開啟，但 CSBU WorkMate backend 在準備本機啟動資料時停止，例如助理或智慧體記錄。重新安裝 CSBU WorkMate 可能無法解決此問題。請傳送診斷報告或聯絡支援，以便檢查本機資料庫。",
       "sendDiagnostics": "傳送診斷",
       "diagnosticsSent": "診斷已傳送",
       "diagnosticsReportSuccess": "診斷報告已傳送",
@@ -236,7 +236,7 @@
   },
   "viewMoreLines_one": "檢視更多 ({{count}} 行)",
   "viewMoreLines_other": "檢視更多 ({{count}} 行)",
-  "aiAssistant": "AI 助手",
+  "aiAssistant": "AI 助理",
   "inbox": {
     "title": "收件匣",
     "tooltip": "收件匣 · {{count}} 則未讀",
@@ -394,7 +394,7 @@
     "needsYou": "{{count}} 需要你",
     "needsYouTooltip": "開啟待你處理的事項",
     "usageToday": "今日 {{tokens}}",
-    "usageTooltip": "查看用量",
+    "usageTooltip": "檢視用量",
     "updateReady": "可更新 {{version}}",
     "commandPalette": "命令面板",
     "commandPaletteWithKeys": "搜尋與命令（{{keys}}）"
@@ -402,5 +402,14 @@
   "newMenu": {
     "more": "更多新增選項",
     "importTasks": "從 GitHub 議題匯入任務"
-  }
+  },
+  "windowMinimize": "最小化",
+  "windowMaximize": "最大化",
+  "windowRestore": "還原",
+  "collapseSidebar": "收合側邊欄",
+  "collapseProjectPanel": "收合專案面板",
+  "expandProjectPanel": "展開專案面板",
+  "projectActions": "專案操作",
+  "beta": "Beta",
+  "fileAttach.attachedCount": "檔案（{{count}}）"
 }

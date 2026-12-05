@@ -2,7 +2,7 @@
   "wavedromTitle": "WaveDrom Diyagramı",
   "zoomIn": "Yakınlaştır",
   "zoomOut": "Uzaklaştır",
-  "zoomReset": "Görünümü sıfırla",
+  "zoomReset": "Yakınlaştırmayı sıfırla",
   "diagramZoomHint": "Yakınlaştırmak için kaydırın • Taşımak için sürükleyin • ESC ile kapatın",
   "noTabs": "Açık sekme yok",
   "ppt": {
@@ -212,5 +212,9 @@
     "commentSubmit": "Yorum yap",
     "empty": "Henüz inceleme yorumu yok",
     "threads": "Yorumlar"
-  }
+  },
+  "zoomFit": "Pencereye sığdır",
+  "zoomFitShort": "Sığdır",
+  "htmlFrameTitle": "HTML önizlemesi",
+  "diffSideBySide": "Yan yana"
 }

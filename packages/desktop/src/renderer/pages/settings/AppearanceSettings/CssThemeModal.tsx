@@ -165,7 +165,7 @@ const CssThemeModal: React.FC<CssThemeModalProps> = ({ visible, theme, onClose, 
               onClick={handleCoverUpload}
             >
               {cover ? (
-                <img src={cover} alt='cover' className='w-full h-full object-cover' />
+                <img src={cover} alt='' className='w-full h-full object-cover' />
               ) : (
                 <>
                   <Plus theme='outline' size='20' fill={iconColors.secondary} />

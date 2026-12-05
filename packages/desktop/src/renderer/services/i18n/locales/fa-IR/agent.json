@@ -541,7 +541,11 @@
       "saveDraftAndBack": "ذخیره پیش‌نویس و بازگشت",
       "next": "بعدی",
       "saveDraft": "ذخیره پیش‌نویس",
-      "publishAs": "انتشار به‌عنوان v{{version}}"
+      "publishAs": "انتشار به‌عنوان v{{version}}",
+      "skillsLabel": "مهارت‌ها",
+      "skillsCountLine": " · مهارت‌ها {{count}}",
+      "mcpPrefix": " · MCP ",
+      "mcpReviewPrefix": "MCP: "
     }
   },
   "skillEvolution": {
@@ -694,7 +698,10 @@
       "needTitle": "عنوانی وارد کنید",
       "createdSubmitted": "پیشنهاد ایجاد و برای بازبینی ارسال شد",
       "draftSaved": "پیش‌نویس پیشنهاد ذخیره شد",
-      "createFailed": "ایجاد نشد (مالکیت گفتگو و نسخهٔ Core را بررسی کنید)"
+      "createFailed": "ایجاد نشد (مالکیت گفتگو و نسخهٔ Core را بررسی کنید)",
+      "assistantPlaceholder": "شناسه عامل",
+      "overviewLine": "نوبت‌ها {{turns}} · گام‌ها {{steps}} · ابزارها {{tools}} · خطاها {{errors}}",
+      "recordsSuffix": " · رکوردها {{count}}"
     }
   },
   "runtimeRestart": {

@@ -402,5 +402,14 @@
   "newMenu": {
     "more": "その他の新規作成",
     "importTasks": "GitHub Issue からタスクをインポート"
-  }
+  },
+  "windowMinimize": "最小化",
+  "windowMaximize": "最大化",
+  "windowRestore": "元のサイズに戻す",
+  "collapseSidebar": "サイドバーを折りたたむ",
+  "collapseProjectPanel": "プロジェクトパネルを折りたたむ",
+  "expandProjectPanel": "プロジェクトパネルを展開",
+  "projectActions": "プロジェクトの操作",
+  "beta": "ベータ",
+  "fileAttach.attachedCount": "ファイル（{{count}}）"
 }

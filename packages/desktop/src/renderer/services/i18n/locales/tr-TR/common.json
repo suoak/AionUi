@@ -402,5 +402,14 @@
   "newMenu": {
     "more": "Başlamanın diğer yolları",
     "importTasks": "GitHub issue’larından görev içe aktar"
-  }
+  },
+  "windowMinimize": "Simge durumuna küçült",
+  "windowMaximize": "Ekranı kapla",
+  "windowRestore": "Önceki boyuta getir",
+  "collapseSidebar": "Kenar çubuğunu daralt",
+  "collapseProjectPanel": "Proje panelini daralt",
+  "expandProjectPanel": "Proje panelini genişlet",
+  "projectActions": "Proje işlemleri",
+  "beta": "Beta",
+  "fileAttach.attachedCount": "Dosyalar ({{count}})"
 }

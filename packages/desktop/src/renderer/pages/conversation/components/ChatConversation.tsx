@@ -514,7 +514,8 @@ const _AddNewConversation: React.FC<{ conversation: TChatConversation }> = ({ co
     <Tooltip content={t('conversation.workspace.createNewConversation')}>
       <Button
         size='mini'
-        icon={<img src={addChatIcon} alt='Add chat' className='w-14px h-14px block m-auto' />}
+        aria-label={t('conversation.workspace.createNewConversation')}
+        icon={<img src={addChatIcon} alt='' className='w-14px h-14px block m-auto' />}
         onClick={async () => {
           if (isCreatingRef.current) return;
           isCreatingRef.current = true;

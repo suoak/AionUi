@@ -93,7 +93,7 @@
     "pending": "Unread"
   },
   "atAssistant": {
-    "group": "Assistants",
+    "group": "Agents",
     "filesGroup": "Files"
   },
   "delegation": {
@@ -128,6 +128,7 @@
     "loading": "Loading full output…",
     "loadFailed": "Couldn't load the full output",
     "input": "Input",
-    "output": "Output"
+    "output": "Output",
+    "callId": "Tool call ID: {{id}}"
   }
 }

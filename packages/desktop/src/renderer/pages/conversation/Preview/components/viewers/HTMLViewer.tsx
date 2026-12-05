@@ -394,7 +394,7 @@ const HTMLPreview: React.FC<HTMLPreviewProps> = ({ content, file_path, hideToolb
             className='w-full h-full border-0'
             srcDoc={previewDoc}
             sandbox='allow-scripts'
-            title='HTML Preview'
+            title={t('preview.htmlFrameTitle')}
           />
         </div>
       </div>

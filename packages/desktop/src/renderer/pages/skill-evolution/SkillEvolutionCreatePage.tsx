@@ -204,8 +204,15 @@ const SkillEvolutionCreatePage: React.FC = () => {
             <Text className='text-12px font-medium'>{t('agent.skillEvolution.create.overview')}</Text>
             <Text type='secondary' className='text-12px block mt-4px'>
               {overview.conversation_name ? `${overview.conversation_name} · ` : ''}
-              turns {overview.turns} · steps {overview.steps} · tools {overview.tools} · errors {overview.errors}
-              {overview.record_count ? ` · records ${overview.record_count}` : ''}
+              {t('agent.skillEvolution.create.overviewLine', {
+                turns: overview.turns,
+                steps: overview.steps,
+                tools: overview.tools,
+                errors: overview.errors,
+              })}
+              {overview.record_count
+                ? t('agent.skillEvolution.create.recordsSuffix', { count: overview.record_count })
+                : ''}
             </Text>
             {modelUsed ? (
               <Text type='secondary' className='text-12px block mt-4px'>
@@ -240,7 +247,12 @@ const SkillEvolutionCreatePage: React.FC = () => {
         </div>
         <div>
           <Text className='text-12px'>{t('agent.skillEvolution.create.assistantLabel')}</Text>
-          <Input className='mt-4px' value={assistantId} onChange={setAssistantId} placeholder='assistant id' />
+          <Input
+            className='mt-4px'
+            value={assistantId}
+            onChange={setAssistantId}
+            placeholder={t('agent.skillEvolution.create.assistantPlaceholder')}
+          />
         </div>
         <div>
           <Text className='text-12px'>{t('agent.skillEvolution.create.visibilityLabel')}</Text>

@@ -128,6 +128,7 @@
     "loading": "Cargando la salida completa…",
     "loadFailed": "No se pudo cargar la salida completa",
     "input": "Entrada",
-    "output": "Salida"
+    "output": "Salida",
+    "callId": "ID de llamada a herramienta: {{id}}"
   }
 }

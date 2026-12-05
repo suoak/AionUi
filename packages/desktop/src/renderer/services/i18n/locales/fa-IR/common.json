@@ -402,5 +402,14 @@
   "newMenu": {
     "more": "راه‌های دیگر برای شروع",
     "importTasks": "وارد کردن کارها از ایشوهای GitHub"
-  }
+  },
+  "windowMinimize": "کوچک کردن",
+  "windowMaximize": "بزرگ کردن",
+  "windowRestore": "بازگرداندن اندازه",
+  "collapseSidebar": "جمع کردن نوار کناری",
+  "collapseProjectPanel": "جمع کردن پنل پروژه",
+  "expandProjectPanel": "باز کردن پنل پروژه",
+  "projectActions": "عملیات پروژه",
+  "beta": "بتا",
+  "fileAttach.attachedCount": "پرونده‌ها ({{count}})"
 }

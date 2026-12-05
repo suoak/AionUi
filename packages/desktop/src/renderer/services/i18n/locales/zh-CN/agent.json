@@ -286,7 +286,7 @@
       "fields": {
         "name": "名称",
         "description": "描述",
-        "leader": "Leader",
+        "leader": "负责人",
         "members": "成员",
         "assistant": "选择助手",
         "roleTitle": "角色名称",
@@ -336,7 +336,7 @@
         "noTools": "无",
         "teamName": "团队名称",
         "role": {
-          "lead": "Leader",
+          "lead": "负责人",
           "teammate": "成员"
         },
         "blockers": {
@@ -541,7 +541,11 @@
       "saveDraftAndBack": "保存草稿并返回",
       "next": "下一步",
       "saveDraft": "保存草稿",
-      "publishAs": "发布为 v{{version}}"
+      "publishAs": "发布为 v{{version}}",
+      "skillsLabel": "技能",
+      "skillsCountLine": " · 技能 {{count}}",
+      "mcpPrefix": " · MCP ",
+      "mcpReviewPrefix": "MCP："
     }
   },
   "skillEvolution": {
@@ -694,7 +698,10 @@
       "needTitle": "请填写标题",
       "createdSubmitted": "提案已创建并提交审核",
       "draftSaved": "提案草稿已保存",
-      "createFailed": "创建失败（请确认会话归属与 Core 版本）"
+      "createFailed": "创建失败（请确认会话归属与 Core 版本）",
+      "assistantPlaceholder": "智能体 ID",
+      "overviewLine": "回合 {{turns}} · 步骤 {{steps}} · 工具 {{tools}} · 错误 {{errors}}",
+      "recordsSuffix": " · 记录 {{count}}"
     }
   },
   "runtimeRestart": {

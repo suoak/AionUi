@@ -173,7 +173,7 @@ const Diff2Html = ({
             <>
               {/* side-by-side 选项 / Side-by-side option */}
               <Checkbox className='whitespace-nowrap' checked={sideBySide} onChange={(value) => setSideBySide(value)}>
-                <span className='whitespace-nowrap'>side-by-side</span>
+                <span className='whitespace-nowrap'>{t('preview.diffSideBySide')}</span>
               </Checkbox>
 
               <Tooltip content={t('preview.openInPanelTooltip')}>

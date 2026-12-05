@@ -97,7 +97,7 @@ test('shows one compact row for an ACP file change', async ({ page }) => {
     await expect(fileChange).toContainText('research-summary.md');
     await expect(fileChange).toContainText('+2');
     await expect(fileChange.getByText('research-summary.md', { exact: true })).toHaveCount(1);
-    await expect(fileChange).not.toContainText('Tool Call ID');
+    await expect(fileChange).not.toContainText(/tool call id/i);
 
     await fileChange.getByText('+2', { exact: true }).click();
     const previewPanel = page.locator('.preview-panel');

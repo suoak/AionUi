@@ -364,7 +364,7 @@
       "unknown_upstream": "上游",
       "aionui": "应用",
       "user_llm_provider": "模型服务商",
-      "user_agent": "Agent"
+      "user_agent": "智能体"
     },
     "resolution": {
       "check_local_command": "请安装缺失的命令，或确认它已经加入 PATH。",
@@ -963,7 +963,7 @@
       "noChanges": "工作区变更：无",
       "viewDiff": "查看差异",
       "mode": "模式",
-      "agent": "Agent",
+      "agent": "智能体",
       "runtime": "运行时",
       "runtimeSession": "运行时会话",
       "runtimeState": "运行时状态",

@@ -75,13 +75,13 @@ test.describe('One-click feedback infrastructure', () => {
     const autoInfo = page.locator('[data-testid="feedback-report-auto-info"]');
     await expect(autoInfo).toBeVisible();
 
-    // Close via the WorkMateModal header close button (aria-label='Close'). The
+    // Close via the WorkMateModal header close button (data-testid='workmate-modal-close'). The
     // modal is configured with closable={false} so Escape alone does not
     // dismiss it. Scope to the modal that owns the feedback body so we never
     // match another modal's close button.
     const closeBtn = page
       .locator('.arco-modal-wrapper', { has: modalBody })
-      .locator('button[aria-label="Close"]')
+      .locator('button[data-testid="workmate-modal-close"]')
       .first();
     await closeBtn.click();
     await expect(modalBody).toBeHidden({ timeout: 5_000 });

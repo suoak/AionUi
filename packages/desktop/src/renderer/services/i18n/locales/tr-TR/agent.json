@@ -541,7 +541,11 @@
       "saveDraftAndBack": "Taslağı kaydet ve geri dön",
       "next": "İleri",
       "saveDraft": "Taslağı kaydet",
-      "publishAs": "v{{version}} olarak yayınla"
+      "publishAs": "v{{version}} olarak yayınla",
+      "skillsLabel": "Beceriler",
+      "skillsCountLine": " · Beceriler {{count}}",
+      "mcpPrefix": " · MCP ",
+      "mcpReviewPrefix": "MCP: "
     }
   },
   "skillEvolution": {
@@ -694,7 +698,10 @@
       "needTitle": "Bir başlık girin",
       "createdSubmitted": "Öneri oluşturuldu ve incelemeye gönderildi",
       "draftSaved": "Öneri taslağı kaydedildi",
-      "createFailed": "Oluşturulamadı (konuşma sahipliğini ve Core sürümünü kontrol edin)"
+      "createFailed": "Oluşturulamadı (konuşma sahipliğini ve Core sürümünü kontrol edin)",
+      "assistantPlaceholder": "Ajan kimliği",
+      "overviewLine": "Turlar {{turns}} · Adımlar {{steps}} · Araçlar {{tools}} · Hatalar {{errors}}",
+      "recordsSuffix": " · Kayıtlar {{count}}"
     }
   },
   "runtimeRestart": {

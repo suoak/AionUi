@@ -63,8 +63,8 @@
       "balance": "分欄比例",
       "showInsight": "顯示洞察欄",
       "mediaSide": "媒體位置",
-      "showKicker": "显示角标/眉题",
-      "focusIndex": "聚焦模块序号"
+      "showKicker": "顯示角標/眉題",
+      "focusIndex": "聚焦模組序號"
     },
     "option": {
       "left": "左側",

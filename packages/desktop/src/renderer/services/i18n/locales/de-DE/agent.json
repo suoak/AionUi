@@ -541,7 +541,11 @@
       "saveDraftAndBack": "Entwurf speichern und zurück",
       "next": "Weiter",
       "saveDraft": "Entwurf speichern",
-      "publishAs": "Als v{{version}} veröffentlichen"
+      "publishAs": "Als v{{version}} veröffentlichen",
+      "skillsLabel": "Skills",
+      "skillsCountLine": " · Skills {{count}}",
+      "mcpPrefix": " · MCP ",
+      "mcpReviewPrefix": "MCP: "
     }
   },
   "skillEvolution": {
@@ -694,7 +698,10 @@
       "needTitle": "Gib einen Titel ein",
       "createdSubmitted": "Vorschlag erstellt und zur Prüfung eingereicht",
       "draftSaved": "Vorschlagsentwurf gespeichert",
-      "createFailed": "Erstellen fehlgeschlagen (prüfe die Gesprächszugehörigkeit und die Core-Version)"
+      "createFailed": "Erstellen fehlgeschlagen (prüfe die Gesprächszugehörigkeit und die Core-Version)",
+      "assistantPlaceholder": "Agenten-ID",
+      "overviewLine": "Runden {{turns}} · Schritte {{steps}} · Tools {{tools}} · Fehler {{errors}}",
+      "recordsSuffix": " · Einträge {{count}}"
     }
   },
   "runtimeRestart": {

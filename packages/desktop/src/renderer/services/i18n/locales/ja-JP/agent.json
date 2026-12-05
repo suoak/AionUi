@@ -541,7 +541,11 @@
       "saveDraftAndBack": "下書きを保存して戻る",
       "next": "次へ",
       "saveDraft": "下書きを保存",
-      "publishAs": "v{{version}} として公開"
+      "publishAs": "v{{version}} として公開",
+      "skillsLabel": "スキル",
+      "skillsCountLine": " · スキル {{count}}",
+      "mcpPrefix": " · MCP ",
+      "mcpReviewPrefix": "MCP："
     }
   },
   "skillEvolution": {
@@ -694,7 +698,10 @@
       "needTitle": "タイトルを入力してください",
       "createdSubmitted": "提案を作成してレビューに提出しました",
       "draftSaved": "提案の下書きを保存しました",
-      "createFailed": "作成できませんでした（会話の所有者と Core のバージョンを確認してください）"
+      "createFailed": "作成できませんでした（会話の所有者と Core のバージョンを確認してください）",
+      "assistantPlaceholder": "エージェント ID",
+      "overviewLine": "ターン {{turns}} · ステップ {{steps}} · ツール {{tools}} · エラー {{errors}}",
+      "recordsSuffix": " · 記録 {{count}}"
     }
   },
   "runtimeRestart": {

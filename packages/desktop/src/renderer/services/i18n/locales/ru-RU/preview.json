@@ -2,7 +2,7 @@
   "wavedromTitle": "Диаграмма WaveDrom",
   "zoomIn": "Увеличить",
   "zoomOut": "Уменьшить",
-  "zoomReset": "Сбросить вид",
+  "zoomReset": "Сбросить масштаб",
   "diagramZoomHint": "Колесо — масштаб • Перетаскивание — панорама • ESC — закрыть",
   "noTabs": "Нет открытых вкладок",
   "ppt": {
@@ -214,5 +214,9 @@
     "commentSubmit": "Комментировать",
     "empty": "Пока нет комментариев рецензии",
     "threads": "Комментарии"
-  }
+  },
+  "zoomFit": "По размеру окна",
+  "zoomFitShort": "Вписать",
+  "htmlFrameTitle": "Предпросмотр HTML",
+  "diffSideBySide": "Рядом"
 }

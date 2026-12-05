@@ -745,11 +745,11 @@ const WebviewHost: React.FC<WebviewHostProps> = ({
           </button>
           {isStarOffice && (
             <div className='flex items-center gap-6px ms-2px'>
-              <button onClick={handleZoomReset} className='toolbar-btn' title='Reset zoom'>
+              <button onClick={handleZoomReset} className='toolbar-btn' title={t('preview.zoomReset')}>
                 100%
               </button>
-              <button onClick={handleZoomFit} className='toolbar-btn' title='Fit'>
-                Fit
+              <button onClick={handleZoomFit} className='toolbar-btn' title={t('preview.zoomFit')}>
+                {t('preview.zoomFitShort')}
               </button>
               <span className='toolbar-chip'>{Math.round(zoomFactor * 100)}%</span>
             </div>

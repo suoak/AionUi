@@ -136,7 +136,7 @@
     },
     "localDataRepair": {
       "title": "本地数据修复失败",
-      "description": "CSBU WorkMate 已打开，但 CSBU WorkMate backend 在准备本地启动数据时停止，例如 assistant 或智能体记录。重新安装 CSBU WorkMate 可能无法解决此问题。请发送诊断报告或联系支持，以便检查本地数据库。",
+      "description": "CSBU WorkMate 已打开，但 CSBU WorkMate backend 在准备本地启动数据时停止，例如助手或智能体记录。重新安装 CSBU WorkMate 可能无法解决此问题。请发送诊断报告或联系支持，以便检查本地数据库。",
       "sendDiagnostics": "发送诊断",
       "diagnosticsSent": "诊断已发送",
       "diagnosticsReportSuccess": "诊断报告已发送",
@@ -402,5 +402,14 @@
   "newMenu": {
     "more": "更多新建选项",
     "importTasks": "从 GitHub 议题导入任务"
-  }
+  },
+  "windowMinimize": "最小化",
+  "windowMaximize": "最大化",
+  "windowRestore": "还原",
+  "collapseSidebar": "折叠侧边栏",
+  "collapseProjectPanel": "收起项目面板",
+  "expandProjectPanel": "展开项目面板",
+  "projectActions": "项目操作",
+  "beta": "Beta",
+  "fileAttach.attachedCount": "文件（{{count}}）"
 }

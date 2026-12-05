@@ -541,7 +541,11 @@
       "saveDraftAndBack": "초안 저장 후 돌아가기",
       "next": "다음",
       "saveDraft": "초안 저장",
-      "publishAs": "v{{version}}(으)로 게시"
+      "publishAs": "v{{version}}(으)로 게시",
+      "skillsLabel": "스킬",
+      "skillsCountLine": " · 스킬 {{count}}",
+      "mcpPrefix": " · MCP ",
+      "mcpReviewPrefix": "MCP: "
     }
   },
   "skillEvolution": {
@@ -694,7 +698,10 @@
       "needTitle": "제목을 입력하세요",
       "createdSubmitted": "제안을 만들고 검토를 위해 제출했습니다",
       "draftSaved": "제안 초안을 저장했습니다",
-      "createFailed": "만들지 못했습니다(대화 소유자와 Core 버전을 확인하세요)"
+      "createFailed": "만들지 못했습니다(대화 소유자와 Core 버전을 확인하세요)",
+      "assistantPlaceholder": "에이전트 ID",
+      "overviewLine": "턴 {{turns}} · 단계 {{steps}} · 도구 {{tools}} · 오류 {{errors}}",
+      "recordsSuffix": " · 기록 {{count}}"
     }
   },
   "runtimeRestart": {

@@ -543,7 +543,11 @@
       "saveDraftAndBack": "Сохранить черновик и вернуться",
       "next": "Далее",
       "saveDraft": "Сохранить черновик",
-      "publishAs": "Опубликовать как v{{version}}"
+      "publishAs": "Опубликовать как v{{version}}",
+      "skillsLabel": "Навыки",
+      "skillsCountLine": " · Навыки {{count}}",
+      "mcpPrefix": " · MCP ",
+      "mcpReviewPrefix": "MCP: "
     }
   },
   "skillEvolution": {
@@ -696,7 +700,10 @@
       "needTitle": "Введите название",
       "createdSubmitted": "Предложение создано и отправлено на проверку",
       "draftSaved": "Черновик предложения сохранён",
-      "createFailed": "Не удалось создать (проверьте владельца беседы и версию Core)"
+      "createFailed": "Не удалось создать (проверьте владельца беседы и версию Core)",
+      "assistantPlaceholder": "ID агента",
+      "overviewLine": "Ходы {{turns}} · Шаги {{steps}} · Инструменты {{tools}} · Ошибки {{errors}}",
+      "recordsSuffix": " · Записи {{count}}"
     }
   },
   "runtimeRestart": {

@@ -541,7 +541,11 @@
       "saveDraftAndBack": "Save draft and go back",
       "next": "Next",
       "saveDraft": "Save draft",
-      "publishAs": "Publish as v{{version}}"
+      "publishAs": "Publish as v{{version}}",
+      "skillsLabel": "Skills",
+      "skillsCountLine": " · Skills {{count}}",
+      "mcpPrefix": " · MCP ",
+      "mcpReviewPrefix": "MCP: "
     }
   },
   "skillEvolution": {
@@ -694,7 +698,10 @@
       "needTitle": "Enter a title",
       "createdSubmitted": "Proposal created and submitted for review",
       "draftSaved": "Proposal draft saved",
-      "createFailed": "Could not create it (check that you own the conversation and the Core version)"
+      "createFailed": "Could not create it (check that you own the conversation and the Core version)",
+      "assistantPlaceholder": "Agent ID",
+      "overviewLine": "Turns {{turns}} · Steps {{steps}} · Tools {{tools}} · Errors {{errors}}",
+      "recordsSuffix": " · Records {{count}}"
     }
   },
   "runtimeRestart": {

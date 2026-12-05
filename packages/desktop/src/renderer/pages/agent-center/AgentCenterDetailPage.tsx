@@ -382,8 +382,8 @@ const AgentCenterDetailPage: React.FC = () => {
                 <Tooltip content={t('agent.agentCenter.detail.fanoutTooltip')}>
                   <Button loading={busy} onClick={handleFanoutTrial} data-testid='agent-center-fanout-trial'>
                     {t('agent.agentCenter.detail.fanout')}
-                    <Tag size='small' color='orangered' className='ml-6px'>
-                      Beta
+                    <Tag size='small' color='orangered' className='ms-6px'>
+                      {t('common.beta')}
                     </Tag>
                   </Button>
                 </Tooltip>
