@@ -115,6 +115,7 @@ const ChatTitleEditor: React.FC<ChatTitleEditorProps> = ({
           }}
         >
           <span
+            dir='auto'
             className={classNames(
               'block min-w-0 overflow-hidden text-ellipsis whitespace-nowrap text-16px font-bold transition-colors duration-120',
               isTitleBlank ? 'text-t-tertiary' : 'text-t-primary',

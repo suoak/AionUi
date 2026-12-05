@@ -240,7 +240,9 @@ const ConversationDetailsPanel: React.FC<{ conversationId: string; details: Conv
                         <span className='w-20px shrink-0 text-end tabular-nums text-12px text-t-secondary'>
                           {turn.index}
                         </span>
-                        <span className='flex-1 min-w-0 truncate'>{turn.question}</span>
+                        <span dir='auto' className='flex-1 min-w-0 truncate' style={{ textAlign: 'match-parent' }}>
+                          {turn.question}
+                        </span>
                         <Right theme='outline' size='12' className='shrink-0 text-t-secondary rtl:rotate-180' />
                       </button>
                     </Tooltip>

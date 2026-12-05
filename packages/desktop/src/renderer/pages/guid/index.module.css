@@ -36,12 +36,16 @@
   border-color: var(--wm-input-border, #3a3a3a);
 }
 
+/* Wraps when the composer is narrower than its controls (small window with the sidebar and a
+ * side panel open): the model / permission / send group moves to its own line instead of
+ * overlapping the agent picker. Wide composers fit on one line, so nothing changes there. */
 .actionRow {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   width: 100%;
-  gap: 8px;
+  gap: 6px 8px;
   margin-top: auto;
 }
 

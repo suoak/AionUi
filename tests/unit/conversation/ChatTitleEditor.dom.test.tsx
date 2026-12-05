@@ -64,6 +64,7 @@ describe('ChatTitleEditor with a named conversation', () => {
   it('renders the real title instead of the untitled placeholder', () => {
     renderEditor({ title: '每日 AI 论文简报' });
     expect(screen.getByText('每日 AI 论文简报')).toBeInTheDocument();
+    expect(screen.getByText('每日 AI 论文简报')).toHaveAttribute('dir', 'auto');
     expect(screen.queryByText('conversation.historySearch.untitled')).not.toBeInTheDocument();
   });
 
