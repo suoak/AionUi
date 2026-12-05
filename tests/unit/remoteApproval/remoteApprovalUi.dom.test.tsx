@@ -79,6 +79,10 @@ describe('RemoteApprovalCard (3.0 U9)', () => {
     );
     expect(screen.getByTestId('task-remote-approval').getAttribute('data-state')).toBe('approvedFailed');
     expect(screen.getByText('No model')).toBeTruthy();
+    // 3.0 V8: token-styled card, announced as an alert with the failed status colour.
+    const card = screen.getByRole('alert');
+    expect(card.getAttribute('data-tone')).toBe('error');
+    expect(card.querySelector('.bg-wm-status-failed')).toBeTruthy();
   });
 
   it('renders nothing without requests (older cores)', () => {

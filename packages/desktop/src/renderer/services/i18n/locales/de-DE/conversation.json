@@ -435,7 +435,8 @@
       "change_model": "Wähle ein Modell, das für das aktuelle Konto verfügbar ist und diese Anfrage unterstützt."
     },
     "errorCode": "Fehlercode",
-    "resolutionPrefix": "Vorschlag: "
+    "resolutionPrefix": "Vorschlag: ",
+    "turnFailed": "Dieser Durchgang ist fehlgeschlagen"
   },
   "createError": {
     "pathVariants": {

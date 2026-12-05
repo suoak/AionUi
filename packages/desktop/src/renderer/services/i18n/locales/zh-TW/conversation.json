@@ -435,7 +435,8 @@
       "change_model": "Choose a model that is available for the current account and supports this request."
     },
     "errorCode": "錯誤碼",
-    "resolutionPrefix": "建議："
+    "resolutionPrefix": "建議：",
+    "turnFailed": "本輪失敗"
   },
   "createError": {
     "pathVariants": {

@@ -114,5 +114,27 @@
     },
     "more_one": "+{{count}} daha",
     "more_other": "+{{count}} daha"
+  },
+  "toolStep": {
+    "verb": {
+      "read": "Oku",
+      "edit": "Düzenle",
+      "write": "Yaz",
+      "delete": "Sil",
+      "execute": "Çalıştır",
+      "search": "Ara",
+      "fetch": "Getir",
+      "think": "Düşün",
+      "mcp": "MCP aracı",
+      "other": "Araç"
+    },
+    "steps": "{{count}} adım",
+    "failed": "başarısız",
+    "canceled": "iptal edildi",
+    "failedCount": "{{count}} başarısız",
+    "loading": "Tam çıktı yükleniyor…",
+    "loadFailed": "Tam çıktı yüklenemedi",
+    "input": "Girdi",
+    "output": "Çıktı"
   }
 }

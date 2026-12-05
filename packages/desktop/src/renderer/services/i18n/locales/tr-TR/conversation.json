@@ -434,7 +434,8 @@
       "change_model": "Geçerli hesapta kullanılabilen ve bu isteği destekleyen bir model seçin."
     },
     "errorCode": "Hata kodu",
-    "resolutionPrefix": "Öneri: "
+    "resolutionPrefix": "Öneri: ",
+    "turnFailed": "Bu tur başarısız oldu"
   },
   "commandQueue": {
     "title": "Taslak kutusu",

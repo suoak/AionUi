@@ -9,6 +9,10 @@ export interface NormalizedToolCall {
   name: string;
   status: NormalizedToolStatus;
   description?: string;
+  /** What kind of action this is when the backend says (ACP kind, or a Gemini confirmation type). */
+  kind?: string;
+  /** The main argument (path, command, pattern, URL) when the call has no description. */
+  target?: string;
   input?: string;
   output?: string;
   truncated?: boolean;
@@ -73,6 +77,17 @@ export function normalizeToolGroup(message: IMessageToolGroup): NormalizedToolCa
       if (type === 'info') desc = confirmationDetails.urls?.join(';') || confirmationDetails.title;
       if (type === 'mcp') desc = confirmationDetails.server_name + ':' + confirmationDetails.tool_name;
 
+      const kind =
+        type === 'edit'
+          ? 'edit'
+          : type === 'exec'
+            ? 'execute'
+            : type === 'info'
+              ? 'fetch'
+              : type === 'mcp'
+                ? 'mcp'
+                : undefined;
+
       let input: string | undefined;
       if (confirmationDetails) {
         const { title: _title, type: _type, ...rest } = confirmationDetails;
@@ -87,6 +102,7 @@ export function normalizeToolGroup(message: IMessageToolGroup): NormalizedToolCa
         status: normalizeToolGroupStatus(status),
         ...(status === 'Canceled' && recovery_outcome === 'unconfirmed' && { outcomeUnconfirmed: true as const }),
         description: desc,
+        ...(kind && { kind }),
         input,
         output: getResultDisplayText(result_display),
       };
@@ -195,6 +211,7 @@ export function normalizeAcpToolCall(message: IMessageAcpToolCall): NormalizedTo
     name: update.title,
     status: normalizeAcpStatus(update.status),
     description: keyParam || (rawInput?.command as string) || update.kind,
+    ...(update.kind && { kind: update.kind }),
     input,
     output,
     truncated: content?._compact?.truncated === true || Boolean(retainedOutput),
@@ -206,6 +223,31 @@ export function normalizeAcpToolCall(message: IMessageAcpToolCall): NormalizedTo
 }
 
 // ===== tool_call → NormalizedToolCall =====
+
+const TARGET_KEYS = ['file_path', 'path', 'cmd', 'command', 'pattern', 'query', 'url', 'skill'] as const;
+
+/** The argument a reader cares about: what file, command, pattern or URL the call acted on. */
+export const pickToolTarget = (args: unknown): string | undefined => {
+  let value: unknown = args;
+  if (typeof value === 'string') {
+    try {
+      value = JSON.parse(value);
+    } catch {
+      return undefined;
+    }
+  }
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return undefined;
+  const record = value as Record<string, unknown>;
+  const pattern = typeof record.pattern === 'string' ? record.pattern : undefined;
+  const path = typeof record.path === 'string' ? record.path : undefined;
+  // A search reads best as 「pattern in path」.
+  if (pattern && !record.file_path) return path && path !== '.' ? `${pattern} · ${path}` : pattern;
+  for (const key of TARGET_KEYS) {
+    const candidate = record[key];
+    if (typeof candidate === 'string' && candidate.trim()) return candidate.slice(0, 300);
+  }
+  return undefined;
+};
 
 const LOCAL_IMAGE_PATH_RE = /\.(?:png|jpe?g|webp|gif)$/i;
 
@@ -231,8 +273,25 @@ function normalizeToolCallStatus(status?: string): NormalizedToolStatus {
   }
 }
 
+// aionrs stores its execution envelope ({"execution_id":…,"phase":…}) in
+// `description`; that is bookkeeping, not something to show a reader.
+const isJsonEnvelope = (value: string): boolean => {
+  const trimmed = value.trim();
+  if (!trimmed.startsWith('{')) return false;
+  try {
+    const parsed: unknown = JSON.parse(trimmed);
+    return typeof parsed === 'object' && parsed !== null;
+  } catch {
+    return false;
+  }
+};
+
 export function normalizeToolCall(message: IMessageToolCall): NormalizedToolCall | undefined {
-  const { call_id, name, status, input, output, args, description } = message.content;
+  const { call_id, name, status, input, output, args } = message.content;
+  const description =
+    message.content.description && !isJsonEnvelope(message.content.description)
+      ? message.content.description
+      : undefined;
   if (!call_id) return undefined;
 
   const displayInput = input
@@ -250,6 +309,7 @@ export function normalizeToolCall(message: IMessageToolCall): NormalizedToolCall
     status: normalizeToolCallStatus(status),
     ...(status === 'canceled' && message.content.recovery_outcome === 'unconfirmed' && { outcomeUnconfirmed: true }),
     description: description || undefined,
+    ...(!description && { target: pickToolTarget(input ?? args) }),
     input: displayInput,
     output: displayOutput,
     truncated: Boolean(retainedOutput),

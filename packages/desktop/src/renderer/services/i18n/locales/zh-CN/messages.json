@@ -114,5 +114,27 @@
     },
     "more_one": "还有 {{count}} 个",
     "more_other": "还有 {{count}} 个"
+  },
+  "toolStep": {
+    "verb": {
+      "read": "读取",
+      "edit": "编辑",
+      "write": "写入",
+      "delete": "删除",
+      "execute": "运行",
+      "search": "搜索",
+      "fetch": "获取",
+      "think": "思考",
+      "mcp": "MCP 工具",
+      "other": "工具"
+    },
+    "steps": "{{count}} 个步骤",
+    "failed": "失败",
+    "canceled": "已取消",
+    "failedCount": "{{count}} 个失败",
+    "loading": "正在加载完整输出…",
+    "loadFailed": "无法加载完整输出",
+    "input": "输入",
+    "output": "输出"
   }
 }

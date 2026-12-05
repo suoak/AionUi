@@ -114,5 +114,27 @@
     },
     "more_one": "還有 {{count}} 個",
     "more_other": "還有 {{count}} 個"
+  },
+  "toolStep": {
+    "verb": {
+      "read": "讀取",
+      "edit": "編輯",
+      "write": "寫入",
+      "delete": "刪除",
+      "execute": "執行",
+      "search": "搜尋",
+      "fetch": "擷取",
+      "think": "思考",
+      "mcp": "MCP 工具",
+      "other": "工具"
+    },
+    "steps": "{{count}} 個步驟",
+    "failed": "失敗",
+    "canceled": "已取消",
+    "failedCount": "{{count}} 個失敗",
+    "loading": "正在載入完整輸出…",
+    "loadFailed": "無法載入完整輸出",
+    "input": "輸入",
+    "output": "輸出"
   }
 }

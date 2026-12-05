@@ -114,5 +114,27 @@
     },
     "more_one": "ほか {{count}} 件",
     "more_other": "ほか {{count}} 件"
+  },
+  "toolStep": {
+    "verb": {
+      "read": "読み取り",
+      "edit": "編集",
+      "write": "書き込み",
+      "delete": "削除",
+      "execute": "実行",
+      "search": "検索",
+      "fetch": "取得",
+      "think": "思考",
+      "mcp": "MCP ツール",
+      "other": "ツール"
+    },
+    "steps": "{{count}} ステップ",
+    "failed": "失敗",
+    "canceled": "キャンセル済み",
+    "failedCount": "{{count}} 件失敗",
+    "loading": "完全な出力を読み込み中…",
+    "loadFailed": "完全な出力を読み込めませんでした",
+    "input": "入力",
+    "output": "出力"
   }
 }

@@ -435,7 +435,8 @@
       "change_model": "Choisissez un modèle disponible pour le compte courant et prenant en charge cette demande."
     },
     "errorCode": "Code d'erreur",
-    "resolutionPrefix": "Suggestion:"
+    "resolutionPrefix": "Suggestion:",
+    "turnFailed": "Ce tour a échoué"
   },
   "createError": {
     "pathVariants": {

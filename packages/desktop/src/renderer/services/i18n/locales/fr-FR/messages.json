@@ -114,5 +114,27 @@
     },
     "more_one": "+{{count}} autre",
     "more_other": "+{{count}} autres"
+  },
+  "toolStep": {
+    "verb": {
+      "read": "Lire",
+      "edit": "Modifier",
+      "write": "Écrire",
+      "delete": "Supprimer",
+      "execute": "Exécuter",
+      "search": "Rechercher",
+      "fetch": "Récupérer",
+      "think": "Réfléchir",
+      "mcp": "Outil MCP",
+      "other": "Outil"
+    },
+    "steps": "{{count}} étapes",
+    "failed": "échec",
+    "canceled": "annulé",
+    "failedCount": "{{count}} en échec",
+    "loading": "Chargement de la sortie complète…",
+    "loadFailed": "Impossible de charger la sortie complète",
+    "input": "Entrée",
+    "output": "Sortie"
   }
 }

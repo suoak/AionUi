@@ -122,5 +122,27 @@
     "more_other": "ще {{count}}",
     "more_few": "ще {{count}}",
     "more_many": "ще {{count}}"
+  },
+  "toolStep": {
+    "verb": {
+      "read": "Читання",
+      "edit": "Редагування",
+      "write": "Запис",
+      "delete": "Видалення",
+      "execute": "Запуск",
+      "search": "Пошук",
+      "fetch": "Завантаження",
+      "think": "Міркування",
+      "mcp": "Інструмент MCP",
+      "other": "Інструмент"
+    },
+    "steps": "Кроків: {{count}}",
+    "failed": "помилка",
+    "canceled": "скасовано",
+    "failedCount": "помилок: {{count}}",
+    "loading": "Завантаження повного виводу…",
+    "loadFailed": "Не вдалося завантажити повний вивід",
+    "input": "Вхід",
+    "output": "Вивід"
   }
 }
