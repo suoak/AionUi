@@ -1950,6 +1950,8 @@
     "chips": {
       "worktree": "copie de travail séparée",
       "local": "Cet ordinateur"
-    }
+    },
+    "compare": "Comparer des agents",
+    "remoteRunsInFolder": "Un hôte distant s’exécute dans le dossier du projet : pas de copie de travail séparée."
   }
 }

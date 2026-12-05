@@ -5,6 +5,7 @@
  */
 
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act as rtlAct } from '@testing-library/react';
 import React from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { LayoutContext } from '@/renderer/hooks/context/LayoutContext';
@@ -226,6 +227,17 @@ const fanoutTrialMock = vi.hoisted(() => ({
   canUseWorktree: false,
 }));
 
+const composerMock = vi.hoisted(() => ({
+  enabled: false,
+  host: null as null | { mode: 'local' } | { mode: 'remote'; host: string },
+}));
+vi.mock('@/renderer/components/composer/composerSetting', () => ({
+  useUnifiedComposerEnabled: () => [composerMock.enabled, vi.fn()],
+}));
+vi.mock('@/renderer/components/layout/StatusBar/useStatusBarSignals', () => ({
+  useHostSignal: (enabled = true) => (enabled ? composerMock.host : null),
+}));
+
 vi.mock('@/renderer/pages/conversation/fanout/useWorktreeCapability', () => ({
   useWorktreeAvailability: () => ({
     supported: fanoutTrialMock.canUseWorktree,
@@ -341,6 +353,8 @@ describe('GuidPage', () => {
     needsYouMock.mockReturnValue({ entries: [], count: 0 });
     swrMock.useSWRMock.mockReturnValue({ data: null });
     capturedGuidActionRowProps.length = 0;
+    composerMock.enabled = false;
+    composerMock.host = null;
     capturedAgentPickerProps.length = 0;
     capturedGuidInputCardProps.length = 0;
     capturedGuidSendDeps.length = 0;
@@ -889,5 +903,54 @@ describe('GuidInputCard prefill focus', () => {
 
     expect(outsideTarget).toHaveFocus();
     outsideTarget.remove();
+  });
+
+  describe('3.0 V5 composer preview', () => {
+    const sendActionKeys = () => {
+      const sendNode = capturedGuidActionRowProps.at(-1)?.sendNode as
+        | React.ReactElement<{ actions: Array<{ key: string; onSelect: () => void }> }>
+        | undefined;
+      return sendNode?.props.actions ?? [];
+    };
+
+    it('off: the existing selectors and send button stay', () => {
+      render(<GuidPage />);
+      const row = capturedGuidActionRowProps.at(-1);
+      expect(row?.runtimeNode).toBeUndefined();
+      expect(row?.sendNode).toBeUndefined();
+    });
+
+    it('on: one runtime button and send ▾ with Start as task and, in a git repo, compare', () => {
+      composerMock.enabled = true;
+      fanoutTrialMock.canUseWorktree = true;
+      render(<GuidPage />);
+      const row = capturedGuidActionRowProps.at(-1);
+      expect(row?.runtimeNode).toBeTruthy();
+      expect(sendActionKeys().map((action) => action.key)).toEqual(['task', 'compare']);
+      rtlAct(() =>
+        sendActionKeys()
+          .find((action) => action.key === 'compare')
+          ?.onSelect()
+      );
+      const accessory = capturedGuidInputCardProps.at(-1)?.workspaceAccessory as React.ReactElement<{
+        children: React.ReactElement<Record<string, unknown>>[];
+      }>;
+      expect(accessory.props.children[0].props.mode).toBe('fanout');
+      expect(sendActionKeys().map((action) => action.key)).toEqual(['task']);
+    });
+
+    it('on a remote Host: no separate copy or compare (D7)', () => {
+      composerMock.enabled = true;
+      composerMock.host = { mode: 'remote', host: 'build-box' };
+      fanoutTrialMock.canUseWorktree = true;
+      render(<GuidPage />);
+      expect(sendActionKeys().map((action) => action.key)).toEqual(['task']);
+      const accessory = capturedGuidInputCardProps.at(-1)?.workspaceAccessory as React.ReactElement<{
+        children: React.ReactElement<Record<string, unknown>>[];
+      }>;
+      const toggle = accessory.props.children[0].props;
+      expect(toggle.mode).toBe('local');
+      expect(toggle.isolationDisabledReason).toBe('conversation.composer.remoteRunsInFolder');
+    });
   });
 });

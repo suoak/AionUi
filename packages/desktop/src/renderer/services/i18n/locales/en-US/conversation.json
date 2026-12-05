@@ -1950,6 +1950,8 @@
     "chips": {
       "worktree": "separate working copy",
       "local": "This computer"
-    }
+    },
+    "compare": "Compare agents in separate copies",
+    "remoteRunsInFolder": "A remote Host runs in the project folder, so there is no separate working copy."
   }
 }

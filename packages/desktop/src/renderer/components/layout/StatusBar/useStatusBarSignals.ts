@@ -28,8 +28,9 @@ export function remoteHostLabel(baseUrl: string | undefined): string {
 }
 
 /** Desktop only: whether the app talks to its own backend or a remote Host. `null` in WebUI. */
-export function useHostSignal(): HostSignal | null {
-  const desktop = isElectronDesktop();
+/** `enabled: false` skips the status read and returns null (callers that only sometimes show a Host). */
+export function useHostSignal(enabled = true): HostSignal | null {
+  const desktop = enabled && isElectronDesktop();
   const [status, setStatus] = useState<IRemoteBackendStatus | null>(null);
   useEffect(() => {
     if (!desktop) return;

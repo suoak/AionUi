@@ -1950,6 +1950,8 @@
     "chips": {
       "worktree": "cópia de trabalho separada",
       "local": "Este computador"
-    }
+    },
+    "compare": "Comparar agentes",
+    "remoteRunsInFolder": "Um host remoto roda na pasta do projeto, então não há cópia de trabalho separada."
   }
 }

@@ -121,6 +121,10 @@ type GuidActionRowProps = {
   onSend: () => void;
   /** 3.0 V6: the agent pill, right after the + menu. */
   agentPickerNode?: React.ReactNode;
+  /** 3.0 V5 composer: one 「模型 · 档位 · 权限」 button instead of the model selector + mode switch (desktop). */
+  runtimeNode?: React.ReactNode;
+  /** 3.0 V5 composer: send with its ▾ instead of the plain send button. */
+  sendNode?: React.ReactNode;
 };
 
 const GuidActionRow: React.FC<GuidActionRowProps> = ({
@@ -155,6 +159,8 @@ const GuidActionRow: React.FC<GuidActionRowProps> = ({
   speechInputNode,
   onSend,
   agentPickerNode,
+  runtimeNode,
+  sendNode,
 }) => {
   const { t } = useTranslation();
   const layout = useLayoutContext();
@@ -677,7 +683,8 @@ const GuidActionRow: React.FC<GuidActionRowProps> = ({
       )}
       <div className={styles.actionSubmit}>
         {/* Desktop keeps the inline model/permission selectors; on mobile they move into the sheet. */}
-        {!isMobile && configOptionCount > 0 && (
+        {!isMobile && runtimeNode}
+        {!isMobile && !runtimeNode && configOptionCount > 0 && (
           <div className={styles.actionConfigGroup} data-mobile={isMobile ? 'true' : undefined}>
             {modelSelectorNode}
 
@@ -696,21 +703,25 @@ const GuidActionRow: React.FC<GuidActionRowProps> = ({
         )}
 
         {speechInputNode}
-        <Button
-          shape='circle'
-          type='primary'
-          loading={loading}
-          disabled={isButtonDisabled}
-          className='send-button-custom'
-          style={{
-            backgroundColor: isButtonDisabled ? undefined : 'var(--wm-send-bg, #000000)',
-            borderColor: isButtonDisabled ? undefined : 'var(--wm-send-bg, #000000)',
-            color: 'var(--wm-send-fg, #ffffff)',
-          }}
-          icon={<ArrowUp theme='filled' size='14' fill='currentColor' strokeWidth={5} />}
-          onClick={onSend}
-          data-testid='guid-send-btn'
-        />
+        {sendNode && !isMobile ? (
+          sendNode
+        ) : (
+          <Button
+            shape='circle'
+            type='primary'
+            loading={loading}
+            disabled={isButtonDisabled}
+            className='send-button-custom'
+            style={{
+              backgroundColor: isButtonDisabled ? undefined : 'var(--wm-send-bg, #000000)',
+              borderColor: isButtonDisabled ? undefined : 'var(--wm-send-bg, #000000)',
+              color: 'var(--wm-send-fg, #ffffff)',
+            }}
+            icon={<ArrowUp theme='filled' size='14' fill='currentColor' strokeWidth={5} />}
+            onClick={onSend}
+            data-testid='guid-send-btn'
+          />
+        )}
       </div>
     </div>
   );
