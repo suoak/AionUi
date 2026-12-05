@@ -114,5 +114,27 @@
     },
     "more_one": "{{count}}개 더",
     "more_other": "{{count}}개 더"
+  },
+  "toolStep": {
+    "verb": {
+      "read": "읽기",
+      "edit": "편집",
+      "write": "쓰기",
+      "delete": "삭제",
+      "execute": "실행",
+      "search": "검색",
+      "fetch": "가져오기",
+      "think": "생각",
+      "mcp": "MCP 도구",
+      "other": "도구"
+    },
+    "steps": "{{count}}단계",
+    "failed": "실패",
+    "canceled": "취소됨",
+    "failedCount": "{{count}}개 실패",
+    "loading": "전체 출력을 불러오는 중…",
+    "loadFailed": "전체 출력을 불러올 수 없습니다",
+    "input": "입력",
+    "output": "출력"
   }
 }

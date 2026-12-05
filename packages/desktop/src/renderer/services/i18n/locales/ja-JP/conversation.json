@@ -435,7 +435,8 @@
       "change_model": "現在のアカウントで利用でき、このリクエストをサポートするモデルを選択してください。"
     },
     "errorCode": "エラーコード",
-    "resolutionPrefix": "提案: "
+    "resolutionPrefix": "提案: ",
+    "turnFailed": "このターンは失敗しました"
   },
   "createError": {
     "pathVariants": {

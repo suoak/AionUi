@@ -435,7 +435,8 @@
       "change_model": "مدلی انتخاب کنید که برای حساب فعلی در دسترس باشد و از این درخواست پشتیبانی کند."
     },
     "errorCode": "کد خطا",
-    "resolutionPrefix": "پیشنهاد: "
+    "resolutionPrefix": "پیشنهاد: ",
+    "turnFailed": "این نوبت ناموفق بود"
   },
   "createError": {
     "pathVariants": {

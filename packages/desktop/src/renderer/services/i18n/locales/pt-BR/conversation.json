@@ -435,7 +435,8 @@
       "change_model": "Escolha um modelo disponível para a conta atual e que suporte esta solicitação."
     },
     "errorCode": "Código de erro",
-    "resolutionPrefix": "Sugestão: "
+    "resolutionPrefix": "Sugestão: ",
+    "turnFailed": "Este turno falhou"
   },
   "createError": {
     "pathVariants": {

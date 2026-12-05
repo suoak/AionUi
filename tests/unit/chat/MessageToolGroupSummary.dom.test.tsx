@@ -94,7 +94,6 @@ describe('MessageToolGroupSummary image output', () => {
     };
 
     render(<MessageToolGroupSummary messages={[message]} />);
-    fireEvent.click(screen.getByText('View Steps · 1'));
 
     const image = screen.getByTestId('local-image');
     expect(image).toHaveAttribute('src', '/Users/test/.codex/generated_images/session/ig_test_image.png');
@@ -125,7 +124,6 @@ describe('MessageToolGroupSummary image output', () => {
     };
 
     render(<MessageToolGroupSummary messages={[message]} />);
-    fireEvent.click(screen.getByText('View Steps · 1'));
     fireEvent.click(screen.getByLabelText('acp.image.download_aria'));
 
     expect(mockDownloadFileFromPath).toHaveBeenCalledWith(imagePath, 'ig_test_image.png');
@@ -157,7 +155,6 @@ describe('MessageToolGroupSummary image output', () => {
     };
 
     render(<MessageToolGroupSummary messages={[message]} />);
-    fireEvent.click(screen.getByText('View Steps · 1'));
     fireEvent.click(screen.getByLabelText('acp.image.download_aria'));
 
     await waitFor(() => {
@@ -191,7 +188,6 @@ describe('MessageToolGroupSummary image output', () => {
     };
 
     render(<MessageToolGroupSummary messages={[message]} />);
-    fireEvent.click(screen.getByText('View Steps · 1'));
 
     expect(screen.getByLabelText('acp.image.download_aria')).toBeInTheDocument();
   });
@@ -218,8 +214,7 @@ describe('MessageToolGroupSummary image output', () => {
     } as IMessageAcpToolCall;
 
     render(<MessageToolGroupSummary messages={[message]} />);
-    fireEvent.click(screen.getByText('View Steps · 1'));
-    fireEvent.click(screen.getByText('Image generation'));
+    fireEvent.click(screen.getByTestId('tool-step-line'));
 
     expect(mockGetConversationMessage).not.toHaveBeenCalled();
   });
@@ -238,7 +233,6 @@ describe('MessageToolGroupSummary image output', () => {
     };
 
     render(<MessageToolGroupSummary messages={[message]} />);
-    fireEvent.click(screen.getByText('View Steps · 1'));
 
     expect(screen.queryByTestId('local-image')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('acp.image.download_aria')).not.toBeInTheDocument();
@@ -260,7 +254,6 @@ describe('MessageToolGroupSummary image output', () => {
     };
 
     render(<MessageToolGroupSummary messages={[message]} />);
-    fireEvent.click(screen.getByText('View Steps · 1'));
 
     expect(screen.getByTestId('local-image')).toHaveAttribute('src', imagePath);
     expect(screen.getByTestId('local-image')).toHaveAttribute('alt', 'image.png');

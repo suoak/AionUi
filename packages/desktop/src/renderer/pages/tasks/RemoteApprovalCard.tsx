@@ -5,12 +5,20 @@
  */
 
 import type { ApprovalRequest } from '@/common/types/remoteApproval';
-import { Alert, Typography } from '@arco-design/web-react';
+import { Typography } from '@arco-design/web-react';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { latestRequest, minutesLeft, remoteApprovalView } from './remoteApprovalModel';
 
 const TICK_MS = 30_000;
+
+// 3.0 V8: the card speaks the same status colours as the rest of the app.
+const TONE_DOT: Record<'info' | 'success' | 'warning' | 'error', string> = {
+  info: 'bg-wm-status-working',
+  success: 'bg-wm-status-done',
+  warning: 'bg-wm-status-needs-you',
+  error: 'bg-wm-status-failed',
+};
 
 /**
  * 3.0 U9: the newest remote approval request on a task — what it approves
@@ -59,15 +67,25 @@ const RemoteApprovalCard: React.FC<{ requests: readonly ApprovalRequest[] | null
       <Typography.Text type='secondary' className='text-12px block mb-4px'>
         {t('conversation.taskBoard.remote.title')} · {summary}
       </Typography.Text>
-      <Alert
-        type={view.tone}
-        content={
-          <span>
-            <span data-testid='task-remote-approval-status'>{title}</span>
-            {detail ? <span className='block text-12px opacity-80 mt-2px break-words'>{detail}</span> : null}
+      <div
+        className='flex items-start gap-8px px-10px py-8px rd-[var(--wm-radius-inner)] bg-wm-raised border border-solid border-wm-border-subtle text-13px'
+        data-tone={view.tone}
+        role={view.tone === 'error' ? 'alert' : 'status'}
+      >
+        <span className={`shrink-0 mt-6px w-6px h-6px rd-full ${TONE_DOT[view.tone]}`} aria-hidden />
+        <span className='min-w-0 flex-1'>
+          <span className='text-t-primary' data-testid='task-remote-approval-status'>
+            {title}
           </span>
-        }
-      />
+          {detail ? (
+            <span
+              className={`block text-12px mt-2px break-words ${view.tone === 'error' ? 'text-wm-status-failed' : 'text-t-secondary'}`}
+            >
+              {detail}
+            </span>
+          ) : null}
+        </span>
+      </div>
     </div>
   );
 };

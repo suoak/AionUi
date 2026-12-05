@@ -690,4 +690,23 @@ describe('agent error locale copy', () => {
       }
     }
   });
+
+  it('3.0 V8: ends a failed turn with one grey line and its reason', () => {
+    render(
+      <MessageTips
+        message={buildTips('error', 'backend protocol fallback', {
+          message: 'Agent protocol parse error',
+          code: 'USER_AGENT_PROTOCOL_PARSE_ERROR',
+          ownership: 'user_agent',
+          detail: 'Agent protocol parse error: Parse error',
+          retryable: false,
+          feedback_recommended: false,
+        })}
+      />
+    );
+    const line = screen.getByTestId('turn-failed');
+    expect(line).toHaveTextContent('This turn failed');
+    expect(line).toHaveTextContent('Agent reported a protocol parse error');
+    expect(line.querySelector('.bg-message-tips')).toBeNull();
+  });
 });

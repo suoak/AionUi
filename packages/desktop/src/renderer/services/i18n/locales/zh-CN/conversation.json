@@ -435,7 +435,8 @@
       "change_model": "请选择当前账号可用且支持该请求的模型。"
     },
     "errorCode": "错误码",
-    "resolutionPrefix": "建议："
+    "resolutionPrefix": "建议：",
+    "turnFailed": "本轮失败"
   },
   "createError": {
     "pathVariants": {

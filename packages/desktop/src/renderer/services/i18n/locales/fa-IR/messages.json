@@ -114,5 +114,27 @@
     },
     "more_one": "+{{count}} مورد دیگر",
     "more_other": "+{{count}} مورد دیگر"
+  },
+  "toolStep": {
+    "verb": {
+      "read": "خواندن",
+      "edit": "ویرایش",
+      "write": "نوشتن",
+      "delete": "حذف",
+      "execute": "اجرا",
+      "search": "جستجو",
+      "fetch": "دریافت",
+      "think": "فکر کردن",
+      "mcp": "ابزار MCP",
+      "other": "ابزار"
+    },
+    "steps": "{{count}} مرحله",
+    "failed": "ناموفق",
+    "canceled": "لغو شد",
+    "failedCount": "{{count}} ناموفق",
+    "loading": "در حال بارگذاری خروجی کامل…",
+    "loadFailed": "بارگذاری خروجی کامل ممکن نشد",
+    "input": "ورودی",
+    "output": "خروجی"
   }
 }

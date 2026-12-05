@@ -196,66 +196,72 @@ const MessageTips: React.FC<{ message: IMessageTips }> = ({ message }) => {
       },
     };
 
+    // 3.0 V8: a failed turn ends with one grey line and its reason, not an
+    // alarm card. Ownership, suggestion, details and the actions stay below it.
     return (
-      <div className='w-full'>
-        <div className='bg-message-tips rd-8px p-x-12px p-y-10px flex flex-col gap-8px'>
-          <div className='flex items-start gap-6px'>
-            {icon.error}
-            <div className='flex-1 min-w-0 flex flex-col gap-6px'>
-              <div className='flex flex-wrap items-center gap-6px'>
-                {ownershipLabel && (
-                  <Tag size='small' color={ownership ? ownershipColor[ownership] : 'gray'}>
-                    {ownershipLabel}
-                  </Tag>
+      <div className='w-full' data-testid='turn-failed'>
+        <div className='flex flex-col gap-4px p-y-4px text-13px'>
+          <div className='flex flex-wrap items-center gap-x-6px gap-y-4px text-t-secondary'>
+            <Attention theme='outline' size='14' className='shrink-0' fill='var(--wm-status-failed)' aria-hidden />
+            <span className='shrink-0 text-t-tertiary'>{t('conversation.agentError.turnFailed')}</span>
+            <span className='shrink-0 text-t-tertiary' aria-hidden>
+              ·
+            </span>
+            <span className='min-w-0 font-500 text-t-secondary [word-break:break-word]'>{title}</span>
+            {ownershipLabel && (
+              <Tag size='small' color={ownership ? ownershipColor[ownership] : 'gray'}>
+                {ownershipLabel}
+              </Tag>
+            )}
+            {retryHint && (
+              <Tag size='small' color={structuredError.retryable ? 'green' : 'gray'}>
+                {retryHint}
+              </Tag>
+            )}
+          </div>
+          <div className='ps-20px flex flex-col gap-4px'>
+            <div className='text-t-secondary whitespace-break-spaces [word-break:break-word]'>{body}</div>
+            {resolutionHint && (
+              <div className='text-12px text-t-tertiary whitespace-break-spaces [word-break:break-word]'>
+                {resolutionHint}
+              </div>
+            )}
+            {detailParts.length > 0 && (
+              <Collapse bordered={false} className='bg-transparent' defaultActiveKey={['technical-details']}>
+                <Collapse.Item
+                  name='technical-details'
+                  header={<span className='text-12px text-t-tertiary'>{t('common.technical_details')}</span>}
+                >
+                  <div className='text-t-tertiary text-12px whitespace-break-spaces [word-break:break-word]'>
+                    {detailParts.join('\n')}
+                  </div>
+                </Collapse.Item>
+              </Collapse>
+            )}
+            {(canRetry || shouldShowButler) && (
+              <div className='flex flex-wrap items-center gap-8px'>
+                {canRetry && (
+                  <Button
+                    type='secondary'
+                    size='mini'
+                    loading={retrying}
+                    icon={<Refresh theme='outline' size='14' />}
+                    onClick={handleRetry}
+                  >
+                    {t('common.retry')}
+                  </Button>
                 )}
-                {retryHint && (
-                  <Tag size='small' color={structuredError.retryable ? 'green' : 'gray'}>
-                    {retryHint}
-                  </Tag>
+                <ButlerDiagnoseButton errorText={[title, body, ...detailParts].filter(Boolean).join('\n')} />
+                {shouldShowFeedback && (
+                  <FeedbackButton
+                    module='conversation-session'
+                    feedbackTags={feedbackTags}
+                    feedbackExtra={feedbackExtra}
+                  />
                 )}
               </div>
-              <div className='font-500 text-t-primary [word-break:break-word]'>{title}</div>
-              <div className='text-t-secondary whitespace-break-spaces [word-break:break-word]'>{body}</div>
-              {resolutionHint && (
-                <div className='text-t-secondary whitespace-break-spaces [word-break:break-word]'>{resolutionHint}</div>
-              )}
-              {detailParts.length > 0 && (
-                <Collapse bordered={false} className='bg-transparent' defaultActiveKey={['technical-details']}>
-                  <Collapse.Item
-                    name='technical-details'
-                    header={<span className='text-12px text-t-tertiary'>{t('common.technical_details')}</span>}
-                  >
-                    <div className='text-t-tertiary text-12px whitespace-break-spaces [word-break:break-word]'>
-                      {detailParts.join('\n')}
-                    </div>
-                  </Collapse.Item>
-                </Collapse>
-              )}
-            </div>
+            )}
           </div>
-          {(canRetry || shouldShowButler) && (
-            <div className='flex items-center justify-end gap-8px'>
-              {canRetry && (
-                <Button
-                  type='secondary'
-                  size='mini'
-                  loading={retrying}
-                  icon={<Refresh theme='outline' size='14' />}
-                  onClick={handleRetry}
-                >
-                  {t('common.retry')}
-                </Button>
-              )}
-              <ButlerDiagnoseButton errorText={[title, body, ...detailParts].filter(Boolean).join('\n')} />
-              {shouldShowFeedback && (
-                <FeedbackButton
-                  module='conversation-session'
-                  feedbackTags={feedbackTags}
-                  feedbackExtra={feedbackExtra}
-                />
-              )}
-            </div>
-          )}
         </div>
       </div>
     );

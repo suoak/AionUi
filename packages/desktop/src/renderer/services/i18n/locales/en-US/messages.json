@@ -114,5 +114,27 @@
     },
     "more_one": "+{{count}} more",
     "more_other": "+{{count}} more"
+  },
+  "toolStep": {
+    "verb": {
+      "read": "Read",
+      "edit": "Edit",
+      "write": "Write",
+      "delete": "Delete",
+      "execute": "Run",
+      "search": "Search",
+      "fetch": "Fetch",
+      "think": "Think",
+      "mcp": "MCP tool",
+      "other": "Tool"
+    },
+    "steps": "{{count}} steps",
+    "failed": "failed",
+    "canceled": "canceled",
+    "failedCount": "{{count}} failed",
+    "loading": "Loading full output…",
+    "loadFailed": "Couldn't load the full output",
+    "input": "Input",
+    "output": "Output"
   }
 }

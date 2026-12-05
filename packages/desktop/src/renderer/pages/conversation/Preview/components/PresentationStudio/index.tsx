@@ -419,7 +419,10 @@ const PresentationStudio: React.FC<Props> = ({
 
   return (
     <div className='h-full min-h-0 flex flex-col bg-bg-1'>
-      <div className='h-48px flex-shrink-0 flex items-center gap-8px border-b border-border-2 px-12px bg-bg-2'>
+      <div
+        className='h-48px flex-shrink-0 flex items-center gap-8px border-b border-wm-border-subtle px-12px bg-wm-panel'
+        data-testid='presentation-toolbar'
+      >
         <Button size='small' type='text' icon={<Undo />} disabled={!past.length} onClick={undo}>
           {t('presentation.action.undo')}
         </Button>
@@ -464,7 +467,7 @@ const PresentationStudio: React.FC<Props> = ({
           ))}
         </Select>
         <div className='flex-1' />
-        {job && <span className='text-12px text-t-secondary'>{t(`presentation.job.${job.status}`)}</span>}
+        {job && <span className='text-12px text-t-tertiary'>{t(`presentation.job.${job.status}`)}</span>}
         <Button
           size='small'
           type='text'
@@ -491,7 +494,7 @@ const PresentationStudio: React.FC<Props> = ({
       </div>
       {spec.stage === 'outline' && (
         <div
-          className='border-b border-border-2 bg-primary-light px-12px py-10px'
+          className='border-b border-wm-border-subtle bg-wm-accent-subtle px-12px py-10px'
           data-testid='presentation-outline-gate'
         >
           <div className='text-13px font-500 mb-6px'>{t('presentation.outline.title')}</div>
@@ -526,8 +529,8 @@ const PresentationStudio: React.FC<Props> = ({
                   <button
                     key={item.id}
                     type='button'
-                    className={`text-left rounded-6px border px-6px py-6px bg-bg-1 hover:border-primary ${
-                      item.id === spec.theme.id ? 'border-primary' : 'border-border-2'
+                    className={`text-left rd-[var(--wm-radius-inner)] border px-6px py-6px bg-wm-raised hover:border-wm-accent ${
+                      item.id === spec.theme.id ? 'border-wm-accent' : 'border-wm-border-subtle'
                     }`}
                     data-testid={`outline-theme-${item.id}`}
                     onClick={() => {

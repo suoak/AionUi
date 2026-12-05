@@ -114,5 +114,27 @@
     },
     "more_one": "+{{count}} más",
     "more_other": "+{{count}} más"
+  },
+  "toolStep": {
+    "verb": {
+      "read": "Leer",
+      "edit": "Editar",
+      "write": "Escribir",
+      "delete": "Eliminar",
+      "execute": "Ejecutar",
+      "search": "Buscar",
+      "fetch": "Obtener",
+      "think": "Pensar",
+      "mcp": "Herramienta MCP",
+      "other": "Herramienta"
+    },
+    "steps": "{{count}} pasos",
+    "failed": "falló",
+    "canceled": "cancelado",
+    "failedCount": "{{count}} fallidos",
+    "loading": "Cargando la salida completa…",
+    "loadFailed": "No se pudo cargar la salida completa",
+    "input": "Entrada",
+    "output": "Salida"
   }
 }

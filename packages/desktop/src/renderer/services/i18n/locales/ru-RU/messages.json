@@ -120,5 +120,27 @@
     "more_other": "ещё {{count}}",
     "more_few": "ещё {{count}}",
     "more_many": "ещё {{count}}"
+  },
+  "toolStep": {
+    "verb": {
+      "read": "Чтение",
+      "edit": "Правка",
+      "write": "Запись",
+      "delete": "Удаление",
+      "execute": "Запуск",
+      "search": "Поиск",
+      "fetch": "Загрузка",
+      "think": "Размышление",
+      "mcp": "Инструмент MCP",
+      "other": "Инструмент"
+    },
+    "steps": "Шагов: {{count}}",
+    "failed": "ошибка",
+    "canceled": "отменено",
+    "failedCount": "ошибок: {{count}}",
+    "loading": "Загрузка полного вывода…",
+    "loadFailed": "Не удалось загрузить полный вывод",
+    "input": "Ввод",
+    "output": "Вывод"
   }
 }

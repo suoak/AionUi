@@ -18,10 +18,10 @@ type Props = {
 };
 
 const STATUS_DOT: Record<string, string> = {
-  starting: 'bg-[rgb(var(--primary-6))]',
-  running: 'bg-[rgb(var(--primary-6))] animate-pulse',
-  completed: 'bg-[rgb(var(--success-6))]',
-  failed: 'bg-[rgb(var(--danger-6))]',
+  starting: 'bg-wm-status-working',
+  running: 'bg-wm-status-working animate-pulse',
+  completed: 'bg-wm-status-done',
+  failed: 'bg-wm-status-failed',
 };
 
 const VISIBLE = 3;
@@ -32,7 +32,7 @@ const OpenChildLink: React.FC<{ delegation: Delegation; label: string }> = ({ de
   return (
     <button
       type='button'
-      className='shrink-0 bg-transparent border-none p-0 cursor-pointer text-12px text-[rgb(var(--primary-6))] hover:underline'
+      className='shrink-0 bg-transparent border-none p-0 cursor-pointer text-12px text-wm-accent hover:underline'
       data-testid={`delegation-open-${delegation.id}`}
       onClick={() => navigate(`/conversation/${delegation.child_conversation_id}`)}
     >
@@ -60,14 +60,19 @@ const DelegationStrip: React.FC<Props> = ({ items, assistantName = (id) => id })
       {rows.map((d) => (
         <div
           key={d.id}
-          className='flex items-center gap-8px min-w-0 px-10px py-6px rd-8px bg-fill-1 text-12px'
+          className='flex items-center gap-8px min-w-0 px-10px py-6px rd-[var(--wm-radius-inner)] bg-wm-raised border border-solid border-wm-border-subtle text-12px'
           data-testid={`delegation-row-${d.id}`}
           data-status={d.status}
         >
-          <span className={classNames('shrink-0 w-6px h-6px rd-full', STATUS_DOT[d.status] ?? 'bg-fill-4')} />
+          <span className={classNames('shrink-0 w-6px h-6px rd-full', STATUS_DOT[d.status] ?? 'bg-wm-status-idle')} />
           <span className='shrink-0 font-medium text-t-primary'>@{assistantName(d.assistant_id)}</span>
           <Tooltip content={d.status === 'failed' && d.error ? d.error : d.task_text}>
-            <span className='min-w-0 flex-1 truncate text-t-secondary'>
+            <span
+              className={classNames(
+                'min-w-0 flex-1 truncate',
+                d.status === 'failed' && d.error ? 'text-wm-status-failed' : 'text-t-secondary'
+              )}
+            >
               {d.status === 'failed' && d.error ? d.error : d.task_text}
             </span>
           </Tooltip>

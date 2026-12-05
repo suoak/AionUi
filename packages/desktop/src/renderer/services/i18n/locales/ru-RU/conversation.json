@@ -443,7 +443,8 @@
       "change_model": "Выберите модель, доступную для текущего аккаунта и поддерживающую этот запрос."
     },
     "errorCode": "Код ошибки",
-    "resolutionPrefix": "Рекомендация: "
+    "resolutionPrefix": "Рекомендация: ",
+    "turnFailed": "Этот ход завершился ошибкой"
   },
   "createError": {
     "pathVariants": {
