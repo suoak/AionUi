@@ -1,8 +1,5 @@
 {
-  "selectFile": "选择文件",
-  "selectDirectory": "选择目录",
   "pleaseSelectFile": "请选择一个文件",
-  "pleaseSelectDirectory": "请选择一个目录",
   "webFsPicker": {
     "loadFailed": "无法打开该目录",
     "titleDirectory": "选择服务器上的文件夹",

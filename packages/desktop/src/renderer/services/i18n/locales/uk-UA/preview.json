@@ -11,8 +11,6 @@
     "installHint": "Встановіть OfficeCLI зі сторінки релізів suoak/OfficeCLI",
     "loading": "Запуск перегляду PPT..."
   },
-  "pathLabel": "Шлях",
-  "pptTitle": "Презентація PowerPoint",
   "closeOthers": "Закрити інші",
   "office": {
     "serverInstall": {
@@ -35,11 +33,9 @@
     "tabLimitReached": "Досягнуто ліміт вкладок ({{count}}). Найстарішу вкладку використано повторно.",
     "agentFirstUseContent": "Він може відкривати сторінки, натискати та читати вміст у цій панелі. Ваш вхід в акаунти зберігається.",
     "newTab": "Нова вкладка",
-    "agentFirstUseAction": "Відкрити налаштування",
     "agentActiveTooltip": "Агент керує цією вкладкою"
   },
   "closeTabsTitle": "Закрити вкладки",
-  "pptOpenFile": "Відкрити файл",
   "oversized": {
     "title": "Файл завеликий для попереднього перегляду",
     "downloadUnavailable": "Файл завеликий для завантаження тут. Скористайтеся «Відкрити в системі».",
@@ -53,7 +49,6 @@
   },
   "source": "Вихідний код",
   "loading": "Завантаження...",
-  "unsavedChangesMessage": "У вас є незбережені зміни. Ви впевнені, що хочете вийти з редагування?",
   "saveAndClose": "Зберегти та закрити",
   "openSplitScreen": "Відкрити розділений екран",
   "openInSystemSuccess": "Відкрито в системній програмі за замовчуванням",
@@ -74,32 +69,20 @@
   },
   "collapsePanel": "Згорнути панель",
   "code": "Код",
-  "closePreview": "Закрити перегляд",
   "mermaidTitle": "Діаграма Mermaid",
   "excel": {
-    "title": "Таблиця Excel",
-    "loadFailed": "Не вдалося завантажити книгу Excel",
-    "convertFailed": "Конвертація Excel не вдалася",
-    "invalid": "Будь ласка, переконайтеся, що файл є коректним документом Excel",
-    "emptySheet": "Цей аркуш не має даних",
-    "sheetCount": "Аркушів: {{count}}",
     "watch": {
       "startFailed": "Не вдалося запустити перегляд Excel",
       "installing": "Встановлення officecli...",
       "installHint": "Потрібен officecli. Його буде встановлено автоматично.",
       "loading": "Завантаження файлу Excel..."
-    },
-    "noSheets": "У цьому файлі Excel не знайдено робочих аркушів",
-    "emptySheetHint": "Перевірте, чи містить аркуш дані або зображення",
-    "loading": "Завантаження книги Excel..."
+    }
   },
   "closeWithoutSave": "Не зберігати",
   "errors": {
     "openWithoutPath": "Неможливо відкрити: шлях до файлу не надано",
-    "conversionFailed": "Конвертація не вдалася",
     "missingFilePath": "Шлях до файлу відсутній"
   },
-  "downloadCode": "Завантажити файл {{language}}",
   "closeAll": "Закрити всі",
   "unsupported": {
     "title": "Попередній перегляд цього формату не підтримується",
@@ -124,20 +107,15 @@
     "inspectorTooltip": "Натискайте на елементи перегляду, щоб інспектувати їхній HTML"
   },
   "openInSystemApp": "Відкрити в системній програмі",
-  "confirmExit": "Підтвердити вихід",
   "editor": "Редактор",
-  "pptSystemAppHint": "Буде відкрито за допомогою системної програми за замовчуванням (PowerPoint, Keynote або WPS)",
-  "downloadMarkdown": "Завантажити файл Markdown",
   "closeRight": "Закрити справа",
   "closeSplitScreen": "Закрити розділений екран",
-  "exitEdit": "Вийти з редагування",
   "addToChat": "Додати до чату",
   "openInPanelTooltip": "Переглянути в панелі попереднього перегляду",
   "save": {
     "tooltip": "Зберегти зміни (Ctrl/Cmd+S)",
     "clean": "Немає незбережених змін"
   },
-  "edit": "Редагувати",
   "downloadFile": "Завантажити файл",
   "closeTabMessage": "Поточний вміст не було збережено. Бажаєте зберегти перед закриттям?",
   "word": {
@@ -146,23 +124,14 @@
       "installing": "Встановлення officecli...",
       "installHint": "Потрібен officecli. Його буде встановлено автоматично.",
       "loading": "Завантаження документа Word..."
-    },
-    "title": "Документ Word",
-    "loadFailed": "Не вдалося завантажити документ Word",
-    "invalid": "Будь ласка, переконайтеся, що файл є коректним документом Word",
-    "loading": "Завантаження документа Word..."
+    }
   },
-  "pptShowLocation": "Показати розташування",
   "persistQuotaExceeded": "Локальне сховище переповнене, відкриті вкладки цього проєкту більше не запам’ятовуються. Закрийте частину вкладок або очистіть дані сайту.",
-  "pptOpenHint": "Натисніть кнопку нижче, щоб відкрити в системній програмі для перегляду повного вмісту",
   "readOnlyLabel": "Перегляд лише для читання",
-  "openWithApp": "Відкрити в {{app}}",
-  "previewEffect": "Ефект",
   "missingFile": {
     "openInNewTab": "Спробувати відкрити в новій вкладці",
     "title": "Файл не знайдено"
   },
-  "continueEdit": "Продовжити редагування",
   "unsavedChangesTitle": "Незбережені зміни",
   "closeTabTitle": "Закрити вкладку",
   "closeTabsMessage": "Незбережених вкладок: {{count}}. Зберегти перед закриттям?",
@@ -174,7 +143,6 @@
   "closeTabsMessage_other": "Незбережених вкладок: {{count}}. Зберегти перед закриттям?",
   "closeTabsMessage_few": "Незбережених вкладок: {{count}}. Зберегти перед закриттям?",
   "closeTabsMessage_many": "Незбережених вкладок: {{count}}. Зберегти перед закриттям?",
-  "mermaidZoomHint": "Колесо — масштаб • Перетягування — панорама • ESC — закрити",
   "close": "Закрити",
   "closeUnmodified": "Закрити незмінені",
   "copyPath": "Копіювати шлях",

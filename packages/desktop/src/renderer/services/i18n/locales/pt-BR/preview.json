@@ -11,8 +11,6 @@
     "installHint": "Instale o OfficeCLI pela página de releases suoak/OfficeCLI",
     "loading": "Iniciando visualização do PPT..."
   },
-  "pathLabel": "Caminho",
-  "pptTitle": "Apresentação do PowerPoint",
   "closeOthers": "Fechar Outras",
   "office": {
     "serverInstall": {
@@ -35,11 +33,9 @@
     "tabLimitReached": "Limite de abas atingido ({{count}}). A aba mais antiga foi reutilizada.",
     "agentFirstUseContent": "Ele pode abrir páginas, clicar e ler conteúdo neste painel. Seu login é preservado.",
     "newTab": "Nova aba",
-    "agentFirstUseAction": "Abrir configurações",
     "agentActiveTooltip": "O agente está operando esta aba"
   },
   "closeTabsTitle": "Fechar abas",
-  "pptOpenFile": "Abrir Arquivo",
   "oversized": {
     "title": "Arquivo muito grande para pré-visualizar",
     "downloadUnavailable": "Este arquivo é muito grande para baixar aqui. Use “Abrir no sistema”.",
@@ -53,7 +49,6 @@
   },
   "source": "Fonte",
   "loading": "Carregando...",
-  "unsavedChangesMessage": "Você tem alterações não salvas. Tem certeza de que deseja sair da edição?",
   "saveAndClose": "Salvar e Fechar",
   "openSplitScreen": "Abrir tela dividida",
   "openInSystemSuccess": "Aberto no aplicativo padrão do sistema",
@@ -74,32 +69,20 @@
   },
   "collapsePanel": "Recolher painel",
   "code": "Código",
-  "closePreview": "Fechar visualização",
   "mermaidTitle": "Diagrama Mermaid",
   "excel": {
-    "title": "Planilha Excel",
-    "loadFailed": "Falha ao carregar a pasta de trabalho do Excel",
-    "convertFailed": "A conversão do Excel falhou",
-    "invalid": "Por favor, confirme se o arquivo é um documento Excel válido",
-    "emptySheet": "Esta planilha não possui dados",
-    "sheetCount": "{{count}} planilha(s)",
     "watch": {
       "startFailed": "Falha ao iniciar a visualização do Excel",
       "installing": "Instalando officecli...",
       "installHint": "Requer officecli. Será instalado automaticamente.",
       "loading": "Carregando arquivo Excel..."
-    },
-    "noSheets": "Nenhuma planilha encontrada neste arquivo Excel",
-    "emptySheetHint": "Verifique se a planilha contém dados ou imagens",
-    "loading": "Carregando pasta de trabalho do Excel..."
+    }
   },
   "closeWithoutSave": "Não Salvar",
   "errors": {
     "openWithoutPath": "Não é possível abrir: o caminho do arquivo não foi fornecido",
-    "conversionFailed": "A conversão falhou",
     "missingFilePath": "O caminho do arquivo está ausente"
   },
-  "downloadCode": "Baixar arquivo {{language}}",
   "closeAll": "Fechar Todas",
   "unsupported": {
     "title": "Pré-visualização não suportada para este formato",
@@ -124,20 +107,15 @@
     "inspectorTooltip": "Clique em elementos na visualização para inspecionar seu HTML"
   },
   "openInSystemApp": "Abrir no aplicativo do sistema",
-  "confirmExit": "Confirmar Saída",
   "editor": "Editor",
-  "pptSystemAppHint": "Será aberto com o aplicativo padrão do sistema (PowerPoint, Keynote ou WPS)",
-  "downloadMarkdown": "Baixar arquivo Markdown",
   "closeRight": "Fechar à Direita",
   "closeSplitScreen": "Fechar tela dividida",
-  "exitEdit": "Sair da Edição",
   "addToChat": "Adicionar ao chat",
   "openInPanelTooltip": "Ver no painel de visualização",
   "save": {
     "tooltip": "Salvar alterações (Ctrl/Cmd+S)",
     "clean": "Nenhuma alteração não salva"
   },
-  "edit": "Editar",
   "downloadFile": "Baixar arquivo",
   "closeTabMessage": "O conteúdo atual não foi salvo. Deseja salvar antes de fechar?",
   "word": {
@@ -146,23 +124,14 @@
       "installing": "Instalando officecli...",
       "installHint": "Requer officecli. Será instalado automaticamente.",
       "loading": "Carregando documento Word..."
-    },
-    "title": "Documento Word",
-    "loadFailed": "Falha ao carregar o documento Word",
-    "invalid": "Por favor, confirme se o arquivo é um documento Word válido",
-    "loading": "Carregando documento Word..."
+    }
   },
-  "pptShowLocation": "Mostrar Localização",
   "persistQuotaExceeded": "O armazenamento local está cheio, então as abas abertas deste projeto não podem mais ser lembradas. Feche algumas abas ou limpe os dados do site.",
-  "pptOpenHint": "Clique no botão abaixo para abrir no aplicativo do sistema e visualizar o conteúdo completo",
   "readOnlyLabel": "Pré-visualização somente leitura",
-  "openWithApp": "Abrir no {{app}}",
-  "previewEffect": "Visualização",
   "missingFile": {
     "openInNewTab": "Tentar abrir em uma nova aba",
     "title": "Arquivo não encontrado"
   },
-  "continueEdit": "Continuar Editando",
   "unsavedChangesTitle": "Alterações Não Salvas",
   "closeTabTitle": "Fechar Guia",
   "closeTabsMessage": "{{count}} abas têm alterações não salvas. Salvar antes de fechar?",
@@ -172,7 +141,6 @@
   "restorePanel": "Restaurar",
   "closeTabsMessage_one": "{{count}} aba tem alterações não salvas. Salvar antes de fechar?",
   "closeTabsMessage_other": "{{count}} abas têm alterações não salvas. Salvar antes de fechar?",
-  "mermaidZoomHint": "Role para ampliar • Arraste para mover • ESC para fechar",
   "close": "Fechar",
   "closeUnmodified": "Fechar Não Modificadas",
   "copyPath": "Copiar Caminho",

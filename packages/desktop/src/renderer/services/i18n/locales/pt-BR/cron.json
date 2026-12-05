@@ -1,13 +1,8 @@
 {
   "scheduledTasks": "Tarefas Agendadas",
-  "taskCount": "{{count}} tarefa(s)",
-  "schedule": "Agendamento",
   "nextRun": "Próxima execução",
-  "lastRun": "Última execução",
   "lastError": "Erro",
   "lastErrorWithDetail": "Último erro: {{error}}",
-  "message": "Mensagem",
-  "goToConversation": "Ir para a conversa",
   "status": {
     "active": "Ativo",
     "paused": "Pausado",
@@ -16,25 +11,15 @@
     "unconfigured": "Sem tarefa agendada",
     "defaultPrompt": "Todos os dias às 10h, pesquise as últimas notícias sobre IA, resuma e gere um relatório de insights. (Use a habilidade /cron para criar uma tarefa agendada no CSBU WorkMate.)"
   },
-  "actions": {
-    "goTo": "Ver Chat",
-    "pause": "Pausar",
-    "resume": "Retomar",
-    "delete": "Excluir"
-  },
   "confirmDeleteWithConversations": "Tem certeza que deseja excluir esta tarefa agendada? Todas as conversas desta tarefa também serão excluídas.",
   "deleteSuccess": "Tarefa excluída",
   "pauseSuccess": "Tarefa pausada",
   "resumeSuccess": "Tarefa retomada",
-  "message.badge": "Agendado",
-  "allScheduledTasks": "Todas as Tarefas Agendadas",
   "noTasks": "Sem tarefas agendadas",
   "runNowSuccess": "Execução da tarefa iniciada",
   "detail": {
     "backToAll": "Todas as tarefas agendadas",
     "runNow": "Executar agora",
-    "description": "Descrição",
-    "agent": "Assistente",
     "assistant": "Assistente",
     "instructions": "Instruções",
     "repeats": "Repetições",
@@ -43,12 +28,6 @@
     "notFound": "Tarefa não encontrada",
     "executionModeDescriptionNew": "Cada execução inicia uma nova conversa, de forma que o contexto anterior não é mantido. Melhor para relatórios ou verificações recorrentes que devem permanecer independentes.",
     "executionModeDescriptionExisting": "Cada execução continua na mesma conversa, de forma que o contexto anterior e os resultados continuam disponíveis. Melhor para tarefas de acompanhamento que se baseiam em execuções anteriores."
-  },
-  "notification": {
-    "taskComplete": "Tarefa Concluída",
-    "scheduledTask": "Tarefa Agendada",
-    "scheduledTaskComplete": "{{title}} - Tarefa agendada concluída",
-    "taskDone": "Tarefa feita"
   },
   "page": {
     "newTask": "Nova tarefa",
@@ -62,8 +41,6 @@
     "editTask": "Editar Tarefa Agendada",
     "createSuccess": "Tarefa criada com sucesso",
     "updateSuccess": "Tarefa atualizada com sucesso",
-    "scheduleHint": "Tarefas agendadas usam um atraso aleatório de vários minutos para o desempenho do servidor.",
-    "customCronWarning": "Esta tarefa possui um agendamento personalizado que não pode ser editado aqui. Alterar a frequência o substituirá.",
     "weekday": {
       "monday": "Segunda-feira",
       "tuesday": "Terça-feira",
@@ -87,26 +64,16 @@
       "frequency": "Frequência",
       "cronExpr": "Expressão Cron",
       "cronExprRequired": "A expressão Cron é obrigatória",
-      "scheduleDesc": "Descrição do Agendamento",
-      "scheduleDescRequired": "A descrição do agendamento é obrigatória",
-      "scheduleDescPlaceholder": "Ex.: Toda segunda-feira às 9:00",
-      "agent": "Assistente",
       "assistant": "Assistente",
-      "agentRequired": "Por favor, selecione um assistente",
       "assistantRequired": "Por favor, selecione um assistente",
-      "agentPlaceholder": "Selecione o assistente para executar esta tarefa",
       "assistantPlaceholder": "Selecione o assistente para executar esta tarefa",
       "executionMode": "Modo de Execução",
       "newConversation": "Nova conversa",
       "existingConversation": "Conversa em andamento",
-      "newConversationHint": "Comece do zero a cada execução",
-      "existingConversationHint": "Continue construindo em uma conversa",
       "executionModeEditHint": "O modo de execução não pode ser alterado após a criação. Exclua e recrie a tarefa para mudar de modo.",
       "advancedSettings": "Configurações Avançadas",
       "workspace": "Projeto",
-      "workspaceHint": "Opcional: defina a pasta de um projeto para operações de arquivo",
       "selectFolder": "Selecionar Pasta",
-      "clearFolder": "Limpar",
       "model": "Modelo",
       "aionrsModelRequired": "Por favor, selecione um modelo para a CSBU WorkMate",
       "aionrsNoProvider": "Nenhum modelo disponível",
@@ -171,14 +138,6 @@
     "preview": "Ver o conteúdo da habilidade",
     "saveSuccess": "Habilidade salva — futuras execuções a utilizarão",
     "saveFailed": "Falha ao salvar habilidade"
-  },
-  "error": {
-    "alreadyExists": "Esta conversa já possui uma tarefa agendada \"{{name}}\" (ID: {{id}}). Por favor, atualize a tarefa existente em vez de criar uma nova.",
-    "missedJob": "⏰ A tarefa agendada \"{{name}}\" não foi executada durante a suspensão do sistema.\nHorário agendado: {{time}}\nO temporizador foi reiniciado e será executado no próximo horário agendado.",
-    "jobNotFound": "Tarefa não encontrada: {{id}}",
-    "conversationNotFound": "Conversa não encontrada",
-    "scheduledTimePassed": "O tempo agendado já passou",
-    "conversationBusy": "Conversa ocupada após {{count}} tentativas"
   },
   "autopilot": {
     "title": "Autopilot",

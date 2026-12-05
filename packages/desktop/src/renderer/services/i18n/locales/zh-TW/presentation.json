@@ -24,7 +24,6 @@
     "slotVisibility": "槽位可見性",
     "slotVisible": "顯示 {{slot}}",
     "layoutCandidates": "固定版式候選",
-    "pinCandidate": "將版式固定為候選",
     "addCandidate": "新增候選",
     "removeCandidate": "移除候選",
     "compareShow": "對照版式",
@@ -94,7 +93,6 @@
     "warnGoalAudience": "目標或受眾為空。仍可確認，但後續填入可能不夠準確。",
     "confirmed": "大綱已確認，可以開始填入內容。",
     "exportBlocked": "請先確認大綱再匯出 PPTX。",
-    "pickTheme": "選擇 CSBU WorkMate 主題",
     "themeStrips": "主題樣張（WorkMate token）",
     "themeRemapReport": "主題已從 {{from}} 換到 {{to}}。有 {{count}} 頁可能需要換版式，請查看 candidates 芯片。"
   },

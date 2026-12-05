@@ -15,6 +15,8 @@ const legacyImportHelpKeys = [
   'importHelpBatchText',
   'importHelpDuplicateLabel',
   'importHelpDuplicateText',
+  'importHelpCompactLabel',
+  'importHelpCompactText',
 ];
 const legacyImportHistorySummaryKeys = [
   'importHistoryLimit',
@@ -31,9 +33,7 @@ const requiredSkillImportKeys = [
   'importFailureLocationDetail',
   'importHistoryTitle',
   'importHistoryEmpty',
-  'importHelpCompactLabel',
   'importHelpConfiguredLimit',
-  'importHelpCompactText',
   'importHistoryDescription',
   'backToSkills',
   'importHistoryStatusPartial',

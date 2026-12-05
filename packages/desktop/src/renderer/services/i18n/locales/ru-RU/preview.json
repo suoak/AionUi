@@ -11,8 +11,6 @@
     "installHint": "Установите OfficeCLI со страницы выпусков suoak/OfficeCLI",
     "loading": "Запуск предпросмотра PPT..."
   },
-  "pathLabel": "Путь",
-  "pptTitle": "Презентация PowerPoint",
   "closeOthers": "Закрыть остальные",
   "office": {
     "serverInstall": {
@@ -35,11 +33,9 @@
     "tabLimitReached": "Достигнут предел вкладок ({{count}}). Самая старая вкладка была использована повторно.",
     "agentFirstUseContent": "Он может открывать страницы, нажимать и читать содержимое в этой панели. Ваш вход в аккаунты сохраняется.",
     "newTab": "Новая вкладка",
-    "agentFirstUseAction": "Открыть настройки",
     "agentActiveTooltip": "Агент управляет этой вкладкой"
   },
   "closeTabsTitle": "Закрыть вкладки",
-  "pptOpenFile": "Открыть файл",
   "oversized": {
     "title": "Файл слишком большой для предпросмотра",
     "downloadUnavailable": "Файл слишком большой для загрузки здесь. Используйте «Открыть в системе».",
@@ -53,7 +49,6 @@
   },
   "source": "Исходник",
   "loading": "Загрузка...",
-  "unsavedChangesMessage": "У вас есть несохранённые изменения. Вы уверены, что хотите выйти из редактирования?",
   "saveAndClose": "Сохранить и закрыть",
   "openSplitScreen": "Открыть разделённый экран",
   "openInSystemSuccess": "Открыто в системном приложении по умолчанию",
@@ -74,32 +69,20 @@
   },
   "collapsePanel": "Свернуть панель",
   "code": "Код",
-  "closePreview": "Закрыть предпросмотр",
   "mermaidTitle": "Диаграмма Mermaid",
   "excel": {
-    "title": "Таблица Excel",
-    "loadFailed": "Не удалось загрузить книгу Excel",
-    "convertFailed": "Ошибка конвертации Excel",
-    "invalid": "Убедитесь, что файл является валидным документом Excel",
-    "emptySheet": "Этот лист не содержит данных",
-    "sheetCount": "{{count}} лист(ов)",
     "watch": {
       "startFailed": "Не удалось запустить предпросмотр Excel",
       "installing": "Установка officecli...",
       "installHint": "Требуется officecli. Будет установлен автоматически.",
       "loading": "Загрузка файла Excel..."
-    },
-    "noSheets": "В этом файле Excel не найдено листов",
-    "emptySheetHint": "Проверьте, содержит ли лист данные или изображения",
-    "loading": "Загрузка книги Excel..."
+    }
   },
   "closeWithoutSave": "Не сохранять",
   "errors": {
     "openWithoutPath": "Невозможно открыть: путь к файлу не указан",
-    "conversionFailed": "Ошибка конвертации",
     "missingFilePath": "Путь к файлу отсутствует"
   },
-  "downloadCode": "Скачать {{language}}-файл",
   "closeAll": "Закрыть все",
   "unsupported": {
     "title": "Предпросмотр этого формата не поддерживается",
@@ -124,20 +107,15 @@
     "inspectorTooltip": "Кликайте элементы предпросмотра для инспекции их HTML"
   },
   "openInSystemApp": "Открыть в системном приложении",
-  "confirmExit": "Подтвердить выход",
   "editor": "Редактор",
-  "pptSystemAppHint": "Будет открыт в системном приложении по умолчанию (PowerPoint, Keynote или WPS)",
-  "downloadMarkdown": "Скачать Markdown-файл",
   "closeRight": "Закрыть справа",
   "closeSplitScreen": "Закрыть разделённый экран",
-  "exitEdit": "Выйти из редактирования",
   "addToChat": "Добавить в чат",
   "openInPanelTooltip": "Просмотреть в панели предпросмотра",
   "save": {
     "tooltip": "Сохранить изменения (Ctrl/Cmd+S)",
     "clean": "Нет несохранённых изменений"
   },
-  "edit": "Редактировать",
   "downloadFile": "Скачать файл",
   "closeTabMessage": "Текущий контент не сохранён. Сохранить перед закрытием?",
   "word": {
@@ -146,23 +124,14 @@
       "installing": "Установка officecli...",
       "installHint": "Требуется officecli. Будет установлен автоматически.",
       "loading": "Загрузка документа Word..."
-    },
-    "title": "Документ Word",
-    "loadFailed": "Не удалось загрузить документ Word",
-    "invalid": "Убедитесь, что файл является валидным документом Word",
-    "loading": "Загрузка документа Word..."
+    }
   },
-  "pptShowLocation": "Показать расположение",
   "persistQuotaExceeded": "Локальное хранилище переполнено, открытые вкладки этого проекта больше не запоминаются. Закройте часть вкладок или очистите данные сайта.",
-  "pptOpenHint": "Нажмите кнопку ниже для открытия в системном приложении для просмотра полного содержимого",
   "readOnlyLabel": "Только для чтения",
-  "openWithApp": "Открыть в {{app}}",
-  "previewEffect": "Предпросмотр",
   "missingFile": {
     "openInNewTab": "Попробовать открыть в новой вкладке",
     "title": "Файл не найден"
   },
-  "continueEdit": "Продолжить редактирование",
   "unsavedChangesTitle": "Несохранённые изменения",
   "closeTabTitle": "Закрыть вкладку",
   "closeTabsMessage": "Несохранённых вкладок: {{count}}. Сохранить перед закрытием?",
@@ -174,7 +143,6 @@
   "closeTabsMessage_other": "Несохранённых вкладок: {{count}}. Сохранить перед закрытием?",
   "closeTabsMessage_few": "Несохранённых вкладок: {{count}}. Сохранить перед закрытием?",
   "closeTabsMessage_many": "Несохранённых вкладок: {{count}}. Сохранить перед закрытием?",
-  "mermaidZoomHint": "Колесо — масштаб • Перетаскивание — панорама • ESC — закрыть",
   "close": "Закрыть",
   "closeUnmodified": "Закрыть неизменённые",
   "copyPath": "Копировать путь",

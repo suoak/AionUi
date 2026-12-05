@@ -81,33 +81,6 @@
     "tooltip": "Показать траекторию разговора",
     "empty": "Событий журнала пока нет",
     "loadFailed": "Не удалось загрузить траекторию разговора",
-    "notReconstructible": "Этот ход нельзя восстановить из журнала",
-    "modelVisible": "Видно модели",
-    "hostOnly": "Только хост",
-    "compacted": "Сжато",
-    "surfaceTokens": "{{count}} поверхностных токенов",
-    "itemCount": "{{count}} событий",
-    "pairingBalanced": "Вызовы инструментов спарены",
-    "pairingOpen": "Вызов инструмента ещё открыт",
-    "toolEnforcement": {
-      "native": "Нативные",
-      "approvalGate": "Шлюз одобрения",
-      "observeOnly": "Только наблюдение"
-    },
-    "lock": {
-      "none": "Сжатие не выполняется",
-      "open": "Идёт сжатие",
-      "closed": "Сжатие завершено"
-    },
-    "kind": {
-      "assistant": "Ассистент",
-      "user": "Вы",
-      "tool": "Инструмент",
-      "turnStart": "Ход начат",
-      "turnEnd": "Ход завершён",
-      "turnError": "Ошибка",
-      "hostNotice": "Событие хоста"
-    },
     "policy": {
       "approvalLabel": "Политика одобрения",
       "approvalAsk": "Спрашивать каждый раз",
@@ -117,73 +90,51 @@
       "saveFailed": "Не удалось сохранить политику хоста"
     }
   },
-  "dropdown": {
-    "presetAssistants": "Предустановленные ассистенты",
-    "cliAgents": "CLI-агенты"
-  },
   "notFound": "Беседа не найдена или была удалена",
   "history": {
     "renameTitle": "Переименовать чат",
     "markAsRead": "Пометить как прочитанное",
     "deleteFailed": "Не удалось удалить",
     "deleteTitle": "Удалить",
-    "exporting": "Экспорт...",
-    "exportSuccess": "Экспорт успешен",
     "newConversationInProject": "Новая беседа в этом проекте",
     "createCronTask": "Создать запланированную задачу",
     "deleteConfirm": "Вы уверены, что хотите удалить этот чат?",
     "deleteConfirmContent": "Это действие нельзя отменить.",
     "activeTaskDeleteBlocked": "В этом разговоре ещё есть активная задача. Остановите её перед удалением.",
-    "exportTargetFolder": "Экспортировать в папку",
-    "removeProject": "Удалить проект",
-    "exportFailed": "Ошибка экспорта",
     "markAsUnread": "Пометить как непрочитанное",
-    "exportDialogTitle": "Экспорт тем",
-    "exportDialogBatchDescription": "Экспортировать записи {{count}} выбранных тем (JSON + Markdown) и файлы проекта в один ZIP-архив.",
     "reorderPinned": "Перетащите, чтобы изменить порядок закреплённых бесед",
     "projectsSection": "Проекты",
     "batchManage": "Массовое управление",
     "pin": "Закрепить",
     "renamePlaceholder": "Введите новое имя",
     "forkedConversation": "Ответвлённая беседа",
-    "batchExportConfirm": "Экспортировать {{count}} выбранных тем?",
     "batchDeleteConfirm": "Удалить {{count}} выбранных тем?",
     "batchNoSelection": "Сначала выберите темы",
-    "exportCanceled": "Экспорт отменён",
     "renameFailed": "Не удалось переименовать",
-    "exportDialogSingleDescription": "Экспортировать записи текущей темы (JSON + Markdown) и файлы проекта в ZIP-архив.",
     "unpin": "Открепить",
     "selectedCount": "Выбрано: {{count}}",
     "yesterday": "Вчера",
     "selectAll": "Выбрать все",
     "batchDeleteSuccess": "Удалено {{count}} тем",
-    "removeProjectConfirm": "Удалить проект «{{name}}»? Беседы в проекте тоже будут удалены: {{count}}.",
     "cancelEdit": "Отмена",
-    "deleting": "Удаление...",
     "batchModeExit": "Выйти из массового режима",
     "confirmDelete": "Удалить",
     "cancelDelete": "Отмена",
     "saveName": "Сохранить",
-    "editName": "Редактировать имя",
     "noHistory": "Нет истории чатов",
     "forkedFrom": "Ответвление от «{{name}}»",
     "earlier": "Ранее",
     "recent7Days": "Последние 7 дней",
-    "removeProjectTitle": "Удалить проект",
     "pinFailed": "Не удалось закрепить",
-    "batchExport": "Массовый экспорт",
     "renameSuccess": "Успешно переименовано",
-    "exportSelectFolder": "Выберите папку для экспорта",
     "recents": "Недавние",
     "batchDelete": "Массовое удаление",
     "conversationsSection": "Беседы",
     "export": "Экспортировать",
     "rename": "Переименовать",
-    "pinned": "Закреплено",
     "today": "Сегодня",
     "pinnedSection": "Закреплённые",
     "deleteSuccess": "Успешно удалено",
-    "exportDialogHint": "Выбор папки работает так же, как и при смене проекта.",
     "batchDeleteConfirm_one": "Удалить {{count}} выбранную тему?",
     "batchDeleteConfirm_other": "Удалить {{count}} выбранных тем?",
     "batchDeleteConfirm_few": "Удалить {{count}} выбранные темы?",
@@ -192,10 +143,6 @@
     "batchDeleteSuccess_other": "Удалено {{count}} тем",
     "batchDeleteSuccess_few": "Удалено {{count}} темы",
     "batchDeleteSuccess_many": "Удалено {{count}} тем",
-    "removeProjectConfirm_one": "Удалить проект «{{name}}»? Беседы в проекте тоже будут удалены: {{count}}.",
-    "removeProjectConfirm_other": "Удалить проект «{{name}}»? Беседы в проекте тоже будут удалены: {{count}}.",
-    "removeProjectConfirm_few": "Удалить проект «{{name}}»? Беседы в проекте тоже будут удалены: {{count}}.",
-    "removeProjectConfirm_many": "Удалить проект «{{name}}»? Беседы в проекте тоже будут удалены: {{count}}.",
     "archive": "Архивировать",
     "archiveSuccess": "Архивировано",
     "archiveFailed": "Не удалось архивировать",
@@ -208,7 +155,6 @@
     "archiving": "Archiving...",
     "evolveSkill": "Превратить в навык"
   },
-  "noAgentsAvailable": "Нет доступных агентов",
   "agentError": {
     "fallbackTitle": "Агент не смог ответить",
     "notRetryable": "Требуется настройка",
@@ -458,18 +404,14 @@
   },
   "commandQueue": {
     "title": "Черновики",
-    "saveEdit": "Сохранить",
     "helpIntro": "Сообщения, отправленные во время ответа ИИ, ждут здесь.",
     "emptyInput": "Команды в очереди не могут быть пустыми.",
     "clearConfirmTitle": "Очистить черновики отправки?",
     "files": "{{count}} файлов",
-    "cancelEdit": "Отмена",
     "inputTooLong": "Эта команда в очереди слишком длинная. Сократите перед отправкой.",
     "queueFull": "Очередь заполнена. Удалите команду перед добавлением.",
     "reorder": "Перетащите для изменения порядка",
     "edit": "Редактировать",
-    "editing": "Редактирование",
-    "editPlaceholder": "Обновите команду в очереди перед выполнением.",
     "remove": "Удалить",
     "tooManyFiles": "Слишком много файлов прикреплено к этой команде.",
     "pausedAfterFailure": "Следующая команда в очереди не может запуститься. Отредактируйте, измените порядок или удалите для продолжения.",
@@ -478,7 +420,6 @@
     "helpAuto": ": отправляются автоматически по очереди после каждого ответа.",
     "moreActions": "Ещё действия",
     "helpManual": ": хранятся без отправки; отправьте каждое кнопкой «Отправить сейчас».",
-    "help": "Справка",
     "modeToggle": "Переключить режим отправки",
     "clear": "Очистить черновики",
     "retry": "Retry",
@@ -508,7 +449,6 @@
     "addToQueueShortcut": "⌘ + Enter / Ctrl + Enter",
     "midturnBlocked": "Вставка сообщений не поддерживается, пока этот агент отвечает. Используйте «Добавить в черновики».",
     "enterShortcut": "Enter",
-    "actionMode": "Выберите способ отправки",
     "midturnBlockedSendHint": "This agent is still working, so the message can’t be sent directly. Save it to Draft box and send it later.",
     "addToQueueBusyHint": "Save to Draft box and send it later."
   },
@@ -566,7 +506,6 @@
       "unsupported": "Не поддерживается",
       "loaded": "Загружен"
     },
-    "loaded": "Загруженный MCP",
     "selected": "Выбранные MCP"
   },
   "contextUsage": {
@@ -598,9 +537,6 @@
     }
   },
   "noModelConfigured": "Модель не настроена. Настройте в параметрах.",
-  "runtimePreparing": {
-    "sendboxHint": "Подготавливается среда выполнения. Первый запуск может занять немного больше времени."
-  },
   "skill_generator": {
     "title": "Создать навык/правило",
     "description": "Анализ истории диалога для создания:",
@@ -646,11 +582,6 @@
   },
   "chat": {
     "noModelSelected": "Модель для текущей сессии не выбрана, невозможно отправить сообщение",
-    "quotaSwitched": "Переключено на {{model}}.",
-    "quotaExceededBody": "Лимит текущей модели исчерпан. Переключиться на {{model}}?",
-    "quotaExceededTitle": "Лимит модели исчерпан",
-    "switchAgentFailed": "Не удалось переключить агента",
-    "apiErrorNoCli": "Произошла ошибка API. Нет CLI-агента для переключения.",
     "processing": "Обработка...",
     "speech": {
       "notConfigured": "Преобразование речи в текст не настроено",
@@ -661,23 +592,14 @@
       "permissionDenied": "Доступ к микрофону отклонён",
       "stopTooltip": "Остановить запись",
       "fileTooLarge": "Аудиофайл слишком большой",
-      "transcribingShort": "...",
       "processing": "Транскрибирование аудио...",
       "pickFileTooltip": "Выбрать аудиофайл",
-      "startShort": "Мик",
-      "stopShort": "Стоп",
       "emptyTranscript": "Речь не распознана",
       "unsupported": "Голосовой ввод недоступен в этой среде",
       "genericError": "Ошибка голосового ввода. Попробуйте снова",
       "transcriptionFailed": "Не удалось транскрибировать аудио",
       "recordTooltipWithShortcut": "Голосовой ввод cmd+M"
-    },
-    "confirmationLoadError": "Не удалось загрузить диалог подтверждения",
-    "apiErrorSwitched": "Ошибка API, автоматическое переключение на {{cli}} CLI",
-    "quotaExceededNoFallback": "Лимит модели исчерпан. Переключитесь на другую доступную модель.",
-    "sendMessageTo": "Отправить сообщение {{model}}",
-    "apiErrorSwitchFailed": "Не удалось создать диалог для переключения.",
-    "tryAnotherAgent": "Попробуйте другого агента:"
+    }
   },
   "historySearch": {
     "title": "Поиск по содержимому диалогов",
@@ -692,14 +614,10 @@
   },
   "workspace": {
     "title": "Проект",
-    "searchPlaceholder": "Поиск файлов...",
     "createNewConversation": "Создать новый чат в текущем проекте",
     "search.empty": "Результаты поиска пусты",
     "addFile": "Добавить файл",
-    "dragOverlayHint": "Подсказка: перетащите в любое место для импорта в выбранную папку.",
-    "pasteConfirm_paste": "Вставить",
     "openWorkspace": "Открыть папку проекта",
-    "dragOverlayTitle": "Перетащите для импорта",
     "preview": {
       "errors": {
         "timeout": "Время чтения файла истекло. Повторите попытку.",
@@ -710,61 +628,11 @@
       }
     },
     "refresh": "Обновить",
-    "pasteConfirm_cancel": "Отмена",
     "dragFailed": "Не удалось импортировать перетащенные файлы.",
-    "pasteConfirm_multipleFiles": "{{count}} файлов",
-    "pasteConfirm_message": "Вы уверены, что хотите вставить «{{name}}» в выбранную папку ({{target}})?",
-    "pasteConfirm_title": "Вставка файлов",
-    "pasteConfirm_targetFolder": "Целевая папка",
-    "empty": "Пусто",
-    "pasteConfirm_fileName": "Имя файла",
-    "changes": {
-      "noStaged": "Нет индексированных изменений",
-      "tab": "Изменения",
-      "stageAll": "Индексировать все",
-      "filesTab": "Файлы",
-      "noUnstaged": "Нет неиндексированных изменений",
-      "deletions": "-{{count}} удалено",
-      "insertions": "+{{count}} добавлено",
-      "staged": "Индексированные изменения",
-      "unstageAll": "Разиндексировать все",
-      "unstaged": "Изменения",
-      "stage": "Индексировать",
-      "refresh": "Обновить",
-      "changedFiles": "Изменённые файлы",
-      "reset": "Откатить изменения",
-      "empty": "Пока нет изменений",
-      "discard": "Отменить изменения",
-      "emptyDescription": "Изменения файлов появятся здесь, когда ИИ изменит файлы",
-      "currentBranchLabel": "Текущая ветка",
-      "unstage": "Разиндексировать",
-      "summary": "{{count}} файл(ов) изменено"
-    },
-    "dragNoFiles": "Валидные файлы не обнаружены. Перетащите из Finder/Explorer.",
     "temporarySpace": "Временное пространство",
-    "emptyDescription": "Файлы появятся здесь после загрузки или открытия папки",
     "contextMenu": {
-      "renameTitle": "Переименовать",
       "previewFailed": "Не удалось открыть предпросмотр",
-      "openFailed": "Не удалось открыть",
-      "deleteFailed": "Не удалось удалить",
-      "renameEmpty": "Имя не может быть пустым",
-      "addToChat": "Добавить в чат",
-      "deleteTitle": "Удалить файл",
-      "download": "Скачать",
-      "deleteConfirm": "Файл будет удалён с вашего компьютера. Продолжить?",
-      "addedToChat": "Добавлено в чат",
-      "preview": "Предпросмотр",
-      "renameSuccess": "Успешно переименовано",
-      "downloadSuccess": "Скачивание успешно",
-      "open": "Открыть",
-      "renamePlaceholder": "Введите новое имя",
       "openLocation": "Показать в папке",
-      "downloadFailed": "Не удалось скачать",
-      "rename": "Переименовать",
-      "renameTimeout": "Таймаут запроса на переименование, попробуйте снова",
-      "renameFailed": "Не удалось переименовать",
-      "deleteSuccess": "Успешно удалено",
       "revealFailed": "Не удалось открыть содержащую папку"
     },
     "openWith": {
@@ -773,8 +641,6 @@
       "vscode": "VS Code",
       "explorer": "Проводник"
     },
-    "dragOverlayDesc": "Перетащите файлы или папки сюда, чтобы скопировать их в этот проект.",
-    "pasteConfirm_noAsk": "Больше не спрашивать",
     "rail": "Представления рабочей области"
   },
   "explorer": {
@@ -851,12 +717,8 @@
       "truncated": "Слишком много изменений — показана только первая часть",
       "collapseWorktrees": "Скрыть рабочие деревья",
       "diff": {
-        "truncated": "Различия усечены (большой файл)",
         "binary": "Двоичный файл — текстовых различий нет",
-        "failed": "Не удалось загрузить различия",
-        "loading": "Загрузка различий…",
-        "empty": "Нет текстовых изменений",
-        "close": "Закрыть различия"
+        "empty": "Нет текстовых изменений"
       },
       "noChanges": "Нет изменений",
       "loading": "Загрузка изменений…",
@@ -993,27 +855,13 @@
     "label": "Размышляет..."
   },
   "welcome": {
-    "linkFolder": "Открыть папку",
     "title": "Привет! Каковы ваши планы на сегодня?",
     "selectModel": "Выбрать модель",
     "quickActionFeedback": "Сообщить о проблеме",
-    "clearWorkspace": "Удалить проект",
-    "skillsMarketDetails": "Подробнее >>",
-    "quickActionStar": "Нравится? Поставьте нам звезду!",
     "useCliModel": "Выбрать модель",
     "modelSwitchNotSupported": "Список моделей будет доступен после первого подключения. Отправьте сообщение для подключения и загрузки доступных моделей.",
-    "currentWorkspace": "Текущий проект",
     "placeholder": "Отправьте сообщение, загрузите файлы, откройте папку, создайте запланированную задачу или введите / для команд...",
-    "openFolder": "Открыть папку",
-    "specifyWorkspace": "Чат в проекте",
-    "skillsMarketDesc": "Находите и активируйте навыки сообщества по запросу. Настройте один раз — доступно для всех агентов.",
-    "skillsMarket": "Маркет навыков CSBU WorkMate",
-    "none": "Нет",
-    "quickActionsTitle": "Что умеет CSBU WorkMate?",
     "newConversation": "Новый чат"
-  },
-  "officePreview": {
-    "fileWatchUnavailable": "Наблюдение за файлами в реальном времени недоступно: возможно, в системе закончились дескрипторы наблюдения. Автопросмотр новых файлов Office отключён. Увеличьте системный лимит или закройте программы, использующие много наблюдателей."
   },
   "retainedOutput": {
     "loadFull": "Load full output ({{size}})",
@@ -1058,7 +906,6 @@
       "failed": "Ошибка",
       "cancelled": "Отменено"
     },
-    "saveError": "Не удалось сохранить режим задачи",
     "contract": {
       "open": "План готов",
       "title": "План и утверждение",
@@ -1377,10 +1224,8 @@
   "taskBoard": {
     "title": "Задачи",
     "description": "Сеансы задач по этапам процесса",
-    "refresh": "Обновить",
     "loadFailed": "Не удалось загрузить задачи",
     "retry": "Повторить",
-    "emptyColumn": "Нет элементов",
     "showCancelled": "Показать отменённые",
     "noConversation": "У этого элемента нет связанного разговора",
     "columns": {

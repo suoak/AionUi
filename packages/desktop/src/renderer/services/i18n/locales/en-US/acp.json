@@ -1,11 +1,6 @@
 {
   "auth": {
-    "failed": "{{backend}} authentication failed:\n\n{{error}}\n\nPlease check your local CLI tool authentication status",
-    "console_error": "ACP authentication error details:",
-    "failed_confirm": "ACP {{backend}} authentication failed:\n\n{{error}}\n\nWould you like to go to settings page to configure now?"
-  },
-  "send": {
-    "failed": "Failed to send message: {{error}}"
+    "failed": "{{backend}} authentication failed:\n\n{{error}}\n\nPlease check your local CLI tool authentication status"
   },
   "sendbox": {
     "placeholder": "Send message to {{backend}}..."
@@ -26,7 +21,6 @@
     "unknown": "Unknown status"
   },
   "config": {
-    "reasoning_effort": "Reasoning Effort",
-    "default": "Default"
+    "reasoning_effort": "Reasoning Effort"
   }
 }

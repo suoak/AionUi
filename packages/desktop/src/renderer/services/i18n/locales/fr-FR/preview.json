@@ -11,8 +11,6 @@
     "installHint": "Assurez-vous qu'officecli est installé : npm run postinstall",
     "loading": "Démarrage de l'aperçu PPT..."
   },
-  "pathLabel": "Chemin",
-  "pptTitle": "Présentation PowerPoint",
   "closeOthers": "Fermer les autres",
   "office": {
     "serverInstall": {
@@ -35,11 +33,9 @@
     "tabLimitReached": "Limite d'onglets atteinte ({{count}}). L'onglet le plus ancien a été réutilisé.",
     "agentFirstUseContent": "Il peut ouvrir des pages, cliquer et lire du contenu dans ce panneau. Votre connexion est conservée.",
     "newTab": "Nouvel onglet",
-    "agentFirstUseAction": "Ouvrir les paramètres",
     "agentActiveTooltip": "L'agent utilise cet onglet"
   },
   "closeTabsTitle": "Fermer les onglets",
-  "pptOpenFile": "Ouvrir le fichier",
   "oversized": {
     "title": "Fichier trop volumineux pour l'aperçu",
     "downloadUnavailable": "Ce fichier est trop volumineux pour être téléchargé ici. Utilisez « Ouvrir dans le système ».",
@@ -53,7 +49,6 @@
   },
   "source": "Source",
   "loading": "Chargement...",
-  "unsavedChangesMessage": "Vous avez des modifications non enregistrées. Êtes-vous sûr de vouloir quitter la modification ?",
   "saveAndClose": "Enregistrer et fermer",
   "openSplitScreen": "Ouvrir en écran partagé",
   "openInSystemSuccess": "Ouvert dans l'application par défaut du système",
@@ -74,32 +69,20 @@
   },
   "collapsePanel": "Réduire le panneau",
   "code": "Code",
-  "closePreview": "Fermer l'aperçu",
   "mermaidTitle": "Diagramme Mermaid",
   "excel": {
-    "title": "Feuille de calcul Excel",
-    "loadFailed": "Échec du chargement du classeur Excel",
-    "convertFailed": "Échec de la conversion Excel",
-    "invalid": "Veuillez confirmer que le fichier est un document Excel valide",
-    "emptySheet": "Cette feuille de calcul ne contient pas de données",
-    "sheetCount": "{{count}} feuille(s) de calcul",
     "watch": {
       "startFailed": "Échec du démarrage de l'aperçu Excel",
       "installing": "Installation d'officecli...",
       "installHint": "Nécessite officecli. Il sera installé automatiquement.",
       "loading": "Chargement du fichier Excel..."
-    },
-    "noSheets": "Aucune feuille de calcul trouvée dans ce fichier Excel",
-    "emptySheetHint": "Vérifiez si la feuille contient des données ou des images",
-    "loading": "Chargement du classeur Excel..."
+    }
   },
   "closeWithoutSave": "Ne pas enregistrer",
   "errors": {
     "openWithoutPath": "Impossible d'ouvrir : le chemin du fichier n'est pas fourni",
-    "conversionFailed": "Échec de la conversion",
     "missingFilePath": "Chemin du fichier manquant"
   },
-  "downloadCode": "Télécharger le fichier {{language}}",
   "closeAll": "Tout fermer",
   "unsupported": {
     "title": "Aperçu non pris en charge pour ce format",
@@ -124,20 +107,15 @@
     "inspectorTooltip": "Cliquez sur les éléments de l'aperçu pour inspecter leur HTML"
   },
   "openInSystemApp": "Ouvrir dans l'application système",
-  "confirmExit": "Confirmer la sortie",
   "editor": "Éditeur",
-  "pptSystemAppHint": "Sera ouvert avec l'application système par défaut (PowerPoint, Keynote ou WPS)",
-  "downloadMarkdown": "Télécharger le fichier Markdown",
   "closeRight": "Fermer à droite",
   "closeSplitScreen": "Fermer l'écran partagé",
-  "exitEdit": "Quitter la modification",
   "addToChat": "Ajouter au chat",
   "openInPanelTooltip": "Voir dans le panneau d'aperçu",
   "save": {
     "tooltip": "Enregistrer les modifications (Ctrl/Cmd+S)",
     "clean": "Aucune modification non enregistrée"
   },
-  "edit": "Modifier",
   "downloadFile": "Télécharger le fichier",
   "closeTabMessage": "Le contenu actuel n'a pas été enregistré. Voulez-vous enregistrer avant de fermer ?",
   "word": {
@@ -146,23 +124,14 @@
       "installing": "Installation d'officecli...",
       "installHint": "Nécessite officecli. Il sera installé automatiquement.",
       "loading": "Chargement du document Word..."
-    },
-    "title": "Document Word",
-    "loadFailed": "Échec du chargement du document Word",
-    "invalid": "Veuillez confirmer que le fichier est un document Word valide",
-    "loading": "Chargement du document Word..."
+    }
   },
-  "pptShowLocation": "Afficher l'emplacement",
   "persistQuotaExceeded": "Le stockage local est plein : les onglets ouverts de ce projet ne peuvent plus être mémorisés. Fermez des onglets ou effacez les données du site.",
-  "pptOpenHint": "Cliquez sur le bouton ci-dessous pour ouvrir dans l'application système et voir le contenu complet",
   "readOnlyLabel": "Aperçu en lecture seule",
-  "openWithApp": "Ouvrir avec {{app}}",
-  "previewEffect": "Aperçu",
   "missingFile": {
     "openInNewTab": "Essayez d'ouvrir dans un nouvel onglet",
     "title": "Fichier introuvable"
   },
-  "continueEdit": "Continuer la modification",
   "unsavedChangesTitle": "Modifications non enregistrées",
   "closeTabTitle": "Fermer l'onglet",
   "closeTabsMessage": "{{count}} onglets contiennent des modifications non enregistrées. Les enregistrer avant de fermer ?",
@@ -172,7 +141,6 @@
   "restorePanel": "Restaurer",
   "closeTabsMessage_one": "{{count}} onglet contient des modifications non enregistrées. L'enregistrer avant de fermer ?",
   "closeTabsMessage_other": "{{count}} onglets contiennent des modifications non enregistrées. Les enregistrer avant de fermer ?",
-  "mermaidZoomHint": "Molette pour zoomer • Glisser pour déplacer • Échap pour fermer",
   "close": "Fermer",
   "closeUnmodified": "Fermer les non modifiés",
   "copyPath": "Copier le chemin",

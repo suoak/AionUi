@@ -1,13 +1,8 @@
 {
   "scheduledTasks": "Geplante Aufgaben",
-  "taskCount": "{{count}} Aufgabe(n)",
-  "schedule": "Zeitplan",
   "nextRun": "Nächste Ausführung",
-  "lastRun": "Letzte Ausführung",
   "lastError": "Fehler",
   "lastErrorWithDetail": "Letzter Fehler: {{error}}",
-  "message": "Nachricht",
-  "goToConversation": "Zum Gespräch gehen",
   "status": {
     "active": "Aktiv",
     "paused": "Pausiert",
@@ -16,25 +11,15 @@
     "unconfigured": "Keine geplante Aufgabe",
     "defaultPrompt": "Täglich um 10 Uhr die neuesten KI-Nachrichten suchen, zusammenfassen und einen Erkenntnisbericht ausgeben. (Bitte verwende den /cron-Skill, um eine geplante Aufgabe in CSBU WorkMate zu erstellen.)"
   },
-  "actions": {
-    "goTo": "Chat anzeigen",
-    "pause": "Pausieren",
-    "resume": "Fortsetzen",
-    "delete": "Löschen"
-  },
   "confirmDeleteWithConversations": "Soll diese geplante Aufgabe wirklich gelöscht werden? Alle Gespräche dieser Aufgabe werden ebenfalls gelöscht.",
   "deleteSuccess": "Aufgabe gelöscht",
   "pauseSuccess": "Aufgabe pausiert",
   "resumeSuccess": "Aufgabe fortgesetzt",
-  "message.badge": "Geplant",
-  "allScheduledTasks": "Alle geplanten Aufgaben",
   "noTasks": "Keine geplanten Aufgaben",
   "runNowSuccess": "Aufgabenausführung ausgelöst",
   "detail": {
     "backToAll": "Alle geplanten Aufgaben",
     "runNow": "Jetzt ausführen",
-    "description": "Beschreibung",
-    "agent": "Agent",
     "instructions": "Anweisungen",
     "repeats": "Wiederholung",
     "history": "Verlauf",
@@ -43,12 +28,6 @@
     "executionModeDescriptionNew": "Jede Ausführung startet ein neues Gespräch, der vorherige Kontext wird nicht übernommen. Ideal für wiederkehrende Berichte oder Prüfungen, die unabhängig bleiben sollen.",
     "executionModeDescriptionExisting": "Jede Ausführung setzt das gleiche Gespräch fort, frühere Ergebnisse bleiben verfügbar. Ideal für Folgeaufgaben, die auf früheren Ausführungen aufbauen.",
     "assistant": "Assistant"
-  },
-  "notification": {
-    "taskComplete": "Aufgabe abgeschlossen",
-    "scheduledTask": "Geplante Aufgabe",
-    "scheduledTaskComplete": "{{title}} - Geplante Aufgabe abgeschlossen",
-    "taskDone": "Aufgabe erledigt"
   },
   "page": {
     "newTask": "Neue Aufgabe",
@@ -62,8 +41,6 @@
     "editTask": "Geplante Aufgabe bearbeiten",
     "createSuccess": "Aufgabe erfolgreich erstellt",
     "updateSuccess": "Aufgabe erfolgreich aktualisiert",
-    "scheduleHint": "Geplante Aufgaben verwenden eine zufällige Verzögerung von einigen Minuten für die Serverleistung.",
-    "customCronWarning": "Diese Aufgabe hat einen benutzerdefinierten Zeitplan, der hier nicht bearbeitet werden kann. Das Ändern der Häufigkeit ersetzt ihn.",
     "weekday": {
       "monday": "Montag",
       "tuesday": "Dienstag",
@@ -87,23 +64,13 @@
       "frequency": "Häufigkeit",
       "cronExpr": "Cron-Ausdruck",
       "cronExprRequired": "Cron-Ausdruck ist erforderlich",
-      "scheduleDesc": "Zeitplanbeschreibung",
-      "scheduleDescRequired": "Zeitplanbeschreibung ist erforderlich",
-      "scheduleDescPlaceholder": "z.B. Jeden Montag um 9:00 Uhr",
-      "agent": "Agent",
-      "agentRequired": "Bitte einen Agenten auswählen",
-      "agentPlaceholder": "Agenten für diese Aufgabe auswählen",
       "executionMode": "Ausführungsmodus",
       "newConversation": "Neues Gespräch",
       "existingConversation": "Laufendes Gespräch",
-      "newConversationHint": "Bei jeder Ausführung neu starten",
-      "existingConversationHint": "In einem Gespräch weitermachen",
       "executionModeEditHint": "Der Ausführungsmodus kann nach der Erstellung nicht mehr geändert werden. Aufgabe löschen und neu erstellen, um den Modus zu wechseln.",
       "advancedSettings": "Erweiterte Einstellungen",
       "workspace": "Arbeitsbereich",
-      "workspaceHint": "Optional: Arbeitsbereichsordner für Dateioperationen festlegen",
       "selectFolder": "Ordner auswählen",
-      "clearFolder": "Leeren",
       "model": "Modell",
       "aionrsModelRequired": "Bitte wähle ein Modell für CSBU WorkMate",
       "aionrsNoProvider": "Keine verfügbaren Modelle",
@@ -171,14 +138,6 @@
     "preview": "Skill-Inhalt vorschau",
     "saveSuccess": "Skill gespeichert — zukünftige Ausführungen werden ihn verwenden",
     "saveFailed": "Skill speichern fehlgeschlagen"
-  },
-  "error": {
-    "alreadyExists": "Dieses Gespräch hat bereits eine geplante Aufgabe \"{{name}}\" (ID: {{id}}). Bitte aktualisiere die bestehende Aufgabe anstatt eine neue zu erstellen.",
-    "missedJob": "⏰ Geplante Aufgabe \"{{name}}\" wurde während des Systemschlafs nicht ausgeführt.\nGeplante Zeit: {{time}}\nDer Timer wurde neu gestartet und wird zur nächsten geplanten Zeit ausgeführt.",
-    "jobNotFound": "Aufgabe nicht gefunden: {{id}}",
-    "conversationNotFound": "Gespräch nicht gefunden",
-    "scheduledTimePassed": "Geplante Zeit ist abgelaufen",
-    "conversationBusy": "Gespräch nach {{count}} Versuchen noch beschäftigt"
   },
   "autopilot": {
     "title": "Autopilot",

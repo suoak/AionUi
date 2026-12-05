@@ -11,8 +11,6 @@
     "installHint": "Install OfficeCLI from the suoak/OfficeCLI releases page",
     "loading": "Starting PPT preview..."
   },
-  "pathLabel": "Path",
-  "pptTitle": "PowerPoint Presentation",
   "closeOthers": "Close Others",
   "office": {
     "serverInstall": {
@@ -35,11 +33,9 @@
     "tabLimitReached": "Browser tab limit reached ({{count}}). The oldest tab was reused.",
     "agentFirstUseContent": "It can open pages, click and read content in this panel. Your sign-in state is kept between sessions.",
     "newTab": "New tab",
-    "agentFirstUseAction": "Open settings",
     "agentActiveTooltip": "The agent is operating this tab"
   },
   "closeTabsTitle": "Close Tabs",
-  "pptOpenFile": "Open File",
   "oversized": {
     "title": "File too large to preview",
     "downloadUnavailable": "This file is too large to download here. Use “Open in system” instead.",
@@ -53,7 +49,6 @@
   },
   "source": "Source",
   "loading": "Loading...",
-  "unsavedChangesMessage": "You have unsaved changes. Are you sure you want to exit editing?",
   "saveAndClose": "Save and Close",
   "openSplitScreen": "Open split screen",
   "openInSystemSuccess": "Opened in system default app",
@@ -74,32 +69,20 @@
   },
   "collapsePanel": "Collapse panel",
   "code": "Code",
-  "closePreview": "Close preview",
   "mermaidTitle": "Mermaid Diagram",
   "excel": {
-    "title": "Excel Spreadsheet",
-    "loadFailed": "Failed to load Excel workbook",
-    "convertFailed": "Excel conversion failed",
-    "invalid": "Please confirm the file is a valid Excel document",
-    "emptySheet": "This worksheet has no data",
-    "sheetCount": "{{count}} worksheet(s)",
     "watch": {
       "startFailed": "Failed to start Excel preview",
       "installing": "Installing officecli...",
       "installHint": "Requires officecli. It will be installed automatically.",
       "loading": "Loading Excel file..."
-    },
-    "noSheets": "No worksheets found in this Excel file",
-    "emptySheetHint": "Check whether the sheet contains data or images",
-    "loading": "Loading Excel workbook..."
+    }
   },
   "closeWithoutSave": "Don't Save",
   "errors": {
     "openWithoutPath": "Unable to open: file path is not provided",
-    "conversionFailed": "Conversion failed",
     "missingFilePath": "File path is missing"
   },
-  "downloadCode": "Download {{language}} file",
   "closeAll": "Close All",
   "unsupported": {
     "title": "Preview not supported for this format",
@@ -124,20 +107,15 @@
     "inspectorTooltip": "Click preview elements to inspect their HTML"
   },
   "openInSystemApp": "Open in system app",
-  "confirmExit": "Confirm Exit",
   "editor": "Editor",
-  "pptSystemAppHint": "Will be opened with default system app (PowerPoint, Keynote, or WPS)",
-  "downloadMarkdown": "Download Markdown file",
   "closeRight": "Close Right",
   "closeSplitScreen": "Close split screen",
-  "exitEdit": "Exit Edit",
   "addToChat": "Add to chat",
   "openInPanelTooltip": "View in preview panel",
   "save": {
     "tooltip": "Save changes (Ctrl/Cmd+S)",
     "clean": "No unsaved changes"
   },
-  "edit": "Edit",
   "downloadFile": "Download file",
   "closeTabMessage": "The current content has not been saved. Do you want to save before closing?",
   "word": {
@@ -146,23 +124,14 @@
       "installing": "Installing officecli...",
       "installHint": "Requires officecli. It will be installed automatically.",
       "loading": "Loading Word document..."
-    },
-    "title": "Word Document",
-    "loadFailed": "Failed to load Word document",
-    "invalid": "Please confirm the file is a valid Word document",
-    "loading": "Loading Word document..."
+    }
   },
-  "pptShowLocation": "Show Location",
   "persistQuotaExceeded": "Local storage is full, so open tabs can no longer be remembered for this project. Close some tabs or clear site data.",
-  "pptOpenHint": "Click the button below to open in system application to view full content",
   "readOnlyLabel": "Read-only preview",
-  "openWithApp": "Open in {{app}}",
-  "previewEffect": "Preview",
   "missingFile": {
     "openInNewTab": "Try opening in a new tab",
     "title": "File not found"
   },
-  "continueEdit": "Continue Editing",
   "unsavedChangesTitle": "Unsaved Changes",
   "closeTabTitle": "Close Tab",
   "closeTabsMessage": "{{count}} tabs have unsaved changes. Save them before closing?",
@@ -172,7 +141,6 @@
   "restorePanel": "Restore",
   "closeTabsMessage_one": "{{count}} tab has unsaved changes. Save it before closing?",
   "closeTabsMessage_other": "{{count}} tabs have unsaved changes. Save them before closing?",
-  "mermaidZoomHint": "Scroll to zoom • Drag to pan • ESC to close",
   "close": "Close",
   "closeUnmodified": "Close Unmodified",
   "copyPath": "Copy Path",

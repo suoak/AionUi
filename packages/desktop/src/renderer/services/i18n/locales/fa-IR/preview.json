@@ -11,8 +11,6 @@
     "installHint": "OfficeCLI را از صفحه انتشار suoak/OfficeCLI نصب کنید",
     "loading": "در حال شروع پیش‌نمایش PPT..."
   },
-  "pathLabel": "مسیر",
-  "pptTitle": "ارائه PowerPoint",
   "closeOthers": "بستن بقیه",
   "office": {
     "serverInstall": {
@@ -35,11 +33,9 @@
     "tabLimitReached": "به سقف تعداد زبانه‌ها ({{count}}) رسیدید. قدیمی‌ترین زبانه دوباره استفاده شد.",
     "agentFirstUseContent": "می‌تواند در این پنل صفحه باز کند، کلیک کند و محتوا را بخواند. وضعیت ورود شما حفظ می‌شود.",
     "newTab": "زبانه جدید",
-    "agentFirstUseAction": "باز کردن تنظیمات",
     "agentActiveTooltip": "عامل در حال کار با این زبانه است"
   },
   "closeTabsTitle": "بستن تب‌ها",
-  "pptOpenFile": "باز کردن فایل",
   "oversized": {
     "title": "حجم فایل برای پیش‌نمایش بیش از حد زیاد است",
     "downloadUnavailable": "این فایل برای دانلود در اینجا بیش از حد بزرگ است. از «باز کردن در سیستم» استفاده کنید.",
@@ -53,7 +49,6 @@
   },
   "source": "منبع",
   "loading": "در حال بارگذاری...",
-  "unsavedChangesMessage": "تغییرات ذخیره‌نشده‌ای دارید. آیا مطمئن هستید که می‌خواهید از ویرایش خارج شوید؟",
   "saveAndClose": "ذخیره و بستن",
   "openSplitScreen": "باز کردن صفحه تقسیم‌شده",
   "openInSystemSuccess": "در برنامه پیش‌فرض سیستم باز شد",
@@ -74,32 +69,20 @@
   },
   "collapsePanel": "جمع کردن پنل",
   "code": "کد",
-  "closePreview": "بستن پیش‌نمایش",
   "mermaidTitle": "نمودار Mermaid",
   "excel": {
-    "title": "صفحه گسترده Excel",
-    "loadFailed": "بارگذاری workbook Excel ناموفق بود",
-    "convertFailed": "تبدیل Excel ناموفق بود",
-    "invalid": "لطفاً تأیید کنید که فایل یک سند Excel معتبر است",
-    "emptySheet": "این ورک‌شیت داده‌ای ندارد",
-    "sheetCount": "{{count}} ورک‌شیت",
     "watch": {
       "startFailed": "شروع پیش‌نمایش Excel ناموفق بود",
       "installing": "در حال نصب officecli...",
       "installHint": "نیاز به officecli دارد. به‌صورت خودکار نصب خواهد شد.",
       "loading": "در حال بارگذاری فایل Excel..."
-    },
-    "noSheets": "ورک‌شیتی در این فایل Excel پیدا نشد",
-    "emptySheetHint": "بررسی کنید آیا شیت شامل داده یا تصویر است",
-    "loading": "در حال بارگذاری workbook Excel..."
+    }
   },
   "closeWithoutSave": "ذخیره نکن",
   "errors": {
     "openWithoutPath": "باز کردن ممکن نیست: مسیر فایل ارائه نشده است",
-    "conversionFailed": "تبدیل ناموفق بود",
     "missingFilePath": "مسیر فایل وجود ندارد"
   },
-  "downloadCode": "دانلود فایل {{language}}",
   "closeAll": "بستن همه",
   "unsupported": {
     "title": "پیش‌نمایش این قالب پشتیبانی نمی‌شود",
@@ -124,20 +107,15 @@
     "inspectorTooltip": "روی عناصر پیش‌نمایش کلیک کنید تا HTML آن‌ها بازرسی شود"
   },
   "openInSystemApp": "باز کردن در برنامه سیستم",
-  "confirmExit": "تأیید خروج",
   "editor": "ویرایشگر",
-  "pptSystemAppHint": "با برنامه پیش‌فرض سیستم (PowerPoint، Keynote، یا WPS) باز خواهد شد",
-  "downloadMarkdown": "دانلود فایل Markdown",
   "closeRight": "بستن سمت راست",
   "closeSplitScreen": "بستن صفحه تقسیم‌شده",
-  "exitEdit": "خروج از ویرایش",
   "addToChat": "افزودن به چت",
   "openInPanelTooltip": "مشاهده در پنل پیش‌نمایش",
   "save": {
     "tooltip": "ذخیره تغییرات (Ctrl/Cmd+S)",
     "clean": "تغییر ذخیره‌نشده‌ای وجود ندارد"
   },
-  "edit": "ویرایش",
   "downloadFile": "دانلود فایل",
   "closeTabMessage": "محتوای فعلی ذخیره نشده است. آیا می‌خواهید قبل از بستن ذخیره کنید؟",
   "word": {
@@ -146,23 +124,14 @@
       "installing": "در حال نصب officecli...",
       "installHint": "نیاز به officecli دارد. به‌صورت خودکار نصب خواهد شد.",
       "loading": "در حال بارگذاری سند Word..."
-    },
-    "title": "سند Word",
-    "loadFailed": "بارگذاری سند Word ناموفق بود",
-    "invalid": "لطفاً تأیید کنید که فایل یک سند Word معتبر است",
-    "loading": "در حال بارگذاری سند Word..."
+    }
   },
-  "pptShowLocation": "نمایش موقعیت",
   "persistQuotaExceeded": "حافظه محلی پر است، بنابراین تب‌های باز این پروژه دیگر به خاطر سپرده نمی‌شوند. چند تب را ببندید یا داده‌های سایت را پاک کنید.",
-  "pptOpenHint": "روی دکمه زیر کلیک کنید تا در برنامه سیستم باز شود و محتوای کامل را مشاهده کنید",
   "readOnlyLabel": "پیش‌نمایش فقط‌خواندنی",
-  "openWithApp": "باز کردن در {{app}}",
-  "previewEffect": "پیش‌نمایش",
   "missingFile": {
     "openInNewTab": "در تب جدید باز کنید",
     "title": "فایل یافت نشد"
   },
-  "continueEdit": "ادامه ویرایش",
   "unsavedChangesTitle": "تغییرات ذخیره‌نشده",
   "closeTabTitle": "بستن تب",
   "closeTabsMessage": "{{count}} تب تغییرات ذخیره‌نشده دارند. پیش از بستن ذخیره شوند؟",
@@ -172,7 +141,6 @@
   "restorePanel": "بازگردانی",
   "closeTabsMessage_one": "{{count}} تب تغییرات ذخیره‌نشده دارند. پیش از بستن ذخیره شوند؟",
   "closeTabsMessage_other": "{{count}} تب تغییرات ذخیره‌نشده دارند. پیش از بستن ذخیره شوند؟",
-  "mermaidZoomHint": "برای بزرگنمایی اسکرول کنید • برای جابهجایی بکشید • ESC برای بستن",
   "close": "بستن",
   "closeUnmodified": "بستن تغییرنیافته‌ها",
   "copyPath": "کپی مسیر",

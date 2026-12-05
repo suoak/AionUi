@@ -1,10 +1,7 @@
 {
-  "selectAssistantHint": "Göreve başlamak için bir asistan seçin",
   "workspace": {
     "workInProject": "Projede çalış",
-    "optional": "İsteğe bağlı",
     "clearWorkspace": "Temizle",
-    "specifyWorkspace": "Proje klasörü seç",
     "searchPlaceholder": "Proje ara…",
     "noProject": "Proje Yok"
   },
@@ -27,7 +24,6 @@
       "code": "Kod",
       "research": "Araştırma ve analiz"
     },
-    "continue": "Devam et: {{name}}",
     "lock": {
       "folder": "Kullanmak için önce bir proje klasörü seçin",
       "skill": "{{skill}} becerisi gerekir — beceri kitaplığını aç"

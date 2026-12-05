@@ -1,10 +1,7 @@
 {
-  "selectAssistantHint": "Selecciona un asistente para comenzar una tarea",
   "workspace": {
     "workInProject": "Trabajar en un proyecto",
-    "optional": "Opcional",
     "clearWorkspace": "Limpiar",
-    "specifyWorkspace": "Seleccionar carpeta del proyecto",
     "searchPlaceholder": "Buscar proyectos...",
     "noProject": "Sin proyecto"
   },
@@ -27,7 +24,6 @@
       "code": "Código",
       "research": "Investigación y análisis"
     },
-    "continue": "Continuar: {{name}}",
     "lock": {
       "folder": "Elige primero una carpeta de proyecto",
       "skill": "Necesita la habilidad {{skill}}: abrir la biblioteca"

@@ -17,7 +17,6 @@ import mcp from './mcp.json';
 import acp from './acp.json';
 import codex from './codex.json';
 import tools from './tools.json';
-import google from './google.json';
 import cron from './cron.json';
 import guid from './guid.json';
 import agent from './agent.json';
@@ -39,7 +38,6 @@ export default {
   acp,
   codex,
   tools,
-  google,
   cron,
   guid,
   agent,

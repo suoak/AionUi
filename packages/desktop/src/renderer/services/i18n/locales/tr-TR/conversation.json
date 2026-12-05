@@ -79,33 +79,6 @@
     "tooltip": "Sohbet yörüngesini görüntüle",
     "empty": "Henüz günlük olayı yok",
     "loadFailed": "Sohbet yörüngesi yüklenemedi",
-    "notReconstructible": "Bu tur günlükten yeniden oluşturulamaz",
-    "modelVisible": "Modele gösterilir",
-    "hostOnly": "Yalnızca ana makine",
-    "compacted": "Sıkıştırıldı",
-    "surfaceTokens": "{{count}} yüzey token",
-    "itemCount": "{{count}} olay",
-    "pairingBalanced": "Araç çağrıları eşleştirildi",
-    "pairingOpen": "Hâlâ açık bir araç çağrısı var",
-    "toolEnforcement": {
-      "native": "Yerel",
-      "approvalGate": "Onay kapısı",
-      "observeOnly": "Yalnızca izle"
-    },
-    "lock": {
-      "none": "Sıkıştırma yok",
-      "open": "Sıkıştırma sürüyor",
-      "closed": "Sıkıştırma bitti"
-    },
-    "kind": {
-      "assistant": "Asistan",
-      "user": "Siz",
-      "tool": "Araç",
-      "turnStart": "Tur başladı",
-      "turnEnd": "Tur bitti",
-      "turnError": "Hata",
-      "hostNotice": "Ana makine olayı"
-    },
     "policy": {
       "approvalLabel": "Onay politikası",
       "approvalAsk": "Her seferinde sor",
@@ -115,79 +88,55 @@
       "saveFailed": "Ana makine politikası kaydedilemedi"
     }
   },
-  "dropdown": {
-    "presetAssistants": "Preset Assistants",
-    "cliAgents": "CLI ajanları"
-  },
   "notFound": "Konuşma bulunamadı veya silinmiş",
   "history": {
     "renameTitle": "Sohbeti Yeniden Adlandır",
     "markAsRead": "Okundu olarak işaretle",
     "deleteFailed": "Silme başarısız oldu",
     "deleteTitle": "Sil",
-    "exporting": "Exporting...",
-    "exportSuccess": "Export succeeded",
     "newConversationInProject": "Bu projede yeni konuşma",
     "createCronTask": "Zamanlanmış Görev Oluştur",
     "deleteConfirm": "Bu sohbeti silmek istediğinizden emin misiniz?",
     "deleteConfirmContent": "Bu işlem geri alınamaz.",
     "activeTaskDeleteBlocked": "Bu konuşmada hâlâ etkin bir görev var. Silmeden önce görevi durdurun.",
-    "exportTargetFolder": "Export To Folder",
-    "removeProject": "Projeyi kaldır",
-    "exportFailed": "Export failed",
     "markAsUnread": "Okunmadı olarak işaretle",
-    "exportDialogTitle": "Export Topics",
-    "exportDialogBatchDescription": "Export {{count}} selected topics' conversation records (JSON + Markdown) and project files into one ZIP package.",
     "reorderPinned": "Sabitlenmiş sohbetin sırasını değiştirmek için sürükleyin",
     "projectsSection": "Projeler",
     "batchManage": "Batch Manage",
     "pin": "Pin",
     "renamePlaceholder": "Lütfen yeni bir isim girin",
     "forkedConversation": "Çatallanmış konuşma",
-    "batchExportConfirm": "Export {{count}} selected topics?",
     "batchDeleteConfirm": "Delete {{count}} selected topics?",
     "batchNoSelection": "Please select topics first",
-    "exportCanceled": "Export canceled",
     "renameFailed": "Yeniden adlandırma başarısız oldu",
-    "exportDialogSingleDescription": "Export current topic conversation records (JSON + Markdown) and project files into a ZIP package.",
     "unpin": "Unpin",
     "selectedCount": "{{count}} selected",
     "yesterday": "Dün",
     "selectAll": "Select All",
     "batchDeleteSuccess": "{{count}} topics deleted",
-    "removeProjectConfirm": "\"{{name}}\" projesi kaldırılsın mı? Projedeki {{count}} konuşma da kaldırılacak.",
     "cancelEdit": "İptal",
-    "deleting": "Siliniyor...",
     "batchModeExit": "Exit Batch Mode",
     "confirmDelete": "Sil",
     "cancelDelete": "İptal",
     "saveName": "Kaydet",
-    "editName": "İsmi Düzenle",
     "noHistory": "Sohbet geçmişi yok",
     "forkedFrom": "“{{name}}” konuşmasından çatallandı",
     "earlier": "Daha Eski",
     "recent7Days": "Son 7 Gün",
-    "removeProjectTitle": "Projeyi kaldır",
     "pinFailed": "Pin operation failed",
-    "batchExport": "Batch Export",
     "renameSuccess": "Başarıyla yeniden adlandırıldı",
-    "exportSelectFolder": "Please select an export folder",
     "recents": "Son",
     "batchDelete": "Batch Delete",
     "conversationsSection": "Konuşmalar",
     "export": "Export",
     "rename": "Yeniden Adlandır",
     "today": "Bugün",
-    "pinned": "Pinned",
     "pinnedSection": "Pinned",
     "deleteSuccess": "Başarıyla silindi",
-    "exportDialogHint": "Folder selection follows the same interaction as changing the project.",
     "batchDeleteConfirm_one": "Delete {{count}} selected topics?",
     "batchDeleteConfirm_other": "Delete {{count}} selected topics?",
     "batchDeleteSuccess_one": "{{count}} topics deleted",
     "batchDeleteSuccess_other": "{{count}} topics deleted",
-    "removeProjectConfirm_one": "\"{{name}}\" projesi kaldırılsın mı? Projedeki {{count}} konuşma da kaldırılacak.",
-    "removeProjectConfirm_other": "\"{{name}}\" projesi kaldırılsın mı? Projedeki {{count}} konuşma da kaldırılacak.",
     "archive": "Arşivle",
     "archiveSuccess": "Arşivlendi",
     "archiveFailed": "Arşivleme başarısız",
@@ -439,18 +388,14 @@
   },
   "commandQueue": {
     "title": "Taslak kutusu",
-    "saveEdit": "Kaydet",
     "helpIntro": "Yapay zeka yanıt verirken gönderdiğin mesajlar burada bekler.",
     "emptyInput": "Kuyruktaki komutlar boş olamaz.",
     "clearConfirmTitle": "Gönderim taslak kutusu temizlensin mi?",
     "files": "{{count}} dosya",
-    "cancelEdit": "İptal",
     "inputTooLong": "Sıraya alınan komut çok uzun. Göndermeden önce kısaltın.",
     "queueFull": "Kuyruk dolu. Yeni komut eklemeden önce bazılarını kaldırın.",
     "reorder": "Sıradaki komutu yeniden sıralamak için sürükleyin",
     "edit": "Düzenle",
-    "editing": "Düzenleniyor",
-    "editPlaceholder": "Bu bekleyen komutu çalıştırılmadan önce güncelleyin.",
     "remove": "Kaldır",
     "tooManyFiles": "Bu kuyruk komutuna çok fazla dosya eklendi.",
     "pausedAfterFailure": "Sıradaki komut başlatılamadı. Devam etmek için düzenleyin, yeniden sıralayın veya kaldırın.",
@@ -459,7 +404,6 @@
     "helpAuto": ": her yanıt bittikten sonra otomatik olarak tek tek gönderilir.",
     "moreActions": "Diğer işlemler",
     "helpManual": ": gönderilmeden burada tutulur; her birini \"Şimdi gönder\" ile yolla.",
-    "help": "Yardım",
     "modeToggle": "Gönderim modunu değiştir",
     "clear": "Taslak kutusunu temizle",
     "retry": "Retry",
@@ -487,11 +431,9 @@
     "addToQueueShortcut": "⌘ + Enter / Ctrl + Enter",
     "midturnBlocked": "Bu aracı yanıt verirken araya girmek desteklenmiyor. Bunun yerine Taslak kutusuna ekle'yi kullanın.",
     "enterShortcut": "Enter",
-    "actionMode": "Gönderme eylemini seçin",
     "midturnBlockedSendHint": "This agent is still working, so the message can’t be sent directly. Save it to Draft box and send it later.",
     "addToQueueBusyHint": "Save to Draft box and send it later."
   },
-  "noAgentsAvailable": "No agents available",
   "createError": {
     "pathVariants": {
       "WORKSPACE_PATH_UNAVAILABLE": "Seçilen çalışma alanı yolu kullanılamıyor. Çalışma alanı yolu \"{{workspacePath}}\" gerçekten var ve erişilebilir olduğundan emin olun."
@@ -556,7 +498,6 @@
       "unsupported": "Desteklenmiyor",
       "loaded": "Yüklendi"
     },
-    "loaded": "Yüklü MCP",
     "selected": "Seçili MCP"
   },
   "contextUsage": {
@@ -588,9 +529,6 @@
     }
   },
   "noModelConfigured": "No model configured. Please configure in settings.",
-  "runtimePreparing": {
-    "sendboxHint": "Çalışma ortamı hazırlanıyor. İlk başlatma biraz daha uzun sürebilir."
-  },
   "skill_generator": {
     "title": "Yetenek/Kural Oluştur",
     "description": "Oluşturmak için konuşma geçmişini analiz et:",
@@ -636,11 +574,6 @@
   },
   "chat": {
     "noModelSelected": "Mevcut oturum için model seçilmedi, mesaj gönderilemiyor",
-    "quotaSwitched": "{{model}} modeline geçildi.",
-    "quotaExceededBody": "Mevcut model kotası tükendi. Devam etmek için {{model}} modeline geçilsin mi?",
-    "quotaExceededTitle": "Model kotasına ulaşıldı",
-    "switchAgentFailed": "Ajan değiştirilemedi",
-    "apiErrorNoCli": "API error occurred. No CLI agent available for fallback.",
     "processing": "İşleniyor...",
     "speech": {
       "notConfigured": "Konuşmadan yazıya dönüştürme henüz yapılandırılmadı",
@@ -651,23 +584,14 @@
       "permissionDenied": "Mikrofon izni reddedildi",
       "stopTooltip": "Kaydı durdur",
       "fileTooLarge": "Ses dosyası çok büyük",
-      "transcribingShort": "...",
       "processing": "Ses yazıya dönüştürülüyor...",
       "pickFileTooltip": "Ses dosyası seç",
-      "startShort": "Ses",
-      "stopShort": "Dur",
       "emptyTranscript": "Konuşma algılanamadı",
       "unsupported": "Bu ortamda sesli giriş kullanılamıyor",
       "genericError": "Sesli giriş başarısız oldu. Lütfen tekrar deneyin",
       "transcriptionFailed": "Ses yazıya dönüştürülemedi",
       "recordTooltipWithShortcut": "Sesli giriş cmd+M"
-    },
-    "confirmationLoadError": "Onay penceresi yüklenemedi",
-    "apiErrorSwitched": "API error, auto-switched to {{cli}} CLI",
-    "quotaExceededNoFallback": "Model kotasına ulaşıldı. Lütfen başka bir uygun modele geçin.",
-    "sendMessageTo": "{{model}} modeline mesaj gönder",
-    "apiErrorSwitchFailed": "Failed to create fallback conversation.",
-    "tryAnotherAgent": "Try another agent:"
+    }
   },
   "historySearch": {
     "title": "Sohbet içeriğini ara",
@@ -682,14 +606,10 @@
   },
   "workspace": {
     "title": "Proje",
-    "searchPlaceholder": "Dosyalarda ara...",
     "createNewConversation": "Mevcut çalışma alanında yeni sohbet oluştur",
     "search.empty": "Arama sonucu boş",
     "addFile": "Dosya Ekle",
-    "dragOverlayHint": "İpucu: seçili klasöre içe aktarmak için herhangi bir yere bırakın.",
-    "pasteConfirm_paste": "Yapıştır",
     "openWorkspace": "Proje klasörünü aç",
-    "dragOverlayTitle": "İçe aktarmak için bırakın",
     "preview": {
       "errors": {
         "timeout": "Dosya okuma zaman aşımına uğradı. Lütfen tekrar deneyin.",
@@ -700,61 +620,11 @@
       }
     },
     "refresh": "Yenile",
-    "pasteConfirm_cancel": "İptal",
     "dragFailed": "Bırakılan dosyalar içe aktarılamadı.",
-    "pasteConfirm_multipleFiles": "{{count}} dosya",
-    "pasteConfirm_message": "'{{name}}' dosyasını seçili klasöre ({{target}}) yapıştırmak istediğinizden emin misiniz?",
-    "pasteConfirm_title": "Dosyaları yapıştır",
-    "pasteConfirm_targetFolder": "Hedef klasör",
-    "empty": "Burası boş",
-    "pasteConfirm_fileName": "Dosya adı",
-    "changes": {
-      "noStaged": "Hazırlanmış değişiklik yok",
-      "tab": "Değişiklikler",
-      "stageAll": "Tüm Değişiklikleri Hazırla",
-      "filesTab": "Dosyalar",
-      "noUnstaged": "Hazırlanmamış değişiklik yok",
-      "deletions": "-{{count}} silme",
-      "insertions": "+{{count}} ekleme",
-      "staged": "Hazırlanmış Değişiklikler",
-      "unstageAll": "Tüm Hazırlamaları Geri Al",
-      "unstaged": "Değişiklikler",
-      "stage": "Hazırla",
-      "refresh": "Yenile",
-      "changedFiles": "Değişen Dosyalar",
-      "reset": "Değişiklikleri Geri Al",
-      "empty": "Henüz değişiklik yok",
-      "discard": "Değişiklikleri Sil",
-      "emptyDescription": "AI dosyaları değiştirdiğinde değişiklikler burada görünecektir",
-      "currentBranchLabel": "Geçerli dal",
-      "unstage": "Hazırlamayı Geri Al",
-      "summary": "{{count}} dosya değiştirildi"
-    },
-    "dragNoFiles": "Geçerli dosya algılanmadı. Lütfen Finder/Explorer'dan sürükleyin.",
     "temporarySpace": "Geçici Alan",
-    "emptyDescription": "Dosyalar yüklendikten veya bir klasör açıldıktan sonra burada görünecektir",
     "contextMenu": {
-      "renameTitle": "Yeniden Adlandır",
       "previewFailed": "Önizleme başarısız",
-      "openFailed": "Açılamadı",
-      "deleteFailed": "Silme başarısız",
-      "renameEmpty": "İsim boş olamaz",
-      "addToChat": "Sohbete ekle",
-      "deleteTitle": "Dosyayı sil",
-      "download": "İndir",
-      "deleteConfirm": "Bu işlem dosyayı sisteminizden silecek. Devam edilsin mi?",
-      "addedToChat": "Sohbete eklendi",
-      "preview": "Önizleme",
-      "renameSuccess": "Başarıyla yeniden adlandırıldı",
-      "downloadSuccess": "İndirme başarılı",
-      "open": "Aç",
-      "renamePlaceholder": "Yeni isim girin",
       "openLocation": "Klasörde göster",
-      "downloadFailed": "İndirme başarısız",
-      "rename": "Yeniden Adlandır",
-      "renameTimeout": "Yeniden adlandırma isteği zaman aşımına uğradı, lütfen tekrar deneyin",
-      "renameFailed": "Yeniden adlandırma başarısız",
-      "deleteSuccess": "Başarıyla silindi",
       "revealFailed": "İçeren klasör açılamadı"
     },
     "openWith": {
@@ -763,8 +633,6 @@
       "vscode": "VS Code",
       "explorer": "Dosya Gezgini"
     },
-    "dragOverlayDesc": "Dosyaları veya klasörleri bu çalışma alanına kopyalamak için buraya sürükleyin.",
-    "pasteConfirm_noAsk": "Bana tekrar sorma",
     "rail": "Çalışma alanı görünümleri"
   },
   "explorer": {
@@ -833,12 +701,8 @@
       "truncated": "Listelenecek çok fazla değişiklik var — yalnızca ilk kısım gösteriliyor",
       "collapseWorktrees": "Çalışma ağaçlarını gizle",
       "diff": {
-        "truncated": "Fark kısaltıldı (büyük dosya)",
         "binary": "İkili dosya — metin farkı yok",
-        "failed": "Fark yüklenemedi",
-        "loading": "Fark yükleniyor…",
-        "empty": "Metinsel değişiklik yok",
-        "close": "Farkı kapat"
+        "empty": "Metinsel değişiklik yok"
       },
       "noChanges": "Değişiklik yok",
       "loading": "Değişiklikler yükleniyor…",
@@ -975,27 +839,13 @@
     "label": "Düşünüyor..."
   },
   "welcome": {
-    "linkFolder": "Klasör Aç",
     "title": "Merhaba, bugünkü planın nedir?",
     "selectModel": "Model Seç",
     "quickActionFeedback": "Sorun Bildir",
-    "clearWorkspace": "Projeyi kaldır",
-    "skillsMarketDetails": "Ayrıntılar >>",
-    "quickActionStar": "Bizi beğendiniz mi? Yıldız verin!",
     "useCliModel": "Model Seç",
     "modelSwitchNotSupported": "Model listesi ilk bağlantıdan sonra kullanılabilir olacaktır. Bağlanmak ve mevcut modelleri yüklemek için önce bir mesaj gönderin.",
-    "currentWorkspace": "Mevcut Proje",
     "placeholder": "Mesaj gönder, dosya yükle, klasör aç veya komutlar için / yaz...",
-    "openFolder": "Klasör Aç",
-    "specifyWorkspace": "Projede Sohbet Et",
-    "skillsMarketDesc": "Topluluk Skills'lerini ihtiyaç duyduğunuzda arayın ve etkinleştirin. Bir kez yapılandırın, tüm Agent'larda kullanılabilir.",
-    "skillsMarket": "CSBU WorkMate Skills Market",
-    "none": "Hiçbiri",
-    "quickActionsTitle": "CSBU WorkMate neler yapabilir?",
     "newConversation": "Yeni Sohbet"
-  },
-  "officePreview": {
-    "fileWatchUnavailable": "Sistemdeki dosya izleme tanıtıcıları tükenmiş olabileceğinden canlı dosya izleme kullanılamıyor. Yeni Office dosyalarının otomatik önizlemesi devre dışı bırakıldı. Sistem sınırını artırın veya çok sayıda izleyici kullanan programları kapatın."
   },
   "retainedOutput": {
     "loadFull": "Load full output ({{size}})",
@@ -1040,7 +890,6 @@
       "failed": "Başarısız",
       "cancelled": "İptal edildi"
     },
-    "saveError": "Görev modu kaydedilemedi",
     "contract": {
       "open": "Plan hazır",
       "title": "Plan ve onay",
@@ -1359,10 +1208,8 @@
   "taskBoard": {
     "title": "Görevler",
     "description": "Görev oturumları iş akışı aşamasına göre",
-    "refresh": "Yenile",
     "loadFailed": "Görevler yüklenemedi",
     "retry": "Yeniden dene",
-    "emptyColumn": "İş öğesi yok",
     "showCancelled": "İptal edilenleri göster",
     "noConversation": "Bu iş öğesinin bağlı sohbeti yok",
     "columns": {

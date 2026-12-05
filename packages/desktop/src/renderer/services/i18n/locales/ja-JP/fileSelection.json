@@ -1,8 +1,5 @@
 {
-  "selectFile": "ファイルを選択",
-  "selectDirectory": "ディレクトリを選択",
   "pleaseSelectFile": "ファイルを選択してください",
-  "pleaseSelectDirectory": "ディレクトリを選択してください",
   "webFsPicker": {
     "loadFailed": "このディレクトリを開けません",
     "titleDirectory": "サーバー上のフォルダーを選択",

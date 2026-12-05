@@ -79,33 +79,6 @@
     "tooltip": "대화 궤적 보기",
     "empty": "저널 이벤트가 없습니다",
     "loadFailed": "대화 궤적을 불러올 수 없습니다",
-    "notReconstructible": "이 턴은 저널에서 재구성할 수 없습니다",
-    "modelVisible": "모델에 표시됨",
-    "hostOnly": "호스트 전용",
-    "compacted": "압축됨",
-    "surfaceTokens": "서피스 토큰 {{count}}개",
-    "itemCount": "이벤트 {{count}}개",
-    "pairingBalanced": "도구 호출이 짝을 이룹니다",
-    "pairingOpen": "아직 열린 도구 호출이 있습니다",
-    "toolEnforcement": {
-      "native": "네이티브",
-      "approvalGate": "승인 게이트",
-      "observeOnly": "관찰 전용"
-    },
-    "lock": {
-      "none": "압축 중이 아님",
-      "open": "압축 진행 중",
-      "closed": "압축 완료"
-    },
-    "kind": {
-      "assistant": "어시스턴트",
-      "user": "나",
-      "tool": "도구",
-      "turnStart": "턴 시작",
-      "turnEnd": "턴 종료",
-      "turnError": "오류",
-      "hostNotice": "호스트 이벤트"
-    },
     "policy": {
       "approvalLabel": "승인 정책",
       "approvalAsk": "매번 묻기",
@@ -115,79 +88,55 @@
       "saveFailed": "호스트 정책을 저장할 수 없습니다"
     }
   },
-  "dropdown": {
-    "presetAssistants": "프리셋 어시스턴트",
-    "cliAgents": "CLI 에이전트"
-  },
   "notFound": "대화를 찾을 수 없거나 삭제되었습니다",
   "history": {
     "renameTitle": "채팅 이름 변경",
     "markAsRead": "읽음으로 표시",
     "deleteFailed": "삭제에 실패했습니다",
     "deleteTitle": "삭제",
-    "exporting": "Exporting...",
-    "exportSuccess": "Export succeeded",
     "newConversationInProject": "이 프로젝트에서 새 대화",
     "createCronTask": "예약 작업 만들기",
     "deleteConfirm": "이 채팅을 삭제하시겠습니까?",
     "deleteConfirmContent": "이 작업은 실행 취소할 수 없습니다.",
     "activeTaskDeleteBlocked": "이 대화에 활성 작업이 있습니다. 삭제하기 전에 작업을 중지하세요.",
-    "exportTargetFolder": "Export To Folder",
-    "removeProject": "프로젝트 제거",
-    "exportFailed": "Export failed",
     "markAsUnread": "읽지 않음으로 표시",
-    "exportDialogTitle": "Export Topics",
-    "exportDialogBatchDescription": "Export {{count}} selected topics' conversation records (JSON + Markdown) and project files into one ZIP package.",
     "reorderPinned": "드래그하여 고정된 대화 순서 변경",
     "projectsSection": "프로젝트",
     "batchManage": "Batch Manage",
     "pin": "Pin",
     "renamePlaceholder": "새 이름을 입력하세요",
     "forkedConversation": "분기된 대화",
-    "batchExportConfirm": "Export {{count}} selected topics?",
     "batchDeleteConfirm": "Delete {{count}} selected topics?",
     "batchNoSelection": "Please select topics first",
-    "exportCanceled": "Export canceled",
     "renameFailed": "이름 변경에 실패했습니다",
-    "exportDialogSingleDescription": "Export current topic conversation records (JSON + Markdown) and project files into a ZIP package.",
     "unpin": "Unpin",
     "selectedCount": "{{count}} selected",
     "yesterday": "어제",
     "selectAll": "Select All",
     "batchDeleteSuccess": "{{count}} topics deleted",
-    "removeProjectConfirm": "\"{{name}}\" 프로젝트를 제거하시겠습니까? 프로젝트의 {{count}}개 대화도 함께 제거됩니다.",
     "cancelEdit": "취소",
-    "deleting": "삭제 중...",
     "batchModeExit": "Exit Batch Mode",
     "confirmDelete": "삭제",
     "cancelDelete": "취소",
     "saveName": "저장",
-    "editName": "이름 편집",
     "noHistory": "채팅 기록 없음",
     "forkedFrom": "“{{name}}”에서 분기됨",
     "earlier": "이전",
     "recent7Days": "최근 7일",
-    "removeProjectTitle": "프로젝트 제거",
     "pinFailed": "Pin operation failed",
-    "batchExport": "Batch Export",
     "renameSuccess": "이름이 변경되었습니다",
-    "exportSelectFolder": "Please select an export folder",
     "recents": "최근",
     "batchDelete": "Batch Delete",
     "conversationsSection": "대화",
     "export": "Export",
     "rename": "이름 변경",
     "today": "오늘",
-    "pinned": "Pinned",
     "pinnedSection": "Pinned",
     "deleteSuccess": "삭제되었습니다",
-    "exportDialogHint": "Folder selection follows the same interaction as changing the project.",
     "batchDeleteConfirm_one": "Delete {{count}} selected topics?",
     "batchDeleteConfirm_other": "Delete {{count}} selected topics?",
     "batchDeleteSuccess_one": "{{count}} topics deleted",
     "batchDeleteSuccess_other": "{{count}} topics deleted",
-    "removeProjectConfirm_one": "\"{{name}}\" 프로젝트를 제거하시겠습니까? 프로젝트의 {{count}}개 대화도 함께 제거됩니다.",
-    "removeProjectConfirm_other": "\"{{name}}\" 프로젝트를 제거하시겠습니까? 프로젝트의 {{count}}개 대화도 함께 제거됩니다.",
     "archive": "보관",
     "archiveSuccess": "보관됨",
     "archiveFailed": "보관 실패",
@@ -200,7 +149,6 @@
     "archiving": "Archiving...",
     "evolveSkill": "스킬로 만들기"
   },
-  "noAgentsAvailable": "사용 가능한 에이전트가 없습니다",
   "agentError": {
     "fallbackTitle": "에이전트가 응답하지 못했습니다",
     "notRetryable": "설정 확인 필요",
@@ -450,18 +398,14 @@
   },
   "commandQueue": {
     "title": "임시함",
-    "saveEdit": "저장",
     "helpIntro": "AI가 응답하는 동안 보낸 메시지가 여기에 임시로 보관됩니다.",
     "emptyInput": "대기 명령은 비워 둘 수 없습니다.",
     "clearConfirmTitle": "보내기 임시함을 비울까요?",
     "files": "{{count}}개 파일",
-    "cancelEdit": "취소",
     "inputTooLong": "대기열에 넣을 명령이 너무 깁니다. 줄인 뒤 다시 보내세요.",
     "queueFull": "대기열이 가득 찼습니다. 일부 명령을 제거한 뒤 다시 추가하세요.",
     "reorder": "드래그하여 대기 명령 순서 변경",
     "edit": "편집",
-    "editing": "편집 중",
-    "editPlaceholder": "실행되기 전에 이 대기 명령을 수정하세요.",
     "remove": "삭제",
     "tooManyFiles": "이 대기 명령에는 파일이 너무 많이 첨부되었습니다.",
     "pausedAfterFailure": "다음 대기 명령을 시작할 수 없습니다. 편집, 재정렬 또는 삭제 후 계속하세요.",
@@ -470,7 +414,6 @@
     "helpAuto": ": 각 응답이 끝날 때마다 자동으로 하나씩 전송됩니다.",
     "moreActions": "추가 작업",
     "helpManual": ": 자동 전송하지 않고 보관하며, 각각 \"지금 보내기\"로 전송합니다.",
-    "help": "사용 안내",
     "modeToggle": "전송 모드 전환",
     "clear": "임시함 비우기",
     "retry": "Retry",
@@ -498,7 +441,6 @@
     "addToQueueShortcut": "⌘ + Enter / Ctrl + Enter",
     "midturnBlocked": "이 에이전트가 응답하는 동안에는 끼어들기를 지원하지 않습니다. Draft box에 추가를 사용하세요.",
     "enterShortcut": "Enter",
-    "actionMode": "보내기 방식 선택",
     "midturnBlockedSendHint": "This agent is still working, so the message can’t be sent directly. Save it to Draft box and send it later.",
     "addToQueueBusyHint": "Save to Draft box and send it later."
   },
@@ -556,7 +498,6 @@
       "unsupported": "지원되지 않음",
       "loaded": "로드됨"
     },
-    "loaded": "로드된 MCP",
     "selected": "선택된 MCP"
   },
   "contextUsage": {
@@ -588,9 +529,6 @@
     }
   },
   "noModelConfigured": "모델이 설정되지 않았습니다. 설정 페이지에서 설정하세요.",
-  "runtimePreparing": {
-    "sendboxHint": "실행 환경을 준비하는 중입니다. 첫 시작은 조금 더 오래 걸릴 수 있습니다."
-  },
   "skill_generator": {
     "title": "스킬/규칙 생성",
     "description": "대화 기록을 분석하여 다음 생성:",
@@ -636,11 +574,6 @@
   },
   "chat": {
     "noModelSelected": "현재 세션에 선택된 모델이 없어 메시지를 보낼 수 없습니다",
-    "quotaSwitched": "{{model}}(으)로 전환되었습니다.",
-    "quotaExceededBody": "현재 모델 할당량이 소진되었습니다. {{model}}(으)로 전환하여 계속하시겠습니까?",
-    "quotaExceededTitle": "모델 할당량 도달",
-    "switchAgentFailed": "에이전트 전환 실패",
-    "apiErrorNoCli": "API 오류가 발생했습니다. 폴백용 CLI 에이전트가 없습니다.",
     "processing": "처리 중...",
     "speech": {
       "notConfigured": "음성 전사 설정이 아직 완료되지 않았습니다",
@@ -651,23 +584,14 @@
       "permissionDenied": "마이크 권한이 거부되었습니다",
       "stopTooltip": "녹음 중지",
       "fileTooLarge": "오디오 파일이 너무 큽니다",
-      "transcribingShort": "...",
       "processing": "오디오를 전사하는 중...",
       "pickFileTooltip": "오디오 파일 선택",
-      "startShort": "음성",
-      "stopShort": "중지",
       "emptyTranscript": "음성 내용을 인식하지 못했습니다",
       "unsupported": "현재 환경에서는 음성 입력을 사용할 수 없습니다",
       "genericError": "음성 입력에 실패했습니다. 다시 시도해 주세요",
       "transcriptionFailed": "오디오 전사에 실패했습니다",
       "recordTooltipWithShortcut": "음성 입력 cmd+M"
-    },
-    "confirmationLoadError": "확인 대화 상자 로드 실패",
-    "apiErrorSwitched": "API 오류, {{cli}} CLI로 자동 전환되었습니다",
-    "quotaExceededNoFallback": "모델 할당량에 도달했습니다. 다른 사용 가능한 모델로 전환하세요.",
-    "sendMessageTo": "{{model}}에게 메시지 보내기",
-    "apiErrorSwitchFailed": "폴백 대화 생성에 실패했습니다.",
-    "tryAnotherAgent": "다른 에이전트 시도:"
+    }
   },
   "historySearch": {
     "title": "대화 내용 검색",
@@ -682,14 +606,10 @@
   },
   "workspace": {
     "title": "프로젝트",
-    "searchPlaceholder": "파일 검색...",
     "createNewConversation": "현재 프로젝트에서 새 채팅 만들기",
     "search.empty": "검색 결과가 없습니다",
     "addFile": "파일 추가",
-    "dragOverlayHint": "팁: 아무 곳에나 놓으면 선택된 폴더로 가져옵니다.",
-    "pasteConfirm_paste": "붙여넣기",
     "openWorkspace": "프로젝트 폴더 열기",
-    "dragOverlayTitle": "놓아서 가져오기",
     "preview": {
       "errors": {
         "timeout": "파일 읽기 시간이 초과되었습니다. 다시 시도해 주세요.",
@@ -700,61 +620,11 @@
       }
     },
     "refresh": "새로고침",
-    "pasteConfirm_cancel": "취소",
     "dragFailed": "드롭된 파일을 가져오지 못했습니다.",
-    "pasteConfirm_multipleFiles": "{{count}}개 파일",
-    "pasteConfirm_message": "'{{name}}'을(를) 선택된 폴더({{target}})에 붙여넣으시겠습니까?",
-    "pasteConfirm_title": "파일 붙여넣기",
-    "pasteConfirm_targetFolder": "대상 폴더",
-    "empty": "비어 있음",
-    "pasteConfirm_fileName": "파일 이름",
-    "changes": {
-      "noStaged": "스테이지된 변경 사항 없음",
-      "tab": "변경",
-      "stageAll": "모든 변경 사항 스테이지",
-      "filesTab": "파일",
-      "noUnstaged": "스테이지되지 않은 변경 사항 없음",
-      "deletions": "-{{count}} 줄 삭제",
-      "insertions": "+{{count}} 줄 추가",
-      "staged": "스테이지된 변경 사항",
-      "unstageAll": "모든 스테이지 해제",
-      "unstaged": "변경 사항",
-      "stage": "스테이지",
-      "refresh": "새로고침",
-      "changedFiles": "변경된 파일",
-      "reset": "변경 사항 되돌리기",
-      "empty": "변경 사항 없음",
-      "discard": "변경 사항 취소",
-      "emptyDescription": "AI가 파일을 수정하면 변경 내용이 여기에 표시됩니다",
-      "currentBranchLabel": "현재 브랜치",
-      "unstage": "스테이지 해제",
-      "summary": "{{count}}개 파일 변경됨"
-    },
-    "dragNoFiles": "유효한 파일이 감지되지 않았습니다. Finder/Explorer에서 드래그하세요.",
     "temporarySpace": "임시 공간",
-    "emptyDescription": "파일을 업로드하거나 폴더를 열면 여기에 파일이 나타납니다",
     "contextMenu": {
-      "renameTitle": "이름 변경",
       "previewFailed": "미리보기 실패",
-      "openFailed": "열기 실패",
-      "deleteFailed": "삭제 실패",
-      "renameEmpty": "이름은 비어 있을 수 없습니다",
-      "addToChat": "채팅에 추가",
-      "deleteTitle": "파일 삭제",
-      "download": "다운로드",
-      "deleteConfirm": "이 파일이 시스템에서 삭제됩니다. 계속하시겠습니까?",
-      "addedToChat": "채팅에 추가됨",
-      "preview": "미리보기",
-      "renameSuccess": "이름 변경 성공",
-      "downloadSuccess": "다운로드 완료",
-      "open": "열기",
-      "renamePlaceholder": "새 이름 입력",
       "openLocation": "폴더에서 보기",
-      "downloadFailed": "다운로드 실패",
-      "rename": "이름 변경",
-      "renameTimeout": "이름 변경 요청 시간 초과, 다시 시도하세요",
-      "renameFailed": "이름 변경 실패",
-      "deleteSuccess": "삭제 성공",
       "revealFailed": "포함 폴더 열기 실패"
     },
     "openWith": {
@@ -763,8 +633,6 @@
       "vscode": "VS Code",
       "explorer": "파일 탐색기"
     },
-    "dragOverlayDesc": "파일이나 폴더를 여기로 드래그하여 이 프로젝트로 복사하세요.",
-    "pasteConfirm_noAsk": "다시 묻지 않음",
     "rail": "작업 공간 보기"
   },
   "explorer": {
@@ -833,12 +701,8 @@
       "truncated": "변경이 너무 많아 앞부분만 표시합니다",
       "collapseWorktrees": "워크트리 숨기기",
       "diff": {
-        "truncated": "차이가 잘렸습니다(큰 파일)",
         "binary": "바이너리 파일 — 텍스트 차이 없음",
-        "failed": "차이를 불러올 수 없습니다",
-        "loading": "차이 불러오는 중…",
-        "empty": "텍스트 변경 없음",
-        "close": "차이 닫기"
+        "empty": "텍스트 변경 없음"
       },
       "noChanges": "변경 사항 없음",
       "loading": "변경 사항 불러오는 중…",
@@ -975,27 +839,13 @@
     "label": "생각 중..."
   },
   "welcome": {
-    "linkFolder": "폴더 열기",
     "title": "안녕하세요, 오늘의 계획은 무엇인가요?",
     "selectModel": "모델 선택",
     "quickActionFeedback": "문제 보고",
-    "clearWorkspace": "프로젝트 제거",
-    "skillsMarketDetails": "자세히 >>",
-    "quickActionStar": "마음에 드시나요? 별을 주세요!",
     "useCliModel": "모델 선택",
     "modelSwitchNotSupported": "첫 연결 후 사용 가능한 모델 목록이 표시됩니다. 먼저 메시지를 보내 연결하고 사용 가능한 모델을 로드하세요.",
-    "currentWorkspace": "현재 프로젝트",
     "placeholder": "메시지 전송, 파일 업로드, 폴더 열기, 예약 작업 만들기 또는 / 로 명령 호출...",
-    "openFolder": "폴더 열기",
-    "specifyWorkspace": "프로젝트에서 채팅",
-    "skillsMarketDesc": "커뮤니티 Skills를 필요에 따라 검색하고 활성화. 한 번 설정하면 모든 Agent에서 사용 가능.",
-    "skillsMarket": "CSBU WorkMate Skills Market",
-    "none": "없음",
-    "quickActionsTitle": "CSBU WorkMate로 무엇을 할 수 있나요?",
     "newConversation": "새 채팅"
-  },
-  "officePreview": {
-    "fileWatchUnavailable": "시스템의 파일 감시 핸들이 부족할 수 있어 실시간 파일 감시를 사용할 수 없습니다. 새 Office 파일 자동 미리 보기가 비활성화되었습니다. 시스템 감시 제한을 늘리거나 많은 감시를 사용하는 프로그램을 종료하세요."
   },
   "retainedOutput": {
     "loadFull": "전체 출력 불러오기 ({{size}})",
@@ -1040,7 +890,6 @@
       "failed": "실패",
       "cancelled": "취소됨"
     },
-    "saveError": "작업 모드를 저장하지 못했습니다",
     "contract": {
       "open": "계획 준비됨",
       "title": "계획 및 승인",
@@ -1359,10 +1208,8 @@
   "taskBoard": {
     "title": "작업",
     "description": "워크플로 단계별 작업 세션",
-    "refresh": "새로 고침",
     "loadFailed": "작업 목록을 불러오지 못했습니다",
     "retry": "다시 시도",
-    "emptyColumn": "작업 항목 없음",
     "showCancelled": "취소된 항목 표시",
     "noConversation": "이 작업 항목에 연결된 대화가 없습니다",
     "columns": {

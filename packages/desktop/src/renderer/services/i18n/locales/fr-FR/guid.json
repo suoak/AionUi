@@ -1,10 +1,7 @@
 {
-  "selectAssistantHint": "Sélectionnez un assistant pour démarrer une tâche",
   "workspace": {
     "workInProject": "Travailler dans un projet",
-    "optional": "Facultatif",
     "clearWorkspace": "Clair",
-    "specifyWorkspace": "Sélectionnez le dossier du projet",
     "searchPlaceholder": "Rechercher des projets…",
     "noProject": "Aucun projet"
   },
@@ -27,7 +24,6 @@
       "code": "Code",
       "research": "Recherche et analyse"
     },
-    "continue": "Reprendre : {{name}}",
     "lock": {
       "folder": "Choisissez d’abord un dossier de projet",
       "skill": "Nécessite la compétence {{skill}} — ouvrir la bibliothèque"

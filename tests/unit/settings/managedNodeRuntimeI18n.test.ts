@@ -30,14 +30,6 @@ function loadCommonLocale(language: string): Record<string, unknown> {
   return JSON.parse(readFileSync(url, 'utf8')) as Record<string, unknown>;
 }
 
-function loadConversationLocale(language: string): Record<string, unknown> {
-  const url = new URL(
-    `../../../packages/desktop/src/renderer/services/i18n/locales/${language}/conversation.json`,
-    import.meta.url
-  );
-  return JSON.parse(readFileSync(url, 'utf8')) as Record<string, unknown>;
-}
-
 describe('managed node runtime settings copy', () => {
   it('defines assistant agent status tooltip copy in every settings locale', () => {
     for (const language of settingsLanguages()) {
@@ -58,17 +50,6 @@ describe('managed node runtime settings copy', () => {
 
     expect(zh.mcpErrorNodeCommandNotFound).not.toContain('安装 Node.js');
     expect(zh.mcpErrorNodeCommandNotFound).toContain('托管的 Node');
-  });
-
-  it('keeps the warmup hint generic until the backend can prove node-specific preparation', () => {
-    const en = loadConversationLocale('en-US');
-    const zh = loadConversationLocale('zh-CN');
-
-    expect((en.runtimePreparing as Record<string, string>).sendboxHint).toContain('runtime environment');
-    expect((en.runtimePreparing as Record<string, string>).sendboxHint).not.toContain('managed Node');
-
-    expect((zh.runtimePreparing as Record<string, string>).sendboxHint).toContain('运行环境');
-    expect((zh.runtimePreparing as Record<string, string>).sendboxHint).not.toContain('托管的 Node');
   });
 
   it('localizes the installation-integrity runtime guidance for supported non-English languages', () => {

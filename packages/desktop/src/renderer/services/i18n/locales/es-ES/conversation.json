@@ -79,33 +79,6 @@
     "tooltip": "Ver la trayectoria de la conversación",
     "empty": "Aún no hay eventos del diario",
     "loadFailed": "No se pudo cargar la trayectoria de la conversación",
-    "notReconstructible": "Este turno no se puede reconstruir desde el diario",
-    "modelVisible": "Visible para el modelo",
-    "hostOnly": "Solo host",
-    "compacted": "Compactado",
-    "surfaceTokens": "{{count}} tokens de superficie",
-    "itemCount": "{{count}} eventos",
-    "pairingBalanced": "Las llamadas a herramientas están emparejadas",
-    "pairingOpen": "Hay una llamada a herramienta aún abierta",
-    "toolEnforcement": {
-      "native": "Nativo",
-      "approvalGate": "Puerta de aprobación",
-      "observeOnly": "Solo observar"
-    },
-    "lock": {
-      "none": "Sin compactación",
-      "open": "Compactación en curso",
-      "closed": "Compactación finalizada"
-    },
-    "kind": {
-      "assistant": "Asistente",
-      "user": "Tú",
-      "tool": "Herramienta",
-      "turnStart": "Turno iniciado",
-      "turnEnd": "Turno finalizado",
-      "turnError": "Error",
-      "hostNotice": "Evento del host"
-    },
     "policy": {
       "approvalLabel": "Política de aprobación",
       "approvalAsk": "Preguntar cada vez",
@@ -115,79 +88,55 @@
       "saveFailed": "No se pudo guardar la política del host"
     }
   },
-  "dropdown": {
-    "presetAssistants": "Asistentes preconfigurados",
-    "cliAgents": "Agentes CLI"
-  },
   "notFound": "Conversación no encontrada o ha sido eliminada",
   "history": {
     "renameTitle": "Renombrar chat",
     "markAsRead": "Marcar como leído",
     "deleteFailed": "Error al eliminar",
     "deleteTitle": "Eliminar",
-    "exporting": "Exportando...",
-    "exportSuccess": "Exportación exitosa",
     "newConversationInProject": "Nuevo chat en este proyecto",
     "createCronTask": "Crear tarea programada",
     "deleteConfirm": "¿Estás seguro de que deseas eliminar este chat?",
     "deleteConfirmContent": "Esta acción no se puede deshacer.",
     "activeTaskDeleteBlocked": "Esta conversación aún tiene una tarea activa. Detén la tarea antes de eliminarla.",
-    "exportTargetFolder": "Exportar a carpeta",
-    "removeProject": "Quitar proyecto",
-    "exportFailed": "Error en la exportación",
     "markAsUnread": "Marcar como no leído",
-    "exportDialogTitle": "Exportar temas",
-    "exportDialogBatchDescription": "Exporta los registros de conversación de {{count}} temas seleccionados (JSON + Markdown) y los archivos del proyecto en un paquete ZIP.",
     "reorderPinned": "Arrastra para reordenar la conversación fijada",
     "projectsSection": "Proyectos",
     "batchManage": "Gestión por lotes",
     "pin": "Fijar",
     "renamePlaceholder": "Ingresa un nuevo nombre",
     "forkedConversation": "Conversación bifurcada",
-    "batchExportConfirm": "¿Exportar {{count}} temas seleccionados?",
     "batchDeleteConfirm": "¿Eliminar {{count}} temas seleccionados?",
     "batchNoSelection": "Por favor selecciona temas primero",
-    "exportCanceled": "Exportación cancelada",
     "renameFailed": "Error al renombrar",
-    "exportDialogSingleDescription": "Exporta los registros de conversación del tema actual (JSON + Markdown) y los archivos del proyecto en un paquete ZIP.",
     "unpin": "Desfijar",
     "selectedCount": "{{count}} seleccionados",
     "yesterday": "Ayer",
     "selectAll": "Seleccionar todo",
     "batchDeleteSuccess": "{{count}} temas eliminados",
-    "removeProjectConfirm": "¿Quitar el proyecto \"{{name}}\"? Sus {{count}} conversación(es) también se quitarán.",
     "cancelEdit": "Cancelar",
-    "deleting": "Eliminando...",
     "batchModeExit": "Salir del modo por lotes",
     "confirmDelete": "Eliminar",
     "cancelDelete": "Cancelar",
     "saveName": "Guardar",
-    "editName": "Editar nombre",
     "noHistory": "Sin historial de chats",
     "forkedFrom": "Bifurcada de “{{name}}”",
     "earlier": "Anterior",
     "recent7Days": "Últimos 7 días",
-    "removeProjectTitle": "Quitar proyecto",
     "pinFailed": "Error en la operación de fijar",
-    "batchExport": "Exportar por lotes",
     "renameSuccess": "Renombrado correctamente",
-    "exportSelectFolder": "Por favor selecciona una carpeta de exportación",
     "recents": "Recientes",
     "batchDelete": "Eliminar por lotes",
     "conversationsSection": "Conversaciones",
     "export": "Exportar",
     "rename": "Renombrar",
-    "pinned": "Fijado",
     "today": "Hoy",
     "pinnedSection": "Fijados",
     "deleteSuccess": "Eliminado correctamente",
-    "exportDialogHint": "La selección de carpeta sigue la misma interacción que cambiar el proyecto.",
     "batchDeleteConfirm_one": "¿Eliminar {{count}} tema seleccionado?",
     "batchDeleteConfirm_other": "¿Eliminar {{count}} temas seleccionados?",
     "batchDeleteSuccess_one": "{{count}} tema eliminado",
     "batchDeleteSuccess_other": "{{count}} temas eliminados",
-    "removeProjectConfirm_one": "¿Quitar el proyecto \"{{name}}\"? Su {{count}} conversación también se quitará.",
-    "removeProjectConfirm_other": "¿Quitar el proyecto \"{{name}}\"? Sus {{count}} conversaciones también se quitarán.",
     "archive": "Archivar",
     "archiveSuccess": "Archivado",
     "archiveFailed": "Error al archivar",
@@ -200,7 +149,6 @@
     "archiving": "Archiving...",
     "evolveSkill": "Convertir en habilidad"
   },
-  "noAgentsAvailable": "Sin agentes disponibles",
   "agentError": {
     "fallbackTitle": "El agente no pudo responder",
     "notRetryable": "Requiere configuración",
@@ -450,18 +398,14 @@
   },
   "commandQueue": {
     "title": "Borradores",
-    "saveEdit": "Guardar",
     "helpIntro": "Los mensajes que envías mientras la IA responde esperan aquí.",
     "emptyInput": "Los comandos en cola no pueden estar vacíos.",
     "clearConfirmTitle": "¿Vaciar la bandeja de borradores de envío?",
     "files": "{{count}} archivos",
-    "cancelEdit": "Cancelar",
     "inputTooLong": "Este comando en cola es demasiado largo. Acórtalo antes de enviar.",
     "queueFull": "La cola está llena. Quita un comando antes de agregar más.",
     "reorder": "Arrastrar para reordenar el comando en cola",
     "edit": "Editar",
-    "editing": "Editando",
-    "editPlaceholder": "Actualiza el comando en cola antes de que se ejecute.",
     "remove": "Quitar",
     "tooManyFiles": "Hay demasiados archivos adjuntos en este comando en cola.",
     "pausedAfterFailure": "El siguiente comando en cola no pudo iniciar. Edítalo, reordénalo o quítalo para continuar.",
@@ -470,7 +414,6 @@
     "helpAuto": ": se envían automáticamente uno a uno cuando termina cada respuesta.",
     "moreActions": "Más acciones",
     "helpManual": ": se guardan aquí sin enviar; envía cada uno con Enviar ahora.",
-    "help": "Ayuda",
     "modeToggle": "Cambiar modo de envío",
     "clear": "Vaciar borradores",
     "retry": "Retry",
@@ -498,7 +441,6 @@
     "addToQueueShortcut": "⌘ + Enter / Ctrl + Enter",
     "midturnBlocked": "No se admite interrumpir mientras este agente está respondiendo. Usa Añadir al buzón de borradores en su lugar.",
     "enterShortcut": "Enter",
-    "actionMode": "Elegir acción de envío",
     "midturnBlockedSendHint": "This agent is still working, so the message can’t be sent directly. Save it to Draft box and send it later.",
     "addToQueueBusyHint": "Save to Draft box and send it later."
   },
@@ -556,7 +498,6 @@
       "unsupported": "No compatible",
       "loaded": "Cargado"
     },
-    "loaded": "MCP cargado",
     "selected": "MCP seleccionado"
   },
   "contextUsage": {
@@ -588,9 +529,6 @@
     }
   },
   "noModelConfigured": "Sin modelo configurado. Por favor configura uno en ajustes.",
-  "runtimePreparing": {
-    "sendboxHint": "Preparando el entorno de ejecución. El primer inicio puede tardar un poco más."
-  },
   "skill_generator": {
     "title": "Generar habilidad/regla",
     "description": "Analizar el historial de conversación para generar:",
@@ -636,11 +574,6 @@
   },
   "chat": {
     "noModelSelected": "No hay modelo seleccionado para la sesión actual, no se puede enviar el mensaje",
-    "quotaSwitched": "Cambiado a {{model}}.",
-    "quotaExceededBody": "La cuota del modelo actual se agotó. ¿Cambiar a {{model}} para continuar?",
-    "quotaExceededTitle": "Cuota del modelo alcanzada",
-    "switchAgentFailed": "Error al cambiar de agente",
-    "apiErrorNoCli": "Ocurrió un error de API. No hay agente CLI disponible como alternativa.",
     "processing": "Procesando...",
     "speech": {
       "notConfigured": "El reconocimiento de voz aún no está configurado",
@@ -651,23 +584,14 @@
       "permissionDenied": "Se denegó el permiso del micrófono",
       "stopTooltip": "Detener grabación",
       "fileTooLarge": "El archivo de audio es demasiado grande",
-      "transcribingShort": "...",
       "processing": "Transcribiendo audio...",
       "pickFileTooltip": "Seleccionar un archivo de audio",
-      "startShort": "Mic",
-      "stopShort": "Detener",
       "emptyTranscript": "No se detectó ningún discurso",
       "unsupported": "La entrada de voz no está disponible en este entorno",
       "genericError": "Error en la entrada de voz. Por favor intenta de nuevo",
       "transcriptionFailed": "Error en la transcripción de audio",
       "recordTooltipWithShortcut": "Entrada de voz cmd+M"
-    },
-    "confirmationLoadError": "Error al cargar el diálogo de confirmación",
-    "apiErrorSwitched": "Error de API, cambiado automáticamente a {{cli}} CLI",
-    "quotaExceededNoFallback": "Cuota del modelo alcanzada. Por favor cambia a otro modelo disponible.",
-    "sendMessageTo": "Enviar mensaje a {{model}}",
-    "apiErrorSwitchFailed": "Error al crear la conversación alternativa.",
-    "tryAnotherAgent": "Prueba otro agente:"
+    }
   },
   "historySearch": {
     "title": "Buscar en el contenido de conversaciones",
@@ -682,14 +606,10 @@
   },
   "workspace": {
     "title": "Proyecto",
-    "searchPlaceholder": "Buscar archivos...",
     "createNewConversation": "Crear nuevo chat en el proyecto actual",
     "search.empty": "El resultado de búsqueda está vacío",
     "addFile": "Agregar archivo",
-    "dragOverlayHint": "Consejo: suelta en cualquier lugar para importar en la carpeta seleccionada.",
-    "pasteConfirm_paste": "Pegar",
     "openWorkspace": "Abrir carpeta del proyecto",
-    "dragOverlayTitle": "Soltar para importar",
     "preview": {
       "errors": {
         "timeout": "Tiempo de lectura del archivo agotado. Por favor reintenta.",
@@ -700,61 +620,11 @@
       }
     },
     "refresh": "Actualizar",
-    "pasteConfirm_cancel": "Cancelar",
     "dragFailed": "Error al importar los archivos arrastrados.",
-    "pasteConfirm_multipleFiles": "{{count}} archivos",
-    "pasteConfirm_message": "¿Estás seguro de que deseas pegar '{{name}}' en la carpeta seleccionada ({{target}})?",
-    "pasteConfirm_title": "Pegar archivos",
-    "pasteConfirm_targetFolder": "Carpeta destino",
-    "empty": "Está vacío",
-    "pasteConfirm_fileName": "Nombre del archivo",
-    "changes": {
-      "noStaged": "Sin cambios preparados",
-      "tab": "Cambios",
-      "stageAll": "Preparar todos los cambios",
-      "filesTab": "Archivos",
-      "noUnstaged": "Sin cambios sin preparar",
-      "deletions": "-{{count}} eliminaciones",
-      "insertions": "+{{count}} inserciones",
-      "staged": "Cambios preparados",
-      "unstageAll": "Despreparar todos los cambios",
-      "unstaged": "Cambios",
-      "stage": "Preparar",
-      "refresh": "Actualizar",
-      "changedFiles": "Archivos modificados",
-      "reset": "Revertir cambios",
-      "empty": "Sin cambios aún",
-      "discard": "Descartar cambios",
-      "emptyDescription": "Los cambios de archivos aparecerán aquí cuando la IA modifique archivos",
-      "currentBranchLabel": "Rama actual",
-      "unstage": "Despreparar",
-      "summary": "{{count}} archivo(s) modificado(s)"
-    },
-    "dragNoFiles": "No se detectaron archivos válidos. Por favor arrastra desde el Explorador.",
     "temporarySpace": "Espacio temporal",
-    "emptyDescription": "Los archivos aparecerán aquí después de subirlos o abrir una carpeta",
     "contextMenu": {
-      "renameTitle": "Renombrar",
       "previewFailed": "Error en la vista previa",
-      "openFailed": "Error al abrir",
-      "deleteFailed": "Error al eliminar",
-      "renameEmpty": "El nombre no puede estar vacío",
-      "addToChat": "Agregar al chat",
-      "deleteTitle": "Eliminar archivo",
-      "download": "Descargar",
-      "deleteConfirm": "Esto eliminará el archivo de tu sistema. ¿Continuar?",
-      "addedToChat": "Agregado al chat",
-      "preview": "Vista previa",
-      "renameSuccess": "Renombrado correctamente",
-      "downloadSuccess": "Descarga exitosa",
-      "open": "Abrir",
-      "renamePlaceholder": "Ingresa el nuevo nombre",
       "openLocation": "Mostrar en carpeta",
-      "downloadFailed": "Error en la descarga",
-      "rename": "Renombrar",
-      "renameTimeout": "La solicitud de renombramiento expiró, por favor intenta de nuevo",
-      "renameFailed": "Error al renombrar",
-      "deleteSuccess": "Eliminado correctamente",
       "revealFailed": "Error al abrir la carpeta contenedora"
     },
     "openWith": {
@@ -763,8 +633,6 @@
       "vscode": "VS Code",
       "explorer": "Explorador de archivos"
     },
-    "dragOverlayDesc": "Arrastra archivos o carpetas aquí para copiarlos en este proyecto.",
-    "pasteConfirm_noAsk": "No volver a preguntar",
     "rail": "Vistas del espacio de trabajo"
   },
   "explorer": {
@@ -833,12 +701,8 @@
       "truncated": "Demasiados cambios para listar — mostrando solo la primera parte",
       "collapseWorktrees": "Ocultar árboles de trabajo",
       "diff": {
-        "truncated": "Diferencias truncadas (archivo grande)",
         "binary": "Archivo binario — sin diferencias de texto",
-        "failed": "No se pudieron cargar las diferencias",
-        "loading": "Cargando diferencias…",
-        "empty": "Sin cambios de texto",
-        "close": "Cerrar diferencias"
+        "empty": "Sin cambios de texto"
       },
       "noChanges": "Sin cambios",
       "loading": "Cargando cambios…",
@@ -975,27 +839,13 @@
     "label": "Pensando..."
   },
   "welcome": {
-    "linkFolder": "Abrir carpeta",
     "title": "Hola, ¿qué tienes planeado hoy?",
     "selectModel": "Seleccionar modelo",
     "quickActionFeedback": "Reportar problema",
-    "clearWorkspace": "Quitar proyecto",
-    "skillsMarketDetails": "Ver más >>",
-    "quickActionStar": "¿Te gusta? ¡Danos una estrella!",
     "useCliModel": "Seleccionar modelo",
     "modelSwitchNotSupported": "La lista de modelos estará disponible después de la primera conexión. Envía un mensaje para conectar y cargar los modelos disponibles.",
-    "currentWorkspace": "Proyecto actual",
     "placeholder": "Envía un mensaje, sube archivos, abre una carpeta, crea una tarea programada o escribe / para ver los comandos...",
-    "openFolder": "Abrir carpeta",
-    "specifyWorkspace": "Chatear en proyecto",
-    "skillsMarketDesc": "Busca y activa habilidades de la comunidad según sea necesario. Configúralo una vez, disponible para todos los asistentes.",
-    "skillsMarket": "Mercado de habilidades de CSBU WorkMate",
-    "none": "Ninguno",
-    "quickActionsTitle": "¿Qué puede hacer CSBU WorkMate?",
     "newConversation": "Nuevo chat"
-  },
-  "officePreview": {
-    "fileWatchUnavailable": "La supervisión de archivos en tiempo real no está disponible porque el sistema puede haberse quedado sin identificadores de supervisión. La vista previa automática de nuevos archivos de Office está desactivada. Aumenta el límite del sistema o cierra programas que usen muchos supervisores."
   },
   "retainedOutput": {
     "loadFull": "Load full output ({{size}})",
@@ -1040,7 +890,6 @@
       "failed": "Fallido",
       "cancelled": "Cancelado"
     },
-    "saveError": "No se pudo guardar el modo de tarea",
     "contract": {
       "open": "Plan listo",
       "title": "Plan y aprobación",
@@ -1359,10 +1208,8 @@
   "taskBoard": {
     "title": "Tareas",
     "description": "Sesiones de tareas por etapa del flujo",
-    "refresh": "Actualizar",
     "loadFailed": "No se pudieron cargar las tareas",
     "retry": "Reintentar",
-    "emptyColumn": "Sin elementos",
     "showCancelled": "Mostrar canceladas",
     "noConversation": "Este elemento no tiene conversación vinculada",
     "columns": {

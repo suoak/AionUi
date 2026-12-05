@@ -79,33 +79,6 @@
     "tooltip": "会話の軌跡を表示",
     "empty": "ジャーナルイベントはまだありません",
     "loadFailed": "会話の軌跡を読み込めませんでした",
-    "notReconstructible": "このターンはジャーナルから再構築できません",
-    "modelVisible": "モデルに表示",
-    "hostOnly": "ホストのみ",
-    "compacted": "圧縮済み",
-    "surfaceTokens": "サーフェストークン {{count}}",
-    "itemCount": "{{count}} 件のイベント",
-    "pairingBalanced": "ツール呼び出しは対になっています",
-    "pairingOpen": "未完了のツール呼び出しがあります",
-    "toolEnforcement": {
-      "native": "ネイティブ",
-      "approvalGate": "承認ゲート",
-      "observeOnly": "観察のみ"
-    },
-    "lock": {
-      "none": "圧縮していません",
-      "open": "圧縮中",
-      "closed": "圧縮完了"
-    },
-    "kind": {
-      "assistant": "アシスタント",
-      "user": "あなた",
-      "tool": "ツール",
-      "turnStart": "ターン開始",
-      "turnEnd": "ターン終了",
-      "turnError": "エラー",
-      "hostNotice": "ホストイベント"
-    },
     "policy": {
       "approvalLabel": "承認ポリシー",
       "approvalAsk": "毎回確認する",
@@ -115,79 +88,55 @@
       "saveFailed": "ホストポリシーを保存できませんでした"
     }
   },
-  "dropdown": {
-    "presetAssistants": "プリセットアシスタント",
-    "cliAgents": "CLI エージェント"
-  },
   "notFound": "会話が存在しないか、削除されました",
   "history": {
     "renameTitle": "チャット名を変更",
     "markAsRead": "既読にする",
     "deleteFailed": "削除に失敗しました",
     "deleteTitle": "削除",
-    "exporting": "Exporting...",
-    "exportSuccess": "Export succeeded",
     "newConversationInProject": "このプロジェクト内で新しい会話",
     "createCronTask": "スケジュールタスクを作成",
     "deleteConfirm": "このチャットを削除してもよろしいですか？",
     "deleteConfirmContent": "この操作は元に戻せません。",
     "activeTaskDeleteBlocked": "この会話には実行中のタスクがあります。削除する前にタスクを停止してください。",
-    "exportTargetFolder": "Export To Folder",
-    "removeProject": "プロジェクトを削除",
-    "exportFailed": "Export failed",
     "markAsUnread": "未読にする",
-    "exportDialogTitle": "Export Topics",
-    "exportDialogBatchDescription": "Export {{count}} selected topics' conversation records (JSON + Markdown) and project files into one ZIP package.",
     "reorderPinned": "ドラッグしてピン留め会話の順序を変更",
     "projectsSection": "プロジェクト",
     "batchManage": "Batch Manage",
     "pin": "Pin",
     "renamePlaceholder": "新しい名前を入力してください",
     "forkedConversation": "分岐した会話",
-    "batchExportConfirm": "Export {{count}} selected topics?",
     "batchDeleteConfirm": "Delete {{count}} selected topics?",
     "batchNoSelection": "Please select topics first",
-    "exportCanceled": "Export canceled",
     "renameFailed": "名前の変更に失敗しました",
-    "exportDialogSingleDescription": "Export current topic conversation records (JSON + Markdown) and project files into a ZIP package.",
     "unpin": "Unpin",
     "selectedCount": "{{count}} selected",
     "yesterday": "昨日",
     "selectAll": "Select All",
     "batchDeleteSuccess": "{{count}} topics deleted",
-    "removeProjectConfirm": "プロジェクト「{{name}}」を削除しますか？プロジェクト内の {{count}} 件の会話も削除されます。",
     "cancelEdit": "キャンセル",
-    "deleting": "削除中...",
     "batchModeExit": "Exit Batch Mode",
     "confirmDelete": "削除",
     "cancelDelete": "キャンセル",
     "saveName": "保存",
-    "editName": "名前を編集",
     "noHistory": "チャット履歴はありません",
     "forkedFrom": "「{{name}}」から分岐",
     "earlier": "それ以前",
     "recent7Days": "過去7日間",
-    "removeProjectTitle": "プロジェクトを削除",
     "pinFailed": "Pin operation failed",
-    "batchExport": "Batch Export",
     "renameSuccess": "名前を変更しました",
-    "exportSelectFolder": "Please select an export folder",
     "recents": "最近",
     "batchDelete": "Batch Delete",
     "conversationsSection": "会話",
     "export": "Export",
     "rename": "名前を変更",
     "today": "今日",
-    "pinned": "Pinned",
     "pinnedSection": "Pinned",
     "deleteSuccess": "削除しました",
-    "exportDialogHint": "Folder selection follows the same interaction as changing the project.",
     "batchDeleteConfirm_one": "Delete {{count}} selected topics?",
     "batchDeleteConfirm_other": "Delete {{count}} selected topics?",
     "batchDeleteSuccess_one": "{{count}} topics deleted",
     "batchDeleteSuccess_other": "{{count}} topics deleted",
-    "removeProjectConfirm_one": "プロジェクト「{{name}}」を削除しますか？プロジェクト内の {{count}} 件の会話も削除されます。",
-    "removeProjectConfirm_other": "プロジェクト「{{name}}」を削除しますか？プロジェクト内の {{count}} 件の会話も削除されます。",
     "archive": "アーカイブ",
     "archiveSuccess": "アーカイブしました",
     "archiveFailed": "アーカイブに失敗しました",
@@ -200,7 +149,6 @@
     "archiving": "Archiving...",
     "evolveSkill": "スキルに抽出"
   },
-  "noAgentsAvailable": "利用可能なエージェントはありません",
   "agentError": {
     "fallbackTitle": "エージェントが応答できませんでした",
     "notRetryable": "設定の確認が必要です",
@@ -450,18 +398,14 @@
   },
   "commandQueue": {
     "title": "ドラフトボックス",
-    "saveEdit": "保存",
     "helpIntro": "AI の返信中に送信したメッセージはここに一時保存されます。",
     "emptyInput": "キュー中の指示を空にはできません。",
     "clearConfirmTitle": "送信ドラフトボックスをクリアしますか？",
     "files": "{{count}} 個のファイル",
-    "cancelEdit": "キャンセル",
     "inputTooLong": "キューに追加する指示が長すぎます。短くしてから送信してください。",
     "queueFull": "キューがいっぱいです。追加する前にいくつか削除してください。",
     "reorder": "ドラッグしてキュー内コマンドの順序を変更",
     "edit": "編集",
-    "editing": "編集中",
-    "editPlaceholder": "実行される前に、この待機中の指示を修正できます。",
     "remove": "削除",
     "tooManyFiles": "このキュー中の指示にはファイルが多すぎます。",
     "pausedAfterFailure": "次のキュー中の指示を開始できませんでした。編集、並べ替え、または削除して続行してください。",
@@ -470,7 +414,6 @@
     "helpAuto": "：各返信が終わるたびに自動で順番に送信します。",
     "moreActions": "その他の操作",
     "helpManual": "：自動送信せず保管し、各メッセージを「今すぐ送信」で送ります。",
-    "help": "使い方",
     "modeToggle": "送信モードを切り替え",
     "clear": "ドラフトボックスをクリア",
     "retry": "Retry",
@@ -498,7 +441,6 @@
     "addToQueueShortcut": "⌘ + Enter / Ctrl + Enter",
     "midturnBlocked": "このエージェントが応答中は割り込みができません。「下書きボックスに追加」をご利用ください。",
     "enterShortcut": "Enter",
-    "actionMode": "送信方法を選択",
     "midturnBlockedSendHint": "This agent is still working, so the message can’t be sent directly. Save it to Draft box and send it later.",
     "addToQueueBusyHint": "Save to Draft box and send it later."
   },
@@ -556,7 +498,6 @@
       "unsupported": "非対応",
       "loaded": "読み込み済み"
     },
-    "loaded": "ロード済み MCP",
     "selected": "選択済み MCP"
   },
   "contextUsage": {
@@ -588,9 +529,6 @@
     }
   },
   "noModelConfigured": "モデルが設定されていません。設定ページで設定してください。",
-  "runtimePreparing": {
-    "sendboxHint": "実行環境を準備しています。初回起動は少し時間がかかる場合があります。"
-  },
   "skill_generator": {
     "title": "Generate Skill/Rule",
     "description": "Analyze conversation history to generate:",
@@ -636,11 +574,6 @@
   },
   "chat": {
     "noModelSelected": "現在のセッションでモデルが選択されていないため、メッセージを送信できません",
-    "quotaSwitched": "{{model}}に切り替えました。",
-    "quotaExceededBody": "現在のモデルの上限に達しました。{{model}}に切り替えて続行しますか？",
-    "quotaExceededTitle": "モデルの上限に達しました",
-    "switchAgentFailed": "エージェントの切り替えに失敗しました",
-    "apiErrorNoCli": "APIエラーが発生しました。フォールバック用のCLIエージェントがありません。",
     "processing": "処理中……",
     "speech": {
       "notConfigured": "音声文字起こしがまだ設定されていません",
@@ -651,23 +584,14 @@
       "permissionDenied": "マイク権限が拒否されました",
       "stopTooltip": "録音を停止",
       "fileTooLarge": "音声ファイルが大きすぎます",
-      "transcribingShort": "...",
       "processing": "音声を文字起こし中...",
       "pickFileTooltip": "音声ファイルを選択",
-      "startShort": "音声",
-      "stopShort": "停止",
       "emptyTranscript": "音声内容を認識できませんでした",
       "unsupported": "この環境では音声入力を利用できません",
       "genericError": "音声入力に失敗しました。もう一度お試しください",
       "transcriptionFailed": "音声の文字起こしに失敗しました",
       "recordTooltipWithShortcut": "音声入力 cmd+M"
-    },
-    "confirmationLoadError": "確認ダイアログの読み込みに失敗しました",
-    "apiErrorSwitched": "APIエラー、{{cli}} CLIに自動切り替えしました",
-    "quotaExceededNoFallback": "現在のモデルの上限に達しました。別の利用可能なモデルに切り替えてください。",
-    "sendMessageTo": "{{model}}にメッセージを送信",
-    "apiErrorSwitchFailed": "フォールバック会話の作成に失敗しました。",
-    "tryAnotherAgent": "別のエージェントを試す："
+    }
   },
   "historySearch": {
     "title": "会話内容を検索",
@@ -682,14 +606,10 @@
   },
   "workspace": {
     "title": "プロジェクト",
-    "searchPlaceholder": "ファイルを検索...",
     "createNewConversation": "現在のプロジェクトで新しいチャットを作成",
     "search.empty": "検索結果は空です",
     "addFile": "ファイルを追加",
-    "dragOverlayHint": "ヒント：フォルダー選択中は、そのフォルダーに直接取り込まれます。",
-    "pasteConfirm_paste": "貼り付け",
     "openWorkspace": "プロジェクトフォルダを開く",
-    "dragOverlayTitle": "ドラッグして取り込み",
     "preview": {
       "errors": {
         "timeout": "ファイルの読み込みがタイムアウトしました。再試行してください。",
@@ -700,61 +620,11 @@
       }
     },
     "refresh": "更新",
-    "pasteConfirm_cancel": "キャンセル",
     "dragFailed": "ファイルの取り込みに失敗しました。",
-    "pasteConfirm_multipleFiles": "{{count}} 個のファイル",
-    "pasteConfirm_message": "'{{name}}' を選択したフォルダー ({{target}}) に貼り付けてもよろしいですか？",
-    "pasteConfirm_title": "ファイルを貼り付け",
-    "pasteConfirm_targetFolder": "ターゲットフォルダー",
-    "empty": "プロジェクトが空です",
-    "pasteConfirm_fileName": "ファイル名",
-    "changes": {
-      "noStaged": "ステージ済みの変更はありません",
-      "tab": "変更",
-      "stageAll": "すべての変更をステージ",
-      "filesTab": "ファイル",
-      "noUnstaged": "ステージされていない変更はありません",
-      "deletions": "-{{count}} 行削除",
-      "insertions": "+{{count}} 行追加",
-      "staged": "ステージ済みの変更",
-      "unstageAll": "すべてのステージを解除",
-      "unstaged": "変更",
-      "stage": "ステージ",
-      "refresh": "更新",
-      "changedFiles": "変更されたファイル",
-      "reset": "変更を元に戻す",
-      "empty": "変更はまだありません",
-      "discard": "変更を破棄",
-      "emptyDescription": "AIがファイルを変更すると、変更内容がここに表示されます",
-      "currentBranchLabel": "現在のブランチ",
-      "unstage": "ステージ解除",
-      "summary": "{{count}} 個のファイルが変更されました"
-    },
-    "dragNoFiles": "有効なファイルやフォルダーが見つかりませんでした。Explorer/Finder からドラッグしてください。",
     "temporarySpace": "一時スペース",
-    "emptyDescription": "ファイルをアップロードするか、またはフォルダーを開くと、ここにファイルが表示されます",
     "contextMenu": {
-      "renameTitle": "名前を変更",
       "previewFailed": "プレビューに失敗しました",
-      "openFailed": "開けませんでした",
-      "deleteFailed": "削除に失敗しました",
-      "renameEmpty": "名前を入力してください",
-      "addToChat": "チャットに追加",
-      "deleteTitle": "ファイルを削除",
-      "download": "ダウンロード",
-      "deleteConfirm": "この操作はシステム上のファイルを削除します。削除しますか？",
-      "addedToChat": "チャットに追加しました",
-      "preview": "プレビュー",
-      "renameSuccess": "名前を変更しました",
-      "downloadSuccess": "ダウンロードしました",
-      "open": "開く",
-      "renamePlaceholder": "新しい名前を入力してください",
       "openLocation": "ファイルの場所を開く",
-      "downloadFailed": "ダウンロードに失敗しました",
-      "rename": "名前を変更",
-      "renameTimeout": "名前の変更リクエストがタイムアウトしました。再試行してください",
-      "renameFailed": "名前の変更に失敗しました",
-      "deleteSuccess": "削除しました",
       "revealFailed": "フォルダーを開けませんでした"
     },
     "openWith": {
@@ -763,8 +633,6 @@
       "vscode": "VS Code",
       "explorer": "エクスプローラー"
     },
-    "dragOverlayDesc": "ここにファイルやフォルダーをドロップすると、このプロジェクトにコピーされます。",
-    "pasteConfirm_noAsk": "次回から表示しない",
     "rail": "ワークスペースのビュー"
   },
   "explorer": {
@@ -833,12 +701,8 @@
       "truncated": "変更が多すぎるため、先頭部分のみ表示しています",
       "collapseWorktrees": "ワークツリーを非表示",
       "diff": {
-        "truncated": "差分は切り詰められました（大きいファイル）",
         "binary": "バイナリファイル — テキスト差分なし",
-        "failed": "差分を読み込めませんでした",
-        "loading": "差分を読み込み中…",
-        "empty": "テキストの変更はありません",
-        "close": "差分を閉じる"
+        "empty": "テキストの変更はありません"
       },
       "noChanges": "変更はありません",
       "loading": "変更を読み込み中…",
@@ -975,27 +839,13 @@
     "label": "思考中..."
   },
   "welcome": {
-    "linkFolder": "フォルダを追加",
     "title": "Hi、今日の予定は何ですか？",
     "selectModel": "モデルを選択",
     "quickActionFeedback": "問題を報告",
-    "clearWorkspace": "プロジェクトを解除",
-    "skillsMarketDetails": "詳細 >>",
-    "quickActionStar": "気に入った？スターをください！",
     "useCliModel": "モデルを選択",
     "modelSwitchNotSupported": "初回接続後に利用可能なモデルリストが表示されます。まずメッセージを送信して接続し、利用可能なモデルを読み込んでください。",
-    "currentWorkspace": "現在のプロジェクト",
     "placeholder": "メッセージの送信、ファイルの追加、フォルダーの追加、スケジュールタスクの作成、または / でコマンド呼び出し...",
-    "openFolder": "Open Folder",
-    "specifyWorkspace": "プロジェクトを選択",
-    "skillsMarketDesc": "コミュニティ Skills をオンデマンドで検索・有効化。一度設定すれば、すべてのAgentで利用可能。",
-    "skillsMarket": "CSBU WorkMate Skills Market",
-    "none": "None",
-    "quickActionsTitle": "CSBU WorkMate で何ができる？",
     "newConversation": "新しいチャット"
-  },
-  "officePreview": {
-    "fileWatchUnavailable": "システムのファイル監視ハンドルが不足している可能性があるため、リアルタイム監視を利用できません。新しい Office ファイルの自動プレビューは無効です。監視上限を増やすか、多数の監視を使用するプログラムを終了してください。"
   },
   "retainedOutput": {
     "loadFull": "完全な出力を読み込む（{{size}}）",
@@ -1040,7 +890,6 @@
       "failed": "失敗",
       "cancelled": "キャンセル済み"
     },
-    "saveError": "タスクモードを保存できませんでした",
     "contract": {
       "open": "計画準備完了",
       "title": "計画と承認",
@@ -1359,10 +1208,8 @@
   "taskBoard": {
     "title": "タスク",
     "description": "タスクセッションをワークフロー段階ごとに表示",
-    "refresh": "更新",
     "loadFailed": "タスクの読み込みに失敗しました",
     "retry": "再試行",
-    "emptyColumn": "作業項目はありません",
     "showCancelled": "キャンセル済みを表示",
     "noConversation": "この作業項目には関連する会話がありません",
     "columns": {

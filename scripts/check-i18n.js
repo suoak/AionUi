@@ -9,11 +9,13 @@
 const fs = require('fs');
 const path = require('path');
 const { REQUIRED_MODULES, collectReferenceKeys, getAllKeys } = require('./generate-i18n-types');
+const { PLURAL_SUFFIX, findUnreferencedKeys } = require('./i18n-references');
 const i18nConfig = require('../packages/desktop/src/common/config/i18n-config.json');
 
 const LOCALES_DIR = path.resolve(__dirname, '../packages/desktop/src/renderer/services/i18n/locales');
 const I18N_KEYS_DTS = path.resolve(__dirname, '../packages/desktop/src/renderer/services/i18n/i18n-keys.d.ts');
 const RENDERER_DIR = path.resolve(__dirname, '../packages/desktop/src/renderer');
+const SOURCE_DIR = path.resolve(__dirname, '../packages/desktop/src');
 const SUPPORTED_LANGUAGES = i18nConfig.supportedLanguages;
 const REFERENCE_LANGUAGE = i18nConfig.referenceLanguage;
 
@@ -337,9 +339,9 @@ function checkLiteralKeyUsages() {
         continue;
       }
 
-      if (!referenceKeySet.has(key)) {
+      if (!referenceKeySet.has(key) && !hasPluralForm(referenceKeySet, key)) {
         invalidCount += 1;
-        logWarning(`Unknown i18n key: ${key} (${path.relative(process.cwd(), file)})`);
+        logError(`Unknown i18n key: ${key} (${path.relative(process.cwd(), file)})`);
       }
     }
   }
@@ -347,7 +349,37 @@ function checkLiteralKeyUsages() {
   if (invalidCount === 0) {
     logSuccess('No invalid literal i18n keys found in renderer code');
   } else {
-    logInfo(`Found ${invalidCount} unknown literal i18n keys (warning only)`);
+    logInfo(`Found ${invalidCount} unknown literal i18n keys`);
+  }
+}
+
+/** `t('a.b', { count })` resolves through `a.b_one` / `a.b_other`. */
+function hasPluralForm(keySet, key) {
+  for (const candidate of keySet) {
+    if (
+      candidate.startsWith(`${key}_`) &&
+      PLURAL_SUFFIX.test(candidate) &&
+      candidate.replace(PLURAL_SUFFIX, '') === key
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
+// Every reference-locale key must be used somewhere in the desktop sources (3.0 V10: zero orphans).
+function checkOrphanKeys() {
+  console.log('\n🧹 Checking for orphan keys...\n');
+
+  const orphans = findUnreferencedKeys(SOURCE_DIR, buildReferenceKeySet());
+  for (const key of orphans) {
+    logError(`Orphan i18n key (not referenced in packages/desktop/src): ${key}`);
+  }
+
+  if (orphans.length === 0) {
+    logSuccess('No orphan keys');
+  } else {
+    logInfo(`Found ${orphans.length} orphan keys; remove them from every locale or reference them`);
   }
 }
 
@@ -388,6 +420,7 @@ function main() {
   checkTranslationKeys();
   checkEmptyTranslations();
   checkLiteralKeyUsages();
+  checkOrphanKeys();
   checkI18nTypeDefinitionInSync();
   checkIndexConfig();
 

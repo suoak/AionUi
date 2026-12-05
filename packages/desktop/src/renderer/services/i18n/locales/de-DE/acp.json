@@ -1,11 +1,6 @@
 {
   "auth": {
-    "failed": "{{backend}}-Authentifizierung fehlgeschlagen:\n\n{{error}}\n\nBitte überprüfe den Authentifizierungsstatus deines lokalen CLI-Tools",
-    "console_error": "ACP-Authentifizierungsfehler Details:",
-    "failed_confirm": "ACP {{backend}}-Authentifizierung fehlgeschlagen:\n\n{{error}}\n\nMöchtest du jetzt zur Einstellungsseite wechseln, um es zu konfigurieren?"
-  },
-  "send": {
-    "failed": "Nachricht konnte nicht gesendet werden: {{error}}"
+    "failed": "{{backend}}-Authentifizierung fehlgeschlagen:\n\n{{error}}\n\nBitte überprüfe den Authentifizierungsstatus deines lokalen CLI-Tools"
   },
   "sendbox": {
     "placeholder": "Nachricht an {{backend}} senden..."
@@ -26,7 +21,6 @@
     "unknown": "Unbekannter Status"
   },
   "config": {
-    "reasoning_effort": "Denkaufwand",
-    "default": "Standard"
+    "reasoning_effort": "Denkaufwand"
   }
 }
