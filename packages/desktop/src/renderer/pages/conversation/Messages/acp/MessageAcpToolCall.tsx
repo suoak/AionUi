@@ -269,7 +269,7 @@ const MessageAcpToolCall: React.FC<{ message: IMessageAcpToolCall }> = ({ messag
             </div>
           )}
           {squadRouteOnly && <SquadRouteOnlyNotice rejection={squadRouteOnly} />}
-          <div className='text-xs text-t-secondary mt-2'>Tool Call ID: {tool_call_id}</div>
+          <div className='text-xs text-t-secondary mt-2'>{t('messages.toolStep.callId', { id: tool_call_id })}</div>
         </div>
       </div>
     </Card>

@@ -128,6 +128,7 @@
     "loading": "正在載入完整輸出…",
     "loadFailed": "無法載入完整輸出",
     "input": "輸入",
-    "output": "輸出"
+    "output": "輸出",
+    "callId": "工具呼叫 ID：{{id}}"
   }
 }

@@ -543,7 +543,11 @@
       "saveDraftAndBack": "Зберегти чернетку й повернутися",
       "next": "Далі",
       "saveDraft": "Зберегти чернетку",
-      "publishAs": "Опублікувати як v{{version}}"
+      "publishAs": "Опублікувати як v{{version}}",
+      "skillsLabel": "Навички",
+      "skillsCountLine": " · Навички {{count}}",
+      "mcpPrefix": " · MCP ",
+      "mcpReviewPrefix": "MCP: "
     }
   },
   "skillEvolution": {
@@ -696,7 +700,10 @@
       "needTitle": "Введіть назву",
       "createdSubmitted": "Пропозицію створено й надіслано на перевірку",
       "draftSaved": "Чернетку пропозиції збережено",
-      "createFailed": "Не вдалося створити (перевірте власника розмови й версію Core)"
+      "createFailed": "Не вдалося створити (перевірте власника розмови й версію Core)",
+      "assistantPlaceholder": "ID агента",
+      "overviewLine": "Ходи {{turns}} · Кроки {{steps}} · Інструменти {{tools}} · Помилки {{errors}}",
+      "recordsSuffix": " · Записи {{count}}"
     }
   },
   "runtimeRestart": {

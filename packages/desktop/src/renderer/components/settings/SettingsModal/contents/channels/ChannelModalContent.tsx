@@ -609,16 +609,19 @@ const ChannelModalContent: React.FC = () => {
             <div className='text-12px leading-relaxed p-10px rd-8px bg-[rgba(var(--orange-6),0.08)] border border-[rgba(var(--orange-6),0.3)] text-t-secondary'>
               <div className='font-500 text-t-primary mb-6px'>{t('settings.wecom.callbackTitle')}</div>
               <div>
-                {t('settings.wecom.callbackLocal')} Callback URL: {localCallbackUrl}
+                {t('settings.wecom.callbackLine', { scope: t('settings.wecom.callbackLocal'), url: localCallbackUrl })}
               </div>
               {lanCallbackUrl ? (
                 <div>
-                  {t('settings.wecom.callbackLan')} Callback URL: {lanCallbackUrl}
+                  {t('settings.wecom.callbackLine', { scope: t('settings.wecom.callbackLan'), url: lanCallbackUrl })}
                 </div>
               ) : null}
               {publicCallbackUrl ? (
                 <div>
-                  {t('settings.wecom.callbackPublic')} Callback URL: {publicCallbackUrl}
+                  {t('settings.wecom.callbackLine', {
+                    scope: t('settings.wecom.callbackPublic'),
+                    url: publicCallbackUrl,
+                  })}
                 </div>
               ) : null}
               <div className='mt-6px'>{t('settings.wecom.callbackHint')}</div>

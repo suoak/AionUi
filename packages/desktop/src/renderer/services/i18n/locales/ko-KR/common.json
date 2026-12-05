@@ -402,5 +402,14 @@
   "newMenu": {
     "more": "더 많은 새로 만들기",
     "importTasks": "GitHub 이슈에서 작업 가져오기"
-  }
+  },
+  "windowMinimize": "최소화",
+  "windowMaximize": "최대화",
+  "windowRestore": "이전 크기로 복원",
+  "collapseSidebar": "사이드바 접기",
+  "collapseProjectPanel": "프로젝트 패널 접기",
+  "expandProjectPanel": "프로젝트 패널 펼치기",
+  "projectActions": "프로젝트 작업",
+  "beta": "베타",
+  "fileAttach.attachedCount": "파일 ({{count}})"
 }

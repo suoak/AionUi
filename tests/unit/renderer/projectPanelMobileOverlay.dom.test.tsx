@@ -28,7 +28,7 @@ describe('ProjectPanelMobileOverlay (P3 mobile)', () => {
     // Explorer stays mounted (no remount on open/close).
     expect(screen.getByTestId('explorer')).toHaveTextContent('p1');
     // No floating collapse handle when collapsed.
-    expect(screen.queryByLabelText('Collapse explorer')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('common.collapseProjectPanel')).not.toBeInTheDocument();
   });
 
   it('open: panel on-screen, backdrop + floating handle present, both fire onCollapse', () => {
@@ -39,7 +39,7 @@ describe('ProjectPanelMobileOverlay (P3 mobile)', () => {
     expect(p.style.transform).toBe('translateX(0)');
     expect(p.style.width).toBe('360px');
 
-    fireEvent.click(screen.getByLabelText('Collapse explorer')); // floating handle
+    fireEvent.click(screen.getByLabelText('common.collapseProjectPanel')); // floating handle
     expect(onCollapse).toHaveBeenCalledTimes(1);
 
     // Backdrop is the fixed full-screen dimmer.

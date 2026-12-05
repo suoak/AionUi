@@ -2,7 +2,7 @@
   "wavedromTitle": "WaveDrom 파형도",
   "zoomIn": "확대",
   "zoomOut": "축소",
-  "zoomReset": "보기 재설정",
+  "zoomReset": "확대/축소 초기화",
   "diagramZoomHint": "스크롤로 확대 • 드래그로 이동 • ESC로 닫기",
   "noTabs": "열린 탭 없음",
   "ppt": {
@@ -212,5 +212,9 @@
     "commentSubmit": "댓글",
     "empty": "검토 댓글이 없습니다",
     "threads": "댓글"
-  }
+  },
+  "zoomFit": "창에 맞추기",
+  "zoomFitShort": "맞춤",
+  "htmlFrameTitle": "HTML 미리보기",
+  "diffSideBySide": "나란히 보기"
 }

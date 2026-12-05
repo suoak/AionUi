@@ -1,7 +1,7 @@
 {
   "sider": {
-    "title": "Teams",
-    "createTeam": "New Team",
+    "title": "團隊",
+    "createTeam": "新建團隊",
     "pin": "置頂",
     "unpin": "取消置頂",
     "rename": "重新命名",
@@ -25,9 +25,9 @@
   },
   "create": {
     "title": "新建團隊",
-    "namePlaceholder": "Team name",
+    "namePlaceholder": "團隊名稱",
     "confirm": "確認建立",
-    "noSupportedAgents": "未偵測到可用的助手",
+    "noSupportedAgents": "未偵測到可用的助理",
     "searchPlaceholder": "搜尋",
     "noSearchResults": "未找到結果",
     "nameRequired": "請輸入團隊名稱",
@@ -37,16 +37,16 @@
     "error": "建立團隊失敗",
     "currentLeader": "目前 Leader",
     "setAsLeader": "設為 Leader",
-    "selectAtLeastOneMember": "請至少選擇一個助手當團隊 Leader。",
+    "selectAtLeastOneMember": "請至少選擇一個助理當團隊 Leader。",
     "selectOneLeader": "請選擇一個 Team Leader",
-    "subtitle": "讓多個 AI 助手組隊協作。建議一個團隊只專注一個目標，不同任務分開建。",
+    "subtitle": "讓多個 AI 助理組隊協作。建議一個團隊只專注一個目標，不同任務分開建。",
     "nameLabel": "團隊名",
     "workspaceLabel": "工作空間",
-    "allAssistantsWithCount": "所有助手 ({{count}})",
+    "allAssistantsWithCount": "所有助理 ({{count}})",
     "selectedMembersTitleWithCount": "已選成員 {{count}}",
     "leaderLegend": "= 負責人",
-    "membersHelper": "選擇團隊成員並指定一個 Leader。同一個助手可被多次選擇。",
-    "memberHint": "沒有合適的助手當隊員？建立後可讓 Leader 在對話中建立臨時隊員。"
+    "membersHelper": "選擇團隊成員並指定一個 Leader。同一個助理可被多次選擇。",
+    "memberHint": "沒有合適的助理當隊員？建立後可讓 Leader 在對話中建立臨時隊員。"
   },
   "removeAgent": {
     "confirmTitle": "移除團隊成員",
@@ -55,7 +55,7 @@
   },
   "emptyState": {
     "suggestions": {
-      "debate": "組織一場辯論賽，讓不同助手各持立場",
+      "debate": "組織一場辯論賽，讓不同助理各持立場",
       "interview": "策劃一場深度訪談",
       "expert_review": "多位專家會診同一個問題",
       "add_member": "幫我在團隊裡加一個擅長 ___ 的成員"
@@ -65,7 +65,7 @@
   },
   "addMember": {
     "title": "新增成員",
-    "subtitle": "同一助手可被反覆新增",
+    "subtitle": "同一助理可被反覆新增",
     "tellLeaderHint": "沒有合適的？也可以直接讓 Leader 幫你安排。",
     "tellLeaderCta": "告訴 Leader →",
     "tellLeaderPrefill": "幫我在團隊裡加一個擅長 ___ 的成員"

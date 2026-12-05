@@ -2,7 +2,7 @@
   "wavedromTitle": "Diagrama WaveDrom",
   "zoomIn": "Ampliar",
   "zoomOut": "Reduzir",
-  "zoomReset": "Redefinir visualização",
+  "zoomReset": "Redefinir zoom",
   "diagramZoomHint": "Role para ampliar • Arraste para mover • ESC para fechar",
   "noTabs": "Nenhuma guia aberta",
   "ppt": {
@@ -212,5 +212,9 @@
     "commentSubmit": "Comentar",
     "empty": "Ainda não há comentários de revisão",
     "threads": "Comentários"
-  }
+  },
+  "zoomFit": "Ajustar à janela",
+  "zoomFitShort": "Ajustar",
+  "htmlFrameTitle": "Pré-visualização HTML",
+  "diffSideBySide": "Lado a lado"
 }

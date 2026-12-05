@@ -2,7 +2,7 @@
   "wavedromTitle": "WaveDrom-Diagramm",
   "zoomIn": "Vergrößern",
   "zoomOut": "Verkleinern",
-  "zoomReset": "Ansicht zurücksetzen",
+  "zoomReset": "Zoom zurücksetzen",
   "diagramZoomHint": "Scrollen zum Zoomen • Ziehen zum Verschieben • ESC zum Schließen",
   "noTabs": "Keine Tabs geöffnet",
   "ppt": {
@@ -212,5 +212,9 @@
     "commentSubmit": "Kommentieren",
     "empty": "Noch keine Review-Kommentare",
     "threads": "Kommentare"
-  }
+  },
+  "zoomFit": "An Fenster anpassen",
+  "zoomFitShort": "Anpassen",
+  "htmlFrameTitle": "HTML-Vorschau",
+  "diffSideBySide": "Nebeneinander"
 }

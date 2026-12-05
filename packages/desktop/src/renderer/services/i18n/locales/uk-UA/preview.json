@@ -2,7 +2,7 @@
   "wavedromTitle": "Діаграма WaveDrom",
   "zoomIn": "Збільшити",
   "zoomOut": "Зменшити",
-  "zoomReset": "Скинути вигляд",
+  "zoomReset": "Скинути масштаб",
   "diagramZoomHint": "Колесо — масштаб • Перетягування — панорама • ESC — закрити",
   "noTabs": "Немає відкритих вкладок",
   "ppt": {
@@ -214,5 +214,9 @@
     "commentSubmit": "Коментувати",
     "empty": "Поки що немає коментарів рецензії",
     "threads": "Коментарі"
-  }
+  },
+  "zoomFit": "За розміром вікна",
+  "zoomFitShort": "Вписати",
+  "htmlFrameTitle": "Попередній перегляд HTML",
+  "diffSideBySide": "Поруч"
 }

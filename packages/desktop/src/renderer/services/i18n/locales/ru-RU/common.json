@@ -404,5 +404,14 @@
   "newMenu": {
     "more": "Другие способы начать",
     "importTasks": "Импортировать задачи из GitHub Issues"
-  }
+  },
+  "windowMinimize": "Свернуть",
+  "windowMaximize": "Развернуть",
+  "windowRestore": "Восстановить",
+  "collapseSidebar": "Свернуть боковую панель",
+  "collapseProjectPanel": "Свернуть панель проекта",
+  "expandProjectPanel": "Развернуть панель проекта",
+  "projectActions": "Действия с проектом",
+  "beta": "Бета",
+  "fileAttach.attachedCount": "Файлы ({{count}})"
 }

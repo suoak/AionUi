@@ -2,7 +2,7 @@
   "wavedromTitle": "WaveDrom 波形圖",
   "zoomIn": "放大",
   "zoomOut": "縮小",
-  "zoomReset": "重設視圖",
+  "zoomReset": "重設縮放",
   "diagramZoomHint": "滾輪縮放 • 拖曳平移 • ESC 關閉",
   "noTabs": "尚無標籤",
   "ppt": {
@@ -68,7 +68,7 @@
     "confirmMessage": "此標籤頁有未儲存的變更，重新載入會以磁碟上的內容覆蓋它們。"
   },
   "collapsePanel": "收起面板",
-  "code": "Code",
+  "code": "程式碼",
   "mermaidTitle": "Mermaid 圖表",
   "excel": {
     "watch": {
@@ -212,5 +212,9 @@
     "commentSubmit": "評論",
     "empty": "尚無審閱評論",
     "threads": "評論"
-  }
+  },
+  "zoomFit": "符合視窗大小",
+  "zoomFitShort": "符合",
+  "htmlFrameTitle": "HTML 預覽",
+  "diffSideBySide": "並排顯示"
 }

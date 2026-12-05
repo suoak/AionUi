@@ -504,7 +504,7 @@ const AssistantEditorSections: React.FC<AssistantEditorSectionsProps> = ({ edito
                     <span className='truncate'>{option.name}</span>
                     {option.isExtension ? (
                       <Tag size='small' color='arcoblue'>
-                        ext
+                        {t('settings.extensionTag')}
                       </Tag>
                     ) : null}
                   </span>

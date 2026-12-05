@@ -31,11 +31,11 @@ const VISIBLE_MODAL_BODY = `${MODAL_BODY}:visible`;
 /** Close the feedback modal (WorkMateModal sets closable=false so Escape is a no-op). */
 async function closeFeedbackModal(page: Page) {
   // The feedback modal is an WorkMateModal (standard variant); its header close
-  // button carries aria-label='Close'. Scope to the modal that owns the
+  // button carries data-testid='workmate-modal-close'. Scope to the modal that owns the
   // visible feedback scroll body so we never match another (hidden) instance.
   await page
     .locator('.arco-modal-wrapper', { has: page.locator(VISIBLE_MODAL_BODY) })
-    .locator('button[aria-label="Close"]')
+    .locator('button[data-testid="workmate-modal-close"]')
     .first()
     .click();
   await expect(page.locator(VISIBLE_MODAL_BODY)).toHaveCount(0, { timeout: 5_000 });
@@ -43,7 +43,7 @@ async function closeFeedbackModal(page: Page) {
 
 /** Close any open WorkMateModal (e.g. the Agent editor) so the next test starts clean. */
 async function closeAgentEditor(page: Page) {
-  const closeBtn = page.locator('.arco-modal button[aria-label="Close"]').first();
+  const closeBtn = page.locator('.arco-modal button[data-testid="workmate-modal-close"]').first();
   if (await closeBtn.isVisible().catch(() => false)) {
     await closeBtn.click({ timeout: 2_000 }).catch(() => {});
   }
@@ -56,7 +56,7 @@ async function closeAgentEditor(page: Page) {
 // test after it. Close all visible modals before each test.
 test.beforeEach(async ({ page }) => {
   for (let i = 0; i < 3; i++) {
-    const closeBtn = page.locator('.arco-modal-wrapper:visible button[aria-label="Close"]').first();
+    const closeBtn = page.locator('.arco-modal-wrapper:visible button[data-testid="workmate-modal-close"]').first();
     if (!(await closeBtn.isVisible().catch(() => false))) break;
     await closeBtn.click({ timeout: 2_000 }).catch(() => {});
     await page.waitForTimeout(300);

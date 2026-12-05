@@ -402,5 +402,14 @@
   "newMenu": {
     "more": "Autres façons de commencer",
     "importTasks": "Importer des tâches depuis des issues GitHub"
-  }
+  },
+  "windowMinimize": "Réduire",
+  "windowMaximize": "Agrandir",
+  "windowRestore": "Restaurer",
+  "collapseSidebar": "Réduire la barre latérale",
+  "collapseProjectPanel": "Réduire l'espace de travail",
+  "expandProjectPanel": "Développer l'espace de travail",
+  "projectActions": "Actions du projet",
+  "beta": "Bêta",
+  "fileAttach.attachedCount": "Fichiers ({{count}})"
 }

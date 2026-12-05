@@ -541,7 +541,11 @@
       "saveDraftAndBack": "Guardar borrador y volver",
       "next": "Siguiente",
       "saveDraft": "Guardar borrador",
-      "publishAs": "Publicar como v{{version}}"
+      "publishAs": "Publicar como v{{version}}",
+      "skillsLabel": "Habilidades",
+      "skillsCountLine": " · Habilidades {{count}}",
+      "mcpPrefix": " · MCP ",
+      "mcpReviewPrefix": "MCP: "
     }
   },
   "skillEvolution": {
@@ -694,7 +698,10 @@
       "needTitle": "Escribe un título",
       "createdSubmitted": "Propuesta creada y enviada a revisión",
       "draftSaved": "Borrador de propuesta guardado",
-      "createFailed": "No se pudo crear (comprueba la propiedad de la conversación y la versión de Core)"
+      "createFailed": "No se pudo crear (comprueba la propiedad de la conversación y la versión de Core)",
+      "assistantPlaceholder": "ID del agente",
+      "overviewLine": "Turnos {{turns}} · Pasos {{steps}} · Herramientas {{tools}} · Errores {{errors}}",
+      "recordsSuffix": " · Registros {{count}}"
     }
   },
   "runtimeRestart": {

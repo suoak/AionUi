@@ -402,5 +402,14 @@
   "newMenu": {
     "more": "Weitere Optionen zum Starten",
     "importTasks": "Aufgaben aus GitHub-Issues importieren"
-  }
+  },
+  "windowMinimize": "Minimieren",
+  "windowMaximize": "Maximieren",
+  "windowRestore": "Wiederherstellen",
+  "collapseSidebar": "Seitenleiste einklappen",
+  "collapseProjectPanel": "Arbeitsbereich einklappen",
+  "expandProjectPanel": "Arbeitsbereich ausklappen",
+  "projectActions": "Projektaktionen",
+  "beta": "Beta",
+  "fileAttach.attachedCount": "Dateien ({{count}})"
 }

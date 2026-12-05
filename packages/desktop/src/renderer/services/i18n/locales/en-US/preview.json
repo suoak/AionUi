@@ -2,7 +2,7 @@
   "wavedromTitle": "WaveDrom Diagram",
   "zoomIn": "Zoom in",
   "zoomOut": "Zoom out",
-  "zoomReset": "Reset view",
+  "zoomReset": "Reset zoom",
   "diagramZoomHint": "Scroll to zoom • Drag to pan • ESC to close",
   "noTabs": "No tabs open",
   "ppt": {
@@ -212,5 +212,9 @@
     "commentSubmit": "Comment",
     "empty": "No review comments yet",
     "threads": "Comments"
-  }
+  },
+  "zoomFit": "Fit to window",
+  "zoomFitShort": "Fit",
+  "htmlFrameTitle": "HTML preview",
+  "diffSideBySide": "Side by side"
 }

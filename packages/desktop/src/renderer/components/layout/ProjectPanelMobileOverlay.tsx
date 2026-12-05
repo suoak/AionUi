@@ -17,6 +17,7 @@
  */
 
 import React, { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { ExplorerContainer } from '@/renderer/pages/conversation/explorer/ExplorerContainer';
 
@@ -34,6 +35,7 @@ export const ProjectPanelMobileOverlay: React.FC<ProjectPanelMobileOverlayProps>
   onCollapse,
   widthPx,
 }) => {
+  const { t } = useTranslation();
   const mountIdRef = useRef<string>('');
   if (mountIdRef.current === '') mountIdRef.current = `pem-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
@@ -81,7 +83,7 @@ export const ProjectPanelMobileOverlay: React.FC<ProjectPanelMobileOverlayProps>
             boxShadow: '0 8px 20px rgba(0, 0, 0, 0.12)',
           }}
           onClick={onCollapse}
-          aria-label='Collapse explorer'
+          aria-label={t('common.collapseProjectPanel')}
         >
           <span className='flex flex-col items-center justify-center gap-5px text-t-secondary'>
             <span className='block w-8px h-2px rd-999px bg-current opacity-85'></span>

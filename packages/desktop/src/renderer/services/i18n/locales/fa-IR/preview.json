@@ -2,7 +2,7 @@
   "wavedromTitle": "نمودار WaveDrom",
   "zoomIn": "بزرگ‌نمایی",
   "zoomOut": "کوچک‌نمایی",
-  "zoomReset": "بازنشانی نما",
+  "zoomReset": "بازنشانی بزرگ‌نمایی",
   "diagramZoomHint": "برای بزرگنمایی اسکرول کنید • برای جابهجایی بکشید • ESC برای بستن",
   "noTabs": "تبی باز نیست",
   "ppt": {
@@ -212,5 +212,9 @@
     "commentSubmit": "دیدگاه",
     "empty": "هنوز دیدگاه بازبینی وجود ندارد",
     "threads": "دیدگاه‌ها"
-  }
+  },
+  "zoomFit": "متناسب با پنجره",
+  "zoomFitShort": "متناسب",
+  "htmlFrameTitle": "پیش‌نمایش HTML",
+  "diffSideBySide": "کنار هم"
 }

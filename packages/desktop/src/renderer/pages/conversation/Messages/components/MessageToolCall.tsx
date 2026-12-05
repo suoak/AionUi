@@ -127,13 +127,13 @@ const GenericToolCall: React.FC<{ message: IMessageToolCall }> = ({ message }) =
         <div className='tool-detail-panel m-l-20px m-t-4px'>
           {normalized.input && (
             <div className='tool-detail-section'>
-              <div className='tool-detail-label'>Input</div>
+              <div className='tool-detail-label'>{t('messages.toolStep.input')}</div>
               <pre className='tool-detail-content'>{normalized.input}</pre>
             </div>
           )}
           {displayOutput && (
             <div className='tool-detail-section'>
-              <div className='tool-detail-label'>Output</div>
+              <div className='tool-detail-label'>{t('messages.toolStep.output')}</div>
               {retained && !fullOutput ? (
                 <div className='mb-6px text-12px text-t-secondary'>
                   {t('conversation.retainedOutput.previewNote', {
