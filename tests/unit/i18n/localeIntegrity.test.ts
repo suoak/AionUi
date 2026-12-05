@@ -21,7 +21,7 @@ import { describe, expect, it } from 'vitest';
 const localesDir = path.resolve(__dirname, '../../../packages/desktop/src/renderer/services/i18n/locales');
 const LOCALES = fs.readdirSync(localesDir).filter((entry) => fs.statSync(path.join(localesDir, entry)).isDirectory());
 
-const GUARDED_LOCALES = ['zh-CN', 'zh-TW'];
+const GUARDED_LOCALES = ['zh-CN', 'zh-TW', 'ja-JP', 'ko-KR'];
 
 /** Keys whose value may equal en-US in a guarded locale. */
 const SAME_AS_ENGLISH: Record<string, string[]> = {
@@ -45,6 +45,12 @@ const SAME_AS_ENGLISH: Record<string, string[]> = {
     'settings.usage.channelTelegram',
     'settings.usage.channelSlack',
     'settings.usage.channelDiscord',
+    'settings.channels.dingtalkTitle',
+    'settings.channels.weixinTitle',
+    'settings.usage.channelDingtalk',
+    'settings.usage.channelLark',
+    'settings.usage.channelWecom',
+    'settings.imageGenSupportedTooltipAntigravity',
     'settings.devices.platform.ios',
     'settings.devices.platform.android',
     'settings.devices.platform.web',
@@ -57,6 +63,8 @@ const SAME_AS_ENGLISH: Record<string, string[]> = {
     'conversation.toolSurface.groupMcp',
     'settings.assistantDefaultMcpLabel',
     'agent.agentCenter.wizard.mcpPrefix',
+    'agent.agentCenter.wizard.mcpReviewPrefix',
+    'settings.wecom.callbackLan',
     'agent.agentCenter.workflow.outputFormats.json',
     'settings.fontRegionMarkdown',
     'settings.skillsHub.review.import.kindUrl',

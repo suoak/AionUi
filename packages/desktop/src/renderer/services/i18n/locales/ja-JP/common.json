@@ -118,16 +118,16 @@
       "runtimeComponentDescription": "このインストールには必要な組み込み実行コンポーネントが不足しているため、{{resource}} を起動できません。最新版の CSBU WorkMate パッケージを再インストールしてください。再インストール後も続く場合は、セキュリティソフトまたはウイルス対策ソフトが CSBU WorkMate コンポーネントを隔離していないか確認してください。"
     },
     "packageArchitectureMismatch": {
-      "title": "CSBU WorkMate package architecture mismatch",
-      "description": "This CSBU WorkMate package is for {{packageArch}}, but this Mac is {{deviceArch}}. You may have downloaded the wrong package. Please download and install the {{expectedArch}} package."
+      "title": "CSBU WorkMate パッケージのアーキテクチャが一致しません",
+      "description": "この CSBU WorkMate パッケージは {{packageArch}} 用ですが、この Mac は {{deviceArch}} です。誤ったパッケージをダウンロードした可能性があります。{{expectedArch}} 用のパッケージをダウンロードしてインストールしてください。"
     },
     "dataMigration": {
-      "title": "Local data migration failed",
-      "description": "CSBU WorkMate opened, but CSBU WorkMate backend stopped while initializing local data. Reinstalling CSBU WorkMate may not fix this. Send a diagnostics report or contact support so the local database migration can be inspected.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report"
+      "title": "ローカルデータの移行に失敗しました",
+      "description": "CSBU WorkMate は起動しましたが、ローカルデータの初期化中に CSBU WorkMate のバックエンドが停止しました。再インストールしても解決しない可能性があります。ローカルデータベースの移行状況を調査できるよう、診断レポートを送信するかサポートにお問い合わせください。",
+      "sendDiagnostics": "診断情報を送信",
+      "diagnosticsSent": "診断情報を送信済み",
+      "diagnosticsReportSuccess": "診断レポートを送信しました",
+      "diagnosticsReportFailed": "診断レポートの送信に失敗しました"
     },
     "databaseNewerThanApp": {
       "title": "新しいバージョンの CSBU WorkMate が必要です",
@@ -135,20 +135,20 @@
       "descriptionWithVersion": "ローカルデータは現在のバージョン v{{currentVersion}} より新しい CSBU WorkMate で作成されたため、このバージョンでは開けません。CSBU WorkMate を最新バージョンに更新すれば続行できます。データは保持され、再インストールやリセットは不要です。"
     },
     "localDataRepair": {
-      "title": "Local data repair failed",
+      "title": "ローカルデータの修復に失敗しました",
       "description": "CSBU WorkMate は開きましたが、CSBU WorkMate backend は assistant またはエージェントのレコードなどのローカル起動データを準備中に停止しました。CSBU WorkMate を再インストールしても解決しない可能性があります。ローカルデータベースを確認できるよう、診断レポートを送信するかサポートに連絡してください。",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report"
+      "sendDiagnostics": "診断情報を送信",
+      "diagnosticsSent": "診断情報を送信済み",
+      "diagnosticsReportSuccess": "診断レポートを送信しました",
+      "diagnosticsReportFailed": "診断レポートの送信に失敗しました"
     },
     "startupDirectory": {
-      "title": "Startup directory is unavailable",
-      "description": "CSBU WorkMate opened, but CSBU WorkMate backend could not start because the configured work or log directory is missing, unavailable, or blocked by permissions. Check that the configured directories exist and are writable, then restart CSBU WorkMate.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report"
+      "title": "起動ディレクトリを利用できません",
+      "description": "CSBU WorkMate は起動しましたが、設定された作業ディレクトリまたはログディレクトリが存在しない、利用できない、または権限によりアクセスできないため、CSBU WorkMate のバックエンドを起動できませんでした。設定されたディレクトリが存在し書き込み可能であることを確認してから、CSBU WorkMate を再起動してください。",
+      "sendDiagnostics": "診断情報を送信",
+      "diagnosticsSent": "診断情報を送信済み",
+      "diagnosticsReportSuccess": "診断レポートを送信しました",
+      "diagnosticsReportFailed": "診断レポートの送信に失敗しました"
     },
     "recoverableDatabaseCorruption": {
       "title": "ローカルデータが破損しています",
@@ -170,10 +170,10 @@
     "transientConcurrentStartup": {
       "title": "CSBU WorkMate を起動しています",
       "description": "このウィンドウを開いたとき、別の CSBU WorkMate の起動処理がまだローカルデータを使用していました。これは一時的なもので、データは安全です。再インストールの必要はありません。少し待ってから再試行するか、CSBU WorkMate を再起動してください。",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report",
+      "sendDiagnostics": "診断情報を送信",
+      "diagnosticsSent": "診断情報を送信済み",
+      "diagnosticsReportSuccess": "診断レポートを送信しました",
+      "diagnosticsReportFailed": "診断レポートの送信に失敗しました",
       "diagnosticsHint": "この現象が繰り返し発生する場合は、診断レポートを送信できます。"
     },
     "pendingSlow": {

@@ -9,71 +9,71 @@
     "count_other": "{{count}} 件"
   },
   "trajectory": {
-    "searchPlaceholder": "Search trajectory",
-    "allCategories": "All categories",
-    "rawMode": "Raw events",
-    "settings": "Trajectory settings",
-    "newRecords": "{{count}} new records",
-    "detailLoadFailed": "Could not load trajectory details",
+    "searchPlaceholder": "軌跡を検索",
+    "allCategories": "すべてのカテゴリ",
+    "rawMode": "生イベント",
+    "settings": "軌跡の設定",
+    "newRecords": "{{count}} 件の新しいレコード",
+    "detailLoadFailed": "軌跡の詳細を読み込めませんでした",
     "category": {
-      "turn": "Turn",
-      "input": "Input",
-      "thinking": "Thinking",
-      "assistant": "Assistant",
-      "tool": "Tool",
-      "approval": "Approval",
-      "compaction": "Compaction",
-      "recovery": "Recovery",
-      "cancellation": "Cancellation",
-      "error": "Error",
-      "attachment": "Attachment",
-      "raw": "Raw event"
+      "turn": "ターン",
+      "input": "入力",
+      "thinking": "思考",
+      "assistant": "アシスタント",
+      "tool": "ツール",
+      "approval": "承認",
+      "compaction": "圧縮",
+      "recovery": "復旧",
+      "cancellation": "キャンセル",
+      "error": "エラー",
+      "attachment": "添付ファイル",
+      "raw": "生イベント"
     },
     "status": {
-      "running": "Running",
-      "waiting": "Waiting",
-      "failed": "Failed",
-      "error": "Error",
-      "canceled": "Canceled",
-      "rejected": "Rejected",
-      "recovered": "Recovered",
-      "degraded": "Degraded",
-      "pending": "Pending",
-      "held": "Held",
-      "dispatching": "Dispatching",
-      "accepted": "Accepted",
-      "applied": "Applied",
-      "completed": "Completed",
-      "raw": "Raw"
+      "running": "実行中",
+      "waiting": "待機中",
+      "failed": "失敗",
+      "error": "エラー",
+      "canceled": "キャンセル済み",
+      "rejected": "却下",
+      "recovered": "復旧済み",
+      "degraded": "低下",
+      "pending": "保留中",
+      "held": "保留",
+      "dispatching": "送信中",
+      "accepted": "受付済み",
+      "applied": "適用済み",
+      "completed": "完了",
+      "raw": "生データ"
     },
     "overview": {
-      "turns": "Turns",
-      "steps": "Steps",
-      "tools": "Tools",
-      "errors": "Errors",
-      "duration": "Duration",
-      "firstOutput": "First output",
-      "inputTokens": "Input tokens",
-      "outputTokens": "Output tokens",
-      "cachedTokens": "Cached tokens",
-      "thinkingTokens": "Thinking tokens"
+      "turns": "ターン",
+      "steps": "ステップ",
+      "tools": "ツール",
+      "errors": "エラー",
+      "duration": "所要時間",
+      "firstOutput": "最初の出力",
+      "inputTokens": "入力トークン",
+      "outputTokens": "出力トークン",
+      "cachedTokens": "キャッシュ済みトークン",
+      "thinkingTokens": "思考トークン"
     },
     "inspector": {
-      "empty": "Select a trajectory record",
-      "status": "Status",
-      "timing": "Start / end / duration",
-      "tokens": "Input / output / cache / thinking tokens",
-      "turn": "Turn",
-      "step": "Step",
-      "sources": "Source sequences",
-      "input": "Input",
-      "output": "Output",
-      "errorCode": "Error code",
-      "truncation": "Truncation",
-      "retainedOutput": "Retained output reference",
-      "loadRetainedOutput": "Load complete output",
-      "structuredContent": "Structured result",
-      "detail": "Raw detail"
+      "empty": "軌跡レコードを選択してください",
+      "status": "状態",
+      "timing": "開始 / 終了 / 所要時間",
+      "tokens": "入力 / 出力 / キャッシュ / 思考トークン",
+      "turn": "ターン",
+      "step": "ステップ",
+      "sources": "ソースシーケンス",
+      "input": "入力",
+      "output": "出力",
+      "errorCode": "エラーコード",
+      "truncation": "切り詰め",
+      "retainedOutput": "保持された出力の参照",
+      "loadRetainedOutput": "完全な出力を読み込む",
+      "structuredContent": "構造化された結果",
+      "detail": "生の詳細"
     },
     "title": "軌跡",
     "tooltip": "会話の軌跡を表示",
@@ -102,20 +102,20 @@
     "markAsUnread": "未読にする",
     "reorderPinned": "ドラッグしてピン留め会話の順序を変更",
     "projectsSection": "プロジェクト",
-    "batchManage": "Batch Manage",
-    "pin": "Pin",
+    "batchManage": "一括管理",
+    "pin": "ピン留め",
     "renamePlaceholder": "新しい名前を入力してください",
     "forkedConversation": "分岐した会話",
-    "batchDeleteConfirm": "Delete {{count}} selected topics?",
-    "batchNoSelection": "Please select topics first",
+    "batchDeleteConfirm": "選択した {{count}} 件のトピックを削除しますか？",
+    "batchNoSelection": "先にトピックを選択してください",
     "renameFailed": "名前の変更に失敗しました",
-    "unpin": "Unpin",
-    "selectedCount": "{{count}} selected",
+    "unpin": "ピン留めを解除",
+    "selectedCount": "{{count}} 件選択中",
     "yesterday": "昨日",
-    "selectAll": "Select All",
-    "batchDeleteSuccess": "{{count}} topics deleted",
+    "selectAll": "すべて選択",
+    "batchDeleteSuccess": "{{count}} 件のトピックを削除しました",
     "cancelEdit": "キャンセル",
-    "batchModeExit": "Exit Batch Mode",
+    "batchModeExit": "一括モードを終了",
     "confirmDelete": "削除",
     "cancelDelete": "キャンセル",
     "saveName": "保存",
@@ -123,30 +123,30 @@
     "forkedFrom": "「{{name}}」から分岐",
     "earlier": "それ以前",
     "recent7Days": "過去7日間",
-    "pinFailed": "Pin operation failed",
+    "pinFailed": "ピン留めの操作に失敗しました",
     "renameSuccess": "名前を変更しました",
     "recents": "最近",
-    "batchDelete": "Batch Delete",
+    "batchDelete": "一括削除",
     "conversationsSection": "会話",
-    "export": "Export",
+    "export": "エクスポート",
     "rename": "名前を変更",
     "today": "今日",
-    "pinnedSection": "Pinned",
+    "pinnedSection": "ピン留め",
     "deleteSuccess": "削除しました",
     "batchDeleteConfirm_one": "Delete {{count}} selected topics?",
-    "batchDeleteConfirm_other": "Delete {{count}} selected topics?",
+    "batchDeleteConfirm_other": "選択した {{count}} 件のトピックを削除しますか？",
     "batchDeleteSuccess_one": "{{count}} topics deleted",
-    "batchDeleteSuccess_other": "{{count}} topics deleted",
+    "batchDeleteSuccess_other": "{{count}} 件のトピックを削除しました",
     "archive": "アーカイブ",
     "archiveSuccess": "アーカイブしました",
     "archiveFailed": "アーカイブに失敗しました",
-    "batchArchive": "Batch archive",
-    "batchArchiveConfirm": "Archive {{count}} selected topics? You can restore or delete them from Archived in Settings.",
-    "batchArchiveSuccess": "Archived {{count}} topics",
-    "archiveProject": "Archive project",
-    "archiveProjectTitle": "Archive project",
-    "archiveProjectConfirm": "Archive project \"{{name}}\"? Its {{count}} conversation(s) will be archived too. You can restore or delete them from Archived in Settings.",
-    "archiving": "Archiving...",
+    "batchArchive": "一括アーカイブ",
+    "batchArchiveConfirm": "選択した {{count}} 件のトピックをアーカイブしますか？設定の「アーカイブ済み」から復元または削除できます。",
+    "batchArchiveSuccess": "{{count}} 件のトピックをアーカイブしました",
+    "archiveProject": "プロジェクトをアーカイブ",
+    "archiveProjectTitle": "プロジェクトをアーカイブ",
+    "archiveProjectConfirm": "プロジェクト「{{name}}」をアーカイブしますか？その {{count}} 件の会話もアーカイブされます。設定の「アーカイブ済み」から復元または削除できます。",
+    "archiving": "アーカイブ中...",
     "evolveSkill": "スキルに抽出"
   },
   "agentError": {
@@ -167,12 +167,12 @@
         "title": "モデルプロバイダーのリクエストがタイムアウトしました"
       },
       "TEAM_SERVICE_UNAVAILABLE": {
-        "body": "The local team session is still starting or has been interrupted. Wait a moment and retry.",
-        "title": "Team service is not ready yet"
+        "body": "ローカルのチームセッションはまだ起動中か、中断されています。しばらく待ってから再試行してください。",
+        "title": "チームサービスの準備がまだできていません"
       },
       "MCP_TCP_READ_FAILED": {
-        "body": "CSBU WorkMate could not read the local team helper TCP response. Retry once, and restart the app if it keeps failing.",
-        "title": "Failed to read from the local team helper"
+        "body": "CSBU WorkMate がローカルのチームヘルパーの TCP 応答を読み取れませんでした。一度再試行し、失敗が続く場合はアプリを再起動してください。",
+        "title": "ローカルのチームヘルパーから読み取れませんでした"
       },
       "USER_LLM_PROVIDER_RATE_LIMITED": {
         "body": "プロバイダーが一時的にリクエストを制限しています。少し待つか、リクエスト頻度を下げるか、モデルを切り替えてください。",
@@ -184,8 +184,8 @@
         "body": "現在のワークスペースパスが実在することを確認してください。"
       },
       "MCP_HTTP_RESPONSE_READ_FAILED": {
-        "body": "CSBU WorkMate could not read the local team helper response. Retry once, and if it keeps happening, restart the app.",
-        "title": "Failed to read the team helper response"
+        "body": "CSBU WorkMate がローカルのチームヘルパーの応答を読み取れませんでした。一度再試行し、繰り返し発生する場合はアプリを再起動してください。",
+        "title": "チームヘルパーの応答を読み取れませんでした"
       },
       "USER_LLM_PROVIDER_INVALID_REQUEST": {
         "body": "プロバイダーはリクエストが無効だと報告しました。メッセージを簡略化するか、モデルやプロバイダー設定を確認してください。",
@@ -196,16 +196,16 @@
         "title": "会話は処理中です"
       },
       "MCP_TOOL_RESPONSE_UNEXPECTED": {
-        "body": "CSBU WorkMate received an unexpected response from the local team helper. Retry once, and report it if the problem persists.",
-        "title": "The team helper returned an unexpected response"
+        "body": "CSBU WorkMate がローカルのチームヘルパーから予期しない応答を受け取りました。一度再試行し、問題が続く場合は報告してください。",
+        "title": "チームヘルパーが予期しない応答を返しました"
       },
       "USER_LLM_PROVIDER_GATEWAY_ERROR": {
         "body": "プロバイダーがゲートウェイまたはサービスエラーを返しました。後でもう一度試すか、別のプロバイダーを使用してください。",
         "title": "モデルプロバイダーのサービスを利用できません"
       },
       "TEAM_ASSISTANT_FIELD_UNSUPPORTED": {
-        "body": "This team action must use assistant_id instead of legacy backend or agent fields.",
-        "title": "The request used a legacy team identity field"
+        "body": "このチーム操作では、旧来の backend や agent フィールドではなく assistant_id を使用する必要があります。",
+        "title": "リクエストに旧来のチーム ID フィールドが使われています"
       },
       "USER_LLM_PROVIDER_CONFIG_ERROR": {
         "body": "現在の設定からプロバイダーリクエストを構築できませんでした。認証情報、リージョン、Base URL、プロバイダー固有の設定を確認してから再試行してください。",
@@ -244,8 +244,8 @@
         "title": "モデルプロバイダーが空の応答を返しました"
       },
       "MCP_TOOL_REMOTE_ERROR": {
-        "body": "The local team helper returned an error while processing this request. Review the details below and retry after adjusting the team action.",
-        "title": "The local team helper rejected the request"
+        "body": "このリクエストの処理中に、ローカルのチームヘルパーがエラーを返しました。以下の詳細を確認し、チームの操作を調整してから再試行してください。",
+        "title": "ローカルのチームヘルパーがリクエストを拒否しました"
       },
       "USER_LLM_PROVIDER_AUTH_FAILED": {
         "body": "選択したプロバイダーが API キーまたはアカウント認証情報を拒否しました。プロバイダー設定を確認してから再試行してください。",
@@ -280,8 +280,8 @@
         "title": "ツールスキーマがプロバイダーに拒否されました"
       },
       "TEAM_ASSISTANT_ID_REQUIRED": {
-        "body": "Choose a real assistant from the available assistant catalog before creating or spawning a teammate.",
-        "title": "A teammate assistant must be selected"
+        "body": "チームメイトを作成または起動する前に、利用可能なアシスタント一覧から実在するアシスタントを選択してください。",
+        "title": "チームメイトのアシスタントを選択する必要があります"
       },
       "USER_AGENT_INVALID_REQUEST": {
         "body": "選択した Agent は、ACP/JSON-RPC リクエストオブジェクトが無効だと報告しました。",
@@ -312,8 +312,8 @@
         "title": "選択したエージェントの起動に失敗しました"
       },
       "TEAM_ASSISTANT_NOT_FOUND": {
-        "body": "Refresh the assistant catalog, then choose another assistant for this teammate.",
-        "title": "The selected assistant is no longer available"
+        "body": "アシスタント一覧を更新してから、このチームメイトに別のアシスタントを選択してください。",
+        "title": "選択したアシスタントは利用できなくなりました"
       },
       "USER_AGENT_OPENCLAW_GATEWAY_UNREACHABLE": {
         "body": "OpenClaw Gateway が実行されていないか、127.0.0.1:18789 に接続できません。\n\nOpenClaw Gateway を起動してから再試行してください。次のコマンドを実行できます:\nopenclaw gateway status\nopenclaw gateway start",
@@ -340,8 +340,8 @@
         "title": "エージェントセッションが失われました"
       },
       "RUNTIME_SESSION_NOT_FOUND": {
-        "body": "Codex could not resume this runtime thread. The task and history were preserved; start a new runtime session explicitly.",
-        "title": "Codex runtime session was not found"
+        "body": "Codex がこのランタイムスレッドを再開できませんでした。タスクと履歴は保持されています。新しいランタイムセッションを明示的に開始してください。",
+        "title": "Codex のランタイムセッションが見つかりません"
       },
       "USER_LLM_PROVIDER_AWS_SSO_EXPIRED": {
         "body": "AWS SSO セッションの有効期限が切れています。対応する profile で 'aws sso login' を実行してから、もう一度メッセージを送信してください。",
@@ -391,9 +391,9 @@
       "WORKSPACE_PATH_UNAVAILABLE": "選択したワークスペースパスは利用できません。ワークスペースパス「{{workspacePath}}」が実在し、アクセス可能であることを確認してください。"
     },
     "codes": {
-      "TEAM_ASSISTANT_NOT_FOUND": "Assistant {{assistantId}} is no longer available. Refresh the assistant list and choose another one.",
-      "TEAM_ASSISTANT_ID_REQUIRED": "Please select an assistant before creating the team.",
-      "TEAM_ASSISTANT_FIELD_UNSUPPORTED": "Use assistant_id instead of {{field}}."
+      "TEAM_ASSISTANT_NOT_FOUND": "アシスタント {{assistantId}} は利用できなくなりました。アシスタント一覧を更新して別のアシスタントを選択してください。",
+      "TEAM_ASSISTANT_ID_REQUIRED": "チームを作成する前にアシスタントを選択してください。",
+      "TEAM_ASSISTANT_FIELD_UNSUPPORTED": "{{field}} ではなく assistant_id を使用してください。"
     }
   },
   "commandQueue": {
@@ -416,18 +416,18 @@
     "helpManual": "：自動送信せず保管し、各メッセージを「今すぐ送信」で送ります。",
     "modeToggle": "送信モードを切り替え",
     "clear": "ドラフトボックスをクリア",
-    "retry": "Retry",
-    "inputMode": "Input mode",
+    "retry": "再試行",
+    "inputMode": "入力モード",
     "followup": "フォローアップ",
     "steer": "現在のターンを誘導",
     "inject": "現在のターンに挿入",
     "capabilityChanged": "選択した入力モードはサポートされなくなりました。フォローアップに切り替えました。",
-    "statusHeld": "Queued",
-    "statusDispatching": "Dispatching",
-    "statusAccepted": "Accepted",
-    "statusApplied": "Applied",
-    "statusCanceled": "Canceled",
-    "statusFailed": "Failed",
+    "statusHeld": "待機中",
+    "statusDispatching": "送信中",
+    "statusAccepted": "受付済み",
+    "statusApplied": "適用済み",
+    "statusCanceled": "キャンセル済み",
+    "statusFailed": "失敗",
     "pendingSection": "未処理",
     "recentSection": "最近",
     "mode": {
@@ -441,8 +441,8 @@
     "addToQueueShortcut": "⌘ + Enter / Ctrl + Enter",
     "midturnBlocked": "このエージェントが応答中は割り込みができません。「下書きボックスに追加」をご利用ください。",
     "enterShortcut": "Enter",
-    "midturnBlockedSendHint": "This agent is still working, so the message can’t be sent directly. Save it to Draft box and send it later.",
-    "addToQueueBusyHint": "Save to Draft box and send it later."
+    "midturnBlockedSendHint": "このエージェントはまだ作業中のため、メッセージを直接送信できません。下書きボックスに保存して後で送信してください。",
+    "addToQueueBusyHint": "下書きボックスに保存して後で送信します。"
   },
   "createFailed": "会話の作成に失敗しました",
   "agentTip": {
@@ -530,25 +530,25 @@
   },
   "noModelConfigured": "モデルが設定されていません。設定ページで設定してください。",
   "skill_generator": {
-    "title": "Generate Skill/Rule",
-    "description": "Analyze conversation history to generate:",
-    "type_rule": "Rule (JSON/MD)",
-    "load_title": "Load Rule/Skill",
-    "request_sent": "Request sent to agent",
-    "no_history": "No conversation history found",
-    "menu_load": "Load Rule/Skill",
-    "read_error": "Failed to read file",
+    "title": "スキル/ルールを生成",
+    "description": "会話履歴を分析して以下を生成します：",
+    "type_rule": "ルール（JSON/MD）",
+    "load_title": "ルール/スキルを読み込む",
+    "request_sent": "エージェントにリクエストを送信しました",
+    "no_history": "会話履歴が見つかりません",
+    "menu_load": "ルール/スキルを読み込む",
+    "read_error": "ファイルの読み取りに失敗しました",
     "no_files": "プロジェクトに該当するファイルがありません",
-    "load_error": "Failed to load files",
-    "name_placeholder": "e.g. Excel Translator",
-    "name_label": "Agent Name:",
-    "preset_registered": "Agent preset registered successfully!",
-    "type_skill": "Skill (Python)",
-    "generate": "Generate",
-    "menu_generate": "Generate from History",
-    "name_required": "Please enter a name for the preset",
-    "failed": "Failed to generate",
-    "rule_loaded": "Rule loaded successfully",
+    "load_error": "ファイルの読み込みに失敗しました",
+    "name_placeholder": "例：Excel 翻訳ツール",
+    "name_label": "エージェント名：",
+    "preset_registered": "エージェントのプリセットを登録しました！",
+    "type_skill": "スキル（Python）",
+    "generate": "生成",
+    "menu_generate": "履歴から生成",
+    "name_required": "プリセットの名前を入力してください",
+    "failed": "生成に失敗しました",
+    "rule_loaded": "ルールを読み込みました",
     "no_workspace": "プロジェクトが設定されていません"
   },
   "sideQuestion": {
@@ -638,20 +638,20 @@
   "explorer": {
     "imported": "{{count}} 件のファイルをインポートしました",
     "importFailed": "ファイルのインポートに失敗しました",
-    "attachDuplicate": "This folder is already in the project",
+    "attachDuplicate": "このフォルダーはすでにプロジェクトにあります",
     "tabs": {
       "files": "ファイル",
       "changes": "変更"
     },
     "deleteConfirm": "「{{name}}」を削除しますか？この操作は取り消せません。",
     "copyFailed": "パスのコピーに失敗しました",
-    "removeFailed": "Couldn't remove the folder",
+    "removeFailed": "フォルダーを削除できませんでした",
     "addedToChat": "{{name}} をチャットに追加しました",
     "pathCopied": "パスをコピーしました",
-    "removeFolder": "Remove from project",
-    "attachFailed": "Couldn't add the folder",
+    "removeFolder": "プロジェクトから削除",
+    "attachFailed": "フォルダーを追加できませんでした",
     "namePlaceholder": "名前",
-    "addFolder": "Add folder to project",
+    "addFolder": "フォルダーをプロジェクトに追加",
     "refreshFiles": "ファイルを更新",
     "refreshChanges": "変更を更新",
     "collapseAll": "すべて折りたたむ",
@@ -812,7 +812,7 @@
         }
       }
     },
-    "attachOverlap": "This folder overlaps a folder already in the project",
+    "attachOverlap": "このフォルダーは、プロジェクト内の既存のフォルダーと重複しています",
     "renameFailed": "名前の変更に失敗しました",
     "importPartialFailed": "{{copied}} 件コピー、{{failed}} 件失敗（名前の重複または非対応）",
     "search": {
@@ -949,32 +949,32 @@
         "details": "記録日時：{{time}} · サイズ：{{size}}"
       },
       "noArtifacts": "この実行に関連付けられた計画や目標はありません",
-      "open": "Review",
-      "title": "Execution review",
-      "run": "Run",
-      "loadFailed": "Could not load execution review",
-      "noRuns": "No execution runs yet",
-      "overview": "Overview",
-      "changes": "Changes",
-      "tools": "Tools",
-      "policy": "Policy",
-      "approvals": "Approvals",
-      "verification": "Verification",
-      "noChanges": "Workspace changes: None",
-      "viewDiff": "View diff",
-      "mode": "Mode",
-      "agent": "Agent",
-      "runtime": "Runtime",
-      "runtimeSession": "Runtime session",
-      "runtimeState": "Runtime state",
-      "runtimeVersion": "Runtime version",
-      "isolation": "Planning isolation",
-      "started": "Started",
-      "finished": "Finished",
-      "duration": "Duration",
-      "artifact": "Plan / Goal artifact",
-      "usage": "Usage",
-      "result": "Result"
+      "open": "レビュー",
+      "title": "実行レビュー",
+      "run": "実行",
+      "loadFailed": "実行レビューを読み込めませんでした",
+      "noRuns": "実行記録はまだありません",
+      "overview": "概要",
+      "changes": "変更",
+      "tools": "ツール",
+      "policy": "ポリシー",
+      "approvals": "承認",
+      "verification": "検証",
+      "noChanges": "ワークスペースの変更：なし",
+      "viewDiff": "差分を表示",
+      "mode": "モード",
+      "agent": "エージェント",
+      "runtime": "ランタイム",
+      "runtimeSession": "ランタイムセッション",
+      "runtimeState": "ランタイムの状態",
+      "runtimeVersion": "ランタイムのバージョン",
+      "isolation": "計画の分離",
+      "started": "開始時刻",
+      "finished": "終了時刻",
+      "duration": "所要時間",
+      "artifact": "計画 / 目標の成果物",
+      "usage": "使用量",
+      "result": "結果"
     },
     "planning": {
       "guaranteed": "🛡 厳格な読み取り専用プランニング",
@@ -1726,43 +1726,43 @@
         "name": "週次レポート資料（.pptx）",
         "description": "チームごとのフォルダー（今週のメモとデータ）→ 各フォルダーに weekly-report.pptx。",
         "title": "週次レポート資料",
-        "prompt": "Read this week's notes, metrics, and documents in {{target}}. Using the bundled `officecli` command, create a 6–10 slide PowerPoint deck saved as {{output}} in that folder: title slide, highlights, key metrics (chart or table), progress against plan, risks and blockers, decisions needed, and next week's priorities. One idea per slide with an action title, at most 5 short bullets, and only facts from the folder. Re-open the deck to check that no slide is empty or overflowing."
+        "prompt": "{{target}} 内の今週のメモ、指標、ドキュメントを読んでください。同梱の `officecli` コマンドを使い、6〜10 枚の PowerPoint デッキを作成して同じフォルダーに {{output}} として保存してください。構成：タイトルスライド、ハイライト、主要指標（グラフまたは表）、計画に対する進捗、リスクとブロッカー、必要な意思決定、来週の優先事項。1 スライド 1 メッセージでアクションタイトルを付け、短い箇条書きは最大 5 項目、フォルダー内の事実のみを使ってください。デッキを開き直し、空白やはみ出しのあるスライドがないことを確認してください。"
       },
       "departmentWorkbooks": {
         "name": "部門別ワークブック（.xlsx）",
         "description": "部門ごとのフォルダー（生データ）→ 各フォルダーに数式付きの department-summary.xlsx。",
         "title": "部門別集計ワークブック",
-        "prompt": "Collect the data files (CSV, Excel, exports) in {{target}}. Using the bundled `officecli` command, build an Excel workbook saved as {{output}} in that folder with: a Summary sheet (key totals, trends, and short commentary), one cleaned data sheet per source with typed columns, and a Notes sheet listing sources and assumptions. Use live formulas for every total and ratio, apply number and date formats, and freeze header rows. Do not invent data; flag gaps. Re-open the workbook and confirm no formula shows an error."
+        "prompt": "{{target}} 内のデータファイル（CSV、Excel、エクスポート）を収集してください。同梱の `officecli` コマンドを使い、同じフォルダーに {{output}} として Excel ブックを作成してください。構成：Summary シート（主要な合計、傾向、短いコメント）、ソースごとに型の整ったクリーンなデータシート、ソースと仮定を記載した Notes シート。すべての合計と比率に数式を使い、数値と日付の書式を適用し、ヘッダー行を固定してください。データを捏造せず、欠落は指摘してください。ブックを開き直し、エラーを表示している数式がないことを確認してください。"
       },
       "clientBriefs": {
         "name": "顧客ブリーフ（.docx）",
         "description": "顧客ごとのフォルダー（メモと資料）→ 各フォルダーに client-brief.docx。",
         "title": "顧客ブリーフ",
-        "prompt": "Review the notes, emails, and materials in {{target}}. Using the bundled `officecli` command, write a 1–2 page Word brief saved as {{output}} in that folder: client overview, current situation, goals, open issues and risks, recommended next steps with owners and dates, and key contacts. Use heading styles, short paragraphs, and a table where it helps. Only use facts from the folder and mark anything unconfirmed. Re-open the document to check its structure."
+        "prompt": "{{target}} 内のメモ、メール、資料を確認してください。同梱の `officecli` コマンドを使い、1〜2 ページの Word ブリーフを作成して同じフォルダーに {{output}} として保存してください。内容：顧客の概要、現状、目標、未解決の課題とリスク、担当者と期日付きの推奨される次のステップ、主要な連絡先。見出しスタイル、短い段落、必要に応じて表を使ってください。フォルダー内の事実だけを使い、未確認の事項は明示してください。文書を開き直して構成を確認してください。"
       },
       "repoReview": {
         "name": "リポジトリ レビュー",
         "description": "1 行に 1 リポジトリ → 各リポジトリに REVIEW.md と機械可読な review-findings.json。",
         "title": "リポジトリ レビュー",
-        "prompt": "Review the repository at {{target}} for correctness, security, maintainability, and missing tests. Do not change source files. Write the human-readable report to {{output}} (summary, then findings ordered by severity with file and line references and a concrete fix) and the same findings to {{findings}} as JSON: {\"summary\": string, \"findings\": [{\"severity\": \"blocker\" | \"major\" | \"minor\" | \"info\", \"title\": string, \"file\"?: string, \"line\"?: integer, \"recommendation\"?: string}]}. Report only real, verifiable issues."
+        "prompt": "{{target}} のリポジトリを、正確性、セキュリティ、保守性、不足しているテストの観点でレビューしてください。ソースファイルは変更しないでください。人が読むためのレポートを {{output}} に書き出し（要約のあと、ファイルと行の参照および具体的な修正案を添えた指摘を重大度順に）、同じ指摘を JSON として {{findings}} に書き出してください：{\"summary\": string, \"findings\": [{\"severity\": \"blocker\" | \"major\" | \"minor\" | \"info\", \"title\": string, \"file\"?: string, \"line\"?: integer, \"recommendation\"?: string}]}。実在し検証可能な問題のみを報告してください。"
       }
     }
   },
   "worktreeTerminal": {
-    "title": "Terminal",
-    "start": "Start",
-    "stop": "Stop",
-    "show": "Show",
-    "hide": "Hide",
-    "attach": "Attach agent",
-    "detach": "Detach agent",
-    "openWorkspaceWarning": "Open a project workspace to start the worktree terminal",
-    "ptyUnavailable": "PTY unavailable",
-    "attachedHint": "Agent can read this terminal output while attached",
-    "detachedHint": "Agent attach removed — agent cannot read this terminal",
-    "desktopOnly": "Worktree terminal is desktop-only in this version. Open CSBU WorkMate desktop to use an embedded terminal for the current project worktree.",
-    "attachHelp": "Agent cannot read this terminal unless you click Attach agent. Uses the system shell via node-pty (MIT) + xterm.",
-    "selectWorkspace": "Select a workspace to choose the PTY working directory.",
+    "title": "ターミナル",
+    "start": "開始",
+    "stop": "停止",
+    "show": "表示",
+    "hide": "非表示",
+    "attach": "エージェントを接続",
+    "detach": "エージェントを切断",
+    "openWorkspaceWarning": "ワークツリーターミナルを開始するには、プロジェクトのワークスペースを開いてください",
+    "ptyUnavailable": "PTY を利用できません",
+    "attachedHint": "接続中は、エージェントがこのターミナルの出力を読み取れます",
+    "detachedHint": "エージェントの接続を解除しました。エージェントはこのターミナルを読み取れません",
+    "desktopOnly": "このバージョンでは、ワークツリーターミナルはデスクトップ版のみで利用できます。CSBU WorkMate デスクトップを開くと、現在のプロジェクトのワークツリーで埋め込みターミナルを使えます。",
+    "attachHelp": "「エージェントを接続」をクリックしない限り、エージェントはこのターミナルを読み取れません。node-pty（MIT）と xterm を介してシステムシェルを使用します。",
+    "selectWorkspace": "PTY の作業ディレクトリを選ぶため、ワークスペースを選択してください。",
     "resize": "ターミナルの高さを変更"
   },
   "header": {
