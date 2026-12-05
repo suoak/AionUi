@@ -1,7 +1,7 @@
 {
   "sider": {
-    "title": "Teams",
-    "createTeam": "New Team",
+    "title": "팀",
+    "createTeam": "새 팀",
     "pin": "고정",
     "unpin": "고정 해제",
     "rename": "이름 변경",
@@ -10,9 +10,9 @@
     "renameOk": "저장",
     "renameCancel": "취소",
     "renameSuccess": "팀 이름이 변경되었습니다",
-    "archive": "Archive",
-    "archiveSuccess": "Team archived",
-    "archiveFailed": "Failed to archive team"
+    "archive": "보관",
+    "archiveSuccess": "팀을 보관했습니다",
+    "archiveFailed": "팀을 보관하지 못했습니다"
   },
   "stopAgentFailed": "이 어시스턴트를 중지하지 못했습니다. 다시 시도해 주세요.",
   "work": {
@@ -24,70 +24,70 @@
     "retryStart": "시작 재시도"
   },
   "create": {
-    "title": "New Team",
-    "namePlaceholder": "Team name",
-    "confirm": "Confirm Create",
+    "title": "새 팀",
+    "namePlaceholder": "팀 이름",
+    "confirm": "만들기 확인",
     "noSupportedAgents": "사용 가능한 어시스턴트가 없습니다",
-    "searchPlaceholder": "Search",
+    "searchPlaceholder": "검색",
     "noSearchResults": "검색 결과가 없습니다",
     "nameRequired": "팀 이름을 입력하세요",
-    "selectFolder": "Select folder",
+    "selectFolder": "폴더 선택",
     "recentLabel": "최근 사용",
     "chooseDifferentFolder": "다른 폴더 선택",
     "error": "팀 생성에 실패했습니다",
-    "currentLeader": "Current Leader",
-    "setAsLeader": "Set as Leader",
-    "selectAtLeastOneMember": "Select at least one assistant as the Team Leader.",
-    "selectOneLeader": "Select one Team Leader",
-    "subtitle": "Let multiple AI assistants team up and collaborate. We suggest one team focuses on a single goal — create separate teams for different tasks.",
-    "nameLabel": "Team name",
-    "workspaceLabel": "Workspace",
-    "allAssistantsWithCount": "All assistants ({{count}})",
-    "selectedMembersTitleWithCount": "Selected members {{count}}",
+    "currentLeader": "현재 리더",
+    "setAsLeader": "리더로 지정",
+    "selectAtLeastOneMember": "팀 리더로 어시스턴트를 하나 이상 선택하세요.",
+    "selectOneLeader": "팀 리더를 한 명 선택하세요",
+    "subtitle": "여러 AI 어시스턴트가 팀을 이뤄 협업합니다. 팀 하나는 목표 하나에 집중하고, 다른 작업에는 별도의 팀을 만드는 것을 권장합니다.",
+    "nameLabel": "팀 이름",
+    "workspaceLabel": "워크스페이스",
+    "allAssistantsWithCount": "모든 어시스턴트({{count}})",
+    "selectedMembersTitleWithCount": "선택한 멤버 {{count}}",
     "leaderLegend": "= 리더",
-    "membersHelper": "Choose team members and assign one Leader. The same assistant can be selected multiple times.",
-    "memberHint": "No suitable assistant as a member? After creation, let the Leader create temporary team members in chat."
+    "membersHelper": "팀원을 선택하고 리더 한 명을 지정하세요. 같은 어시스턴트를 여러 번 선택할 수 있습니다.",
+    "memberHint": "멤버로 적합한 어시스턴트가 없나요? 만든 후 채팅에서 리더가 임시 팀원을 만들게 하세요."
   },
   "removeAgent": {
     "confirmTitle": "팀 멤버 제거",
-    "confirmContent": "Remove this member from the team?",
-    "confirmContentActive": "This member is working. Remove it anyway? Its current work will be interrupted."
+    "confirmContent": "이 멤버를 팀에서 제거할까요?",
+    "confirmContentActive": "이 멤버는 작업 중입니다. 그래도 제거할까요? 현재 작업이 중단됩니다."
   },
   "emptyState": {
     "suggestions": {
       "debate": "서로 다른 입장을 가진 어시스턴트들로 토론 진행",
       "interview": "어시스턴트 간 심층 인터뷰 기획",
       "expert_review": "여러 전문가가 같은 문제를 분석",
-      "add_member": "Help me add a member good at ___ to the team"
+      "add_member": "___에 능숙한 멤버를 팀에 추가하도록 도와줘"
     },
-    "leaderGreeting": "Hi, I'm the Leader. I understand your goal and coordinate the team — describe what you want and I'll arrange it.",
-    "memberGreeting": "Hi, I'm a team member. I take direction from the Leader and you."
+    "leaderGreeting": "안녕하세요, 리더입니다. 목표를 파악하고 팀을 조율합니다. 원하는 것을 설명해 주시면 준비하겠습니다.",
+    "memberGreeting": "안녕하세요, 팀원입니다. 리더와 여러분의 지시를 따릅니다."
   },
   "addMember": {
-    "title": "Add member",
-    "subtitle": "The same assistant can be added repeatedly",
-    "tellLeaderHint": "Not a good fit? You can also ask the Leader to arrange it.",
-    "tellLeaderCta": "Tell the Leader →",
-    "tellLeaderPrefill": "Help me add a member good at ___ to the team"
+    "title": "멤버 추가",
+    "subtitle": "같은 어시스턴트를 여러 번 추가할 수 있습니다",
+    "tellLeaderHint": "적합하지 않나요? 리더에게 준비를 요청할 수도 있습니다.",
+    "tellLeaderCta": "리더에게 말하기 →",
+    "tellLeaderPrefill": "___에 능숙한 멤버를 팀에 추가하도록 도와줘"
   },
   "view": {
-    "label": "View",
-    "parallel": "Parallel",
-    "single": "Single",
+    "label": "보기",
+    "parallel": "병렬",
+    "single": "단일",
     "board": "보드"
   },
   "warmup": {
-    "title": "Waking up the team…",
+    "title": "팀을 깨우는 중…",
     "subtitle": "멤버를 준비하는 중",
-    "memberFailedTitle": "Member {{name}} failed to start",
-    "leaderFailedTitle": "Lead {{name}} failed to start",
-    "genericFailedTitle": "The team could not start",
-    "multiFailedTitle": "{{count}} members failed to start",
-    "leaderSuffix": " (Lead)",
-    "unknownError": "failed to start",
-    "memberFailedHint": "Switch its model above, or remove it from the bar on top, then retry.",
-    "leaderFailedHint": "Switch its model above, then retry.",
-    "retry": "Retry"
+    "memberFailedTitle": "멤버 {{name}}을(를) 시작하지 못했습니다",
+    "leaderFailedTitle": "리더 {{name}}을(를) 시작하지 못했습니다",
+    "genericFailedTitle": "팀을 시작하지 못했습니다",
+    "multiFailedTitle": "멤버 {{count}}명을 시작하지 못했습니다",
+    "leaderSuffix": " (리더)",
+    "unknownError": "시작하지 못함",
+    "memberFailedHint": "위에서 모델을 바꾸거나 상단 바에서 제거한 다음 다시 시도하세요.",
+    "leaderFailedHint": "위에서 모델을 바꾼 다음 다시 시도하세요.",
+    "retry": "다시 시도"
   },
   "reorderMember": "드래그하여 멤버 순서 변경",
   "agentActions": {

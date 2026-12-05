@@ -68,7 +68,7 @@
     "confirmMessage": "このタブには未保存の変更があります。再読み込みするとディスクの内容で置き換えられます。"
   },
   "collapsePanel": "パネルを閉じる",
-  "code": "Code",
+  "code": "コード",
   "mermaidTitle": "Mermaid 図",
   "excel": {
     "watch": {

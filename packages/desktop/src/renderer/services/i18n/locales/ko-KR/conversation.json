@@ -9,71 +9,71 @@
     "count_other": "{{count}} 건"
   },
   "trajectory": {
-    "searchPlaceholder": "Search trajectory",
-    "allCategories": "All categories",
-    "rawMode": "Raw events",
-    "settings": "Trajectory settings",
-    "newRecords": "{{count}} new records",
-    "detailLoadFailed": "Could not load trajectory details",
+    "searchPlaceholder": "궤적 검색",
+    "allCategories": "모든 범주",
+    "rawMode": "원시 이벤트",
+    "settings": "궤적 설정",
+    "newRecords": "새 기록 {{count}}개",
+    "detailLoadFailed": "궤적 세부 정보를 불러오지 못했습니다",
     "category": {
-      "turn": "Turn",
-      "input": "Input",
-      "thinking": "Thinking",
-      "assistant": "Assistant",
-      "tool": "Tool",
-      "approval": "Approval",
-      "compaction": "Compaction",
-      "recovery": "Recovery",
-      "cancellation": "Cancellation",
-      "error": "Error",
-      "attachment": "Attachment",
-      "raw": "Raw event"
+      "turn": "턴",
+      "input": "입력",
+      "thinking": "사고",
+      "assistant": "어시스턴트",
+      "tool": "도구",
+      "approval": "승인",
+      "compaction": "압축",
+      "recovery": "복구",
+      "cancellation": "취소",
+      "error": "오류",
+      "attachment": "첨부 파일",
+      "raw": "원시 이벤트"
     },
     "status": {
-      "running": "Running",
-      "waiting": "Waiting",
-      "failed": "Failed",
-      "error": "Error",
-      "canceled": "Canceled",
-      "rejected": "Rejected",
-      "recovered": "Recovered",
-      "degraded": "Degraded",
-      "pending": "Pending",
-      "held": "Held",
-      "dispatching": "Dispatching",
-      "accepted": "Accepted",
-      "applied": "Applied",
-      "completed": "Completed",
-      "raw": "Raw"
+      "running": "실행 중",
+      "waiting": "대기 중",
+      "failed": "실패",
+      "error": "오류",
+      "canceled": "취소됨",
+      "rejected": "거부됨",
+      "recovered": "복구됨",
+      "degraded": "성능 저하",
+      "pending": "대기 중",
+      "held": "보류됨",
+      "dispatching": "전달 중",
+      "accepted": "접수됨",
+      "applied": "적용됨",
+      "completed": "완료",
+      "raw": "원시"
     },
     "overview": {
-      "turns": "Turns",
-      "steps": "Steps",
-      "tools": "Tools",
-      "errors": "Errors",
-      "duration": "Duration",
-      "firstOutput": "First output",
-      "inputTokens": "Input tokens",
-      "outputTokens": "Output tokens",
-      "cachedTokens": "Cached tokens",
-      "thinkingTokens": "Thinking tokens"
+      "turns": "턴",
+      "steps": "단계",
+      "tools": "도구",
+      "errors": "오류",
+      "duration": "소요 시간",
+      "firstOutput": "첫 출력",
+      "inputTokens": "입력 토큰",
+      "outputTokens": "출력 토큰",
+      "cachedTokens": "캐시된 토큰",
+      "thinkingTokens": "사고 토큰"
     },
     "inspector": {
-      "empty": "Select a trajectory record",
-      "status": "Status",
-      "timing": "Start / end / duration",
-      "tokens": "Input / output / cache / thinking tokens",
-      "turn": "Turn",
-      "step": "Step",
-      "sources": "Source sequences",
-      "input": "Input",
-      "output": "Output",
-      "errorCode": "Error code",
-      "truncation": "Truncation",
-      "retainedOutput": "Retained output reference",
-      "loadRetainedOutput": "Load complete output",
-      "structuredContent": "Structured result",
-      "detail": "Raw detail"
+      "empty": "궤적 기록을 선택하세요",
+      "status": "상태",
+      "timing": "시작 / 종료 / 소요 시간",
+      "tokens": "입력 / 출력 / 캐시 / 사고 토큰",
+      "turn": "턴",
+      "step": "단계",
+      "sources": "원본 시퀀스",
+      "input": "입력",
+      "output": "출력",
+      "errorCode": "오류 코드",
+      "truncation": "잘림",
+      "retainedOutput": "보존된 출력 참조",
+      "loadRetainedOutput": "전체 출력 불러오기",
+      "structuredContent": "구조화된 결과",
+      "detail": "원시 세부 정보"
     },
     "title": "궤적",
     "tooltip": "대화 궤적 보기",
@@ -102,20 +102,20 @@
     "markAsUnread": "읽지 않음으로 표시",
     "reorderPinned": "드래그하여 고정된 대화 순서 변경",
     "projectsSection": "프로젝트",
-    "batchManage": "Batch Manage",
-    "pin": "Pin",
+    "batchManage": "일괄 관리",
+    "pin": "고정",
     "renamePlaceholder": "새 이름을 입력하세요",
     "forkedConversation": "분기된 대화",
-    "batchDeleteConfirm": "Delete {{count}} selected topics?",
-    "batchNoSelection": "Please select topics first",
+    "batchDeleteConfirm": "선택한 주제 {{count}}개를 삭제할까요?",
+    "batchNoSelection": "먼저 주제를 선택하세요",
     "renameFailed": "이름 변경에 실패했습니다",
-    "unpin": "Unpin",
-    "selectedCount": "{{count}} selected",
+    "unpin": "고정 해제",
+    "selectedCount": "{{count}}개 선택됨",
     "yesterday": "어제",
-    "selectAll": "Select All",
-    "batchDeleteSuccess": "{{count}} topics deleted",
+    "selectAll": "모두 선택",
+    "batchDeleteSuccess": "주제 {{count}}개를 삭제했습니다",
     "cancelEdit": "취소",
-    "batchModeExit": "Exit Batch Mode",
+    "batchModeExit": "일괄 모드 종료",
     "confirmDelete": "삭제",
     "cancelDelete": "취소",
     "saveName": "저장",
@@ -123,30 +123,30 @@
     "forkedFrom": "“{{name}}”에서 분기됨",
     "earlier": "이전",
     "recent7Days": "최근 7일",
-    "pinFailed": "Pin operation failed",
+    "pinFailed": "고정 작업에 실패했습니다",
     "renameSuccess": "이름이 변경되었습니다",
     "recents": "최근",
-    "batchDelete": "Batch Delete",
+    "batchDelete": "일괄 삭제",
     "conversationsSection": "대화",
-    "export": "Export",
+    "export": "내보내기",
     "rename": "이름 변경",
     "today": "오늘",
-    "pinnedSection": "Pinned",
+    "pinnedSection": "고정됨",
     "deleteSuccess": "삭제되었습니다",
     "batchDeleteConfirm_one": "Delete {{count}} selected topics?",
-    "batchDeleteConfirm_other": "Delete {{count}} selected topics?",
+    "batchDeleteConfirm_other": "선택한 주제 {{count}}개를 삭제할까요?",
     "batchDeleteSuccess_one": "{{count}} topics deleted",
-    "batchDeleteSuccess_other": "{{count}} topics deleted",
+    "batchDeleteSuccess_other": "주제 {{count}}개를 삭제했습니다",
     "archive": "보관",
     "archiveSuccess": "보관됨",
     "archiveFailed": "보관 실패",
-    "batchArchive": "Batch archive",
-    "batchArchiveConfirm": "Archive {{count}} selected topics? You can restore or delete them from Archived in Settings.",
-    "batchArchiveSuccess": "Archived {{count}} topics",
-    "archiveProject": "Archive project",
-    "archiveProjectTitle": "Archive project",
-    "archiveProjectConfirm": "Archive project \"{{name}}\"? Its {{count}} conversation(s) will be archived too. You can restore or delete them from Archived in Settings.",
-    "archiving": "Archiving...",
+    "batchArchive": "일괄 보관",
+    "batchArchiveConfirm": "선택한 주제 {{count}}개를 보관할까요? 설정의 보관됨에서 복원하거나 삭제할 수 있습니다.",
+    "batchArchiveSuccess": "주제 {{count}}개를 보관했습니다",
+    "archiveProject": "프로젝트 보관",
+    "archiveProjectTitle": "프로젝트 보관",
+    "archiveProjectConfirm": "\"{{name}}\" 프로젝트를 보관할까요? 이 프로젝트의 대화 {{count}}개도 보관됩니다. 설정의 보관됨에서 복원하거나 삭제할 수 있습니다.",
+    "archiving": "보관하는 중...",
     "evolveSkill": "스킬로 만들기"
   },
   "agentError": {
@@ -167,12 +167,12 @@
         "title": "모델 제공자 요청 시간이 초과되었습니다"
       },
       "TEAM_SERVICE_UNAVAILABLE": {
-        "body": "The local team session is still starting or has been interrupted. Wait a moment and retry.",
-        "title": "Team service is not ready yet"
+        "body": "로컬 팀 세션이 아직 시작 중이거나 중단되었습니다. 잠시 기다린 뒤 다시 시도하세요.",
+        "title": "팀 서비스가 아직 준비되지 않았습니다"
       },
       "MCP_TCP_READ_FAILED": {
-        "body": "CSBU WorkMate could not read the local team helper TCP response. Retry once, and restart the app if it keeps failing.",
-        "title": "Failed to read from the local team helper"
+        "body": "CSBU WorkMate가 로컬 팀 도우미의 TCP 응답을 읽지 못했습니다. 한 번 다시 시도하고, 계속 실패하면 앱을 다시 시작하세요.",
+        "title": "로컬 팀 도우미에서 읽지 못했습니다"
       },
       "USER_LLM_PROVIDER_RATE_LIMITED": {
         "body": "제공자가 일시적으로 요청을 제한하고 있습니다. 잠시 기다리거나 요청 빈도를 낮추거나 모델을 전환하세요.",
@@ -184,8 +184,8 @@
         "body": "현재 작업공간 경로가 실제로 존재하는지 확인하세요."
       },
       "MCP_HTTP_RESPONSE_READ_FAILED": {
-        "body": "CSBU WorkMate could not read the local team helper response. Retry once, and if it keeps happening, restart the app.",
-        "title": "Failed to read the team helper response"
+        "body": "CSBU WorkMate가 로컬 팀 도우미의 응답을 읽지 못했습니다. 한 번 다시 시도하고, 계속 발생하면 앱을 다시 시작하세요.",
+        "title": "팀 도우미 응답을 읽지 못했습니다"
       },
       "USER_LLM_PROVIDER_INVALID_REQUEST": {
         "body": "제공자가 요청이 잘못되었다고 보고했습니다. 메시지를 단순화하거나 모델/제공자 설정을 확인하세요.",
@@ -196,16 +196,16 @@
         "title": "대화가 처리 중입니다"
       },
       "MCP_TOOL_RESPONSE_UNEXPECTED": {
-        "body": "CSBU WorkMate received an unexpected response from the local team helper. Retry once, and report it if the problem persists.",
-        "title": "The team helper returned an unexpected response"
+        "body": "CSBU WorkMate가 로컬 팀 도우미로부터 예상치 못한 응답을 받았습니다. 한 번 다시 시도하고, 문제가 계속되면 신고해 주세요.",
+        "title": "팀 도우미가 예상치 못한 응답을 반환했습니다"
       },
       "USER_LLM_PROVIDER_GATEWAY_ERROR": {
         "body": "제공자가 게이트웨이 또는 서비스 오류를 반환했습니다. 나중에 다시 시도하거나 다른 제공자를 사용하세요.",
         "title": "모델 제공자 서비스를 사용할 수 없습니다"
       },
       "TEAM_ASSISTANT_FIELD_UNSUPPORTED": {
-        "body": "This team action must use assistant_id instead of legacy backend or agent fields.",
-        "title": "The request used a legacy team identity field"
+        "body": "이 팀 작업은 레거시 backend 또는 agent 필드 대신 assistant_id를 사용해야 합니다.",
+        "title": "요청에 레거시 팀 식별 필드가 사용되었습니다"
       },
       "USER_LLM_PROVIDER_CONFIG_ERROR": {
         "body": "현재 설정으로 제공자 요청을 만들 수 없습니다. 인증 정보, 리전, Base URL 및 제공자별 설정을 확인한 뒤 재시도하세요.",
@@ -244,8 +244,8 @@
         "title": "모델 제공자가 빈 응답을 반환했습니다"
       },
       "MCP_TOOL_REMOTE_ERROR": {
-        "body": "The local team helper returned an error while processing this request. Review the details below and retry after adjusting the team action.",
-        "title": "The local team helper rejected the request"
+        "body": "이 요청을 처리하는 중에 로컬 팀 도우미가 오류를 반환했습니다. 아래 세부 정보를 확인하고 팀 작업을 조정한 뒤 다시 시도하세요.",
+        "title": "로컬 팀 도우미가 요청을 거부했습니다"
       },
       "USER_LLM_PROVIDER_AUTH_FAILED": {
         "body": "선택한 제공자가 API 키 또는 계정 인증 정보를 거부했습니다. 제공자 설정을 확인하고 다시 시도하세요.",
@@ -280,8 +280,8 @@
         "title": "도구 스키마가 제공자에게 거부되었습니다"
       },
       "TEAM_ASSISTANT_ID_REQUIRED": {
-        "body": "Choose a real assistant from the available assistant catalog before creating or spawning a teammate.",
-        "title": "A teammate assistant must be selected"
+        "body": "팀원을 만들거나 생성하기 전에 사용 가능한 어시스턴트 목록에서 실제 어시스턴트를 선택하세요.",
+        "title": "팀원 어시스턴트를 선택해야 합니다"
       },
       "USER_AGENT_INVALID_REQUEST": {
         "body": "선택한 Agent가 ACP/JSON-RPC 요청 객체가 잘못되었다고 보고했습니다.",
@@ -312,8 +312,8 @@
         "title": "선택한 에이전트 시작에 실패했습니다"
       },
       "TEAM_ASSISTANT_NOT_FOUND": {
-        "body": "Refresh the assistant catalog, then choose another assistant for this teammate.",
-        "title": "The selected assistant is no longer available"
+        "body": "어시스턴트 목록을 새로 고친 다음 이 팀원에게 다른 어시스턴트를 선택하세요.",
+        "title": "선택한 어시스턴트를 더 이상 사용할 수 없습니다"
       },
       "USER_AGENT_OPENCLAW_GATEWAY_UNREACHABLE": {
         "body": "OpenClaw Gateway가 실행 중이 아니거나 127.0.0.1:18789에 연결할 수 없습니다.\n\nOpenClaw Gateway를 시작한 뒤 다시 시도하세요. 다음 명령을 실행할 수 있습니다:\nopenclaw gateway status\nopenclaw gateway start",
@@ -340,8 +340,8 @@
         "title": "에이전트 세션을 찾을 수 없습니다"
       },
       "RUNTIME_SESSION_NOT_FOUND": {
-        "body": "Codex could not resume this runtime thread. The task and history were preserved; start a new runtime session explicitly.",
-        "title": "Codex runtime session was not found"
+        "body": "Codex가 이 런타임 스레드를 재개하지 못했습니다. 작업과 기록은 보존되었습니다. 새 런타임 세션을 직접 시작하세요.",
+        "title": "Codex 런타임 세션을 찾을 수 없습니다"
       },
       "USER_LLM_PROVIDER_AWS_SSO_EXPIRED": {
         "body": "AWS SSO 세션이 만료되었습니다. 해당 profile로 'aws sso login'을 실행한 뒤 메시지를 다시 보내세요.",
@@ -391,9 +391,9 @@
       "WORKSPACE_PATH_UNAVAILABLE": "선택한 작업공간 경로를 사용할 수 없습니다. 작업공간 경로 \"{{workspacePath}}\" 가 실제로 존재하고 접근 가능한지 확인하세요."
     },
     "codes": {
-      "TEAM_ASSISTANT_NOT_FOUND": "Assistant {{assistantId}} is no longer available. Refresh the assistant list and choose another one.",
-      "TEAM_ASSISTANT_ID_REQUIRED": "Please select an assistant before creating the team.",
-      "TEAM_ASSISTANT_FIELD_UNSUPPORTED": "Use assistant_id instead of {{field}}."
+      "TEAM_ASSISTANT_NOT_FOUND": "어시스턴트 {{assistantId}}을(를) 더 이상 사용할 수 없습니다. 어시스턴트 목록을 새로 고치고 다른 어시스턴트를 선택하세요.",
+      "TEAM_ASSISTANT_ID_REQUIRED": "팀을 만들기 전에 어시스턴트를 선택하세요.",
+      "TEAM_ASSISTANT_FIELD_UNSUPPORTED": "{{field}} 대신 assistant_id를 사용하세요."
     }
   },
   "commandQueue": {
@@ -416,18 +416,18 @@
     "helpManual": ": 자동 전송하지 않고 보관하며, 각각 \"지금 보내기\"로 전송합니다.",
     "modeToggle": "전송 모드 전환",
     "clear": "임시함 비우기",
-    "retry": "Retry",
-    "inputMode": "Input mode",
+    "retry": "다시 시도",
+    "inputMode": "입력 모드",
     "followup": "후속 메시지",
     "steer": "현재 턴 조정",
     "inject": "현재 턴에 삽입",
     "capabilityChanged": "선택한 입력 모드는 더 이상 지원되지 않아 후속 메시지로 전환했습니다.",
-    "statusHeld": "Queued",
-    "statusDispatching": "Dispatching",
-    "statusAccepted": "Accepted",
-    "statusApplied": "Applied",
-    "statusCanceled": "Canceled",
-    "statusFailed": "Failed",
+    "statusHeld": "대기 중",
+    "statusDispatching": "전달 중",
+    "statusAccepted": "접수됨",
+    "statusApplied": "적용됨",
+    "statusCanceled": "취소됨",
+    "statusFailed": "실패",
     "pendingSection": "대기 중",
     "recentSection": "최근",
     "mode": {
@@ -441,8 +441,8 @@
     "addToQueueShortcut": "⌘ + Enter / Ctrl + Enter",
     "midturnBlocked": "이 에이전트가 응답하는 동안에는 끼어들기를 지원하지 않습니다. Draft box에 추가를 사용하세요.",
     "enterShortcut": "Enter",
-    "midturnBlockedSendHint": "This agent is still working, so the message can’t be sent directly. Save it to Draft box and send it later.",
-    "addToQueueBusyHint": "Save to Draft box and send it later."
+    "midturnBlockedSendHint": "이 에이전트가 아직 작업 중이라 메시지를 바로 보낼 수 없습니다. 임시 보관함에 저장했다가 나중에 보내세요.",
+    "addToQueueBusyHint": "임시 보관함에 저장했다가 나중에 보냅니다."
   },
   "createFailed": "대화 생성에 실패했습니다",
   "agentTip": {
@@ -638,20 +638,20 @@
   "explorer": {
     "imported": "{{count}}개 파일을 가져왔습니다",
     "importFailed": "파일 가져오기에 실패했습니다",
-    "attachDuplicate": "This folder is already in the project",
+    "attachDuplicate": "이 폴더는 이미 프로젝트에 있습니다",
     "tabs": {
       "files": "파일",
       "changes": "변경"
     },
     "deleteConfirm": "“{{name}}”을(를) 삭제할까요? 이 작업은 취소할 수 없습니다.",
     "copyFailed": "경로 복사에 실패했습니다",
-    "removeFailed": "Couldn't remove the folder",
+    "removeFailed": "폴더를 제거하지 못했습니다",
     "addedToChat": "{{name}}을(를) 채팅에 추가했습니다",
     "pathCopied": "경로가 복사되었습니다",
-    "removeFolder": "Remove from project",
-    "attachFailed": "Couldn't add the folder",
+    "removeFolder": "프로젝트에서 제거",
+    "attachFailed": "폴더를 추가하지 못했습니다",
     "namePlaceholder": "이름",
-    "addFolder": "Add folder to project",
+    "addFolder": "프로젝트에 폴더 추가",
     "refreshFiles": "파일 새로 고침",
     "refreshChanges": "변경 새로 고침",
     "collapseAll": "모두 접기",
@@ -812,7 +812,7 @@
         }
       }
     },
-    "attachOverlap": "This folder overlaps a folder already in the project",
+    "attachOverlap": "이 폴더는 프로젝트에 있는 다른 폴더와 겹칩니다",
     "renameFailed": "이름을 바꾸지 못했습니다",
     "importPartialFailed": "{{copied}}개 복사, {{failed}}개 실패(이름 충돌 또는 미지원)",
     "search": {
@@ -949,32 +949,32 @@
         "details": "기록 시간: {{time}} · 크기: {{size}}"
       },
       "noArtifacts": "이 실행에 연결된 계획이나 목표가 없습니다",
-      "open": "Review",
-      "title": "Execution review",
-      "run": "Run",
-      "loadFailed": "Could not load execution review",
-      "noRuns": "No execution runs yet",
-      "overview": "Overview",
-      "changes": "Changes",
-      "tools": "Tools",
-      "policy": "Policy",
-      "approvals": "Approvals",
-      "verification": "Verification",
-      "noChanges": "Workspace changes: None",
-      "viewDiff": "View diff",
-      "mode": "Mode",
-      "agent": "Agent",
-      "runtime": "Runtime",
-      "runtimeSession": "Runtime session",
-      "runtimeState": "Runtime state",
-      "runtimeVersion": "Runtime version",
-      "isolation": "Planning isolation",
-      "started": "Started",
-      "finished": "Finished",
-      "duration": "Duration",
-      "artifact": "Plan / Goal artifact",
-      "usage": "Usage",
-      "result": "Result"
+      "open": "검토",
+      "title": "실행 검토",
+      "run": "실행",
+      "loadFailed": "실행 검토를 불러오지 못했습니다",
+      "noRuns": "아직 실행 기록이 없습니다",
+      "overview": "개요",
+      "changes": "변경 사항",
+      "tools": "도구",
+      "policy": "정책",
+      "approvals": "승인",
+      "verification": "검증",
+      "noChanges": "워크스페이스 변경: 없음",
+      "viewDiff": "차이 보기",
+      "mode": "모드",
+      "agent": "에이전트",
+      "runtime": "런타임",
+      "runtimeSession": "런타임 세션",
+      "runtimeState": "런타임 상태",
+      "runtimeVersion": "런타임 버전",
+      "isolation": "계획 격리",
+      "started": "시작 시각",
+      "finished": "종료 시각",
+      "duration": "소요 시간",
+      "artifact": "계획 / 목표 산출물",
+      "usage": "사용량",
+      "result": "결과"
     },
     "planning": {
       "guaranteed": "🛡 엄격한 읽기 전용 계획",
@@ -1726,43 +1726,43 @@
         "name": "주간 보고 자료(.pptx)",
         "description": "팀별 폴더(이번 주 메모와 데이터) → 폴더마다 weekly-report.pptx.",
         "title": "주간 보고 자료",
-        "prompt": "Read this week's notes, metrics, and documents in {{target}}. Using the bundled `officecli` command, create a 6–10 slide PowerPoint deck saved as {{output}} in that folder: title slide, highlights, key metrics (chart or table), progress against plan, risks and blockers, decisions needed, and next week's priorities. One idea per slide with an action title, at most 5 short bullets, and only facts from the folder. Re-open the deck to check that no slide is empty or overflowing."
+        "prompt": "{{target}}에 있는 이번 주 메모, 지표, 문서를 읽으세요. 번들된 `officecli` 명령으로 6–10장 분량의 PowerPoint 덱을 만들어 같은 폴더에 {{output}}(으)로 저장하세요. 구성: 제목 슬라이드, 하이라이트, 주요 지표(차트 또는 표), 계획 대비 진행 상황, 위험과 장애 요소, 필요한 결정, 다음 주 우선순위. 슬라이드 하나에 아이디어 하나와 액션 제목, 짧은 글머리표 최대 5개, 폴더의 사실만 사용하세요. 덱을 다시 열어 비어 있거나 넘치는 슬라이드가 없는지 확인하세요."
       },
       "departmentWorkbooks": {
         "name": "부서별 통합문서(.xlsx)",
         "description": "부서별 폴더(원시 데이터) → 폴더마다 수식이 포함된 department-summary.xlsx.",
         "title": "부서별 요약 통합문서",
-        "prompt": "Collect the data files (CSV, Excel, exports) in {{target}}. Using the bundled `officecli` command, build an Excel workbook saved as {{output}} in that folder with: a Summary sheet (key totals, trends, and short commentary), one cleaned data sheet per source with typed columns, and a Notes sheet listing sources and assumptions. Use live formulas for every total and ratio, apply number and date formats, and freeze header rows. Do not invent data; flag gaps. Re-open the workbook and confirm no formula shows an error."
+        "prompt": "{{target}}의 데이터 파일(CSV, Excel, 내보내기)을 모으세요. 번들된 `officecli` 명령으로 같은 폴더에 {{output}}(으)로 Excel 통합 문서를 만드세요. 구성: Summary 시트(주요 합계, 추세, 짧은 해설), 원본별로 열 형식이 정돈된 정리된 데이터 시트, 원본과 가정을 나열한 Notes 시트. 모든 합계와 비율에 수식을 사용하고 숫자와 날짜 서식을 적용하며 머리글 행을 고정하세요. 데이터를 지어내지 말고 누락을 표시하세요. 통합 문서를 다시 열어 오류를 표시하는 수식이 없는지 확인하세요."
       },
       "clientBriefs": {
         "name": "고객 브리프(.docx)",
         "description": "고객별 폴더(메모와 자료) → 폴더마다 client-brief.docx.",
         "title": "고객 브리프",
-        "prompt": "Review the notes, emails, and materials in {{target}}. Using the bundled `officecli` command, write a 1–2 page Word brief saved as {{output}} in that folder: client overview, current situation, goals, open issues and risks, recommended next steps with owners and dates, and key contacts. Use heading styles, short paragraphs, and a table where it helps. Only use facts from the folder and mark anything unconfirmed. Re-open the document to check its structure."
+        "prompt": "{{target}}의 메모, 이메일, 자료를 검토하세요. 번들된 `officecli` 명령으로 1–2쪽 분량의 Word 브리프를 작성해 같은 폴더에 {{output}}(으)로 저장하세요. 내용: 고객 개요, 현재 상황, 목표, 미해결 이슈와 위험, 담당자와 날짜가 있는 권장 다음 단계, 주요 연락처. 제목 스타일, 짧은 단락, 필요하면 표를 사용하세요. 폴더의 사실만 사용하고 확인되지 않은 내용은 표시하세요. 문서를 다시 열어 구조를 확인하세요."
       },
       "repoReview": {
         "name": "저장소 리뷰",
         "description": "한 줄에 저장소 하나 → 저장소마다 REVIEW.md와 기계 판독용 review-findings.json.",
         "title": "저장소 리뷰",
-        "prompt": "Review the repository at {{target}} for correctness, security, maintainability, and missing tests. Do not change source files. Write the human-readable report to {{output}} (summary, then findings ordered by severity with file and line references and a concrete fix) and the same findings to {{findings}} as JSON: {\"summary\": string, \"findings\": [{\"severity\": \"blocker\" | \"major\" | \"minor\" | \"info\", \"title\": string, \"file\"?: string, \"line\"?: integer, \"recommendation\"?: string}]}. Report only real, verifiable issues."
+        "prompt": "{{target}}의 저장소를 정확성, 보안, 유지보수성, 누락된 테스트 관점에서 리뷰하세요. 소스 파일은 변경하지 마세요. 사람이 읽을 보고서를 {{output}}에 작성하고(요약 후 파일과 줄 위치, 구체적인 수정 방법이 있는 발견 사항을 심각도순으로), 같은 발견 사항을 JSON으로 {{findings}}에 작성하세요: {\"summary\": string, \"findings\": [{\"severity\": \"blocker\" | \"major\" | \"minor\" | \"info\", \"title\": string, \"file\"?: string, \"line\"?: integer, \"recommendation\"?: string}]}. 실제로 검증 가능한 문제만 보고하세요."
       }
     }
   },
   "worktreeTerminal": {
-    "title": "Terminal",
-    "start": "Start",
-    "stop": "Stop",
-    "show": "Show",
-    "hide": "Hide",
-    "attach": "Attach agent",
-    "detach": "Detach agent",
-    "openWorkspaceWarning": "Open a project workspace to start the worktree terminal",
-    "ptyUnavailable": "PTY unavailable",
-    "attachedHint": "Agent can read this terminal output while attached",
-    "detachedHint": "Agent attach removed — agent cannot read this terminal",
-    "desktopOnly": "Worktree terminal is desktop-only in this version. Open CSBU WorkMate desktop to use an embedded terminal for the current project worktree.",
-    "attachHelp": "Agent cannot read this terminal unless you click Attach agent. Uses the system shell via node-pty (MIT) + xterm.",
-    "selectWorkspace": "Select a workspace to choose the PTY working directory.",
+    "title": "터미널",
+    "start": "시작",
+    "stop": "중지",
+    "show": "표시",
+    "hide": "숨기기",
+    "attach": "에이전트 연결",
+    "detach": "에이전트 연결 해제",
+    "openWorkspaceWarning": "워크트리 터미널을 시작하려면 프로젝트 워크스페이스를 여세요",
+    "ptyUnavailable": "PTY를 사용할 수 없음",
+    "attachedHint": "연결된 동안 에이전트가 이 터미널 출력을 읽을 수 있습니다",
+    "detachedHint": "에이전트 연결이 해제되었습니다. 에이전트는 이 터미널을 읽을 수 없습니다",
+    "desktopOnly": "이 버전에서 워크트리 터미널은 데스크톱 전용입니다. CSBU WorkMate 데스크톱을 열어 현재 프로젝트 워크트리의 내장 터미널을 사용하세요.",
+    "attachHelp": "\"에이전트 연결\"을 클릭하지 않으면 에이전트는 이 터미널을 읽을 수 없습니다. node-pty(MIT)와 xterm을 통해 시스템 셸을 사용합니다.",
+    "selectWorkspace": "PTY 작업 디렉터리를 정하려면 워크스페이스를 선택하세요.",
     "resize": "터미널 크기 조절"
   },
   "header": {

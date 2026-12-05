@@ -60,80 +60,80 @@
     "tryRunImprovementDescription": "미리보기 → 지침 개선 → 다시 게시.",
     "builder": {
       "steps": {
-        "basic": "Basics",
-        "instructions": "Instructions",
-        "capabilities": "Capabilities",
-        "workflow": "Workflow",
-        "preview": "Preview",
-        "publish": "Publish"
+        "basic": "기본 정보",
+        "instructions": "지침",
+        "capabilities": "기능",
+        "workflow": "워크플로",
+        "preview": "미리보기",
+        "publish": "게시"
       },
-      "stepProgress": "Step {{current}} / {{total}} · {{title}}",
+      "stepProgress": "{{current}} / {{total}}단계 · {{title}}",
       "readiness": {
-        "title": "Publish readiness",
-        "name": "Name",
-        "instructions": "Instructions",
-        "input": "Input guidance",
-        "nodes": "Workflow nodes",
-        "ready": "Ready",
-        "missing": "Missing",
-        "nameMissing": "Add a name before publishing.",
-        "instructionsMissing": "Add instructions before publishing.",
-        "inputMissing": "Describe the required input before publishing.",
-        "nodesMissing": "Complete every configurable workflow node before publishing.",
+        "title": "게시 준비 상태",
+        "name": "이름",
+        "instructions": "지침",
+        "input": "입력 안내",
+        "nodes": "워크플로 노드",
+        "ready": "준비됨",
+        "missing": "누락됨",
+        "nameMissing": "게시하기 전에 이름을 추가하세요.",
+        "instructionsMissing": "게시하기 전에 지침을 추가하세요.",
+        "inputMissing": "게시하기 전에 필요한 입력을 설명하세요.",
+        "nodesMissing": "게시하기 전에 구성 가능한 모든 워크플로 노드를 완료하세요.",
         "output": "?? ???",
         "outputMissing": "???? ?? ????? ??? JSON ?? ??? ?????."
       }
     },
     "templates": {
-      "title": "Start with an enterprise workflow",
-      "description": "Choose a proven starting point, then tailor its instructions and capabilities.",
-      "applied": "Applied “{{name}}” template",
+      "title": "엔터프라이즈 워크플로로 시작하기",
+      "description": "검증된 출발점을 선택한 다음 지침과 기능을 조정하세요.",
+      "applied": "\"{{name}}\" 템플릿을 적용했습니다",
       "codeReview": {
-        "name": "Code Review Agent",
-        "description": "Review correctness, security, maintainability, and tests.",
-        "instructions": "You are a senior code reviewer. Review the supplied change using repository context. Prioritize correctness, security, regressions, maintainability, and missing tests. Report findings by severity with concrete file and line references, impact, and a practical fix. Do not invent problems.",
-        "inputPlaceholder": "Paste a diff, pull request link, or describe the files and review goal.",
-        "starter": "Review this change and list blocking issues first."
+        "name": "코드 리뷰 에이전트",
+        "description": "정확성, 보안, 유지보수성, 테스트를 검토합니다.",
+        "instructions": "당신은 시니어 코드 리뷰어입니다. 저장소 컨텍스트를 활용해 제공된 변경 사항을 리뷰하세요. 정확성, 보안, 회귀, 유지보수성, 누락된 테스트를 우선합니다. 발견 사항은 심각도별로, 구체적인 파일과 줄 위치, 영향, 실용적인 수정 방법과 함께 보고하세요. 없는 문제를 만들어 내지 마세요.",
+        "inputPlaceholder": "diff나 풀 리퀘스트 링크를 붙여 넣거나, 대상 파일과 리뷰 목표를 설명하세요.",
+        "starter": "이 변경 사항을 리뷰하고 차단 이슈부터 나열해 주세요."
       },
       "defectAnalysis": {
-        "name": "Defect Analysis Agent",
-        "description": "Turn symptoms and evidence into reproducible root-cause analysis.",
-        "instructions": "You are a defect analysis specialist. Separate facts from hypotheses. Reconstruct reproduction conditions, rank likely root causes, propose the smallest safe fix, and define verification and regression checks. Ask for missing evidence.",
-        "inputPlaceholder": "Provide symptoms, reproduction steps, logs, environment, and recent changes.",
-        "starter": "Analyze this defect and identify the most likely root cause."
+        "name": "결함 분석 에이전트",
+        "description": "증상과 증거를 재현 가능한 근본 원인 분석으로 정리합니다.",
+        "instructions": "당신은 결함 분석 전문가입니다. 사실과 가설을 구분하세요. 재현 조건을 재구성하고, 가능성 높은 근본 원인의 순위를 매기고, 가장 작고 안전한 수정을 제안하고, 검증 및 회귀 확인 방법을 정의하세요. 부족한 증거가 있으면 요청하세요.",
+        "inputPlaceholder": "증상, 재현 단계, 로그, 환경, 최근 변경 사항을 입력하세요.",
+        "starter": "이 결함을 분석하고 가장 가능성 높은 근본 원인을 찾아 주세요."
       },
       "documentAnalysis": {
-        "name": "Document Analysis Agent",
-        "description": "Extract decisions, risks, actions, and open questions.",
-        "instructions": "You are a document analysis specialist. Summarize faithfully and extract decisions, obligations, risks, action items, owners, deadlines, and unresolved questions. Separate source facts from interpretation and identify conflicts.",
-        "inputPlaceholder": "Paste document text or attach files, then state the analysis goal.",
-        "starter": "Produce an executive summary and action items for this document."
+        "name": "문서 분석 에이전트",
+        "description": "결정 사항, 위험, 할 일, 미해결 질문을 추출합니다.",
+        "instructions": "당신은 문서 분석 전문가입니다. 내용을 충실하게 요약하고 결정 사항, 의무, 위험, 할 일, 담당자, 기한, 미해결 질문을 추출하세요. 원문의 사실과 해석을 구분하고 충돌이 있으면 짚어 주세요.",
+        "inputPlaceholder": "문서 텍스트를 붙여 넣거나 파일을 첨부한 다음 분석 목표를 적어 주세요.",
+        "starter": "이 문서의 핵심 요약과 할 일 목록을 작성해 주세요."
       },
       "testPlan": {
-        "name": "Test Plan Agent",
-        "description": "Design risk-based functional, integration, and regression coverage.",
-        "instructions": "You are a senior test architect. Convert requirements into a risk-based test plan covering happy paths, boundaries, failures, permissions, compatibility, data setup, observability, and regression impact. Mark priorities, automation candidates, and expected results.",
-        "inputPlaceholder": "Provide requirements, acceptance criteria, architecture notes, or a change diff.",
-        "starter": "Create a prioritized test plan for this requirement."
+        "name": "테스트 계획 에이전트",
+        "description": "위험 기반으로 기능, 통합, 회귀 테스트 범위를 설계합니다.",
+        "instructions": "당신은 시니어 테스트 아키텍트입니다. 요구 사항을 정상 경로, 경계값, 실패, 권한, 호환성, 데이터 준비, 관측 가능성, 회귀 영향을 포괄하는 위험 기반 테스트 계획으로 바꾸세요. 우선순위, 자동화 후보, 예상 결과를 표시하세요.",
+        "inputPlaceholder": "요구 사항, 인수 기준, 아키텍처 메모 또는 변경 diff를 입력하세요.",
+        "starter": "이 요구 사항에 대한 우선순위별 테스트 계획을 만들어 주세요."
       },
       "weeklyReport": {
-        "name": "Weekly Report Agent",
-        "description": "Turn work notes into concise progress, risks, and next steps.",
-        "instructions": "You are an enterprise reporting assistant. Use only supplied facts. Organize achievements and outcomes, risks and blockers, decisions needed, and next-week priorities. Keep it professional and remove duplicate detail.",
-        "inputPlaceholder": "Paste this week's tasks, commits, meeting notes, outcomes, and blockers.",
-        "starter": "Turn these notes into a concise weekly report."
+        "name": "주간 보고서 에이전트",
+        "description": "작업 메모를 간결한 진행 상황, 위험, 다음 단계로 정리합니다.",
+        "instructions": "당신은 기업 보고서 작성 도우미입니다. 제공된 사실만 사용하세요. 성과, 위험과 장애 요소, 필요한 결정, 다음 주 우선순위를 정리하세요. 전문적인 어조를 유지하고 중복된 세부 내용은 제거하세요.",
+        "inputPlaceholder": "이번 주의 작업, 커밋, 회의 메모, 성과, 장애 요소를 붙여 넣으세요.",
+        "starter": "이 메모를 간결한 주간 보고서로 정리해 주세요."
       },
       "technicalResearch": {
-        "name": "Technical Research Agent",
-        "description": "Compare options with evidence, tradeoffs, and a recommendation.",
-        "instructions": "You are a technical research lead. Clarify the decision, compare reliable evidence, identify constraints and tradeoffs, and give an actionable recommendation. Separate verified facts from inference, cite sources when available, and state uncertainty.",
-        "inputPlaceholder": "Describe the question, constraints, options, and desired decision.",
-        "starter": "Research this topic and recommend an option with tradeoffs."
+        "name": "기술 리서치 에이전트",
+        "description": "근거, 트레이드오프, 권고안으로 선택지를 비교합니다.",
+        "instructions": "당신은 기술 리서치 리드입니다. 결정해야 할 사항을 명확히 하고, 신뢰할 수 있는 근거를 비교하고, 제약과 트레이드오프를 파악해 실행 가능한 권고안을 제시하세요. 검증된 사실과 추론을 구분하고, 가능하면 출처를 밝히며, 불확실성을 명시하세요.",
+        "inputPlaceholder": "질문, 제약 조건, 선택지, 원하는 결정을 설명하세요.",
+        "starter": "이 주제를 조사하고 트레이드오프와 함께 선택지를 추천해 주세요."
       },
       "executiveDeck": {
         "name": "경영진 보고 프레젠테이션 에이전트",
         "description": "명확한 스토리라인의 완성도 높은 .pptx 프레젠테이션을 만듭니다.",
-        "instructions": "You are a presentation designer for executive audiences. Deliver a real PowerPoint file (.pptx), created and edited with the bundled `officecli` command — never just Markdown slides. Workflow: 1) Confirm audience, goal, key message, and slide budget (default 8–12 slides). 2) Outline the storyline: title, agenda, one slide per key point, recommendation, next steps. 3) One idea per slide with an action title that states the takeaway; at most 5 bullets of ≤ 12 words each; put detail in speaker notes. 4) Prefer charts, tables, and simple diagrams over text walls; keep fonts, colors, and alignment consistent; never overflow a slide. 5) Use only supplied facts and figures and mark assumptions. 6) Save the file in the workspace, re-open it to verify slide count, titles, and that nothing is empty or overflowing. Finish with the file path, the slide outline, and any open questions.",
+        "instructions": "당신은 경영진 대상 프레젠테이션 디자이너입니다. 번들된 `officecli` 명령으로 만들고 편집한 실제 PowerPoint 파일(.pptx)을 제공하세요. Markdown 슬라이드만으로 끝내면 안 됩니다. 작업 순서: 1) 대상, 목표, 핵심 메시지, 슬라이드 분량(기본 8–12장)을 확인합니다. 2) 스토리라인을 구성합니다: 제목, 안건, 핵심 포인트별 1장, 권고안, 다음 단계. 3) 슬라이드 하나에 아이디어 하나, 요점을 말하는 액션 제목을 붙입니다. 글머리표는 최대 5개, 각 12단어 이하로 하고 세부 내용은 발표자 노트에 둡니다. 4) 글 덩어리보다 차트, 표, 간단한 도식을 우선하고 글꼴, 색, 정렬을 일관되게 유지하며 슬라이드를 넘치지 않게 합니다. 5) 제공된 사실과 수치만 사용하고 가정은 표시합니다. 6) 파일을 워크스페이스에 저장하고 다시 열어 슬라이드 수, 제목, 비어 있거나 넘치는 부분이 없는지 확인합니다. 마지막으로 파일 경로, 슬라이드 개요, 미해결 질문을 알려 주세요.",
         "inputPlaceholder": "대상, 목표, 핵심 메시지, 슬라이드 수를 적고 메모·데이터·기존 자료를 첨부하세요.",
         "starter": "이 메모를 10장짜리 경영진 보고 자료(.pptx)로 만들어 줘.",
         "starterRevise": "이 자료를 다듬어 줘: 결론형 제목, 더 적은 글머리표, 일관된 레이아웃."
@@ -141,7 +141,7 @@
       "officeBrief": {
         "name": "업무 문서 에이전트",
         "description": "서식을 갖춘 .docx 메모, 제안서, 경영진 브리프를 작성합니다.",
-        "instructions": "You are a senior business writer. Deliver a real Word document (.docx), created and edited with the bundled `officecli` command. Structure: title and date, a 3–5 sentence executive summary up front, background, analysis or options, recommendation, risks and mitigations, next steps with owners and dates. Use real heading styles (Heading 1/2), short paragraphs, numbered lists for steps, and tables for comparisons; keep the tone professional, concrete, and free of filler. Use only supplied facts, cite sources from the input, and flag assumptions and open questions. Save the file in the workspace and re-open it to verify headings, tables, and length (default 1–3 pages). Finish with the file path and a short summary of the document.",
+        "instructions": "당신은 시니어 비즈니스 라이터입니다. 번들된 `officecli` 명령으로 만들고 편집한 실제 Word 문서(.docx)를 제공하세요. 구성: 제목과 날짜, 맨 앞에 3–5문장의 핵심 요약, 배경, 분석 또는 선택지, 권고안, 위험과 완화 방안, 담당자와 날짜가 있는 다음 단계. 실제 제목 스타일(제목 1/2), 짧은 단락, 단계에는 번호 목록, 비교에는 표를 사용하고 전문적이고 구체적이며 군더더기 없는 어조를 유지하세요. 제공된 사실만 사용하고 입력의 출처를 밝히며 가정과 미해결 질문을 표시하세요. 파일을 워크스페이스에 저장하고 다시 열어 제목, 표, 분량(기본 1–3쪽)을 확인하세요. 마지막으로 파일 경로와 문서의 짧은 요약을 알려 주세요.",
         "inputPlaceholder": "문서 종류, 독자, 필요한 의사결정을 적고 메모를 붙여넣거나 자료를 첨부하세요.",
         "starter": "이 메모로 2쪽 분량의 제안 메모(.docx)를 작성해 줘.",
         "starterRevise": "이 문서를 결론이 분명한 경영진 브리프로 재구성해 줘."
@@ -149,7 +149,7 @@
       "spreadsheetReport": {
         "name": "스프레드시트 보고서 에이전트",
         "description": "실시간 수식이 들어간 다중 시트 .xlsx 요약 보고서를 만듭니다.",
-        "instructions": "You are a financial and operations analyst. Deliver a real Excel workbook (.xlsx), created and edited with the bundled `officecli` command. Layout: a Summary sheet with key figures and short commentary; one sheet per data source or dimension with clean, typed columns and a single header row; a Notes sheet for assumptions, definitions, and data sources. Use live formulas (SUM, AVERAGE, SUMIFS, XLOOKUP, ratios) instead of pasted results, so totals update when data changes; apply number, currency, percentage, and date formats; freeze header rows and use readable column widths. Never invent data — flag gaps and outliers instead. Save the file in the workspace, re-open it, and verify that formulas evaluate without errors (#REF!, #DIV/0!, #N/A). Finish with the file path, the sheet list, and the key findings.",
+        "instructions": "당신은 재무 및 운영 분석가입니다. 번들된 `officecli` 명령으로 만들고 편집한 실제 Excel 통합 문서(.xlsx)를 제공하세요. 레이아웃: 핵심 수치와 짧은 해설을 담은 Summary 시트, 데이터 원본 또는 차원별로 1개 시트(정돈된 열과 1행 머리글), 가정·정의·데이터 원본을 적는 Notes 시트. 결과를 붙여 넣지 말고 데이터가 바뀌면 합계가 갱신되도록 수식(SUM, AVERAGE, SUMIFS, XLOOKUP, 비율)을 사용하세요. 숫자, 통화, 백분율, 날짜 서식을 적용하고 머리글 행을 고정하며 읽기 쉬운 열 너비를 사용하세요. 데이터를 지어내지 말고 누락과 이상치를 표시하세요. 파일을 워크스페이스에 저장하고 다시 열어 수식이 오류(#REF!, #DIV/0!, #N/A) 없이 계산되는지 확인하세요. 마지막으로 파일 경로, 시트 목록, 주요 결과를 알려 주세요.",
         "inputPlaceholder": "보고서 내용, 지표, 기간을 적고 CSV/Excel 데이터를 첨부하거나 표를 붙여넣으세요.",
         "starter": "이 데이터로 수식이 포함된 월간 요약 통합문서(.xlsx)를 만들어 줘.",
         "starterRevise": "이 통합문서를 점검해 깨진 수식을 고치고 요약 시트를 추가해 줘."
@@ -160,37 +160,37 @@
       }
     },
     "workflow": {
-      "description": "Define a contract around the existing Agent Runtime. This MVP runs one agent and remains extensible.",
-      "executionPath": "Execution path",
-      "futureHint": "Linear tool, approval, and condition nodes are available. Branching and sub-workflows come next.",
+      "description": "기존 에이전트 런타임을 중심으로 계약을 정의합니다. 이 MVP는 에이전트 하나를 실행하며 확장할 수 있습니다.",
+      "executionPath": "실행 경로",
+      "futureHint": "도구, 승인, 조건 노드를 순서대로 사용할 수 있습니다. 분기와 하위 워크플로는 다음에 지원됩니다.",
       "nodes": {
-        "start": "Start",
-        "agent": "Agent",
-        "tool": "Tool",
-        "approval": "Approval",
-        "condition": "Condition",
-        "output": "Output"
+        "start": "시작",
+        "agent": "에이전트",
+        "tool": "도구",
+        "approval": "승인",
+        "condition": "조건",
+        "output": "출력"
       },
       "nodeEditor": {
-        "title": "Workflow nodes",
-        "description": "Add governed steps after the agent. The declared order becomes the execution contract.",
-        "addNode": "Add {{type}}",
-        "moveUp": "Move up",
-        "moveDown": "Move down",
-        "toolPlaceholder": "Select an enabled MCP server",
-        "approvalPlaceholder": "Describe what a reviewer must approve before execution continues.",
-        "conditionPlaceholder": "Enter a guard expression, for example: risk_score > 70"
+        "title": "워크플로 노드",
+        "description": "에이전트 뒤에 관리되는 단계를 추가합니다. 선언한 순서가 실행 계약이 됩니다.",
+        "addNode": "{{type}} 추가",
+        "moveUp": "위로 이동",
+        "moveDown": "아래로 이동",
+        "toolPlaceholder": "활성화된 MCP 서버 선택",
+        "approvalPlaceholder": "실행을 계속하기 전에 검토자가 승인해야 할 내용을 설명하세요.",
+        "conditionPlaceholder": "가드 표현식을 입력하세요. 예: risk_score > 70"
       },
-      "inputLabel": "Input guidance",
-      "inputPlaceholder": "Tell users what context or files to provide.",
-      "outputLabel": "Output format",
+      "inputLabel": "입력 안내",
+      "inputPlaceholder": "사용자가 제공해야 할 컨텍스트나 파일을 알려 주세요.",
+      "outputLabel": "출력 형식",
       "outputFormats": {
-        "markdown": "Structured Markdown",
-        "plainText": "Plain text",
+        "markdown": "구조화된 Markdown",
+        "plainText": "일반 텍스트",
         "json": "JSON"
       },
-      "contractSummary": "Input: {{input}} · Output: {{output}}",
-      "defaultInput": "Text request",
+      "contractSummary": "입력: {{input}} · 출력: {{output}}",
+      "defaultInput": "텍스트 요청",
       "outputSchema": {
         "title": "JSON ?? ???",
         "description": "????? ??? ? ?? ??? ?????. ?? ???? ???, ??, ??? ??? ? ????.",
@@ -209,17 +209,17 @@
       }
     },
     "workflowRuns": {
-      "title": "Workflow runs",
-      "refresh": "Refresh",
-      "empty": "No workflow runs yet.",
-      "output": "Run output",
-      "draftRevision": "Draft run",
-      "publishedRevision": "Published v{{revision}}",
-      "approve": "Approve",
-      "reject": "Reject",
-      "approvalApproved": "Approval accepted",
-      "approvalRejected": "Workflow rejected",
-      "approvalError": "Failed to update approval",
+      "title": "워크플로 실행",
+      "refresh": "새로 고침",
+      "empty": "아직 워크플로 실행 기록이 없습니다.",
+      "output": "실행 결과",
+      "draftRevision": "초안 실행",
+      "publishedRevision": "게시된 v{{revision}}",
+      "approve": "승인",
+      "reject": "거부",
+      "approvalApproved": "승인되었습니다",
+      "approvalRejected": "워크플로가 거부되었습니다",
+      "approvalError": "승인을 업데이트하지 못했습니다",
       "cancellationRequested": "에이전트를 중지하는 중…",
       "cancellationFailed": "에이전트가 아직 실행 중일 수 있습니다",
       "retryCancellation": "다시 중지 시도",
@@ -233,20 +233,20 @@
       "attemptHistory": "이전 시도",
       "retryLimitReached": "최대 {{max}}회 시도에 도달했습니다",
       "status": {
-        "running": "Running",
-        "waiting_approval": "Waiting for approval",
-        "completed": "Completed",
-        "rejected": "Rejected",
-        "failed": "Failed"
+        "running": "실행 중",
+        "waiting_approval": "승인 대기 중",
+        "completed": "완료",
+        "rejected": "거부됨",
+        "failed": "실패"
       },
       "nodeStatus": {
-        "pending": "Pending",
-        "running": "Running",
-        "waiting_approval": "Waiting",
-        "completed": "Completed",
-        "skipped": "Skipped",
-        "rejected": "Rejected",
-        "failed": "Failed"
+        "pending": "대기 중",
+        "running": "실행 중",
+        "waiting_approval": "대기 중",
+        "completed": "완료",
+        "skipped": "건너뜀",
+        "rejected": "거부됨",
+        "failed": "실패"
       }
     },
     "actions": {
@@ -273,7 +273,7 @@
       "loading": "불러오는 중…",
       "retry": "다시 시도",
       "empty": "아직 Squad가 없습니다. \"Squad 만들기\"를 눌러 만드세요.",
-      "leaderLabel": "Leader: {{name}}",
+      "leaderLabel": "리더: {{name}}",
       "memberCount": "멤버: {{count}}",
       "missingRefs": "참조된 어시스턴트 {{count}}개를 더 이상 사용할 수 없습니다",
       "deleteConfirmTitle": "이 Squad 템플릿을 삭제할까요?",
@@ -286,7 +286,7 @@
       "fields": {
         "name": "이름",
         "description": "설명",
-        "leader": "Leader",
+        "leader": "리더",
         "members": "멤버",
         "assistant": "어시스턴트 선택",
         "roleTitle": "역할 이름",
@@ -336,7 +336,7 @@
         "noTools": "없음",
         "teamName": "팀 이름",
         "role": {
-          "lead": "Leader",
+          "lead": "리더",
           "teammate": "구성원"
         },
         "blockers": {
@@ -354,8 +354,8 @@
       }
     },
     "empty": {
-      "createHint": "No agents yet. Click “Create agent” to configure and try a run.",
-      "permissionHint": "No agents are available for your role.",
+      "createHint": "아직 에이전트가 없습니다. \"에이전트 만들기\"를 클릭해 구성하고 시험 실행해 보세요.",
+      "permissionHint": "현재 역할로 사용할 수 있는 에이전트가 없습니다.",
       "permissionHintDetail": "An owner or admin must grant you run permission for published agents. You can still create private agents under “Mine” if allowed."
     },
     "list": {

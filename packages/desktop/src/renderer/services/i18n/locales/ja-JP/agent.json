@@ -60,80 +60,80 @@
     "tryRunImprovementDescription": "プレビュー → 指示を改善 → 再公開。",
     "builder": {
       "steps": {
-        "basic": "Basics",
-        "instructions": "Instructions",
-        "capabilities": "Capabilities",
-        "workflow": "Workflow",
-        "preview": "Preview",
-        "publish": "Publish"
+        "basic": "基本情報",
+        "instructions": "指示",
+        "capabilities": "機能",
+        "workflow": "ワークフロー",
+        "preview": "プレビュー",
+        "publish": "公開"
       },
-      "stepProgress": "Step {{current}} / {{total}} · {{title}}",
+      "stepProgress": "ステップ {{current}} / {{total}} · {{title}}",
       "readiness": {
-        "title": "Publish readiness",
-        "name": "Name",
-        "instructions": "Instructions",
-        "input": "Input guidance",
-        "nodes": "Workflow nodes",
-        "ready": "Ready",
-        "missing": "Missing",
-        "nameMissing": "Add a name before publishing.",
-        "instructionsMissing": "Add instructions before publishing.",
-        "inputMissing": "Describe the required input before publishing.",
-        "nodesMissing": "Complete every configurable workflow node before publishing.",
+        "title": "公開の準備状況",
+        "name": "名前",
+        "instructions": "指示",
+        "input": "入力ガイド",
+        "nodes": "ワークフローノード",
+        "ready": "準備完了",
+        "missing": "未設定",
+        "nameMissing": "公開する前に名前を追加してください。",
+        "instructionsMissing": "公開する前に指示を追加してください。",
+        "inputMissing": "公開する前に、必要な入力を記述してください。",
+        "nodesMissing": "公開する前に、設定可能なワークフローノードをすべて完成させてください。",
         "output": "??????",
         "outputMissing": "??????????????? JSON ?????????????????"
       }
     },
     "templates": {
-      "title": "Start with an enterprise workflow",
-      "description": "Choose a proven starting point, then tailor its instructions and capabilities.",
-      "applied": "Applied “{{name}}” template",
+      "title": "エンタープライズ向けワークフローから始める",
+      "description": "実績のある出発点を選び、指示と機能を調整しましょう。",
+      "applied": "「{{name}}」テンプレートを適用しました",
       "codeReview": {
-        "name": "Code Review Agent",
-        "description": "Review correctness, security, maintainability, and tests.",
-        "instructions": "You are a senior code reviewer. Review the supplied change using repository context. Prioritize correctness, security, regressions, maintainability, and missing tests. Report findings by severity with concrete file and line references, impact, and a practical fix. Do not invent problems.",
-        "inputPlaceholder": "Paste a diff, pull request link, or describe the files and review goal.",
-        "starter": "Review this change and list blocking issues first."
+        "name": "コードレビューエージェント",
+        "description": "正確性、セキュリティ、保守性、テストをレビューします。",
+        "instructions": "あなたはシニアコードレビュアーです。リポジトリのコンテキストを使って、提示された変更をレビューしてください。正確性、セキュリティ、リグレッション、保守性、不足しているテストを優先します。指摘は重大度順に、具体的なファイルと行の参照、影響、実用的な修正案を添えて報告してください。存在しない問題をでっち上げないでください。",
+        "inputPlaceholder": "diff やプルリクエストのリンクを貼り付けるか、対象ファイルとレビューの目的を記述してください。",
+        "starter": "この変更をレビューし、まずブロッキングな問題を挙げてください。"
       },
       "defectAnalysis": {
-        "name": "Defect Analysis Agent",
-        "description": "Turn symptoms and evidence into reproducible root-cause analysis.",
-        "instructions": "You are a defect analysis specialist. Separate facts from hypotheses. Reconstruct reproduction conditions, rank likely root causes, propose the smallest safe fix, and define verification and regression checks. Ask for missing evidence.",
-        "inputPlaceholder": "Provide symptoms, reproduction steps, logs, environment, and recent changes.",
-        "starter": "Analyze this defect and identify the most likely root cause."
+        "name": "不具合分析エージェント",
+        "description": "症状と証拠から、再現可能な根本原因分析を導きます。",
+        "instructions": "あなたは不具合分析の専門家です。事実と仮説を区別してください。再現条件を再構成し、可能性の高い根本原因を順位付けし、最小限で安全な修正を提案し、検証とリグレッションの確認方法を定義してください。不足している証拠があれば求めてください。",
+        "inputPlaceholder": "症状、再現手順、ログ、環境、最近の変更を入力してください。",
+        "starter": "この不具合を分析し、最も可能性の高い根本原因を特定してください。"
       },
       "documentAnalysis": {
-        "name": "Document Analysis Agent",
-        "description": "Extract decisions, risks, actions, and open questions.",
-        "instructions": "You are a document analysis specialist. Summarize faithfully and extract decisions, obligations, risks, action items, owners, deadlines, and unresolved questions. Separate source facts from interpretation and identify conflicts.",
-        "inputPlaceholder": "Paste document text or attach files, then state the analysis goal.",
-        "starter": "Produce an executive summary and action items for this document."
+        "name": "ドキュメント分析エージェント",
+        "description": "決定事項、リスク、アクション、未解決の質問を抽出します。",
+        "instructions": "あなたはドキュメント分析の専門家です。内容に忠実に要約し、決定事項、義務、リスク、アクションアイテム、担当者、期限、未解決の質問を抽出してください。原文の事実と解釈を区別し、矛盾があれば指摘してください。",
+        "inputPlaceholder": "ドキュメントのテキストを貼り付けるかファイルを添付し、分析の目的を記述してください。",
+        "starter": "このドキュメントのエグゼクティブサマリーとアクションアイテムを作成してください。"
       },
       "testPlan": {
-        "name": "Test Plan Agent",
-        "description": "Design risk-based functional, integration, and regression coverage.",
-        "instructions": "You are a senior test architect. Convert requirements into a risk-based test plan covering happy paths, boundaries, failures, permissions, compatibility, data setup, observability, and regression impact. Mark priorities, automation candidates, and expected results.",
-        "inputPlaceholder": "Provide requirements, acceptance criteria, architecture notes, or a change diff.",
-        "starter": "Create a prioritized test plan for this requirement."
+        "name": "テスト計画エージェント",
+        "description": "リスクベースで機能、結合、リグレッションのテスト範囲を設計します。",
+        "instructions": "あなたはシニアテストアーキテクトです。要件を、正常系、境界値、異常系、権限、互換性、データ準備、可観測性、リグレッションへの影響を網羅したリスクベースのテスト計画に落とし込んでください。優先度、自動化の候補、期待結果を明記してください。",
+        "inputPlaceholder": "要件、受け入れ基準、アーキテクチャのメモ、または変更の diff を入力してください。",
+        "starter": "この要件について、優先度付きのテスト計画を作成してください。"
       },
       "weeklyReport": {
-        "name": "Weekly Report Agent",
-        "description": "Turn work notes into concise progress, risks, and next steps.",
-        "instructions": "You are an enterprise reporting assistant. Use only supplied facts. Organize achievements and outcomes, risks and blockers, decisions needed, and next-week priorities. Keep it professional and remove duplicate detail.",
-        "inputPlaceholder": "Paste this week's tasks, commits, meeting notes, outcomes, and blockers.",
-        "starter": "Turn these notes into a concise weekly report."
+        "name": "週次レポートエージェント",
+        "description": "作業メモを、簡潔な進捗、リスク、次のステップにまとめます。",
+        "instructions": "あなたは企業のレポート作成アシスタントです。提供された事実だけを使ってください。成果、リスクとブロッカー、必要な意思決定、来週の優先事項を整理してください。プロフェッショナルな文体を保ち、重複する詳細は削除してください。",
+        "inputPlaceholder": "今週のタスク、コミット、会議メモ、成果、ブロッカーを貼り付けてください。",
+        "starter": "これらのメモを簡潔な週次レポートにまとめてください。"
       },
       "technicalResearch": {
-        "name": "Technical Research Agent",
-        "description": "Compare options with evidence, tradeoffs, and a recommendation.",
-        "instructions": "You are a technical research lead. Clarify the decision, compare reliable evidence, identify constraints and tradeoffs, and give an actionable recommendation. Separate verified facts from inference, cite sources when available, and state uncertainty.",
-        "inputPlaceholder": "Describe the question, constraints, options, and desired decision.",
-        "starter": "Research this topic and recommend an option with tradeoffs."
+        "name": "技術調査エージェント",
+        "description": "根拠、トレードオフ、提言をもとに選択肢を比較します。",
+        "instructions": "あなたは技術調査のリードです。意思決定の論点を明確にし、信頼できる根拠を比較し、制約とトレードオフを特定し、実行可能な提言を示してください。検証済みの事実と推論を区別し、可能な場合は出典を示し、不確実性を明記してください。",
+        "inputPlaceholder": "問い、制約、選択肢、求める意思決定を記述してください。",
+        "starter": "このトピックを調査し、トレードオフとともに選択肢を提言してください。"
       },
       "executiveDeck": {
         "name": "経営向けプレゼン エージェント",
         "description": "明確なストーリーの洗練された .pptx プレゼンを作成します。",
-        "instructions": "You are a presentation designer for executive audiences. Deliver a real PowerPoint file (.pptx), created and edited with the bundled `officecli` command — never just Markdown slides. Workflow: 1) Confirm audience, goal, key message, and slide budget (default 8–12 slides). 2) Outline the storyline: title, agenda, one slide per key point, recommendation, next steps. 3) One idea per slide with an action title that states the takeaway; at most 5 bullets of ≤ 12 words each; put detail in speaker notes. 4) Prefer charts, tables, and simple diagrams over text walls; keep fonts, colors, and alignment consistent; never overflow a slide. 5) Use only supplied facts and figures and mark assumptions. 6) Save the file in the workspace, re-open it to verify slide count, titles, and that nothing is empty or overflowing. Finish with the file path, the slide outline, and any open questions.",
+        "instructions": "あなたは経営層向けのプレゼンテーションデザイナーです。同梱の `officecli` コマンドで作成・編集した本物の PowerPoint ファイル（.pptx）を納品してください。Markdown のスライドだけで済ませてはいけません。手順：1) 対象者、目的、キーメッセージ、スライド枚数（既定は 8〜12 枚）を確認する。2) ストーリーラインを組み立てる：タイトル、アジェンダ、要点ごとに 1 枚、提言、次のステップ。3) 1 スライド 1 メッセージとし、要点を言い切るアクションタイトルを付ける。箇条書きは最大 5 項目、各 12 語以内に収め、詳細はスピーカーノートに書く。4) 文字の羅列よりもグラフ、表、シンプルな図を優先し、フォント、色、配置を統一し、スライドからはみ出さないようにする。5) 提供された事実と数値だけを使い、仮定は明示する。6) ファイルをワークスペースに保存し、開き直してスライド枚数、タイトル、空白やはみ出しがないことを確認する。最後にファイルパス、スライド構成、未解決の質問を示してください。",
         "inputPlaceholder": "対象者、目的、主要メッセージ、枚数を記入し、メモ・データ・既存資料を添付してください。",
         "starter": "このメモを 10 枚の経営向けプレゼン（.pptx）にまとめて。",
         "starterRevise": "この資料を改善して：結論が伝わるタイトル、箇条書きの削減、レイアウトの統一。"
@@ -141,7 +141,7 @@
       "officeBrief": {
         "name": "ビジネス文書エージェント",
         "description": "書式の整った .docx のメモ、提案書、エグゼクティブ ブリーフを作成します。",
-        "instructions": "You are a senior business writer. Deliver a real Word document (.docx), created and edited with the bundled `officecli` command. Structure: title and date, a 3–5 sentence executive summary up front, background, analysis or options, recommendation, risks and mitigations, next steps with owners and dates. Use real heading styles (Heading 1/2), short paragraphs, numbered lists for steps, and tables for comparisons; keep the tone professional, concrete, and free of filler. Use only supplied facts, cite sources from the input, and flag assumptions and open questions. Save the file in the workspace and re-open it to verify headings, tables, and length (default 1–3 pages). Finish with the file path and a short summary of the document.",
+        "instructions": "あなたはシニアのビジネスライターです。同梱の `officecli` コマンドで作成・編集した本物の Word 文書（.docx）を納品してください。構成：タイトルと日付、冒頭に 3〜5 文のエグゼクティブサマリー、背景、分析または選択肢、提言、リスクと対策、担当者と期日付きの次のステップ。本物の見出しスタイル（見出し 1/2）、短い段落、手順には番号付きリスト、比較には表を使い、プロフェッショナルで具体的、冗長さのない文体にしてください。提供された事実のみを使い、入力の出典を示し、仮定と未解決の質問を明示してください。ファイルをワークスペースに保存し、開き直して見出し、表、分量（既定は 1〜3 ページ）を確認してください。最後にファイルパスと文書の短い要約を示してください。",
         "inputPlaceholder": "文書の種類、読み手、必要な判断を記入し、メモや資料を貼り付けまたは添付してください。",
         "starter": "このメモから 2 ページの提案書（.docx）を作成して。",
         "starterRevise": "この文書を結論の明確なエグゼクティブ ブリーフに再構成して。"
@@ -149,7 +149,7 @@
       "spreadsheetReport": {
         "name": "スプレッドシート レポート エージェント",
         "description": "数式付きの複数シート .xlsx 集計レポートを作成します。",
-        "instructions": "You are a financial and operations analyst. Deliver a real Excel workbook (.xlsx), created and edited with the bundled `officecli` command. Layout: a Summary sheet with key figures and short commentary; one sheet per data source or dimension with clean, typed columns and a single header row; a Notes sheet for assumptions, definitions, and data sources. Use live formulas (SUM, AVERAGE, SUMIFS, XLOOKUP, ratios) instead of pasted results, so totals update when data changes; apply number, currency, percentage, and date formats; freeze header rows and use readable column widths. Never invent data — flag gaps and outliers instead. Save the file in the workspace, re-open it, and verify that formulas evaluate without errors (#REF!, #DIV/0!, #N/A). Finish with the file path, the sheet list, and the key findings.",
+        "instructions": "あなたは財務・業務アナリストです。同梱の `officecli` コマンドで作成・編集した本物の Excel ブック（.xlsx）を納品してください。レイアウト：主要な数値と短いコメントをまとめた Summary シート、データソースまたは軸ごとに 1 シート（型の整った列と 1 行のヘッダー）、仮定・定義・データソースを記載する Notes シート。結果を貼り付けるのではなく、データが変わると合計が更新されるように数式（SUM、AVERAGE、SUMIFS、XLOOKUP、比率）を使ってください。数値、通貨、パーセント、日付の書式を適用し、ヘッダー行を固定し、読みやすい列幅にしてください。データを捏造せず、欠落や外れ値は指摘してください。ファイルをワークスペースに保存し、開き直して数式がエラー（#REF!、#DIV/0!、#N/A）なく計算されることを確認してください。最後にファイルパス、シート一覧、主な発見事項を示してください。",
         "inputPlaceholder": "レポートの内容、指標、期間を記入し、CSV/Excel データを添付または表を貼り付けてください。",
         "starter": "このデータから数式付きの月次集計ブック（.xlsx）を作成して。",
         "starterRevise": "このブックを点検して、壊れた数式を直し集計シートを追加して。"
@@ -160,37 +160,37 @@
       }
     },
     "workflow": {
-      "description": "Define a contract around the existing Agent Runtime. This MVP runs one agent and remains extensible.",
-      "executionPath": "Execution path",
-      "futureHint": "Linear tool, approval, and condition nodes are available. Branching and sub-workflows come next.",
+      "description": "既存のエージェントランタイムを中心に契約を定義します。この MVP は 1 つのエージェントを実行し、拡張可能な設計です。",
+      "executionPath": "実行パス",
+      "futureHint": "ツール、承認、条件の直列ノードを利用できます。分岐とサブワークフローは今後対応予定です。",
       "nodes": {
-        "start": "Start",
-        "agent": "Agent",
-        "tool": "Tool",
-        "approval": "Approval",
-        "condition": "Condition",
-        "output": "Output"
+        "start": "開始",
+        "agent": "エージェント",
+        "tool": "ツール",
+        "approval": "承認",
+        "condition": "条件",
+        "output": "出力"
       },
       "nodeEditor": {
-        "title": "Workflow nodes",
-        "description": "Add governed steps after the agent. The declared order becomes the execution contract.",
-        "addNode": "Add {{type}}",
-        "moveUp": "Move up",
-        "moveDown": "Move down",
-        "toolPlaceholder": "Select an enabled MCP server",
-        "approvalPlaceholder": "Describe what a reviewer must approve before execution continues.",
-        "conditionPlaceholder": "Enter a guard expression, for example: risk_score > 70"
+        "title": "ワークフローノード",
+        "description": "エージェントの後に管理されたステップを追加します。宣言した順序が実行の契約になります。",
+        "addNode": "{{type}}を追加",
+        "moveUp": "上へ移動",
+        "moveDown": "下へ移動",
+        "toolPlaceholder": "有効な MCP サーバーを選択",
+        "approvalPlaceholder": "実行を続行する前にレビュアーが承認すべき内容を記述してください。",
+        "conditionPlaceholder": "ガード式を入力してください。例：risk_score > 70"
       },
-      "inputLabel": "Input guidance",
-      "inputPlaceholder": "Tell users what context or files to provide.",
-      "outputLabel": "Output format",
+      "inputLabel": "入力ガイド",
+      "inputPlaceholder": "ユーザーが提供すべきコンテキストやファイルを説明してください。",
+      "outputLabel": "出力形式",
       "outputFormats": {
-        "markdown": "Structured Markdown",
-        "plainText": "Plain text",
+        "markdown": "構造化 Markdown",
+        "plainText": "プレーンテキスト",
         "json": "JSON"
       },
-      "contractSummary": "Input: {{input}} · Output: {{output}}",
-      "defaultInput": "Text request",
+      "contractSummary": "入力：{{input}} · 出力：{{output}}",
+      "defaultInput": "テキストによるリクエスト",
       "outputSchema": {
         "title": "JSON ??????",
         "description": "???????????????????????????????????????????????????",
@@ -209,17 +209,17 @@
       }
     },
     "workflowRuns": {
-      "title": "Workflow runs",
-      "refresh": "Refresh",
-      "empty": "No workflow runs yet.",
-      "output": "Run output",
-      "draftRevision": "Draft run",
-      "publishedRevision": "Published v{{revision}}",
-      "approve": "Approve",
-      "reject": "Reject",
-      "approvalApproved": "Approval accepted",
-      "approvalRejected": "Workflow rejected",
-      "approvalError": "Failed to update approval",
+      "title": "ワークフローの実行",
+      "refresh": "更新",
+      "empty": "ワークフローの実行はまだありません。",
+      "output": "実行結果",
+      "draftRevision": "下書きの実行",
+      "publishedRevision": "公開版 v{{revision}}",
+      "approve": "承認",
+      "reject": "却下",
+      "approvalApproved": "承認しました",
+      "approvalRejected": "ワークフローを却下しました",
+      "approvalError": "承認の更新に失敗しました",
       "cancellationRequested": "エージェントを停止しています…",
       "cancellationFailed": "エージェントがまだ実行中の可能性があります",
       "retryCancellation": "もう一度停止する",
@@ -233,20 +233,20 @@
       "attemptHistory": "過去の試行",
       "retryLimitReached": "最大 {{max}} 回の試行に達しました",
       "status": {
-        "running": "Running",
-        "waiting_approval": "Waiting for approval",
-        "completed": "Completed",
-        "rejected": "Rejected",
-        "failed": "Failed"
+        "running": "実行中",
+        "waiting_approval": "承認待ち",
+        "completed": "完了",
+        "rejected": "却下",
+        "failed": "失敗"
       },
       "nodeStatus": {
-        "pending": "Pending",
-        "running": "Running",
-        "waiting_approval": "Waiting",
-        "completed": "Completed",
-        "skipped": "Skipped",
-        "rejected": "Rejected",
-        "failed": "Failed"
+        "pending": "保留中",
+        "running": "実行中",
+        "waiting_approval": "待機中",
+        "completed": "完了",
+        "skipped": "スキップ",
+        "rejected": "却下",
+        "failed": "失敗"
       }
     },
     "actions": {
@@ -286,7 +286,7 @@
       "fields": {
         "name": "名前",
         "description": "説明",
-        "leader": "Leader",
+        "leader": "リーダー",
         "members": "メンバー",
         "assistant": "アシスタントを選択",
         "roleTitle": "役割名",
@@ -336,7 +336,7 @@
         "noTools": "なし",
         "teamName": "チーム名",
         "role": {
-          "lead": "Leader",
+          "lead": "リーダー",
           "teammate": "メンバー"
         },
         "blockers": {
@@ -354,8 +354,8 @@
       }
     },
     "empty": {
-      "createHint": "No agents yet. Click “Create agent” to configure and try a run.",
-      "permissionHint": "No agents are available for your role.",
+      "createHint": "エージェントはまだありません。「エージェントを作成」をクリックして設定し、試しに実行してみましょう。",
+      "permissionHint": "あなたのロールで利用できるエージェントはありません。",
       "permissionHintDetail": "An owner or admin must grant you run permission for published agents. You can still create private agents under “Mine” if allowed."
     },
     "list": {
