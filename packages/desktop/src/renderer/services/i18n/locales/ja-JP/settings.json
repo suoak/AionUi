@@ -559,7 +559,11 @@
   "webui.usernameFormatError": "英数字、ハイフン、アンダースコアのみ使用できます",
   "customCssDesc": "ここにカスタム CSS を入力すると、インターフェースの外観を変更できます。最優先で適用されるよう、システムが自動的に !important を付加します。変更はすぐに反映されます。",
   "mcpImportButton": "インポート",
+<<<<<<< HEAD
   "channels.larkDesc": "Lark で CSBU WorkMate のアシスタントとチャット",
+=======
+  "channels.larkDesc": "Chat with CSBU WorkMate assistant via Lark",
+>>>>>>> origin/main
   "noAvailable": "利用可能な画像モデルがありません。",
   "mcpTestConnectionFailedWithHint": "{{name}}: {{error}}。MCP JSON 設定を確認してから、もう一度テストしてください。",
   "bugReportModuleOther": "その他",
