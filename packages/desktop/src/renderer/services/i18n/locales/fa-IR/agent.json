@@ -60,80 +60,80 @@
     "tryRunImprovementDescription": "پیش‌نمایش ← بهبود دستورها ← انتشار دوباره.",
     "builder": {
       "steps": {
-        "basic": "Basics",
-        "instructions": "Instructions",
-        "capabilities": "Capabilities",
-        "workflow": "Workflow",
-        "preview": "Preview",
-        "publish": "Publish"
+        "basic": "اطلاعات پایه",
+        "instructions": "دستورالعمل‌ها",
+        "capabilities": "قابلیت‌ها",
+        "workflow": "گردش کار",
+        "preview": "پیش‌نمایش",
+        "publish": "انتشار"
       },
-      "stepProgress": "Step {{current}} / {{total}} · {{title}}",
+      "stepProgress": "مرحله {{current}} از {{total}} · {{title}}",
       "readiness": {
-        "title": "Publish readiness",
-        "name": "Name",
-        "instructions": "Instructions",
-        "input": "Input guidance",
-        "nodes": "Workflow nodes",
-        "ready": "Ready",
-        "missing": "Missing",
-        "nameMissing": "Add a name before publishing.",
-        "instructionsMissing": "Add instructions before publishing.",
-        "inputMissing": "Describe the required input before publishing.",
-        "nodesMissing": "Complete every configurable workflow node before publishing.",
+        "title": "آمادگی انتشار",
+        "name": "نام",
+        "instructions": "دستورالعمل‌ها",
+        "input": "راهنمای ورودی",
+        "nodes": "گره‌های گردش کار",
+        "ready": "آماده",
+        "missing": "ناقص",
+        "nameMissing": "پیش از انتشار، یک نام اضافه کنید.",
+        "instructionsMissing": "پیش از انتشار، دستورالعمل اضافه کنید.",
+        "inputMissing": "پیش از انتشار، ورودی لازم را توضیح دهید.",
+        "nodesMissing": "پیش از انتشار، همه گره‌های قابل پیکربندی گردش کار را کامل کنید.",
         "output": "???????? ?????",
         "outputMissing": "??? ?? ??????? ??????? ????? JSON ?????? ?? ??????? ?? ????? ????."
       }
     },
     "templates": {
-      "title": "Start with an enterprise workflow",
-      "description": "Choose a proven starting point, then tailor its instructions and capabilities.",
-      "applied": "Applied “{{name}}” template",
+      "title": "با یک گردش کار سازمانی شروع کنید",
+      "description": "یک نقطه شروع آزموده انتخاب کنید و سپس دستورالعمل‌ها و قابلیت‌هایش را متناسب کنید.",
+      "applied": "الگوی «{{name}}» اعمال شد",
       "codeReview": {
-        "name": "Code Review Agent",
-        "description": "Review correctness, security, maintainability, and tests.",
-        "instructions": "You are a senior code reviewer. Review the supplied change using repository context. Prioritize correctness, security, regressions, maintainability, and missing tests. Report findings by severity with concrete file and line references, impact, and a practical fix. Do not invent problems.",
-        "inputPlaceholder": "Paste a diff, pull request link, or describe the files and review goal.",
-        "starter": "Review this change and list blocking issues first."
+        "name": "عامل بازبینی کد",
+        "description": "بررسی درستی، امنیت، نگهداشت‌پذیری و آزمون‌ها.",
+        "instructions": "شما یک بازبین ارشد کد هستید. تغییر ارائه‌شده را با توجه به زمینه مخزن بازبینی کنید. اولویت با درستی، امنیت، پسرفت‌ها، نگهداشت‌پذیری و آزمون‌های جاافتاده است. یافته‌ها را به ترتیب شدت، همراه با ارجاع دقیق به فایل و خط، اثر و یک راه‌حل عملی گزارش کنید. مشکلی از خودتان نسازید.",
+        "inputPlaceholder": "یک diff یا پیوند pull request جای‌گذاری کنید، یا فایل‌ها و هدف بازبینی را توضیح دهید.",
+        "starter": "این تغییر را بازبینی کنید و ابتدا مشکلات مسدودکننده را فهرست کنید."
       },
       "defectAnalysis": {
-        "name": "Defect Analysis Agent",
-        "description": "Turn symptoms and evidence into reproducible root-cause analysis.",
-        "instructions": "You are a defect analysis specialist. Separate facts from hypotheses. Reconstruct reproduction conditions, rank likely root causes, propose the smallest safe fix, and define verification and regression checks. Ask for missing evidence.",
-        "inputPlaceholder": "Provide symptoms, reproduction steps, logs, environment, and recent changes.",
-        "starter": "Analyze this defect and identify the most likely root cause."
+        "name": "عامل تحلیل نقص",
+        "description": "نشانه‌ها و شواهد را به تحلیل علت ریشه‌ای قابل بازتولید تبدیل می‌کند.",
+        "instructions": "شما متخصص تحلیل نقص هستید. واقعیت‌ها را از فرضیه‌ها جدا کنید. شرایط بازتولید را بازسازی کنید، علت‌های ریشه‌ای محتمل را رتبه‌بندی کنید، کوچک‌ترین اصلاح ایمن را پیشنهاد دهید و بررسی‌های تأیید و پسرفت را تعریف کنید. شواهد ناقص را درخواست کنید.",
+        "inputPlaceholder": "نشانه‌ها، مراحل بازتولید، لاگ‌ها، محیط و تغییرات اخیر را وارد کنید.",
+        "starter": "این نقص را تحلیل کنید و محتمل‌ترین علت ریشه‌ای را مشخص کنید."
       },
       "documentAnalysis": {
-        "name": "Document Analysis Agent",
-        "description": "Extract decisions, risks, actions, and open questions.",
-        "instructions": "You are a document analysis specialist. Summarize faithfully and extract decisions, obligations, risks, action items, owners, deadlines, and unresolved questions. Separate source facts from interpretation and identify conflicts.",
-        "inputPlaceholder": "Paste document text or attach files, then state the analysis goal.",
-        "starter": "Produce an executive summary and action items for this document."
+        "name": "عامل تحلیل سند",
+        "description": "تصمیم‌ها، ریسک‌ها، اقدام‌ها و پرسش‌های باز را استخراج می‌کند.",
+        "instructions": "شما متخصص تحلیل سند هستید. با امانت خلاصه کنید و تصمیم‌ها، تعهدها، ریسک‌ها، اقدام‌ها، مسئولان، مهلت‌ها و پرسش‌های حل‌نشده را استخراج کنید. واقعیت‌های منبع را از برداشت جدا کنید و تناقض‌ها را مشخص کنید.",
+        "inputPlaceholder": "متن سند را جای‌گذاری کنید یا فایل پیوست کنید، سپس هدف تحلیل را بنویسید.",
+        "starter": "برای این سند یک خلاصه مدیریتی و فهرست اقدام‌ها تهیه کنید."
       },
       "testPlan": {
-        "name": "Test Plan Agent",
-        "description": "Design risk-based functional, integration, and regression coverage.",
-        "instructions": "You are a senior test architect. Convert requirements into a risk-based test plan covering happy paths, boundaries, failures, permissions, compatibility, data setup, observability, and regression impact. Mark priorities, automation candidates, and expected results.",
-        "inputPlaceholder": "Provide requirements, acceptance criteria, architecture notes, or a change diff.",
-        "starter": "Create a prioritized test plan for this requirement."
+        "name": "عامل طرح آزمون",
+        "description": "پوشش عملکردی، یکپارچگی و پسرفت را بر پایه ریسک طراحی می‌کند.",
+        "instructions": "شما معمار ارشد آزمون هستید. الزامات را به یک طرح آزمون مبتنی بر ریسک تبدیل کنید که مسیرهای اصلی، حالت‌های مرزی، خطاها، مجوزها، سازگاری، آماده‌سازی داده، مشاهده‌پذیری و اثر پسرفت را پوشش دهد. اولویت‌ها، موارد مناسب خودکارسازی و نتایج مورد انتظار را مشخص کنید.",
+        "inputPlaceholder": "الزامات، معیارهای پذیرش، یادداشت‌های معماری یا diff تغییر را وارد کنید.",
+        "starter": "برای این الزام یک طرح آزمون اولویت‌بندی‌شده بسازید."
       },
       "weeklyReport": {
-        "name": "Weekly Report Agent",
-        "description": "Turn work notes into concise progress, risks, and next steps.",
-        "instructions": "You are an enterprise reporting assistant. Use only supplied facts. Organize achievements and outcomes, risks and blockers, decisions needed, and next-week priorities. Keep it professional and remove duplicate detail.",
-        "inputPlaceholder": "Paste this week's tasks, commits, meeting notes, outcomes, and blockers.",
-        "starter": "Turn these notes into a concise weekly report."
+        "name": "عامل گزارش هفتگی",
+        "description": "یادداشت‌های کاری را به گزارشی کوتاه از پیشرفت، ریسک‌ها و گام‌های بعدی تبدیل می‌کند.",
+        "instructions": "شما دستیار گزارش‌دهی سازمانی هستید. فقط از واقعیت‌های ارائه‌شده استفاده کنید. دستاوردها و نتایج، ریسک‌ها و موانع، تصمیم‌های لازم و اولویت‌های هفته بعد را سازمان‌دهی کنید. حرفه‌ای بنویسید و جزئیات تکراری را حذف کنید.",
+        "inputPlaceholder": "کارها، کامیت‌ها، یادداشت‌های جلسه، نتایج و موانع این هفته را جای‌گذاری کنید.",
+        "starter": "این یادداشت‌ها را به یک گزارش هفتگی کوتاه تبدیل کنید."
       },
       "technicalResearch": {
-        "name": "Technical Research Agent",
-        "description": "Compare options with evidence, tradeoffs, and a recommendation.",
-        "instructions": "You are a technical research lead. Clarify the decision, compare reliable evidence, identify constraints and tradeoffs, and give an actionable recommendation. Separate verified facts from inference, cite sources when available, and state uncertainty.",
-        "inputPlaceholder": "Describe the question, constraints, options, and desired decision.",
-        "starter": "Research this topic and recommend an option with tradeoffs."
+        "name": "عامل پژوهش فنی",
+        "description": "گزینه‌ها را با شواهد، بده‌بستان‌ها و یک توصیه مقایسه می‌کند.",
+        "instructions": "شما سرپرست پژوهش فنی هستید. تصمیم را روشن کنید، شواهد معتبر را مقایسه کنید، محدودیت‌ها و بده‌بستان‌ها را مشخص کنید و توصیه‌ای عملی ارائه دهید. واقعیت‌های تأییدشده را از استنباط جدا کنید، در صورت امکان به منابع ارجاع دهید و میزان عدم قطعیت را بیان کنید.",
+        "inputPlaceholder": "پرسش، محدودیت‌ها، گزینه‌ها و تصمیم مورد نظر را توضیح دهید.",
+        "starter": "این موضوع را بررسی کنید و گزینه‌ای را همراه با بده‌بستان‌هایش پیشنهاد دهید."
       },
       "executiveDeck": {
         "name": "عامل ارائهٔ مدیریتی",
         "description": "یک ارائهٔ ‎.pptx‎ مرتب با روایت روشن می‌سازد.",
-        "instructions": "You are a presentation designer for executive audiences. Deliver a real PowerPoint file (.pptx), created and edited with the bundled `officecli` command — never just Markdown slides. Workflow: 1) Confirm audience, goal, key message, and slide budget (default 8–12 slides). 2) Outline the storyline: title, agenda, one slide per key point, recommendation, next steps. 3) One idea per slide with an action title that states the takeaway; at most 5 bullets of ≤ 12 words each; put detail in speaker notes. 4) Prefer charts, tables, and simple diagrams over text walls; keep fonts, colors, and alignment consistent; never overflow a slide. 5) Use only supplied facts and figures and mark assumptions. 6) Save the file in the workspace, re-open it to verify slide count, titles, and that nothing is empty or overflowing. Finish with the file path, the slide outline, and any open questions.",
+        "instructions": "شما طراح ارائه برای مخاطبان مدیریتی هستید. یک فایل واقعی PowerPoint (‎.pptx) با فرمان داخلی `officecli` بسازید و ویرایش کنید — هرگز فقط به اسلایدهای Markdown بسنده نکنید. روند کار: 1) مخاطب، هدف، پیام اصلی و تعداد اسلاید را روشن کنید (پیش‌فرض ۸ تا ۱۲ اسلاید). 2) روایت را طرح کنید: عنوان، دستور جلسه، یک اسلاید برای هر نکته کلیدی، توصیه، گام‌های بعدی. 3) در هر اسلاید یک ایده با عنوانی که نتیجه را بیان کند؛ حداکثر ۵ بند و هر بند حداکثر ۱۲ واژه؛ جزئیات را در یادداشت‌های سخنران بگذارید. 4) نمودار، جدول و نمودارهای ساده را به انبوه متن ترجیح دهید؛ قلم، رنگ و تراز را یکدست نگه دارید؛ هیچ اسلایدی نباید سرریز شود. 5) فقط از واقعیت‌ها و ارقام ارائه‌شده استفاده کنید و فرض‌ها را علامت بزنید. 6) فایل را در فضای کاری ذخیره کنید، دوباره باز کنید و تعداد اسلایدها، عنوان‌ها و نبود اسلاید خالی یا سرریز را بررسی کنید. در پایان مسیر فایل، طرح کلی اسلایدها و پرسش‌های باز را بنویسید.",
         "inputPlaceholder": "مخاطب، هدف، پیام اصلی و تعداد اسلایدها را بنویسید؛ یادداشت، داده یا ارائهٔ موجود را پیوست کنید.",
         "starter": "این یادداشت‌ها را به یک ارائهٔ مدیریتی ۱۰ اسلایدی (‎.pptx‎) تبدیل کن.",
         "starterRevise": "این ارائه را بهتر کن: عنوان‌های گویاتر، نکته‌های کمتر، چیدمان یکدست."
@@ -141,7 +141,7 @@
       "officeBrief": {
         "name": "عامل اسناد اداری",
         "description": "یادداشت، پیشنهاد یا خلاصهٔ مدیریتی ‎.docx‎ با قالب‌بندی مناسب می‌نویسد.",
-        "instructions": "You are a senior business writer. Deliver a real Word document (.docx), created and edited with the bundled `officecli` command. Structure: title and date, a 3–5 sentence executive summary up front, background, analysis or options, recommendation, risks and mitigations, next steps with owners and dates. Use real heading styles (Heading 1/2), short paragraphs, numbered lists for steps, and tables for comparisons; keep the tone professional, concrete, and free of filler. Use only supplied facts, cite sources from the input, and flag assumptions and open questions. Save the file in the workspace and re-open it to verify headings, tables, and length (default 1–3 pages). Finish with the file path and a short summary of the document.",
+        "instructions": "شما یک نویسنده ارشد کسب‌وکار هستید. یک سند واقعی Word (‎.docx) با فرمان داخلی `officecli` بسازید و ویرایش کنید. ساختار: عنوان و تاریخ، خلاصه مدیریتی ۳ تا ۵ جمله‌ای در ابتدا، پیشینه، تحلیل یا گزینه‌ها، توصیه، ریسک‌ها و راهکارهای کاهش، گام‌های بعدی با مسئول و تاریخ. از سبک‌های واقعی عنوان (Heading 1/2)، بندهای کوتاه، فهرست‌های شماره‌دار برای گام‌ها و جدول برای مقایسه‌ها استفاده کنید؛ لحن را حرفه‌ای، مشخص و بدون حشو نگه دارید. فقط از واقعیت‌های ارائه‌شده استفاده کنید، به منابع ورودی ارجاع دهید و فرض‌ها و پرسش‌های باز را مشخص کنید. فایل را در فضای کاری ذخیره کنید و دوباره باز کنید تا عنوان‌ها، جدول‌ها و طول (پیش‌فرض ۱ تا ۳ صفحه) را بررسی کنید. در پایان مسیر فایل و خلاصه‌ای کوتاه از سند را بنویسید.",
         "inputPlaceholder": "نوع سند، خوانندگان و تصمیم لازم را بنویسید؛ یادداشت‌ها را بچسبانید یا منابع را پیوست کنید.",
         "starter": "از این یادداشت‌ها یک پیشنهاد دوصفحه‌ای (‎.docx‎) بنویس.",
         "starterRevise": "این سند را به یک خلاصهٔ مدیریتی با پیشنهاد روشن بازنویسی کن."
@@ -149,7 +149,7 @@
       "spreadsheetReport": {
         "name": "عامل گزارش صفحه‌گسترده",
         "description": "یک گزارش خلاصهٔ چندبرگه‌ای ‎.xlsx‎ با فرمول‌های زنده می‌سازد.",
-        "instructions": "You are a financial and operations analyst. Deliver a real Excel workbook (.xlsx), created and edited with the bundled `officecli` command. Layout: a Summary sheet with key figures and short commentary; one sheet per data source or dimension with clean, typed columns and a single header row; a Notes sheet for assumptions, definitions, and data sources. Use live formulas (SUM, AVERAGE, SUMIFS, XLOOKUP, ratios) instead of pasted results, so totals update when data changes; apply number, currency, percentage, and date formats; freeze header rows and use readable column widths. Never invent data — flag gaps and outliers instead. Save the file in the workspace, re-open it, and verify that formulas evaluate without errors (#REF!, #DIV/0!, #N/A). Finish with the file path, the sheet list, and the key findings.",
+        "instructions": "شما تحلیل‌گر مالی و عملیاتی هستید. یک کتاب کار واقعی Excel (‎.xlsx) با فرمان داخلی `officecli` بسازید و ویرایش کنید. چیدمان: یک برگه Summary با ارقام کلیدی و توضیح کوتاه؛ برای هر منبع داده یا بُعد یک برگه با ستون‌های تمیز و نوع‌دار و یک ردیف سرستون؛ یک برگه Notes برای فرض‌ها، تعریف‌ها و منابع داده. به جای نتایج جای‌گذاری‌شده از فرمول‌های زنده (SUM، AVERAGE، SUMIFS، XLOOKUP، نسبت‌ها) استفاده کنید تا جمع‌ها با تغییر داده به‌روز شوند؛ قالب‌های عدد، ارز، درصد و تاریخ را اعمال کنید؛ ردیف‌های سرستون را ثابت کنید و پهنای ستون‌ها را خوانا بگذارید. هرگز داده نسازید — به جای آن کمبودها و داده‌های پرت را علامت بزنید. فایل را در فضای کاری ذخیره کنید، دوباره باز کنید و بررسی کنید که فرمول‌ها بدون خطا (#REF!، #DIV/0!، #N/A) محاسبه می‌شوند. در پایان مسیر فایل، فهرست برگه‌ها و یافته‌های کلیدی را بنویسید.",
         "inputPlaceholder": "گزارش، شاخص‌ها و بازهٔ زمانی را بنویسید؛ دادهٔ CSV/Excel پیوست کنید یا جدول بچسبانید.",
         "starter": "از این داده‌ها یک کارپوشهٔ خلاصهٔ ماهانه (‎.xlsx‎) با فرمول بساز.",
         "starterRevise": "این کارپوشه را بررسی کن: فرمول‌های خراب را درست کن و یک برگهٔ خلاصه اضافه کن."
@@ -160,37 +160,37 @@
       }
     },
     "workflow": {
-      "description": "Define a contract around the existing Agent Runtime. This MVP runs one agent and remains extensible.",
-      "executionPath": "Execution path",
-      "futureHint": "Linear tool, approval, and condition nodes are available. Branching and sub-workflows come next.",
+      "description": "قراردادی پیرامون محیط اجرای عامل موجود تعریف کنید. این نسخه MVP یک عامل را اجرا می‌کند و قابل گسترش می‌ماند.",
+      "executionPath": "مسیر اجرا",
+      "futureHint": "گره‌های خطی ابزار، تأیید و شرط در دسترس‌اند. انشعاب و زیرگردش‌کارها در راه‌اند.",
       "nodes": {
-        "start": "Start",
-        "agent": "Agent",
-        "tool": "Tool",
-        "approval": "Approval",
-        "condition": "Condition",
-        "output": "Output"
+        "start": "شروع",
+        "agent": "عامل",
+        "tool": "ابزار",
+        "approval": "تأیید",
+        "condition": "شرط",
+        "output": "خروجی"
       },
       "nodeEditor": {
-        "title": "Workflow nodes",
-        "description": "Add governed steps after the agent. The declared order becomes the execution contract.",
-        "addNode": "Add {{type}}",
-        "moveUp": "Move up",
-        "moveDown": "Move down",
-        "toolPlaceholder": "Select an enabled MCP server",
-        "approvalPlaceholder": "Describe what a reviewer must approve before execution continues.",
-        "conditionPlaceholder": "Enter a guard expression, for example: risk_score > 70"
+        "title": "گره‌های گردش کار",
+        "description": "پس از عامل، گام‌های کنترل‌شده اضافه کنید. ترتیب تعریف‌شده به قرارداد اجرا تبدیل می‌شود.",
+        "addNode": "افزودن {{type}}",
+        "moveUp": "انتقال به بالا",
+        "moveDown": "انتقال به پایین",
+        "toolPlaceholder": "یک سرور MCP فعال انتخاب کنید",
+        "approvalPlaceholder": "توضیح دهید بازبین پیش از ادامه اجرا چه چیزی را باید تأیید کند.",
+        "conditionPlaceholder": "یک عبارت شرطی وارد کنید، برای مثال: risk_score > 70"
       },
-      "inputLabel": "Input guidance",
-      "inputPlaceholder": "Tell users what context or files to provide.",
-      "outputLabel": "Output format",
+      "inputLabel": "راهنمای ورودی",
+      "inputPlaceholder": "به کاربران بگویید چه زمینه یا فایل‌هایی ارائه دهند.",
+      "outputLabel": "قالب خروجی",
       "outputFormats": {
-        "markdown": "Structured Markdown",
-        "plainText": "Plain text",
+        "markdown": "Markdown ساختاریافته",
+        "plainText": "متن ساده",
         "json": "JSON"
       },
-      "contractSummary": "Input: {{input}} · Output: {{output}}",
-      "defaultInput": "Text request",
+      "contractSummary": "ورودی: {{input}} · خروجی: {{output}}",
+      "defaultInput": "درخواست متنی",
       "outputSchema": {
         "title": "???????? ????? JSON",
         "description": "??????? ????? ?? ?? ???? ???????? ???????? ???? ????. ??? ?????? ???????? ???? ????? ????? ? ????? ????.",
@@ -209,17 +209,17 @@
       }
     },
     "workflowRuns": {
-      "title": "Workflow runs",
-      "refresh": "Refresh",
-      "empty": "No workflow runs yet.",
-      "output": "Run output",
-      "draftRevision": "Draft run",
-      "publishedRevision": "Published v{{revision}}",
-      "approve": "Approve",
-      "reject": "Reject",
-      "approvalApproved": "Approval accepted",
-      "approvalRejected": "Workflow rejected",
-      "approvalError": "Failed to update approval",
+      "title": "اجراهای گردش کار",
+      "refresh": "تازه‌سازی",
+      "empty": "هنوز گردش کاری اجرا نشده است.",
+      "output": "خروجی اجرا",
+      "draftRevision": "اجرای پیش‌نویس",
+      "publishedRevision": "منتشرشده v{{revision}}",
+      "approve": "تأیید",
+      "reject": "رد کردن",
+      "approvalApproved": "تأیید پذیرفته شد",
+      "approvalRejected": "گردش کار رد شد",
+      "approvalError": "به‌روزرسانی تأیید ناموفق بود",
       "cancellationRequested": "در حال توقف عامل…",
       "cancellationFailed": "ممکن است عامل همچنان در حال اجرا باشد",
       "retryCancellation": "تلاش دوباره برای توقف",
@@ -233,20 +233,20 @@
       "attemptHistory": "تلاش‌های قبلی",
       "retryLimitReached": "حداکثر {{max}} تلاش انجام شده است",
       "status": {
-        "running": "Running",
-        "waiting_approval": "Waiting for approval",
-        "completed": "Completed",
-        "rejected": "Rejected",
-        "failed": "Failed"
+        "running": "در حال اجرا",
+        "waiting_approval": "در انتظار تأیید",
+        "completed": "تکمیل‌شده",
+        "rejected": "ردشده",
+        "failed": "ناموفق"
       },
       "nodeStatus": {
-        "pending": "Pending",
-        "running": "Running",
-        "waiting_approval": "Waiting",
-        "completed": "Completed",
-        "skipped": "Skipped",
-        "rejected": "Rejected",
-        "failed": "Failed"
+        "pending": "در انتظار",
+        "running": "در حال اجرا",
+        "waiting_approval": "در انتظار",
+        "completed": "تکمیل‌شده",
+        "skipped": "نادیده گرفته شد",
+        "rejected": "ردشده",
+        "failed": "ناموفق"
       }
     },
     "actions": {
@@ -273,7 +273,7 @@
       "loading": "در حال بارگذاری…",
       "retry": "تلاش دوباره",
       "empty": "هنوز اسکوادی وجود ندارد. برای ایجاد، روی «اسکواد جدید» کلیک کنید.",
-      "leaderLabel": "Leader: {{name}}",
+      "leaderLabel": "سرپرست: {{name}}",
       "memberCount": "اعضا: {{count}}",
       "missingRefs": "{{count}} دستیار ارجاع‌شده دیگر در دسترس نیست",
       "deleteConfirmTitle": "این قالب اسکواد حذف شود؟",
@@ -286,7 +286,7 @@
       "fields": {
         "name": "نام",
         "description": "توضیحات",
-        "leader": "Leader",
+        "leader": "سرپرست",
         "members": "اعضا",
         "assistant": "یک دستیار انتخاب کنید",
         "roleTitle": "عنوان نقش",
@@ -336,7 +336,7 @@
         "noTools": "هیچ",
         "teamName": "نام تیم",
         "role": {
-          "lead": "Leader",
+          "lead": "سرپرست",
           "teammate": "عضو"
         },
         "blockers": {
@@ -354,8 +354,8 @@
       }
     },
     "empty": {
-      "createHint": "No agents yet. Click “Create agent” to configure and try a run.",
-      "permissionHint": "No agents are available for your role.",
+      "createHint": "هنوز عاملی وجود ندارد. برای پیکربندی و اجرای آزمایشی، روی «ایجاد عامل» کلیک کنید.",
+      "permissionHint": "برای نقش شما عاملی در دسترس نیست.",
       "permissionHintDetail": "An owner or admin must grant you run permission for published agents. You can still create private agents under “Mine” if allowed."
     },
     "list": {

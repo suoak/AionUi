@@ -230,9 +230,9 @@
     "restartFailed": "راه‌اندازی مجدد خودکار در حالت توسعه در دسترس نیست. با --safe-mode به‌صورت دستی اجرا کنید."
   },
   "appCrash": {
-    "title": "Something went wrong",
-    "description": "The page hit an unexpected error. Your conversation history is still saved. Reload to continue.",
-    "reload": "Reload"
+    "title": "مشکلی پیش آمد",
+    "description": "صفحه با خطای غیرمنتظره‌ای روبه‌رو شد. تاریخچه گفتگوی شما همچنان ذخیره است. برای ادامه، صفحه را دوباره بارگذاری کنید.",
+    "reload": "بارگذاری دوباره"
   },
   "viewMoreLines_one": "نمایش بیشتر ({{count}} خط)",
   "viewMoreLines_other": "نمایش بیشتر ({{count}} خط)",

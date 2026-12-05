@@ -1,7 +1,7 @@
 {
   "sider": {
-    "title": "Teams",
-    "createTeam": "New Team",
+    "title": "Ekipler",
+    "createTeam": "Yeni ekip",
     "pin": "Sabitle",
     "unpin": "Sabitlemeyi Kaldır",
     "rename": "Yeniden Adlandır",
@@ -10,9 +10,9 @@
     "renameOk": "Kaydet",
     "renameCancel": "İptal",
     "renameSuccess": "Takım yeniden adlandırıldı",
-    "archive": "Archive",
-    "archiveSuccess": "Team archived",
-    "archiveFailed": "Failed to archive team"
+    "archive": "Arşivle",
+    "archiveSuccess": "Ekip arşivlendi",
+    "archiveFailed": "Ekip arşivlenemedi"
   },
   "stopAgentFailed": "Bu asistan durdurulamadı. Lütfen tekrar deneyin.",
   "work": {
@@ -24,70 +24,70 @@
     "retryStart": "Başlatmayı yeniden dene"
   },
   "create": {
-    "title": "New Team",
-    "namePlaceholder": "Team name",
-    "confirm": "Confirm Create",
+    "title": "Yeni ekip",
+    "namePlaceholder": "Ekip adı",
+    "confirm": "Oluşturmayı onayla",
     "noSupportedAgents": "Desteklenen uygun asistan bulunamadı",
-    "searchPlaceholder": "Search",
+    "searchPlaceholder": "Ara",
     "noSearchResults": "Sonuç bulunamadı",
     "nameRequired": "Takım adı girin",
-    "selectFolder": "Select folder",
+    "selectFolder": "Klasör seç",
     "recentLabel": "Son kullanılan",
     "chooseDifferentFolder": "Farklı klasör seç",
     "error": "Takım oluşturulamadı",
-    "currentLeader": "Current Leader",
-    "setAsLeader": "Set as Leader",
-    "selectAtLeastOneMember": "Select at least one assistant as the Team Leader.",
-    "selectOneLeader": "Select one Team Leader",
-    "subtitle": "Let multiple AI assistants team up and collaborate. We suggest one team focuses on a single goal — create separate teams for different tasks.",
-    "nameLabel": "Team name",
-    "workspaceLabel": "Workspace",
-    "allAssistantsWithCount": "All assistants ({{count}})",
-    "selectedMembersTitleWithCount": "Selected members {{count}}",
+    "currentLeader": "Mevcut lider",
+    "setAsLeader": "Lider yap",
+    "selectAtLeastOneMember": "Ekip lideri olarak en az bir asistan seçin.",
+    "selectOneLeader": "Bir ekip lideri seçin",
+    "subtitle": "Birden çok yapay zekâ asistanının ekip olup birlikte çalışmasını sağlayın. Her ekibin tek bir hedefe odaklanmasını öneririz — farklı görevler için ayrı ekipler oluşturun.",
+    "nameLabel": "Ekip adı",
+    "workspaceLabel": "Çalışma alanı",
+    "allAssistantsWithCount": "Tüm asistanlar ({{count}})",
+    "selectedMembersTitleWithCount": "Seçilen üyeler {{count}}",
     "leaderLegend": "= Lider",
-    "membersHelper": "Choose team members and assign one Leader. The same assistant can be selected multiple times.",
-    "memberHint": "No suitable assistant as a member? After creation, let the Leader create temporary team members in chat."
+    "membersHelper": "Ekip üyelerini seçin ve bir lider atayın. Aynı asistan birden çok kez seçilebilir.",
+    "memberHint": "Üye olarak uygun bir asistan yok mu? Oluşturduktan sonra liderin sohbette geçici ekip üyeleri oluşturmasını sağlayın."
   },
   "removeAgent": {
     "confirmTitle": "Takım Üyesini Kaldır",
-    "confirmContent": "Remove this member from the team?",
-    "confirmContentActive": "This member is working. Remove it anyway? Its current work will be interrupted."
+    "confirmContent": "Bu üye ekipten çıkarılsın mı?",
+    "confirmContentActive": "Bu üye çalışıyor. Yine de çıkarılsın mı? Mevcut işi kesintiye uğrayacak."
   },
   "emptyState": {
     "suggestions": {
       "debate": "Farklı tarafları savunan asistanlarla bir tartışma düzenle",
       "interview": "Asistanlar arasında derinlemesine bir röportaj planla",
       "expert_review": "Aynı problemi birden fazla uzmanın analiz etmesini sağla",
-      "add_member": "Help me add a member good at ___ to the team"
+      "add_member": "Ekibe ___ konusunda iyi bir üye eklememe yardım et"
     },
-    "leaderGreeting": "Hi, I'm the Leader. I understand your goal and coordinate the team — describe what you want and I'll arrange it.",
-    "memberGreeting": "Hi, I'm a team member. I take direction from the Leader and you."
+    "leaderGreeting": "Merhaba, ben liderim. Hedefinizi anlar ve ekibi koordine ederim — ne istediğinizi anlatın, ben düzenleyeyim.",
+    "memberGreeting": "Merhaba, ben bir ekip üyesiyim. Liderden ve sizden yönlendirme alırım."
   },
   "addMember": {
-    "title": "Add member",
-    "subtitle": "The same assistant can be added repeatedly",
-    "tellLeaderHint": "Not a good fit? You can also ask the Leader to arrange it.",
-    "tellLeaderCta": "Tell the Leader →",
-    "tellLeaderPrefill": "Help me add a member good at ___ to the team"
+    "title": "Üye ekle",
+    "subtitle": "Aynı asistan birden çok kez eklenebilir",
+    "tellLeaderHint": "Uygun değil mi? Bunu ayarlamasını lidere de söyleyebilirsiniz.",
+    "tellLeaderCta": "Lidere söyle →",
+    "tellLeaderPrefill": "Ekibe ___ konusunda iyi bir üye eklememe yardım et"
   },
   "view": {
-    "label": "View",
-    "parallel": "Parallel",
-    "single": "Single",
+    "label": "Görünüm",
+    "parallel": "Paralel",
+    "single": "Tekli",
     "board": "Pano"
   },
   "warmup": {
-    "title": "Waking up the team…",
+    "title": "Ekip uyandırılıyor…",
     "subtitle": "Üyeler hazırlanıyor",
-    "memberFailedTitle": "Member {{name}} failed to start",
-    "leaderFailedTitle": "Lead {{name}} failed to start",
-    "genericFailedTitle": "The team could not start",
-    "multiFailedTitle": "{{count}} members failed to start",
-    "leaderSuffix": " (Lead)",
-    "unknownError": "failed to start",
-    "memberFailedHint": "Switch its model above, or remove it from the bar on top, then retry.",
-    "leaderFailedHint": "Switch its model above, then retry.",
-    "retry": "Retry"
+    "memberFailedTitle": "Üye {{name}} başlatılamadı",
+    "leaderFailedTitle": "Lider {{name}} başlatılamadı",
+    "genericFailedTitle": "Ekip başlatılamadı",
+    "multiFailedTitle": "{{count}} üye başlatılamadı",
+    "leaderSuffix": " (lider)",
+    "unknownError": "başlatılamadı",
+    "memberFailedHint": "Yukarıdan modelini değiştirin veya üst çubuktan kaldırın, ardından yeniden deneyin.",
+    "leaderFailedHint": "Yukarıdan modelini değiştirip yeniden deneyin.",
+    "retry": "Yeniden dene"
   },
   "reorderMember": "Üye sırasını değiştirmek için sürükleyin",
   "agentActions": {

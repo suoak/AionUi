@@ -118,16 +118,16 @@
       "runtimeComponentDescription": "Bu kurulumda gerekli yerleşik çalışma zamanı bileşenleri eksik olduğu için {{resource}} başlatılamıyor. En son CSBU WorkMate paketini yeniden yükleyin. Yeniden yükledikten sonra da devam ederse güvenlik veya antivirüs yazılımının CSBU WorkMate bileşenlerini karantinaya alıp almadığını kontrol edin."
     },
     "packageArchitectureMismatch": {
-      "title": "CSBU WorkMate package architecture mismatch",
-      "description": "This CSBU WorkMate package is for {{packageArch}}, but this Mac is {{deviceArch}}. You may have downloaded the wrong package. Please download and install the {{expectedArch}} package."
+      "title": "CSBU WorkMate paket mimarisi uyuşmuyor",
+      "description": "Bu CSBU WorkMate paketi {{packageArch}} içindir, ancak bu Mac {{deviceArch}}. Yanlış paketi indirmiş olabilirsiniz. Lütfen {{expectedArch}} paketini indirip kurun."
     },
     "dataMigration": {
-      "title": "Local data migration failed",
-      "description": "CSBU WorkMate opened, but CSBU WorkMate backend stopped while initializing local data. Reinstalling CSBU WorkMate may not fix this. Send a diagnostics report or contact support so the local database migration can be inspected.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report"
+      "title": "Yerel veri geçişi başarısız oldu",
+      "description": "CSBU WorkMate açıldı ancak CSBU WorkMate arka ucu yerel verileri başlatırken durdu. CSBU WorkMate’i yeniden yüklemek bunu düzeltmeyebilir. Yerel veritabanı geçişinin incelenebilmesi için bir tanılama raporu gönderin veya destekle iletişime geçin.",
+      "sendDiagnostics": "Tanılamayı gönder",
+      "diagnosticsSent": "Tanılama gönderildi",
+      "diagnosticsReportSuccess": "Tanılama raporu gönderildi",
+      "diagnosticsReportFailed": "Tanılama raporu gönderilemedi"
     },
     "databaseNewerThanApp": {
       "title": "Daha yeni bir CSBU WorkMate sürümü gerekli",
@@ -135,20 +135,20 @@
       "descriptionWithVersion": "Yerel verileriniz şu an yüklü olandan (v{{currentVersion}}) daha yeni bir CSBU WorkMate sürümü tarafından oluşturuldu; bu sürüm bunları açamıyor. Devam etmek için CSBU WorkMate'yi en son sürüme güncelleyin; verileriniz sağlam, yeniden yükleme veya sıfırlama gerekmez."
     },
     "localDataRepair": {
-      "title": "Local data repair failed",
+      "title": "Yerel veri onarımı başarısız oldu",
       "description": "CSBU WorkMate açıldı, ancak CSBU WorkMate backend assistant veya agent kayıtları gibi yerel başlangıç verilerini hazırlarken durdu. CSBU WorkMate'yi yeniden yüklemek bu sorunu çözmeyebilir. Yerel veritabanının incelenebilmesi için tanılama raporu gönderin veya destek ekibiyle iletişime geçin.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report"
+      "sendDiagnostics": "Tanılamayı gönder",
+      "diagnosticsSent": "Tanılama gönderildi",
+      "diagnosticsReportSuccess": "Tanılama raporu gönderildi",
+      "diagnosticsReportFailed": "Tanılama raporu gönderilemedi"
     },
     "startupDirectory": {
-      "title": "Startup directory is unavailable",
-      "description": "CSBU WorkMate opened, but CSBU WorkMate backend could not start because the configured work or log directory is missing, unavailable, or blocked by permissions. Check that the configured directories exist and are writable, then restart CSBU WorkMate.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report"
+      "title": "Başlangıç dizini kullanılamıyor",
+      "description": "CSBU WorkMate açıldı ancak yapılandırılan çalışma veya günlük dizini eksik, erişilemez ya da izinlerce engellendiği için CSBU WorkMate arka ucu başlatılamadı. Yapılandırılan dizinlerin var olduğunu ve yazılabilir olduğunu kontrol edin, ardından CSBU WorkMate’i yeniden başlatın.",
+      "sendDiagnostics": "Tanılamayı gönder",
+      "diagnosticsSent": "Tanılama gönderildi",
+      "diagnosticsReportSuccess": "Tanılama raporu gönderildi",
+      "diagnosticsReportFailed": "Tanılama raporu gönderilemedi"
     },
     "recoverableDatabaseCorruption": {
       "title": "Yerel veriler bozulmuş",
@@ -170,10 +170,10 @@
     "transientConcurrentStartup": {
       "title": "CSBU WorkMate başlatılıyor",
       "description": "Bu pencere açıldığında başka bir CSBU WorkMate başlatma işlemi yerel verileri hâlâ kullanıyordu. Bu geçicidir ve verileriniz güvende — yeniden yükleme gerekmez. Lütfen biraz bekleyip tekrar deneyin veya CSBU WorkMate'yi yeniden başlatın.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report",
+      "sendDiagnostics": "Tanılamayı gönder",
+      "diagnosticsSent": "Tanılama gönderildi",
+      "diagnosticsReportSuccess": "Tanılama raporu gönderildi",
+      "diagnosticsReportFailed": "Tanılama raporu gönderilemedi",
       "diagnosticsHint": "Bu durum tekrar ederse bir tanılama raporu gönderebilirsiniz."
     },
     "pendingSlow": {
@@ -230,9 +230,9 @@
     "restartFailed": "Geliştirme modunda otomatik yeniden başlatma kullanılamaz. --safe-mode ile elle başlatın."
   },
   "appCrash": {
-    "title": "Something went wrong",
-    "description": "The page hit an unexpected error. Your conversation history is still saved. Reload to continue.",
-    "reload": "Reload"
+    "title": "Bir şeyler ters gitti",
+    "description": "Sayfada beklenmeyen bir hata oluştu. Konuşma geçmişiniz kaydedildi. Devam etmek için yeniden yükleyin.",
+    "reload": "Yeniden yükle"
   },
   "viewMoreLines_one": "Daha Fazla Göster ({{count}} satır)",
   "viewMoreLines_other": "Daha Fazla Göster ({{count}} satır)",

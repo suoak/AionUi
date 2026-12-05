@@ -118,16 +118,16 @@
       "runtimeComponentDescription": "У цій інсталяції бракує потрібних вбудованих компонентів середовища виконання, тому {{resource}} не може запуститися. Перевстановіть найновіший пакет CSBU WorkMate. Якщо проблема повториться після перевстановлення, перевірте, чи не помістило програмне забезпечення безпеки або антивірус компоненти CSBU WorkMate у карантин."
     },
     "packageArchitectureMismatch": {
-      "title": "CSBU WorkMate package architecture mismatch",
-      "description": "This CSBU WorkMate package is for {{packageArch}}, but this Mac is {{deviceArch}}. You may have downloaded the wrong package. Please download and install the {{expectedArch}} package."
+      "title": "Архітектура пакета CSBU WorkMate не збігається",
+      "description": "Цей пакет CSBU WorkMate призначено для {{packageArch}}, а цей Mac — {{deviceArch}}. Можливо, ви завантажили не той пакет. Завантажте й установіть пакет для {{expectedArch}}."
     },
     "dataMigration": {
-      "title": "Local data migration failed",
-      "description": "CSBU WorkMate opened, but CSBU WorkMate backend stopped while initializing local data. Reinstalling CSBU WorkMate may not fix this. Send a diagnostics report or contact support so the local database migration can be inspected.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report"
+      "title": "Не вдалося перенести локальні дані",
+      "description": "CSBU WorkMate відкрився, але серверна частина CSBU WorkMate зупинилася під час ініціалізації локальних даних. Перевстановлення CSBU WorkMate може не допомогти. Надішліть діагностичний звіт або зверніться до підтримки, щоб перевірити міграцію локальної бази даних.",
+      "sendDiagnostics": "Надіслати діагностику",
+      "diagnosticsSent": "Діагностику надіслано",
+      "diagnosticsReportSuccess": "Діагностичний звіт надіслано",
+      "diagnosticsReportFailed": "Не вдалося надіслати діагностичний звіт"
     },
     "databaseNewerThanApp": {
       "title": "Потрібна новіша версія CSBU WorkMate",
@@ -135,20 +135,20 @@
       "descriptionWithVersion": "Ваші локальні дані створено версією CSBU WorkMate, новішою за встановлену зараз (v{{currentVersion}}), тому ця версія не може їх відкрити. Оновіть CSBU WorkMate до останньої версії, щоб продовжити — дані цілі, перевстановлення чи скидання не потрібні."
     },
     "localDataRepair": {
-      "title": "Local data repair failed",
+      "title": "Не вдалося відновити локальні дані",
       "description": "CSBU WorkMate відкрився, але CSBU WorkMate backend зупинився під час підготовки локальних даних запуску, як-от записи assistants або агентів. Повторне встановлення CSBU WorkMate може не вирішити проблему. Надішліть діагностичний звіт або зверніться до підтримки, щоб можна було перевірити локальну базу даних.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report"
+      "sendDiagnostics": "Надіслати діагностику",
+      "diagnosticsSent": "Діагностику надіслано",
+      "diagnosticsReportSuccess": "Діагностичний звіт надіслано",
+      "diagnosticsReportFailed": "Не вдалося надіслати діагностичний звіт"
     },
     "startupDirectory": {
-      "title": "Startup directory is unavailable",
-      "description": "CSBU WorkMate opened, but CSBU WorkMate backend could not start because the configured work or log directory is missing, unavailable, or blocked by permissions. Check that the configured directories exist and are writable, then restart CSBU WorkMate.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report"
+      "title": "Каталог запуску недоступний",
+      "description": "CSBU WorkMate відкрився, але серверна частина CSBU WorkMate не змогла запуститися: указаний робочий каталог або каталог журналів відсутній, недоступний чи заблокований правами доступу. Переконайтеся, що каталоги існують і доступні для запису, а потім перезапустіть CSBU WorkMate.",
+      "sendDiagnostics": "Надіслати діагностику",
+      "diagnosticsSent": "Діагностику надіслано",
+      "diagnosticsReportSuccess": "Діагностичний звіт надіслано",
+      "diagnosticsReportFailed": "Не вдалося надіслати діагностичний звіт"
     },
     "recoverableDatabaseCorruption": {
       "title": "Локальні дані пошкоджено",
@@ -170,10 +170,10 @@
     "transientConcurrentStartup": {
       "title": "CSBU WorkMate запускається",
       "description": "Коли це вікно відкрилося, інший процес запуску CSBU WorkMate усе ще використовував локальні дані. Це тимчасово, і ваші дані в безпеці — перевстановлення не потрібне. Зачекайте трохи та повторіть спробу або перезапустіть CSBU WorkMate.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report",
+      "sendDiagnostics": "Надіслати діагностику",
+      "diagnosticsSent": "Діагностику надіслано",
+      "diagnosticsReportSuccess": "Діагностичний звіт надіслано",
+      "diagnosticsReportFailed": "Не вдалося надіслати діагностичний звіт",
       "diagnosticsHint": "Якщо це повторюється, ви можете надіслати звіт діагностики."
     },
     "pendingSlow": {
@@ -230,9 +230,9 @@
     "restartFailed": "Автоматичний перезапуск недоступний у режимі розробки. Запустіть вручну з --safe-mode."
   },
   "appCrash": {
-    "title": "Something went wrong",
-    "description": "The page hit an unexpected error. Your conversation history is still saved. Reload to continue.",
-    "reload": "Reload"
+    "title": "Щось пішло не так",
+    "description": "На сторінці сталася непередбачена помилка. Історію розмов збережено. Перезавантажте сторінку, щоб продовжити.",
+    "reload": "Перезавантажити"
   },
   "viewMoreLines_one": "Показати ще ({{count}} рядок)",
   "viewMoreLines_other": "Показати ще ({{count}} рядків)",
