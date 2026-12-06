@@ -1,5 +1,54 @@
 # Changelog
 
+## [3.0.0-beta.1](https://github.com/suoak/AionUi/compare/v2.6.0...v3.0.0-beta.1) (2026-12-06)
+
+### Desktop
+
+#### Features
+
+- **task flow (plan B):** Core 0.6 task-flow lanes, needs-you badge and list view; New task dialog; full-width task detail with Review / Adopt / Open PR / Request changes; Make a task from a message ([#285](https://github.com/suoak/AionUi/pull/285)–[#287](https://github.com/suoak/AionUi/pull/287)).
+- **approvals / delegation:** remote approve-to-execute on the desktop; `@` assistants group, delegation grants and rows; Squad moved into Advanced ([#288](https://github.com/suoak/AionUi/pull/288)–[#290](https://github.com/suoak/AionUi/pull/290), [#293](https://github.com/suoak/AionUi/pull/293)).
+- **agents / cron:** Agent Center card grid with preflight badges; scheduled jobs can queue as tasks ([#291](https://github.com/suoak/AionUi/pull/291), [#292](https://github.com/suoak/AionUi/pull/292)).
+- **app shell (V3–V17):** status bar, titlebar bell and ⌘K, New ▾, run-state rows; design tokens; page shell; BrandMark; chat width and restrained motion; EmptyState; minimal home with starters; first-run guide and What's new ([#273](https://github.com/suoak/AionUi/pull/273), [#296](https://github.com/suoak/AionUi/pull/296)–[#305](https://github.com/suoak/AionUi/pull/305), [#302](https://github.com/suoak/AionUi/pull/302)).
+- **settings (V7):** six setting groups with search; Installed extensions, Remote Host, Notifications, Keyboard shortcuts, Appearance/System/Desktop pet and Remote (WebUI) pages with a shared header ([#274](https://github.com/suoak/AionUi/pull/274)–[#282](https://github.com/suoak/AionUi/pull/282)).
+- **workspace (V4):** compact session header; right icon rail (Files, Changes, plugins); terminal drawer (⌘J) and workspace toggle (⌘E); Details rail and Preview toggle ([#309](https://github.com/suoak/AionUi/pull/309)–[#311](https://github.com/suoak/AionUi/pull/311), [#317](https://github.com/suoak/AionUi/pull/317)).
+- **composer (V5):** unified Composer preview for ACP and Aionrs; home and new-task adapters ([#318](https://github.com/suoak/AionUi/pull/318), [#319](https://github.com/suoak/AionUi/pull/319)).
+- **palette / needs-you (V9):** Cmd+K 2.0 (Needs you, actions, messages, create); one needs-you count across sider, bell, status bar, Cmd+K and Dock ([#306](https://github.com/suoak/AionUi/pull/306), [#307](https://github.com/suoak/AionUi/pull/307)).
+- **messages / review (V8):** compact tool steps, failed-turn line, delegation/remote-approval/Deck token styling; run review from the task board with recorded Office file versions and in-place Office preview ([#316](https://github.com/suoak/AionUi/pull/316), [#320](https://github.com/suoak/AionUi/pull/320)).
+- **i18n (V10):** Skill Evolution and extension strings across 13 locales; hard-coded CJK cleared; de/fr/es/pt and ru/uk/tr/fa backlog translated with locale integrity guards; screenshot baseline script; RTL truncation and narrow-composer fixes ([#275](https://github.com/suoak/AionUi/pull/275), [#280](https://github.com/suoak/AionUi/pull/280), [#281](https://github.com/suoak/AionUi/pull/281), [#321](https://github.com/suoak/AionUi/pull/321)–[#326](https://github.com/suoak/AionUi/pull/326)).
+- **M9 surfaces (from 2.6.0 → beta):** remote Host over OpenSSH, realtime resume, Plugin Contract v1 + CLI + examples, plugin panels, command palette, worktree terminal, session import, local KB, Office/Deck review annotations ([#235](https://github.com/suoak/AionUi/pull/235)–[#267](https://github.com/suoak/AionUi/pull/267) era; see also mid-Nov draft).
+
+#### Bug Fixes
+
+- **build / ci:** Windows zip extract without PS 5.1 Expand-Archive; Linux .deb homepage; packaged 3.0 acceptance smoke; plugin `engine.aionui` range accepts 2.6.x and 3.x; Windows candidate lane ([#254](https://github.com/suoak/AionUi/pull/254), [#257](https://github.com/suoak/AionUi/pull/257), [#260](https://github.com/suoak/AionUi/pull/260), [#266](https://github.com/suoak/AionUi/pull/266), [#315](https://github.com/suoak/AionUi/pull/315)).
+- **security:** mask API key status; Enter during IME composition no longer sends ([#248](https://github.com/suoak/AionUi/pull/248)).
+- **workbench:** home quick access and task board interrupted-run / reconnect fixes ([#313](https://github.com/suoak/AionUi/pull/313)).
+
+#### Build
+
+- Bundles **AionCore v0.6.1** and **OfficeCLI v1.0.166**.
+
+#### Known limitations (beta)
+
+- The unified Composer is still behind **Settings → System → Unified composer (preview)**; turn it on to try V5.
+- Some translations (especially de/fr/ru/fa) have not been native-speaker reviewed.
+- WebUI screenshot baselines in #326 were taken against an older live Core build; rerun after updating the live WebUI.
+- Desktop smoke on macOS and Windows was not run by us for this beta; rely on CI packaged smoke and your own installers.
+- Plugin pack UI strings (for example "Plan checklist", "Shortcuts & tips") may stay English — they come from Core-installed packs, not the UI locale files.
+- Installers are unsigned (no macOS notarization, no Windows Authenticode).
+- Remote Host has only been verified against a loopback sshd in CI, not a real remote Linux host.
+- Upgrading runs database migrations once; going back to 2.6.x afterwards is not supported.
+
+#### 内网更新说明
+
+<!-- internal-release-notes:start -->
+
+**由运营管理部提供**
+
+CSBU WorkMate 3.0.0-beta.1（预发布，非 Latest）。内置 AionCore v0.6.1、OfficeCLI v1.0.166。自动更新通道仍指向 v2.6.0；请从本 Release 页面手动下载安装包验证。统一 Composer 默认关闭（设置 → 系统 → Unified composer (preview)）。安装包未签名。
+
+<!-- internal-release-notes:end -->
+
 ## [2.6.0](https://github.com/suoak/AionUi/compare/v2.4.3...v2.6.0) (2026-11-05)
 
 ### Desktop
