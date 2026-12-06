@@ -30,7 +30,7 @@
 
 #### Known limitations (beta)
 
-- Published on GitHub as prerelease tag **v3.0.0-beta.1** (package version stays `3.0.0`, same pattern as `v2.1.83-rc.1`). Not Latest; the updater stays on v2.6.0.
+- Published as prerelease tag **v3.0.0-beta.1** (package version stays `3.0.0`, same pattern as `v2.1.83-rc.1`). Not Latest; the updater stays on v2.6.0.
 - The unified Composer is still behind **Settings → System → Unified composer (preview)**; turn it on to try V5.
 - Some translations (especially de/fr/ru/fa) have not been native-speaker reviewed.
 - WebUI screenshot baselines in #326 were taken against an older live Core build; rerun after updating the live WebUI.
@@ -46,7 +46,7 @@
 
 **由运营管理部提供**
 
-CSBU WorkMate 3.0.0（GitHub 预发布标签 v3.0.0-beta.1，非 Latest）。内置 AionCore v0.6.1、OfficeCLI v1.0.166。自动更新通道仍指向 v2.6.0；请从本 Release 页面手动下载安装包验证。统一 Composer 默认关闭（设置 → 系统 → Unified composer (preview)）。安装包未签名。
+CSBU WorkMate 3.0.0（预发布标签 v3.0.0-beta.1，非 Latest）。内置 AionCore v0.6.1、OfficeCLI v1.0.166。自动更新通道仍指向 v2.6.0；请从本版本的发布页手动下载安装包验证。统一 Composer 默认关闭（设置 → 系统 → Unified composer (preview)）。安装包未签名。
 
 <!-- internal-release-notes:end -->
 
