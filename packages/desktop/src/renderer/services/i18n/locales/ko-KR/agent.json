@@ -163,7 +163,7 @@
     "workflow": {
       "description": "Define how this agent runs one job: the input people should provide, the output shape, and whether a human must accept the result.",
       "executionPath": "Run pipeline",
-      "futureHint": "Inspired by task pipelines: input → running → review → done. Tools and skills stay on Capabilities; automations stay under Automations.",
+      "futureHint": "Each run goes through input, running, review and done. Tools and skills are set under Capabilities; scheduled and batch work lives under Automations.",
       "nodes": {
         "start": "시작",
         "agent": "에이전트",
@@ -565,7 +565,7 @@
       "reviewOff": "Skipped",
       "requireReview": "Require human review",
       "requireReviewHint": "After the agent finishes, the run waits for approve or reject before it completes.",
-      "advancedWarning": "This agent previously used advanced tool or condition steps. Saving the playbook replaces them with the simple pipeline (skills and MCP stay on the Capabilities step).",
+      "advancedWarning": "Saving will replace this agent's tool or condition steps with the simple pipeline. Skills and MCP settings under Capabilities are not affected.",
       "outputSchema": {
         "title": "JSON output schema",
         "description": "Optional fields the agent should fill when output format is JSON.",
@@ -589,24 +589,25 @@
           "engineering": "개발 및 분석",
           "office": "Office 문서 및 프레젠테이션"
         }
-      }
+      },
+      "advancedKept": "This agent has tool or condition steps from the previous editor. They are kept when you save. Switching to the simple pipeline removes them.",
+      "replaceAdvanced": "Switch to simple pipeline",
+      "keepAdvanced": "Keep existing steps",
+      "advancedDetail": "This agent also runs tool or condition steps from the previous editor.",
+      "approvalPrompt": "Review the agent output. The run completes only after you approve it."
     },
     "pipeline": {
       "title": "Run pipeline",
-      "hint": "Inspired by task pipelines: input → running → review → done. Tools and skills stay on Capabilities; automations stay under Automations.",
+      "hint": "Each run goes through input, running, review and done. Tools and skills are set under Capabilities; scheduled and batch work lives under Automations.",
       "reviewSkipped": "skip",
       "runsTitle": "Run history",
-      "runsEmpty": "No runs yet. Start from Home by messaging this agent, or use Start run on this page.",
+      "runsEmpty": "No runs yet. Click \"시험 실행\" on this page and send a task to start one.",
       "stages": {
         "input": "Input",
         "running": "Running",
         "review": "Review",
         "done": "Done"
       }
-    },
-    "publishReadiness": {
-      "nodes": "Run contract",
-      "nodesMissing": "Finish the run contract before publishing."
     }
   },
   "skillEvolution": {

@@ -1,8 +1,6 @@
 {
   "label": "MCP",
-  "servers": "サーバー",
   "tools": "ツール",
-  "parametersJson": "パラメーター (JSON)",
   "noServersFound": "条件に一致するサーバーが見つかりません",
   "searchServers": "サーバーを検索...",
   "lastCheck": "最終確認",

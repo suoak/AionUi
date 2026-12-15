@@ -1,8 +1,6 @@
 {
   "label": "MCP",
-  "servers": "Sunucular",
   "tools": "Araçlar",
-  "parametersJson": "Parametreler (JSON)",
   "noServersFound": "Kriterlere uygun sunucu bulunamadı",
   "searchServers": "Sunucularda ara...",
   "lastCheck": "Son Kontrol",

@@ -1,8 +1,6 @@
 {
   "label": "MCP",
-  "servers": "سرورها",
   "tools": "ابزارها",
-  "parametersJson": "پارامترها (JSON)",
   "noServersFound": "سروری مطابق با معیارهای شما پیدا نشد",
   "searchServers": "جستجوی سرورها...",
   "lastCheck": "آخرین بررسی",

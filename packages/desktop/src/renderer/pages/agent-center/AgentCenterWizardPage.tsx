@@ -4,6 +4,7 @@ import type {
   AgentCenterDetail,
   AgentMcpPolicy,
   AgentVisibility,
+  AgentWorkflowDefinition,
   AgentWorkflowOutputFieldDefinition,
   AgentWorkflowOutputFormat,
   CreateAgentCenterRequest,
@@ -97,6 +98,9 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
   const [workflowOutputSchema, setWorkflowOutputSchema] = useState<AgentWorkflowOutputFieldDefinition[]>([]);
   const [requireReview, setRequireReview] = useState(false);
   const [playbookAdvancedWarning, setPlaybookAdvancedWarning] = useState(false);
+  // Legacy tool/condition graphs are kept verbatim on save until the user converts them.
+  const [legacyWorkflow, setLegacyWorkflow] = useState<AgentWorkflowDefinition | null>(null);
+  const [replaceLegacyWorkflow, setReplaceLegacyWorkflow] = useState(false);
   const [skillOptions, setSkillOptions] = useState<SkillOption[]>([]);
   const [mcpOptions, setMcpOptions] = useState<Array<{ id: string; name: string; description?: string }>>([]);
   // C-06: distinguish "no servers configured" from "catalog failed to load".
@@ -289,6 +293,8 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
           setWorkflowOutputSchema(playbook.outputSchema);
           setRequireReview(playbook.requireReview);
           setPlaybookAdvancedWarning(playbook.hasAdvancedNodes);
+          setLegacyWorkflow(playbook.hasAdvancedNodes ? detail.meta.workflow : null);
+          setReplaceLegacyWorkflow(false);
         }
       } catch (error) {
         console.error(error);
@@ -356,12 +362,27 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
       visibility,
       mcp_policy: mcpPolicy,
       skill_refs: skillRefs,
-      workflow: createAgentPlaybook({
-        inputPlaceholder: workflowInputPlaceholder,
-        outputFormat: workflowOutputFormat,
-        outputSchema: workflowOutputSchema,
-        requireReview,
-      }),
+      workflow:
+        legacyWorkflow && !replaceLegacyWorkflow
+          ? {
+              ...legacyWorkflow,
+              input: {
+                ...legacyWorkflow.input,
+                placeholder: workflowInputPlaceholder.trim() || undefined,
+              },
+              output: {
+                ...legacyWorkflow.output,
+                format: workflowOutputFormat,
+                schema:
+                  workflowOutputFormat === 'json' && workflowOutputSchema.length > 0 ? workflowOutputSchema : undefined,
+              },
+            }
+          : createAgentPlaybook({
+              inputPlaceholder: workflowInputPlaceholder,
+              outputFormat: workflowOutputFormat,
+              outputSchema: workflowOutputSchema,
+              requireReview,
+            }),
       mcp_ids: mcpPolicy === 'allowlist' ? selectedMcpIds : undefined,
       // KnowHub stays out of primary UX; API field remains optional and empty.
     }),
@@ -374,6 +395,8 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
       workflowOutputFormat,
       workflowOutputSchema,
       requireReview,
+      legacyWorkflow,
+      replaceLegacyWorkflow,
     ]
   );
 
@@ -432,7 +455,7 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
         name,
         instructions,
         inputPlaceholder: workflowInputPlaceholder,
-        nodes: createPlaybookNodes(requireReview),
+        nodes: legacyWorkflow && !replaceLegacyWorkflow ? legacyWorkflow.nodes : createPlaybookNodes(requireReview),
         outputFormat: workflowOutputFormat,
         outputSchema: workflowOutputSchema,
         allowedToolIds: mcpPolicy === 'allowlist' ? selectedMcpIds : undefined,
@@ -552,7 +575,7 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
         name,
         instructions,
         inputPlaceholder: workflowInputPlaceholder,
-        nodes: createPlaybookNodes(requireReview),
+        nodes: legacyWorkflow && !replaceLegacyWorkflow ? legacyWorkflow.nodes : createPlaybookNodes(requireReview),
         outputFormat: workflowOutputFormat,
         outputSchema: workflowOutputSchema,
         allowedToolIds: mcpPolicy === 'allowlist' ? selectedMcpIds : undefined,
@@ -579,6 +602,7 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
     setWorkflowOutputSchema([]);
     setRequireReview(false);
     setPlaybookAdvancedWarning(false);
+    setReplaceLegacyWorkflow(true);
     messageRef.current.success(t('agent.agentCenter.templates.applied', { name: template.name }));
   };
 
@@ -764,11 +788,12 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
           outputSchema={workflowOutputSchema}
           onOutputSchemaChange={setWorkflowOutputSchema}
           requireReview={requireReview}
-          onRequireReviewChange={(value) => {
-            setRequireReview(value);
-            setPlaybookAdvancedWarning(false);
-          }}
+          onRequireReviewChange={setRequireReview}
           showAdvancedWarning={playbookAdvancedWarning}
+          advancedKept={!replaceLegacyWorkflow}
+          legacyNodeKinds={legacyWorkflow?.nodes.map((node) => node.kind)}
+          onReplaceAdvancedNodes={legacyWorkflow ? () => setReplaceLegacyWorkflow(true) : undefined}
+          onKeepAdvancedNodes={legacyWorkflow ? () => setReplaceLegacyWorkflow(false) : undefined}
         />
       )}
 

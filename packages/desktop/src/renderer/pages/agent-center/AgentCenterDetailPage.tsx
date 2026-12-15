@@ -2,11 +2,11 @@ import { Button, Collapse, Message, Modal, Tag, Tooltip, Typography } from '@arc
 import { ipcBridge } from '@/common';
 import type { AgentCenterDetail, AgentVisibility, AgentWorkflowRun } from '@/common/types/agent/agentCenterTypes';
 import {
+  DEFAULT_PLAYBOOK_APPROVAL_MESSAGE,
   MAX_WORKFLOW_NODE_ATTEMPTS,
   PIPELINE_STAGE_ORDER,
   canRetryWorkflowNode,
   formatWorkflowNodeOutput,
-  getPipelineStageForRun,
   getPlaybookSettings,
   getWorkflowNodeDurationMs,
   hasActiveWorkflowRuns,
@@ -482,13 +482,8 @@ const AgentCenterDetailPage: React.FC = () => {
                   {index > 0 ? <Text type='secondary'>→</Text> : null}
                   <Tag
                     size='small'
-                    color={
-                      stage === 'review' && playbookSettings?.requireReview
-                        ? 'orangered'
-                        : stage === 'done'
-                          ? 'green'
-                          : 'arcoblue'
-                    }
+                    bordered
+                    className={stage === 'review' && !playbookSettings?.requireReview ? 'opacity-60' : undefined}
                   >
                     {t(`agent.agentCenter.pipeline.stages.${stage}`)}
                     {stage === 'review' && !playbookSettings?.requireReview
@@ -498,6 +493,23 @@ const AgentCenterDetailPage: React.FC = () => {
                 </React.Fragment>
               ))}
             </div>
+            {playbookSettings?.hasAdvancedNodes ? (
+              <div className='flex items-center gap-6px flex-wrap mb-8px' data-testid='agent-detail-advanced-steps'>
+                {detail.meta.workflow.nodes
+                  .filter((node) => node.kind !== 'start' && node.kind !== 'output')
+                  .map((node, index) => (
+                    <React.Fragment key={node.id}>
+                      {index > 0 ? <Text type='secondary'>→</Text> : null}
+                      <Tag size='small' bordered>
+                        {t(`agent.agentCenter.workflow.nodes.${node.kind}`)}
+                      </Tag>
+                    </React.Fragment>
+                  ))}
+                <Text type='secondary' className='text-12px'>
+                  {t('agent.agentCenter.playbook.advancedDetail')}
+                </Text>
+              </div>
+            ) : null}
             <Text type='secondary' className='text-12px block'>
               {t('agent.agentCenter.playbook.contractSummary', {
                 input: detail.meta.workflow.input.placeholder || t('agent.agentCenter.playbook.defaultInput'),
@@ -567,9 +579,6 @@ const AgentCenterDetailPage: React.FC = () => {
                               : run.status === 'cancelled'
                                 ? t('common.cancel')
                                 : t(`agent.agentCenter.workflowRuns.status.${run.status}`)}
-                        </Tag>
-                        <Tag size='small' color={getPipelineStageForRun(run) === 'review' ? 'orangered' : undefined}>
-                          {t(`agent.agentCenter.pipeline.stages.${getPipelineStageForRun(run)}`)}
                         </Tag>
                         <Tag size='small'>
                           {run.preview_mode === 'published'
@@ -727,7 +736,11 @@ const AgentCenterDetailPage: React.FC = () => {
                     ) : null}
                     {run.next_action?.kind === 'await_approval' ? (
                       <div className='mt-8px flex items-center justify-between gap-8px flex-wrap'>
-                        <Text className='text-12px'>{run.next_action.message}</Text>
+                        <Text className='text-12px'>
+                          {!run.next_action.message || run.next_action.message === DEFAULT_PLAYBOOK_APPROVAL_MESSAGE
+                            ? t('agent.agentCenter.playbook.approvalPrompt')
+                            : run.next_action.message}
+                        </Text>
                         <div className='flex gap-6px'>
                           <Button
                             size='mini'

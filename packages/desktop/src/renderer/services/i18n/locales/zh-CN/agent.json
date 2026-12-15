@@ -81,8 +81,8 @@
         "instructionsMissing": "发布前请填写核心指令。",
         "inputMissing": "发布前请说明用户需要提供什么输入。",
         "nodesMissing": "发布前请完成所有可配置工作流节点。",
-        "output": "?? Schema",
-        "outputMissing": "???????????? JSON ?????"
+        "output": "输出结构",
+        "outputMissing": "发布前请修正重复或无效的 JSON 输出字段。"
       }
     },
     "templates": {
@@ -163,7 +163,7 @@
     "workflow": {
       "description": "定义这个智能体如何跑完一次任务：需要用户提供什么输入、输出长什么样，以及是否要人工验收。",
       "executionPath": "运行流水线",
-      "futureHint": "参考任务流水线：输入 → 执行中 → 验收 → 完成。工具与技能在「能力」里配置，定时与批量在「自动化」里。",
+      "futureHint": "每次运行依次经过输入、执行中、验收和完成。工具与技能在「能力配置」中设置，定时与批量任务在「自动化」中管理。",
       "nodes": {
         "start": "开始",
         "agent": "智能体",
@@ -565,7 +565,7 @@
       "reviewOff": "跳过",
       "requireReview": "需要人工验收",
       "requireReviewHint": "智能体完成后，运行会停在验收步骤，需批准或拒绝后才结束。",
-      "advancedWarning": "这个智能体以前配置过工具或条件节点。保存剧本后会改成简单流水线（技能与 MCP 仍在「能力」步骤配置）。",
+      "advancedWarning": "保存后会用简单流水线替换这个智能体的工具或条件步骤。「能力配置」中的技能与 MCP 不受影响。",
       "outputSchema": {
         "title": "JSON 输出结构",
         "description": "当输出格式为 JSON 时，可选地规定智能体应填写的字段。",
@@ -589,22 +589,26 @@
           "engineering": "研发与分析",
           "office": "办公文档与演示"
         }
-      }
+      },
+      "advancedKept": "这个智能体包含旧编辑器配置的工具或条件步骤，保存时会保留这些步骤。切换为简单流水线会移除它们。",
+      "replaceAdvanced": "切换为简单流水线",
+      "keepAdvanced": "保留现有步骤",
+      "advancedDetail": "这个智能体还包含旧编辑器配置的工具或条件步骤。",
+      "approvalPrompt": "请验收智能体的输出，批准后本次运行才会完成。"
     },
     "pipeline": {
       "title": "运行流水线",
-      "hint": "参考任务流水线：输入 → 执行中 → 验收 → 完成。工具与技能在「能力」里配置，定时与批量在「自动化」里。",
+      "hint": "每次运行依次经过输入、执行中、验收和完成。工具与技能在「能力配置」中设置，定时与批量任务在「自动化」中管理。",
       "reviewSkipped": "跳过",
       "runsTitle": "运行记录",
-      "runsEmpty": "还没有运行记录。可在首页对该智能体发消息，或点击本页的「开始运行」。",
+      "runsEmpty": "还没有运行记录。点击本页的「试跑」并发送任务即可开始一次运行。",
       "stages": {
         "input": "输入",
         "running": "执行中",
         "review": "验收",
         "done": "完成"
       }
-    },
-    "publishReadiness": {}
+    }
   },
   "skillEvolution": {
     "title": "技能进化",

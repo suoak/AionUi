@@ -81,8 +81,8 @@
         "instructionsMissing": "釋出前請填寫核心指令。",
         "inputMissing": "發布前請說明使用者需要提供什麼輸入。",
         "nodesMissing": "發布前請完成所有可設定的工作流程節點。",
-        "output": "?? Schema",
-        "outputMissing": "???????????? JSON ?????"
+        "output": "輸出結構",
+        "outputMissing": "發布前請修正重複或無效的 JSON 輸出欄位。"
       }
     },
     "templates": {
@@ -163,7 +163,7 @@
     "workflow": {
       "description": "定義這個智慧體如何跑完一次任務：需要使用者提供什麼輸入、輸出長什麼樣，以及是否要人工驗收。",
       "executionPath": "執行流水線",
-      "futureHint": "參考任務流水線：輸入 → 執行中 → 驗收 → 完成。工具與技能在「能力」裡設定，排程與批次在「自動化」裡。",
+      "futureHint": "每次執行依次經過輸入、執行中、驗收和完成。工具與技能在「能力配置」中設定，排程與批次任務在「自動化」中管理。",
       "nodes": {
         "start": "開始",
         "agent": "智慧體",
@@ -565,7 +565,7 @@
       "reviewOff": "略過",
       "requireReview": "需要人工驗收",
       "requireReviewHint": "智慧體完成後，執行會停在驗收步驟，需批准或拒絕後才結束。",
-      "advancedWarning": "這個智慧體以前設定過工具或條件節點。儲存劇本後會改成簡單流水線（技能與 MCP 仍在「能力」步驟設定）。",
+      "advancedWarning": "儲存後會用簡單流水線取代這個智慧體的工具或條件步驟。「能力配置」中的技能與 MCP 不受影響。",
       "outputSchema": {
         "title": "JSON 輸出結構",
         "description": "當輸出格式為 JSON 時，可選擇規定智慧體應填寫的欄位。",
@@ -589,14 +589,19 @@
           "engineering": "研發與分析",
           "office": "辦公文件與簡報"
         }
-      }
+      },
+      "advancedKept": "這個智慧體包含舊編輯器設定的工具或條件步驟，儲存時會保留這些步驟。切換為簡單流水線會移除它們。",
+      "replaceAdvanced": "切換為簡單流水線",
+      "keepAdvanced": "保留現有步驟",
+      "advancedDetail": "這個智慧體還包含舊編輯器設定的工具或條件步驟。",
+      "approvalPrompt": "請驗收智慧體的輸出，批准後本次執行才會完成。"
     },
     "pipeline": {
       "title": "執行流水線",
-      "hint": "參考任務流水線：輸入 → 執行中 → 驗收 → 完成。工具與技能在「能力」裡設定，排程與批次在「自動化」裡。",
+      "hint": "每次執行依次經過輸入、執行中、驗收和完成。工具與技能在「能力配置」中設定，排程與批次任務在「自動化」中管理。",
       "reviewSkipped": "略過",
       "runsTitle": "執行紀錄",
-      "runsEmpty": "還沒有執行紀錄。可在首頁對這個智慧體傳送訊息，或點本頁的「開始執行」。",
+      "runsEmpty": "還沒有執行紀錄。點本頁的「試跑」並傳送任務即可開始一次執行。",
       "stages": {
         "input": "輸入",
         "running": "執行中",

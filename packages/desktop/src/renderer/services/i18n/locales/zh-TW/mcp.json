@@ -1,8 +1,6 @@
 {
   "label": "MCP",
-  "servers": "伺服器",
   "tools": "工具",
-  "parametersJson": "參數 (JSON)",
   "noServersFound": "未找到符合條件的伺服器",
   "searchServers": "搜尋伺服器...",
   "lastCheck": "最後檢查",

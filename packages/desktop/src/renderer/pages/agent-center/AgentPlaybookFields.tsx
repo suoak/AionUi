@@ -8,6 +8,7 @@ import { Button, Checkbox, Input, Select, Switch, Tag, Typography } from '@arco-
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type {
+  AgentWorkflowNodeKind,
   AgentWorkflowOutputFieldDefinition,
   AgentWorkflowOutputFieldType,
   AgentWorkflowOutputFormat,
@@ -26,6 +27,11 @@ export type AgentPlaybookFieldsProps = {
   requireReview: boolean;
   onRequireReviewChange: (value: boolean) => void;
   showAdvancedWarning?: boolean;
+  onReplaceAdvancedNodes?: () => void;
+  onKeepAdvancedNodes?: () => void;
+  advancedKept?: boolean;
+  /** Node kinds of a kept legacy tool/condition graph, shown instead of the simple pipeline. */
+  legacyNodeKinds?: AgentWorkflowNodeKind[];
 };
 
 const AgentPlaybookFields: React.FC<AgentPlaybookFieldsProps> = ({
@@ -38,8 +44,13 @@ const AgentPlaybookFields: React.FC<AgentPlaybookFieldsProps> = ({
   requireReview,
   onRequireReviewChange,
   showAdvancedWarning = false,
+  onReplaceAdvancedNodes,
+  onKeepAdvancedNodes,
+  advancedKept = true,
+  legacyNodeKinds,
 }) => {
   const { t } = useTranslation();
+  const showLegacyPath = showAdvancedWarning && advancedKept && Boolean(legacyNodeKinds?.length);
 
   const addOutputField = () => {
     let sequence = outputSchema.length + 1;
@@ -62,18 +73,28 @@ const AgentPlaybookFields: React.FC<AgentPlaybookFieldsProps> = ({
           {t('agent.agentCenter.pipeline.title')}
         </Text>
         <div className='flex items-center gap-6px flex-wrap' data-testid='agent-playbook-pipeline'>
-          {PIPELINE_STAGE_ORDER.map((stage, index) => (
-            <React.Fragment key={stage}>
-              {index > 0 ? <Text type='secondary'>→</Text> : null}
-              <Tag
-                color={stage === 'review' && requireReview ? 'orangered' : stage === 'done' ? 'green' : 'arcoblue'}
-                size='small'
-              >
-                {t(`agent.agentCenter.pipeline.stages.${stage}`)}
-                {stage === 'review' && !requireReview ? ` · ${t('agent.agentCenter.pipeline.reviewSkipped')}` : ''}
-              </Tag>
-            </React.Fragment>
-          ))}
+          {showLegacyPath
+            ? legacyNodeKinds!.map((kind, index) => (
+                <React.Fragment key={kind + '-' + index}>
+                  {index > 0 ? <Text type='secondary'>→</Text> : null}
+                  <Tag size='small' bordered>
+                    {t(`agent.agentCenter.workflow.nodes.${kind}`)}
+                  </Tag>
+                </React.Fragment>
+              ))
+            : PIPELINE_STAGE_ORDER.map((stage, index) => (
+                <React.Fragment key={stage}>
+                  {index > 0 ? <Text type='secondary'>→</Text> : null}
+                  <Tag
+                    size='small'
+                    bordered
+                    className={stage === 'review' && !requireReview ? 'opacity-60' : undefined}
+                  >
+                    {t(`agent.agentCenter.pipeline.stages.${stage}`)}
+                    {stage === 'review' && !requireReview ? ` · ${t('agent.agentCenter.pipeline.reviewSkipped')}` : ''}
+                  </Tag>
+                </React.Fragment>
+              ))}
         </div>
         <Text type='secondary' className='text-12px block mt-8px'>
           {t('agent.agentCenter.pipeline.hint')}
@@ -85,7 +106,23 @@ const AgentPlaybookFields: React.FC<AgentPlaybookFieldsProps> = ({
           className='rounded-8px border border-[var(--color-warning-light-2)] bg-[var(--color-warning-light-1)] p-12px'
           data-testid='agent-playbook-advanced-warning'
         >
-          <Text className='text-12px'>{t('agent.agentCenter.playbook.advancedWarning')}</Text>
+          <Text className='text-12px block'>
+            {advancedKept
+              ? t('agent.agentCenter.playbook.advancedKept')
+              : t('agent.agentCenter.playbook.advancedWarning')}
+          </Text>
+          <div className='mt-8px flex justify-end gap-8px flex-wrap'>
+            {advancedKept && onReplaceAdvancedNodes ? (
+              <Button size='mini' onClick={onReplaceAdvancedNodes} data-testid='agent-playbook-replace-advanced'>
+                {t('agent.agentCenter.playbook.replaceAdvanced')}
+              </Button>
+            ) : null}
+            {!advancedKept && onKeepAdvancedNodes ? (
+              <Button size='mini' onClick={onKeepAdvancedNodes} data-testid='agent-playbook-keep-advanced'>
+                {t('agent.agentCenter.playbook.keepAdvanced')}
+              </Button>
+            ) : null}
+          </div>
         </div>
       ) : null}
 
@@ -189,7 +226,12 @@ const AgentPlaybookFields: React.FC<AgentPlaybookFieldsProps> = ({
             {t('agent.agentCenter.playbook.requireReviewHint')}
           </Text>
         </div>
-        <Switch checked={requireReview} onChange={onRequireReviewChange} data-testid='agent-playbook-require-review' />
+        <Switch
+          checked={requireReview}
+          disabled={showAdvancedWarning && advancedKept}
+          onChange={onRequireReviewChange}
+          data-testid='agent-playbook-require-review'
+        />
       </div>
     </div>
   );

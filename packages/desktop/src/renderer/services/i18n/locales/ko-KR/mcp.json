@@ -1,8 +1,6 @@
 {
   "label": "MCP",
-  "servers": "서버",
   "tools": "도구",
-  "parametersJson": "매개변수 (JSON)",
   "noServersFound": "조건에 맞는 서버를 찾을 수 없음",
   "searchServers": "서버 검색...",
   "lastCheck": "마지막 확인",
