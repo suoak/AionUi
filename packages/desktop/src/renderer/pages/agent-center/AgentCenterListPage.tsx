@@ -162,6 +162,9 @@ const AgentCenterListPage: React.FC = () => {
           <Text type='secondary'>{t('agent.agentCenter.description')}</Text>
         </div>
         <div className='flex gap-8px'>
+          <Button data-testid='agent-center-assistants' onClick={() => navigate('/agents/assistants')}>
+            {t('settings.assistants', { defaultValue: 'Assistants' })}
+          </Button>
           {/* 3.0 U8: Squads are an advanced tool now. */}
           <Dropdown
             trigger='click'

@@ -23,6 +23,7 @@ describe('resolveFeedbackModule', () => {
     ['/scheduled', 'scheduled-task'],
     ['/scheduled/job-42', 'scheduled-task'],
     ['/assistants', 'assistant-preset'],
+    ['/agents/assistants', 'assistant-preset'],
     ['/skill-evolution', 'skills-plugin'],
     ['/skill-evolution/new', 'skills-plugin'],
     ['/settings/agent', 'agent-detection'],

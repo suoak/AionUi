@@ -26,6 +26,7 @@ const ROUTE_MODULE_MAP: ReadonlyArray<readonly [prefix: string, tag: FeedbackMod
   ['/batch', 'conversation-session'],
   ['/team', 'agent-team'],
   ['/scheduled', 'scheduled-task'],
+  ['/agents/assistants', 'assistant-preset'],
   ['/assistants', 'assistant-preset'],
   ['/skill-evolution', 'skills-plugin'],
   ['/agents', 'assistant-preset'],

@@ -14,6 +14,8 @@ import { WorkMateSearchInput } from '@/renderer/components/base';
 import SettingsPageHeader from '../../components/SettingsPageHeader';
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
+import { Button } from '@arco-design/web-react';
 
 type AssistantHomeTabsProps = {
   assistants: AssistantListItem[];
@@ -51,6 +53,7 @@ const AssistantHomeTabs: React.FC<AssistantHomeTabsProps> = ({
   onTabChange,
 }) => {
   const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
   const layout = useLayoutContext();
   const isMobile = layout?.isMobile ?? false;
   const [tab, setTab] = useState<HomeTab>(initialTab);
@@ -98,6 +101,14 @@ const AssistantHomeTabs: React.FC<AssistantHomeTabsProps> = ({
         className={`border-b border-border-2 bg-bg-0 ${isMobile ? 'px-16px pt-14px' : 'px-12px pt-24px md:px-40px md:pt-32px'}`}
       >
         <div className='mx-auto w-full max-w-800px'>
+          <Button
+            type='text'
+            className='!px-0 mb-8px'
+            data-testid='agent-assistants-back'
+            onClick={() => navigate('/agents')}
+          >
+            ← {t('agent.agentCenter.wizard.back', { defaultValue: 'Back to Agent Center' })}
+          </Button>
           <SettingsPageHeader
             data-testid='assistants-header'
             title={t('settings.assistants', { defaultValue: 'Assistants' })}
