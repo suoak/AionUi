@@ -248,7 +248,8 @@
         "skipped": "Skipped",
         "rejected": "Rejected",
         "failed": "Failed"
-      }
+      },
+      "failedWithStatus": "Failed (HTTP {{status}}): {{message}}"
     },
     "actions": {
       "unpublish": "Unpublish"

@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Button, Tag, Typography } from '@arco-design/web-react';
+import { Tag, Typography } from '@arco-design/web-react';
 import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -41,25 +41,23 @@ const AgentPlaybookPresetPicker: React.FC<AgentPlaybookPresetPickerProps> = ({ o
             </Text>
             <div className='grid grid-cols-1 md:grid-cols-2 gap-8px'>
               {items.map((template) => (
-                <Button
+                <button
                   key={template.id}
-                  long
-                  className='!h-auto !min-h-64px !p-10px !whitespace-normal !text-left'
+                  type='button'
+                  className='flex min-h-64px w-full cursor-pointer flex-col items-start rounded-8px border border-[var(--color-border-2)] bg-[var(--color-bg-1)] p-10px text-left transition-colors hover:border-[var(--primary-6)] hover:bg-[var(--color-fill-1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-6)]'
                   onClick={() => onSelect(template)}
                   data-testid={`agent-playbook-preset-${template.id}`}
                 >
-                  <span className='block min-w-0'>
-                    <span className='flex items-center gap-6px font-medium text-t-primary'>
-                      <span className='min-w-0'>{template.name}</span>
-                      {template.deliverable ? (
-                        <Tag size='small' color='arcoblue' className='shrink-0'>
-                          .{template.deliverable}
-                        </Tag>
-                      ) : null}
-                    </span>
-                    <span className='block text-12px text-t-tertiary mt-2px'>{template.description}</span>
+                  <span className='flex items-center gap-6px font-medium text-t-primary'>
+                    <span className='min-w-0'>{template.name}</span>
+                    {template.deliverable ? (
+                      <Tag size='small' bordered className='shrink-0'>
+                        .{template.deliverable}
+                      </Tag>
+                    ) : null}
                   </span>
-                </Button>
+                  <span className='mt-2px block text-12px text-t-tertiary'>{template.description}</span>
+                </button>
               ))}
             </div>
           </div>

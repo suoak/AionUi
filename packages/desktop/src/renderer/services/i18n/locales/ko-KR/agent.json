@@ -63,10 +63,10 @@
         "basic": "기본 정보",
         "instructions": "지침",
         "capabilities": "기능",
-        "workflow": "Playbook",
+        "workflow": "플레이북",
         "preview": "미리보기",
         "publish": "게시",
-        "playbook": "Playbook"
+        "playbook": "플레이북"
       },
       "stepProgress": "{{current}} / {{total}}단계 · {{title}}",
       "readiness": {
@@ -74,20 +74,20 @@
         "name": "이름",
         "instructions": "지침",
         "input": "입력 안내",
-        "nodes": "워크플로 노드",
+        "nodes": "실행 단계",
         "ready": "준비됨",
         "missing": "누락됨",
         "nameMissing": "게시하기 전에 이름을 추가하세요.",
         "instructionsMissing": "게시하기 전에 지침을 추가하세요.",
         "inputMissing": "게시하기 전에 필요한 입력을 설명하세요.",
-        "nodesMissing": "게시하기 전에 구성 가능한 모든 워크플로 노드를 완료하세요.",
-        "output": "?? ???",
-        "outputMissing": "???? ?? ????? ??? JSON ?? ??? ?????."
+        "nodesMissing": "게시하기 전에 플레이북의 실행 단계를 완료하세요.",
+        "output": "출력 스키마",
+        "outputMissing": "게시하기 전에 중복되거나 잘못된 JSON 출력 필드를 수정하세요."
       }
     },
     "templates": {
-      "title": "Start from a playbook preset",
-      "description": "Presets fill name, instructions, starters, and the run contract. You can still edit everything.",
+      "title": "플레이북 프리셋으로 시작",
+      "description": "프리셋은 이름, 지침, 대화 시작 문구, 실행 조건을 채웁니다. 이후에도 모두 수정할 수 있습니다.",
       "applied": "\"{{name}}\" 템플릿을 적용했습니다",
       "codeReview": {
         "name": "코드 리뷰 에이전트",
@@ -161,9 +161,9 @@
       }
     },
     "workflow": {
-      "description": "Define how this agent runs one job: the input people should provide, the output shape, and whether a human must accept the result.",
-      "executionPath": "Run pipeline",
-      "futureHint": "Each run goes through input, running, review and done. Tools and skills are set under Capabilities; scheduled and batch work lives under Automations.",
+      "description": "이 에이전트가 작업 하나를 어떻게 실행하는지 정의합니다. 사용자가 제공할 입력, 출력 형식, 결과에 사람의 승인이 필요한지를 정합니다.",
+      "executionPath": "실행 파이프라인",
+      "futureHint": "각 실행은 입력, 실행 중, 승인, 완료 순서로 진행됩니다. 도구와 스킬은 「기능」에서 설정하고, 예약 및 일괄 작업은 「자동화」에서 관리합니다.",
       "nodes": {
         "start": "시작",
         "agent": "에이전트",
@@ -193,19 +193,19 @@
       "contractSummary": "입력: {{input}} · 출력: {{output}}",
       "defaultInput": "텍스트 요청",
       "outputSchema": {
-        "title": "JSON output schema",
-        "description": "Optional fields the agent should fill when output format is JSON.",
-        "addField": "Add field",
-        "empty": "No fields yet. Add fields to shape the JSON output.",
-        "namePlaceholder": "Field name, e.g. severity",
-        "descriptionPlaceholder": "Optional field description",
-        "required": "Required",
-        "summary": "JSON schema · {{count}} fields",
+        "title": "JSON 출력 스키마",
+        "description": "출력 형식이 JSON일 때 에이전트가 채워야 할 필드를 선택적으로 지정합니다.",
+        "addField": "필드 추가",
+        "empty": "아직 필드가 없습니다. 필드를 추가해 JSON 출력 형식을 정하세요.",
+        "namePlaceholder": "필드 이름(예: severity)",
+        "descriptionPlaceholder": "필드 설명(선택)",
+        "required": "필수",
+        "summary": "JSON 스키마 · 필드 {{count}}개",
         "types": {
-          "string": "String",
-          "number": "Number",
-          "integer": "Integer",
-          "boolean": "Boolean"
+          "string": "문자열",
+          "number": "숫자",
+          "integer": "정수",
+          "boolean": "불리언"
         }
       }
     },
@@ -248,7 +248,8 @@
         "skipped": "건너뜀",
         "rejected": "거부됨",
         "failed": "실패"
-      }
+      },
+      "failedWithStatus": "실패(HTTP {{status}}): {{message}}"
     },
     "actions": {
       "unpublish": "게시 취소"
@@ -549,64 +550,64 @@
       "mcpReviewPrefix": "MCP: "
     },
     "playbook": {
-      "description": "Define how this agent runs one job: the input people should provide, the output shape, and whether a human must accept the result.",
-      "summaryTitle": "Run playbook",
-      "inputLabel": "Input guidance",
-      "inputPlaceholder": "Tell people what context or files to provide.",
-      "outputLabel": "Output format",
+      "description": "이 에이전트가 작업 하나를 어떻게 실행하는지 정의합니다. 사용자가 제공할 입력, 출력 형식, 결과에 사람의 승인이 필요한지를 정합니다.",
+      "summaryTitle": "실행 플레이북",
+      "inputLabel": "입력 안내",
+      "inputPlaceholder": "사용자가 제공해야 할 맥락이나 파일을 알려 주세요.",
+      "outputLabel": "출력 형식",
       "outputFormats": {
-        "markdown": "Structured Markdown",
-        "plainText": "Plain text",
+        "markdown": "구조화된 Markdown",
+        "plainText": "일반 텍스트",
         "json": "JSON"
       },
-      "contractSummary": "Input: {{input}} · Output: {{output}} · Review: {{review}}",
-      "defaultInput": "Text request",
-      "reviewOn": "Required",
-      "reviewOff": "Skipped",
-      "requireReview": "Require human review",
-      "requireReviewHint": "After the agent finishes, the run waits for approve or reject before it completes.",
-      "advancedWarning": "Saving will replace this agent's tool or condition steps with the simple pipeline. Skills and MCP settings under Capabilities are not affected.",
+      "contractSummary": "입력: {{input}} · 출력: {{output}} · 승인: {{review}}",
+      "defaultInput": "텍스트 요청",
+      "reviewOn": "필요",
+      "reviewOff": "건너뜀",
+      "requireReview": "사람의 승인 필요",
+      "requireReviewHint": "에이전트가 작업을 마치면 승인 또는 거부가 있을 때까지 실행이 완료되지 않습니다.",
+      "advancedWarning": "저장하면 이 에이전트의 도구 또는 조건 단계가 간단한 파이프라인으로 바뀝니다. 「기능」의 스킬과 MCP 설정은 영향을 받지 않습니다.",
       "outputSchema": {
-        "title": "JSON output schema",
-        "description": "Optional fields the agent should fill when output format is JSON.",
-        "addField": "Add field",
-        "empty": "No fields yet. Add fields to shape the JSON output.",
-        "namePlaceholder": "Field name, e.g. severity",
-        "descriptionPlaceholder": "Optional field description",
-        "required": "Required",
-        "summary": "JSON schema · {{count}} fields",
+        "title": "JSON 출력 스키마",
+        "description": "출력 형식이 JSON일 때 에이전트가 채워야 할 필드를 선택적으로 지정합니다.",
+        "addField": "필드 추가",
+        "empty": "아직 필드가 없습니다. 필드를 추가해 JSON 출력 형식을 정하세요.",
+        "namePlaceholder": "필드 이름(예: severity)",
+        "descriptionPlaceholder": "필드 설명(선택)",
+        "required": "필수",
+        "summary": "JSON 스키마 · 필드 {{count}}개",
         "types": {
-          "string": "String",
-          "number": "Number",
-          "integer": "Integer",
-          "boolean": "Boolean"
+          "string": "문자열",
+          "number": "숫자",
+          "integer": "정수",
+          "boolean": "불리언"
         }
       },
       "presets": {
-        "title": "Start from a playbook preset",
-        "description": "Presets fill name, instructions, starters, and the run contract. You can still edit everything.",
+        "title": "플레이북 프리셋으로 시작",
+        "description": "프리셋은 이름, 지침, 대화 시작 문구, 실행 조건을 채웁니다. 이후에도 모두 수정할 수 있습니다.",
         "categories": {
           "engineering": "개발 및 분석",
           "office": "Office 문서 및 프레젠테이션"
         }
       },
-      "advancedKept": "This agent has tool or condition steps from the previous editor. They are kept when you save. Switching to the simple pipeline removes them.",
-      "replaceAdvanced": "Switch to simple pipeline",
-      "keepAdvanced": "Keep existing steps",
-      "advancedDetail": "This agent also runs tool or condition steps from the previous editor.",
-      "approvalPrompt": "Review the agent output. The run completes only after you approve it."
+      "advancedKept": "이 에이전트에는 이전 편집기에서 설정한 도구 또는 조건 단계가 있습니다. 저장해도 유지됩니다. 간단한 파이프라인으로 전환하면 삭제됩니다.",
+      "replaceAdvanced": "간단한 파이프라인으로 전환",
+      "keepAdvanced": "기존 단계 유지",
+      "advancedDetail": "이 에이전트는 이전 편집기의 도구 또는 조건 단계도 실행합니다.",
+      "approvalPrompt": "에이전트 출력을 검토하세요. 승인해야 이번 실행이 완료됩니다."
     },
     "pipeline": {
-      "title": "Run pipeline",
-      "hint": "Each run goes through input, running, review and done. Tools and skills are set under Capabilities; scheduled and batch work lives under Automations.",
-      "reviewSkipped": "skip",
-      "runsTitle": "Run history",
-      "runsEmpty": "No runs yet. Click \"시험 실행\" on this page and send a task to start one.",
+      "title": "실행 파이프라인",
+      "hint": "각 실행은 입력, 실행 중, 승인, 완료 순서로 진행됩니다. 도구와 스킬은 「기능」에서 설정하고, 예약 및 일괄 작업은 「자동화」에서 관리합니다.",
+      "reviewSkipped": "건너뜀",
+      "runsTitle": "실행 기록",
+      "runsEmpty": "아직 실행 기록이 없습니다. 이 페이지의 「시험 실행」을 누르고 작업을 보내면 실행이 시작됩니다.",
       "stages": {
-        "input": "Input",
-        "running": "Running",
-        "review": "Review",
-        "done": "Done"
+        "input": "입력",
+        "running": "실행 중",
+        "review": "승인",
+        "done": "완료"
       }
     }
   },

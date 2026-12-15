@@ -438,6 +438,7 @@ export type I18nKey =
   | 'agent.agentCenter.workflowRuns.cancellationRequested'
   | 'agent.agentCenter.workflowRuns.draftRevision'
   | 'agent.agentCenter.workflowRuns.empty'
+  | 'agent.agentCenter.workflowRuns.failedWithStatus'
   | 'agent.agentCenter.workflowRuns.nodeStatus.completed'
   | 'agent.agentCenter.workflowRuns.nodeStatus.failed'
   | 'agent.agentCenter.workflowRuns.nodeStatus.pending'

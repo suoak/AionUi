@@ -63,10 +63,10 @@
         "basic": "基本情報",
         "instructions": "指示",
         "capabilities": "機能",
-        "workflow": "Playbook",
+        "workflow": "プレイブック",
         "preview": "プレビュー",
         "publish": "公開",
-        "playbook": "Playbook"
+        "playbook": "プレイブック"
       },
       "stepProgress": "ステップ {{current}} / {{total}} · {{title}}",
       "readiness": {
@@ -74,20 +74,20 @@
         "name": "名前",
         "instructions": "指示",
         "input": "入力ガイド",
-        "nodes": "ワークフローノード",
+        "nodes": "実行ステップ",
         "ready": "準備完了",
         "missing": "未設定",
         "nameMissing": "公開する前に名前を追加してください。",
         "instructionsMissing": "公開する前に指示を追加してください。",
         "inputMissing": "公開する前に、必要な入力を記述してください。",
-        "nodesMissing": "公開する前に、設定可能なワークフローノードをすべて完成させてください。",
-        "output": "??????",
-        "outputMissing": "??????????????? JSON ?????????????????"
+        "nodesMissing": "公開する前に、プレイブックの実行ステップを完成させてください。",
+        "output": "出力スキーマ",
+        "outputMissing": "公開する前に、重複または無効な JSON 出力フィールドを修正してください。"
       }
     },
     "templates": {
-      "title": "Start from a playbook preset",
-      "description": "Presets fill name, instructions, starters, and the run contract. You can still edit everything.",
+      "title": "プレイブックのプリセットから始める",
+      "description": "プリセットは名前、指示、会話のきっかけ、実行条件を入力します。あとからすべて編集できます。",
       "applied": "「{{name}}」テンプレートを適用しました",
       "codeReview": {
         "name": "コードレビューエージェント",
@@ -161,9 +161,9 @@
       }
     },
     "workflow": {
-      "description": "Define how this agent runs one job: the input people should provide, the output shape, and whether a human must accept the result.",
-      "executionPath": "Run pipeline",
-      "futureHint": "Each run goes through input, running, review and done. Tools and skills are set under Capabilities; scheduled and batch work lives under Automations.",
+      "description": "このエージェントが 1 件のタスクをどう実行するかを定義します。利用者が用意する入力、出力の形式、結果に人の承認が必要かどうかを設定します。",
+      "executionPath": "実行パイプライン",
+      "futureHint": "各実行は入力、実行中、承認、完了の順に進みます。ツールとスキルは「機能」で設定し、定期実行や一括処理は「オートメーション」で管理します。",
       "nodes": {
         "start": "開始",
         "agent": "エージェント",
@@ -193,19 +193,19 @@
       "contractSummary": "入力：{{input}} · 出力：{{output}}",
       "defaultInput": "テキストによるリクエスト",
       "outputSchema": {
-        "title": "JSON output schema",
-        "description": "Optional fields the agent should fill when output format is JSON.",
-        "addField": "Add field",
-        "empty": "No fields yet. Add fields to shape the JSON output.",
-        "namePlaceholder": "Field name, e.g. severity",
-        "descriptionPlaceholder": "Optional field description",
-        "required": "Required",
-        "summary": "JSON schema · {{count}} fields",
+        "title": "JSON 出力スキーマ",
+        "description": "出力形式が JSON のとき、エージェントが埋めるべきフィールドを任意で指定します。",
+        "addField": "フィールドを追加",
+        "empty": "まだフィールドがありません。フィールドを追加して JSON 出力の形を決めます。",
+        "namePlaceholder": "フィールド名（例：severity）",
+        "descriptionPlaceholder": "フィールドの説明（任意）",
+        "required": "必須",
+        "summary": "JSON スキーマ · {{count}} フィールド",
         "types": {
-          "string": "String",
-          "number": "Number",
-          "integer": "Integer",
-          "boolean": "Boolean"
+          "string": "文字列",
+          "number": "数値",
+          "integer": "整数",
+          "boolean": "真偽値"
         }
       }
     },
@@ -248,7 +248,8 @@
         "skipped": "スキップ",
         "rejected": "却下",
         "failed": "失敗"
-      }
+      },
+      "failedWithStatus": "失敗（HTTP {{status}}）：{{message}}"
     },
     "actions": {
       "unpublish": "公開を取り消す"
@@ -549,64 +550,64 @@
       "mcpReviewPrefix": "MCP："
     },
     "playbook": {
-      "description": "Define how this agent runs one job: the input people should provide, the output shape, and whether a human must accept the result.",
-      "summaryTitle": "Run playbook",
-      "inputLabel": "Input guidance",
-      "inputPlaceholder": "Tell people what context or files to provide.",
-      "outputLabel": "Output format",
+      "description": "このエージェントが 1 件のタスクをどう実行するかを定義します。利用者が用意する入力、出力の形式、結果に人の承認が必要かどうかを設定します。",
+      "summaryTitle": "実行プレイブック",
+      "inputLabel": "入力ガイド",
+      "inputPlaceholder": "利用者に用意してほしいコンテキストやファイルを伝えてください。",
+      "outputLabel": "出力形式",
       "outputFormats": {
-        "markdown": "Structured Markdown",
-        "plainText": "Plain text",
+        "markdown": "構造化 Markdown",
+        "plainText": "プレーンテキスト",
         "json": "JSON"
       },
-      "contractSummary": "Input: {{input}} · Output: {{output}} · Review: {{review}}",
-      "defaultInput": "Text request",
-      "reviewOn": "Required",
-      "reviewOff": "Skipped",
-      "requireReview": "Require human review",
-      "requireReviewHint": "After the agent finishes, the run waits for approve or reject before it completes.",
-      "advancedWarning": "Saving will replace this agent's tool or condition steps with the simple pipeline. Skills and MCP settings under Capabilities are not affected.",
+      "contractSummary": "入力：{{input}} · 出力：{{output}} · 承認：{{review}}",
+      "defaultInput": "テキストによるリクエスト",
+      "reviewOn": "必要",
+      "reviewOff": "スキップ",
+      "requireReview": "人による承認を必須にする",
+      "requireReviewHint": "エージェントの処理が終わると、承認または却下が行われるまで実行は完了しません。",
+      "advancedWarning": "保存すると、このエージェントのツールまたは条件ステップがシンプルなパイプラインに置き換わります。「機能」のスキルと MCP の設定には影響しません。",
       "outputSchema": {
-        "title": "JSON output schema",
-        "description": "Optional fields the agent should fill when output format is JSON.",
-        "addField": "Add field",
-        "empty": "No fields yet. Add fields to shape the JSON output.",
-        "namePlaceholder": "Field name, e.g. severity",
-        "descriptionPlaceholder": "Optional field description",
-        "required": "Required",
-        "summary": "JSON schema · {{count}} fields",
+        "title": "JSON 出力スキーマ",
+        "description": "出力形式が JSON のとき、エージェントが埋めるべきフィールドを任意で指定します。",
+        "addField": "フィールドを追加",
+        "empty": "まだフィールドがありません。フィールドを追加して JSON 出力の形を決めます。",
+        "namePlaceholder": "フィールド名（例：severity）",
+        "descriptionPlaceholder": "フィールドの説明（任意）",
+        "required": "必須",
+        "summary": "JSON スキーマ · {{count}} フィールド",
         "types": {
-          "string": "String",
-          "number": "Number",
-          "integer": "Integer",
-          "boolean": "Boolean"
+          "string": "文字列",
+          "number": "数値",
+          "integer": "整数",
+          "boolean": "真偽値"
         }
       },
       "presets": {
-        "title": "Start from a playbook preset",
-        "description": "Presets fill name, instructions, starters, and the run contract. You can still edit everything.",
+        "title": "プレイブックのプリセットから始める",
+        "description": "プリセットは名前、指示、会話のきっかけ、実行条件を入力します。あとからすべて編集できます。",
         "categories": {
           "engineering": "開発と分析",
           "office": "Office 文書とプレゼン"
         }
       },
-      "advancedKept": "This agent has tool or condition steps from the previous editor. They are kept when you save. Switching to the simple pipeline removes them.",
-      "replaceAdvanced": "Switch to simple pipeline",
-      "keepAdvanced": "Keep existing steps",
-      "advancedDetail": "This agent also runs tool or condition steps from the previous editor.",
-      "approvalPrompt": "Review the agent output. The run completes only after you approve it."
+      "advancedKept": "このエージェントには以前のエディターで設定されたツールまたは条件ステップがあります。保存しても保持されます。シンプルなパイプラインに切り替えると削除されます。",
+      "replaceAdvanced": "シンプルなパイプラインに切り替える",
+      "keepAdvanced": "既存のステップを保持",
+      "advancedDetail": "このエージェントは以前のエディターのツールまたは条件ステップも実行します。",
+      "approvalPrompt": "エージェントの出力を確認してください。承認するまでこの実行は完了しません。"
     },
     "pipeline": {
-      "title": "Run pipeline",
-      "hint": "Each run goes through input, running, review and done. Tools and skills are set under Capabilities; scheduled and batch work lives under Automations.",
-      "reviewSkipped": "skip",
-      "runsTitle": "Run history",
-      "runsEmpty": "No runs yet. Click \"試す\" on this page and send a task to start one.",
+      "title": "実行パイプライン",
+      "hint": "各実行は入力、実行中、承認、完了の順に進みます。ツールとスキルは「機能」で設定し、定期実行や一括処理は「オートメーション」で管理します。",
+      "reviewSkipped": "スキップ",
+      "runsTitle": "実行履歴",
+      "runsEmpty": "まだ実行履歴はありません。このページの「試す」をクリックしてタスクを送信すると、実行が始まります。",
       "stages": {
-        "input": "Input",
-        "running": "Running",
-        "review": "Review",
-        "done": "Done"
+        "input": "入力",
+        "running": "実行中",
+        "review": "承認",
+        "done": "完了"
       }
     }
   },

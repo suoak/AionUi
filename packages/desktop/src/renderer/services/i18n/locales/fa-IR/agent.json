@@ -63,10 +63,10 @@
         "basic": "اطلاعات پایه",
         "instructions": "دستورالعمل‌ها",
         "capabilities": "قابلیت‌ها",
-        "workflow": "Playbook",
+        "workflow": "برنامه اجرا",
         "preview": "پیش‌نمایش",
         "publish": "انتشار",
-        "playbook": "Playbook"
+        "playbook": "برنامه اجرا"
       },
       "stepProgress": "مرحله {{current}} از {{total}} · {{title}}",
       "readiness": {
@@ -74,20 +74,20 @@
         "name": "نام",
         "instructions": "دستورالعمل‌ها",
         "input": "راهنمای ورودی",
-        "nodes": "گره‌های گردش کار",
+        "nodes": "گام‌های اجرا",
         "ready": "آماده",
         "missing": "ناقص",
         "nameMissing": "پیش از انتشار، یک نام اضافه کنید.",
         "instructionsMissing": "پیش از انتشار، دستورالعمل اضافه کنید.",
         "inputMissing": "پیش از انتشار، ورودی لازم را توضیح دهید.",
-        "nodesMissing": "پیش از انتشار، همه گره‌های قابل پیکربندی گردش کار را کامل کنید.",
-        "output": "???????? ?????",
-        "outputMissing": "??? ?? ??????? ??????? ????? JSON ?????? ?? ??????? ?? ????? ????."
+        "nodesMissing": "پیش از انتشار، گام‌های برنامه اجرا را کامل کنید.",
+        "output": "طرحواره خروجی",
+        "outputMissing": "پیش از انتشار، فیلدهای تکراری یا نامعتبر خروجی JSON را اصلاح کنید."
       }
     },
     "templates": {
-      "title": "Start from a playbook preset",
-      "description": "Presets fill name, instructions, starters, and the run contract. You can still edit everything.",
+      "title": "شروع از یک الگوی برنامه اجرا",
+      "description": "الگوها نام، دستورالعمل‌ها، شروع‌کننده‌های گفتگو و شرایط اجرا را پر می‌کنند. بعداً می‌توانید همه‌چیز را ویرایش کنید.",
       "applied": "الگوی «{{name}}» اعمال شد",
       "codeReview": {
         "name": "عامل بازبینی کد",
@@ -161,9 +161,9 @@
       }
     },
     "workflow": {
-      "description": "Define how this agent runs one job: the input people should provide, the output shape, and whether a human must accept the result.",
-      "executionPath": "Run pipeline",
-      "futureHint": "Each run goes through input, running, review and done. Tools and skills are set under Capabilities; scheduled and batch work lives under Automations.",
+      "description": "مشخص کنید این عامل یک کار را چگونه انجام می‌دهد: کاربران چه ورودی‌ای باید بدهند، خروجی چه شکلی باشد و آیا نتیجه باید توسط یک نفر تأیید شود.",
+      "executionPath": "خط لوله اجرا",
+      "futureHint": "هر اجرا به ترتیب از مراحل ورودی، در حال اجرا، بازبینی و تکمیل می‌گذرد. ابزارها و مهارت‌ها در «قابلیت‌ها» تنظیم می‌شوند و کارهای زمان‌بندی‌شده و دسته‌ای در «خودکارسازی» مدیریت می‌شوند.",
       "nodes": {
         "start": "شروع",
         "agent": "عامل",
@@ -193,19 +193,19 @@
       "contractSummary": "ورودی: {{input}} · خروجی: {{output}}",
       "defaultInput": "درخواست متنی",
       "outputSchema": {
-        "title": "JSON output schema",
-        "description": "Optional fields the agent should fill when output format is JSON.",
-        "addField": "Add field",
-        "empty": "No fields yet. Add fields to shape the JSON output.",
-        "namePlaceholder": "Field name, e.g. severity",
-        "descriptionPlaceholder": "Optional field description",
-        "required": "Required",
-        "summary": "JSON schema · {{count}} fields",
+        "title": "طرحواره خروجی JSON",
+        "description": "فیلدهای اختیاری که عامل باید وقتی قالب خروجی JSON است پر کند.",
+        "addField": "افزودن فیلد",
+        "empty": "هنوز فیلدی نیست. برای شکل‌دادن به خروجی JSON فیلد اضافه کنید.",
+        "namePlaceholder": "نام فیلد، مثلاً severity",
+        "descriptionPlaceholder": "توضیح اختیاری فیلد",
+        "required": "الزامی",
+        "summary": "طرحواره JSON · {{count}} فیلد",
         "types": {
-          "string": "String",
-          "number": "Number",
-          "integer": "Integer",
-          "boolean": "Boolean"
+          "string": "رشته",
+          "number": "عدد",
+          "integer": "عدد صحیح",
+          "boolean": "بولی"
         }
       }
     },
@@ -248,7 +248,8 @@
         "skipped": "نادیده گرفته شد",
         "rejected": "ردشده",
         "failed": "ناموفق"
-      }
+      },
+      "failedWithStatus": "ناموفق (HTTP {{status}}): {{message}}"
     },
     "actions": {
       "unpublish": "لغو انتشار"
@@ -549,64 +550,64 @@
       "mcpReviewPrefix": "MCP: "
     },
     "playbook": {
-      "description": "Define how this agent runs one job: the input people should provide, the output shape, and whether a human must accept the result.",
-      "summaryTitle": "Run playbook",
-      "inputLabel": "Input guidance",
-      "inputPlaceholder": "Tell people what context or files to provide.",
-      "outputLabel": "Output format",
+      "description": "مشخص کنید این عامل یک کار را چگونه انجام می‌دهد: کاربران چه ورودی‌ای باید بدهند، خروجی چه شکلی باشد و آیا نتیجه باید توسط یک نفر تأیید شود.",
+      "summaryTitle": "برنامه اجرای کار",
+      "inputLabel": "راهنمای ورودی",
+      "inputPlaceholder": "به کاربران بگویید چه زمینه یا فایل‌هایی ارائه دهند.",
+      "outputLabel": "قالب خروجی",
       "outputFormats": {
-        "markdown": "Structured Markdown",
-        "plainText": "Plain text",
+        "markdown": "Markdown ساختاریافته",
+        "plainText": "متن ساده",
         "json": "JSON"
       },
-      "contractSummary": "Input: {{input}} · Output: {{output}} · Review: {{review}}",
-      "defaultInput": "Text request",
-      "reviewOn": "Required",
-      "reviewOff": "Skipped",
-      "requireReview": "Require human review",
-      "requireReviewHint": "After the agent finishes, the run waits for approve or reject before it completes.",
-      "advancedWarning": "Saving will replace this agent's tool or condition steps with the simple pipeline. Skills and MCP settings under Capabilities are not affected.",
+      "contractSummary": "ورودی: {{input}} · خروجی: {{output}} · بازبینی: {{review}}",
+      "defaultInput": "درخواست متنی",
+      "reviewOn": "لازم",
+      "reviewOff": "رد شده",
+      "requireReview": "بازبینی انسانی لازم باشد",
+      "requireReviewHint": "پس از پایان کار عامل، اجرا تا تأیید یا رد شدن منتظر می‌ماند و بعد تمام می‌شود.",
+      "advancedWarning": "با ذخیره، گام‌های ابزار یا شرط این عامل با خط لوله ساده جایگزین می‌شود. مهارت‌ها و تنظیمات MCP در بخش «قابلیت‌ها» تغییری نمی‌کنند.",
       "outputSchema": {
-        "title": "JSON output schema",
-        "description": "Optional fields the agent should fill when output format is JSON.",
-        "addField": "Add field",
-        "empty": "No fields yet. Add fields to shape the JSON output.",
-        "namePlaceholder": "Field name, e.g. severity",
-        "descriptionPlaceholder": "Optional field description",
-        "required": "Required",
-        "summary": "JSON schema · {{count}} fields",
+        "title": "طرحواره خروجی JSON",
+        "description": "فیلدهای اختیاری که عامل باید وقتی قالب خروجی JSON است پر کند.",
+        "addField": "افزودن فیلد",
+        "empty": "هنوز فیلدی نیست. برای شکل‌دادن به خروجی JSON فیلد اضافه کنید.",
+        "namePlaceholder": "نام فیلد، مثلاً severity",
+        "descriptionPlaceholder": "توضیح اختیاری فیلد",
+        "required": "الزامی",
+        "summary": "طرحواره JSON · {{count}} فیلد",
         "types": {
-          "string": "String",
-          "number": "Number",
-          "integer": "Integer",
-          "boolean": "Boolean"
+          "string": "رشته",
+          "number": "عدد",
+          "integer": "عدد صحیح",
+          "boolean": "بولی"
         }
       },
       "presets": {
-        "title": "Start from a playbook preset",
-        "description": "Presets fill name, instructions, starters, and the run contract. You can still edit everything.",
+        "title": "شروع از یک الگوی برنامه اجرا",
+        "description": "الگوها نام، دستورالعمل‌ها، شروع‌کننده‌های گفتگو و شرایط اجرا را پر می‌کنند. بعداً می‌توانید همه‌چیز را ویرایش کنید.",
         "categories": {
           "engineering": "مهندسی و تحلیل",
           "office": "اسناد آفیس و ارائه‌ها"
         }
       },
-      "advancedKept": "This agent has tool or condition steps from the previous editor. They are kept when you save. Switching to the simple pipeline removes them.",
-      "replaceAdvanced": "Switch to simple pipeline",
-      "keepAdvanced": "Keep existing steps",
-      "advancedDetail": "This agent also runs tool or condition steps from the previous editor.",
-      "approvalPrompt": "Review the agent output. The run completes only after you approve it."
+      "advancedKept": "این عامل گام‌های ابزار یا شرط از ویرایشگر قبلی دارد. هنگام ذخیره حفظ می‌شوند. رفتن به خط لوله ساده آن‌ها را حذف می‌کند.",
+      "replaceAdvanced": "رفتن به خط لوله ساده",
+      "keepAdvanced": "حفظ گام‌های موجود",
+      "advancedDetail": "این عامل گام‌های ابزار یا شرط از ویرایشگر قبلی را هم اجرا می‌کند.",
+      "approvalPrompt": "خروجی عامل را بازبینی کنید. این اجرا فقط پس از تأیید شما تمام می‌شود."
     },
     "pipeline": {
-      "title": "Run pipeline",
-      "hint": "Each run goes through input, running, review and done. Tools and skills are set under Capabilities; scheduled and batch work lives under Automations.",
-      "reviewSkipped": "skip",
-      "runsTitle": "Run history",
-      "runsEmpty": "No runs yet. Click \"امتحان\" on this page and send a task to start one.",
+      "title": "خط لوله اجرا",
+      "hint": "هر اجرا به ترتیب از مراحل ورودی، در حال اجرا، بازبینی و تکمیل می‌گذرد. ابزارها و مهارت‌ها در «قابلیت‌ها» تنظیم می‌شوند و کارهای زمان‌بندی‌شده و دسته‌ای در «خودکارسازی» مدیریت می‌شوند.",
+      "reviewSkipped": "رد شدن",
+      "runsTitle": "تاریخچه اجراها",
+      "runsEmpty": "هنوز اجرایی ثبت نشده است. برای شروع یک اجرا، در این صفحه روی «امتحان» کلیک کنید و یک کار بفرستید.",
       "stages": {
-        "input": "Input",
-        "running": "Running",
-        "review": "Review",
-        "done": "Done"
+        "input": "ورودی",
+        "running": "در حال اجرا",
+        "review": "بازبینی",
+        "done": "تکمیل‌شده"
       }
     }
   },

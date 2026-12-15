@@ -63,10 +63,10 @@
         "basic": "Основное",
         "instructions": "Инструкции",
         "capabilities": "Возможности",
-        "workflow": "Playbook",
+        "workflow": "Сценарий",
         "preview": "Предпросмотр",
         "publish": "Публикация",
-        "playbook": "Playbook"
+        "playbook": "Сценарий"
       },
       "stepProgress": "Шаг {{current}} из {{total}} · {{title}}",
       "readiness": {
@@ -74,20 +74,20 @@
         "name": "Название",
         "instructions": "Инструкции",
         "input": "Описание входных данных",
-        "nodes": "Узлы процесса",
+        "nodes": "Шаги выполнения",
         "ready": "Готово",
         "missing": "Не заполнено",
         "nameMissing": "Перед публикацией добавьте название.",
         "instructionsMissing": "Перед публикацией добавьте инструкции.",
         "inputMissing": "Перед публикацией опишите необходимые входные данные.",
-        "nodesMissing": "Перед публикацией настройте все настраиваемые узлы процесса.",
-        "output": "????? ??????",
-        "outputMissing": "????? ??????????? ????????? ????????????? ??? ???????????? ???? ?????? JSON."
+        "nodesMissing": "Перед публикацией настройте шаги сценария выполнения.",
+        "output": "Схема результата",
+        "outputMissing": "Перед публикацией исправьте повторяющиеся или недопустимые поля результата JSON."
       }
     },
     "templates": {
-      "title": "Start from a playbook preset",
-      "description": "Presets fill name, instructions, starters, and the run contract. You can still edit everything.",
+      "title": "Начать с готового сценария",
+      "description": "Готовые сценарии заполняют название, инструкции, стартовые фразы и условия выполнения. Потом всё можно изменить.",
       "applied": "Шаблон «{{name}}» применён",
       "codeReview": {
         "name": "Агент ревью кода",
@@ -161,9 +161,9 @@
       }
     },
     "workflow": {
-      "description": "Define how this agent runs one job: the input people should provide, the output shape, and whether a human must accept the result.",
-      "executionPath": "Run pipeline",
-      "futureHint": "Each run goes through input, running, review and done. Tools and skills are set under Capabilities; scheduled and batch work lives under Automations.",
+      "description": "Определите, как этот агент выполняет одну задачу: какие входные данные должны предоставить пользователи, какой будет результат и должен ли человек его принять.",
+      "executionPath": "Конвейер выполнения",
+      "futureHint": "Каждое выполнение проходит этапы: вход, выполнение, проверка и завершение. Инструменты и навыки задаются в разделе «Возможности», а задачи по расписанию и пакетные задачи — в разделе «Автоматизация».",
       "nodes": {
         "start": "Старт",
         "agent": "Агент",
@@ -193,19 +193,19 @@
       "contractSummary": "Вход: {{input}} · Выход: {{output}}",
       "defaultInput": "Текстовый запрос",
       "outputSchema": {
-        "title": "JSON output schema",
-        "description": "Optional fields the agent should fill when output format is JSON.",
-        "addField": "Add field",
-        "empty": "No fields yet. Add fields to shape the JSON output.",
-        "namePlaceholder": "Field name, e.g. severity",
-        "descriptionPlaceholder": "Optional field description",
-        "required": "Required",
-        "summary": "JSON schema · {{count}} fields",
+        "title": "Схема результата JSON",
+        "description": "Необязательные поля, которые агент должен заполнить, если формат результата — JSON.",
+        "addField": "Добавить поле",
+        "empty": "Полей пока нет. Добавьте поля, чтобы задать структуру результата JSON.",
+        "namePlaceholder": "Имя поля, например severity",
+        "descriptionPlaceholder": "Необязательное описание поля",
+        "required": "Обязательное",
+        "summary": "Схема JSON · полей: {{count}}",
         "types": {
-          "string": "String",
-          "number": "Number",
-          "integer": "Integer",
-          "boolean": "Boolean"
+          "string": "Строка",
+          "number": "Число",
+          "integer": "Целое число",
+          "boolean": "Логическое значение"
         }
       }
     },
@@ -248,7 +248,8 @@
         "skipped": "Пропущено",
         "rejected": "Отклонено",
         "failed": "Ошибка"
-      }
+      },
+      "failedWithStatus": "Ошибка (HTTP {{status}}): {{message}}"
     },
     "actions": {
       "unpublish": "Отменить публикацию"
@@ -551,64 +552,64 @@
       "mcpReviewPrefix": "MCP: "
     },
     "playbook": {
-      "description": "Define how this agent runs one job: the input people should provide, the output shape, and whether a human must accept the result.",
-      "summaryTitle": "Run playbook",
-      "inputLabel": "Input guidance",
-      "inputPlaceholder": "Tell people what context or files to provide.",
-      "outputLabel": "Output format",
+      "description": "Определите, как этот агент выполняет одну задачу: какие входные данные должны предоставить пользователи, какой будет результат и должен ли человек его принять.",
+      "summaryTitle": "Сценарий выполнения",
+      "inputLabel": "Описание входных данных",
+      "inputPlaceholder": "Подскажите пользователям, какой контекст или файлы нужно предоставить.",
+      "outputLabel": "Формат результата",
       "outputFormats": {
-        "markdown": "Structured Markdown",
-        "plainText": "Plain text",
+        "markdown": "Структурированный Markdown",
+        "plainText": "Обычный текст",
         "json": "JSON"
       },
-      "contractSummary": "Input: {{input}} · Output: {{output}} · Review: {{review}}",
-      "defaultInput": "Text request",
-      "reviewOn": "Required",
-      "reviewOff": "Skipped",
-      "requireReview": "Require human review",
-      "requireReviewHint": "After the agent finishes, the run waits for approve or reject before it completes.",
-      "advancedWarning": "Saving will replace this agent's tool or condition steps with the simple pipeline. Skills and MCP settings under Capabilities are not affected.",
+      "contractSummary": "Вход: {{input}} · Результат: {{output}} · Проверка: {{review}}",
+      "defaultInput": "Текстовый запрос",
+      "reviewOn": "Требуется",
+      "reviewOff": "Пропускается",
+      "requireReview": "Требовать проверку человеком",
+      "requireReviewHint": "После завершения работы агента выполнение ждёт одобрения или отклонения и только потом завершается.",
+      "advancedWarning": "При сохранении шаги с инструментами или условиями этого агента будут заменены простым конвейером. Навыки и настройки MCP в разделе «Возможности» не затрагиваются.",
       "outputSchema": {
-        "title": "JSON output schema",
-        "description": "Optional fields the agent should fill when output format is JSON.",
-        "addField": "Add field",
-        "empty": "No fields yet. Add fields to shape the JSON output.",
-        "namePlaceholder": "Field name, e.g. severity",
-        "descriptionPlaceholder": "Optional field description",
-        "required": "Required",
-        "summary": "JSON schema · {{count}} fields",
+        "title": "Схема результата JSON",
+        "description": "Необязательные поля, которые агент должен заполнить, если формат результата — JSON.",
+        "addField": "Добавить поле",
+        "empty": "Полей пока нет. Добавьте поля, чтобы задать структуру результата JSON.",
+        "namePlaceholder": "Имя поля, например severity",
+        "descriptionPlaceholder": "Необязательное описание поля",
+        "required": "Обязательное",
+        "summary": "Схема JSON · полей: {{count}}",
         "types": {
-          "string": "String",
-          "number": "Number",
-          "integer": "Integer",
-          "boolean": "Boolean"
+          "string": "Строка",
+          "number": "Число",
+          "integer": "Целое число",
+          "boolean": "Логическое значение"
         }
       },
       "presets": {
-        "title": "Start from a playbook preset",
-        "description": "Presets fill name, instructions, starters, and the run contract. You can still edit everything.",
+        "title": "Начать с готового сценария",
+        "description": "Готовые сценарии заполняют название, инструкции, стартовые фразы и условия выполнения. Потом всё можно изменить.",
         "categories": {
           "engineering": "Разработка и анализ",
           "office": "Документы Office и презентации"
         }
       },
-      "advancedKept": "This agent has tool or condition steps from the previous editor. They are kept when you save. Switching to the simple pipeline removes them.",
-      "replaceAdvanced": "Switch to simple pipeline",
-      "keepAdvanced": "Keep existing steps",
-      "advancedDetail": "This agent also runs tool or condition steps from the previous editor.",
-      "approvalPrompt": "Review the agent output. The run completes only after you approve it."
+      "advancedKept": "У этого агента есть шаги с инструментами или условиями из прежнего редактора. При сохранении они сохраняются. Переход на простой конвейер удалит их.",
+      "replaceAdvanced": "Перейти на простой конвейер",
+      "keepAdvanced": "Сохранить существующие шаги",
+      "advancedDetail": "Этот агент также выполняет шаги с инструментами или условиями из прежнего редактора.",
+      "approvalPrompt": "Проверьте результат агента. Выполнение завершится только после вашего одобрения."
     },
     "pipeline": {
-      "title": "Run pipeline",
-      "hint": "Each run goes through input, running, review and done. Tools and skills are set under Capabilities; scheduled and batch work lives under Automations.",
-      "reviewSkipped": "skip",
-      "runsTitle": "Run history",
-      "runsEmpty": "No runs yet. Click \"Попробовать\" on this page and send a task to start one.",
+      "title": "Конвейер выполнения",
+      "hint": "Каждое выполнение проходит этапы: вход, выполнение, проверка и завершение. Инструменты и навыки задаются в разделе «Возможности», а задачи по расписанию и пакетные задачи — в разделе «Автоматизация».",
+      "reviewSkipped": "пропуск",
+      "runsTitle": "История выполнений",
+      "runsEmpty": "Выполнений пока нет. Нажмите «Попробовать» на этой странице и отправьте задачу, чтобы начать выполнение.",
       "stages": {
-        "input": "Input",
-        "running": "Running",
-        "review": "Review",
-        "done": "Done"
+        "input": "Вход",
+        "running": "Выполняется",
+        "review": "Проверка",
+        "done": "Завершено"
       }
     }
   },

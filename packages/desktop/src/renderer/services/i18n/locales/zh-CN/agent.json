@@ -74,13 +74,13 @@
         "name": "智能体名称",
         "instructions": "核心指令",
         "input": "输入说明",
-        "nodes": "工作流节点",
+        "nodes": "执行步骤",
         "ready": "已就绪",
         "missing": "待完善",
         "nameMissing": "发布前请填写智能体名称。",
         "instructionsMissing": "发布前请填写核心指令。",
         "inputMissing": "发布前请说明用户需要提供什么输入。",
-        "nodesMissing": "发布前请完成所有可配置工作流节点。",
+        "nodesMissing": "发布前请完成剧本的执行步骤。",
         "output": "输出结构",
         "outputMissing": "发布前请修正重复或无效的 JSON 输出字段。"
       }
@@ -248,7 +248,8 @@
         "skipped": "已跳过",
         "rejected": "已拒绝",
         "failed": "失败"
-      }
+      },
+      "failedWithStatus": "运行失败（HTTP {{status}}）：{{message}}"
     },
     "actions": {
       "unpublish": "撤销发布"

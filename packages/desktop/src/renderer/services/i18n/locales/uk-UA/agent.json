@@ -63,10 +63,10 @@
         "basic": "Основне",
         "instructions": "Інструкції",
         "capabilities": "Можливості",
-        "workflow": "Playbook",
+        "workflow": "Сценарій",
         "preview": "Попередній перегляд",
         "publish": "Публікація",
-        "playbook": "Playbook"
+        "playbook": "Сценарій"
       },
       "stepProgress": "Крок {{current}} з {{total}} · {{title}}",
       "readiness": {
@@ -74,20 +74,20 @@
         "name": "Назва",
         "instructions": "Інструкції",
         "input": "Опис вхідних даних",
-        "nodes": "Вузли процесу",
+        "nodes": "Кроки виконання",
         "ready": "Готово",
         "missing": "Не заповнено",
         "nameMissing": "Перед публікацією додайте назву.",
         "instructionsMissing": "Перед публікацією додайте інструкції.",
         "inputMissing": "Перед публікацією опишіть потрібні вхідні дані.",
-        "nodesMissing": "Перед публікацією налаштуйте всі вузли процесу, що потребують налаштування.",
-        "output": "????? ??????",
-        "outputMissing": "????? ??????????? ???????? ??????????? ??? ???????????? ???? ?????? JSON."
+        "nodesMissing": "Перед публікацією налаштуйте кроки сценарію виконання.",
+        "output": "Схема результату",
+        "outputMissing": "Перед публікацією виправте повторювані або некоректні поля результату JSON."
       }
     },
     "templates": {
-      "title": "Start from a playbook preset",
-      "description": "Presets fill name, instructions, starters, and the run contract. You can still edit everything.",
+      "title": "Почати з готового сценарію",
+      "description": "Готові сценарії заповнюють назву, інструкції, початкові фрази й умови виконання. Потім усе можна змінити.",
       "applied": "Шаблон «{{name}}» застосовано",
       "codeReview": {
         "name": "Агент рецензування коду",
@@ -161,9 +161,9 @@
       }
     },
     "workflow": {
-      "description": "Define how this agent runs one job: the input people should provide, the output shape, and whether a human must accept the result.",
-      "executionPath": "Run pipeline",
-      "futureHint": "Each run goes through input, running, review and done. Tools and skills are set under Capabilities; scheduled and batch work lives under Automations.",
+      "description": "Визначте, як цей агент виконує одне завдання: які вхідні дані мають надати користувачі, яким буде результат і чи має людина його прийняти.",
+      "executionPath": "Конвеєр виконання",
+      "futureHint": "Кожне виконання проходить етапи: вхід, виконання, перевірка та завершення. Інструменти й навички задаються в розділі «Можливості», а заплановані та пакетні завдання — в розділі «Автоматизація».",
       "nodes": {
         "start": "Старт",
         "agent": "Агент",
@@ -193,19 +193,19 @@
       "contractSummary": "Вхід: {{input}} · Вихід: {{output}}",
       "defaultInput": "Текстовий запит",
       "outputSchema": {
-        "title": "JSON output schema",
-        "description": "Optional fields the agent should fill when output format is JSON.",
-        "addField": "Add field",
-        "empty": "No fields yet. Add fields to shape the JSON output.",
-        "namePlaceholder": "Field name, e.g. severity",
-        "descriptionPlaceholder": "Optional field description",
-        "required": "Required",
-        "summary": "JSON schema · {{count}} fields",
+        "title": "Схема результату JSON",
+        "description": "Необов’язкові поля, які агент має заповнити, якщо формат результату — JSON.",
+        "addField": "Додати поле",
+        "empty": "Полів поки немає. Додайте поля, щоб задати структуру результату JSON.",
+        "namePlaceholder": "Назва поля, наприклад severity",
+        "descriptionPlaceholder": "Необов’язковий опис поля",
+        "required": "Обов’язкове",
+        "summary": "Схема JSON · полів: {{count}}",
         "types": {
-          "string": "String",
-          "number": "Number",
-          "integer": "Integer",
-          "boolean": "Boolean"
+          "string": "Рядок",
+          "number": "Число",
+          "integer": "Ціле число",
+          "boolean": "Логічне значення"
         }
       }
     },
@@ -248,7 +248,8 @@
         "skipped": "Пропущено",
         "rejected": "Відхилено",
         "failed": "Помилка"
-      }
+      },
+      "failedWithStatus": "Помилка (HTTP {{status}}): {{message}}"
     },
     "actions": {
       "unpublish": "Скасувати публікацію"
@@ -551,64 +552,64 @@
       "mcpReviewPrefix": "MCP: "
     },
     "playbook": {
-      "description": "Define how this agent runs one job: the input people should provide, the output shape, and whether a human must accept the result.",
-      "summaryTitle": "Run playbook",
-      "inputLabel": "Input guidance",
-      "inputPlaceholder": "Tell people what context or files to provide.",
-      "outputLabel": "Output format",
+      "description": "Визначте, як цей агент виконує одне завдання: які вхідні дані мають надати користувачі, яким буде результат і чи має людина його прийняти.",
+      "summaryTitle": "Сценарій виконання",
+      "inputLabel": "Опис вхідних даних",
+      "inputPlaceholder": "Підкажіть користувачам, який контекст або файли потрібно надати.",
+      "outputLabel": "Формат результату",
       "outputFormats": {
-        "markdown": "Structured Markdown",
-        "plainText": "Plain text",
+        "markdown": "Структурований Markdown",
+        "plainText": "Звичайний текст",
         "json": "JSON"
       },
-      "contractSummary": "Input: {{input}} · Output: {{output}} · Review: {{review}}",
-      "defaultInput": "Text request",
-      "reviewOn": "Required",
-      "reviewOff": "Skipped",
-      "requireReview": "Require human review",
-      "requireReviewHint": "After the agent finishes, the run waits for approve or reject before it completes.",
-      "advancedWarning": "Saving will replace this agent's tool or condition steps with the simple pipeline. Skills and MCP settings under Capabilities are not affected.",
+      "contractSummary": "Вхід: {{input}} · Результат: {{output}} · Перевірка: {{review}}",
+      "defaultInput": "Текстовий запит",
+      "reviewOn": "Потрібна",
+      "reviewOff": "Пропускається",
+      "requireReview": "Вимагати перевірку людиною",
+      "requireReviewHint": "Коли агент завершує роботу, виконання чекає на схвалення або відхилення і лише потім завершується.",
+      "advancedWarning": "Під час збереження кроки з інструментами або умовами цього агента буде замінено простим конвеєром. Навички та налаштування MCP у розділі «Можливості» не змінюються.",
       "outputSchema": {
-        "title": "JSON output schema",
-        "description": "Optional fields the agent should fill when output format is JSON.",
-        "addField": "Add field",
-        "empty": "No fields yet. Add fields to shape the JSON output.",
-        "namePlaceholder": "Field name, e.g. severity",
-        "descriptionPlaceholder": "Optional field description",
-        "required": "Required",
-        "summary": "JSON schema · {{count}} fields",
+        "title": "Схема результату JSON",
+        "description": "Необов’язкові поля, які агент має заповнити, якщо формат результату — JSON.",
+        "addField": "Додати поле",
+        "empty": "Полів поки немає. Додайте поля, щоб задати структуру результату JSON.",
+        "namePlaceholder": "Назва поля, наприклад severity",
+        "descriptionPlaceholder": "Необов’язковий опис поля",
+        "required": "Обов’язкове",
+        "summary": "Схема JSON · полів: {{count}}",
         "types": {
-          "string": "String",
-          "number": "Number",
-          "integer": "Integer",
-          "boolean": "Boolean"
+          "string": "Рядок",
+          "number": "Число",
+          "integer": "Ціле число",
+          "boolean": "Логічне значення"
         }
       },
       "presets": {
-        "title": "Start from a playbook preset",
-        "description": "Presets fill name, instructions, starters, and the run contract. You can still edit everything.",
+        "title": "Почати з готового сценарію",
+        "description": "Готові сценарії заповнюють назву, інструкції, початкові фрази й умови виконання. Потім усе можна змінити.",
         "categories": {
           "engineering": "Розробка й аналіз",
           "office": "Документи Office і презентації"
         }
       },
-      "advancedKept": "This agent has tool or condition steps from the previous editor. They are kept when you save. Switching to the simple pipeline removes them.",
-      "replaceAdvanced": "Switch to simple pipeline",
-      "keepAdvanced": "Keep existing steps",
-      "advancedDetail": "This agent also runs tool or condition steps from the previous editor.",
-      "approvalPrompt": "Review the agent output. The run completes only after you approve it."
+      "advancedKept": "Цей агент має кроки з інструментами або умовами з попереднього редактора. Під час збереження вони зберігаються. Перехід на простий конвеєр їх видалить.",
+      "replaceAdvanced": "Перейти на простий конвеєр",
+      "keepAdvanced": "Зберегти наявні кроки",
+      "advancedDetail": "Цей агент також виконує кроки з інструментами або умовами з попереднього редактора.",
+      "approvalPrompt": "Перевірте результат агента. Виконання завершиться лише після вашого схвалення."
     },
     "pipeline": {
-      "title": "Run pipeline",
-      "hint": "Each run goes through input, running, review and done. Tools and skills are set under Capabilities; scheduled and batch work lives under Automations.",
-      "reviewSkipped": "skip",
-      "runsTitle": "Run history",
-      "runsEmpty": "No runs yet. Click \"Спробувати\" on this page and send a task to start one.",
+      "title": "Конвеєр виконання",
+      "hint": "Кожне виконання проходить етапи: вхід, виконання, перевірка та завершення. Інструменти й навички задаються в розділі «Можливості», а заплановані та пакетні завдання — в розділі «Автоматизація».",
+      "reviewSkipped": "пропуск",
+      "runsTitle": "Історія виконань",
+      "runsEmpty": "Виконань поки немає. Натисніть «Спробувати» на цій сторінці та надішліть завдання, щоб почати виконання.",
       "stages": {
-        "input": "Input",
-        "running": "Running",
-        "review": "Review",
-        "done": "Done"
+        "input": "Вхід",
+        "running": "Виконується",
+        "review": "Перевірка",
+        "done": "Завершено"
       }
     }
   },

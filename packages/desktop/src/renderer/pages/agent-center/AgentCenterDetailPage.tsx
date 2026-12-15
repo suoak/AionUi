@@ -15,6 +15,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { formatAgentCenterError } from './agentCenterErrors';
+import { summarizeWorkflowRunError } from './workflowRunError';
 import { mcpPolicyChip } from './mcpPolicyCopy';
 
 const { Title, Text } = Typography;
@@ -25,6 +26,29 @@ const IDLE_WORKFLOW_REFRESH_MS = 15000;
  * ChatGPT-inspired agent detail hub: instructions, capabilities, skills, and
  * lifecycle actions. Skill evolution is intentionally a separate product area.
  */
+/** Readable run error: unwraps provider JSON; the raw text stays on hover for diagnostics. */
+const WorkflowRunErrorText: React.FC<{
+  error: string | null | undefined;
+  className?: string;
+  testId?: string;
+  withStatusLabel?: boolean;
+}> = ({ error, className, testId, withStatusLabel }) => {
+  const { t } = useTranslation();
+  const summary = summarizeWorkflowRunError(error);
+  if (!summary.message) return null;
+  const text =
+    withStatusLabel && summary.status
+      ? t('agent.agentCenter.workflowRuns.failedWithStatus', { status: summary.status, message: summary.message })
+      : summary.status
+        ? `${summary.message} (HTTP ${summary.status})`
+        : summary.message;
+  return (
+    <Text type='error' className={className} data-testid={testId} title={error ?? undefined}>
+      {text}
+    </Text>
+  );
+};
+
 const AgentCenterDetailPage: React.FC = () => {
   const { id = '' } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -658,9 +682,7 @@ const AgentCenterDetailPage: React.FC = () => {
                                       ) : null}
                                     </div>
                                     {node.error ? (
-                                      <Text type='error' className='mt-4px block text-12px'>
-                                        {node.error}
-                                      </Text>
+                                      <WorkflowRunErrorText error={node.error} className='mt-4px block text-12px' />
                                     ) : null}
                                     {node.output !== undefined ? (
                                       <pre className='mb-0 mt-4px max-h-160px overflow-auto whitespace-pre-wrap text-12px text-t-secondary'>
@@ -702,9 +724,10 @@ const AgentCenterDetailPage: React.FC = () => {
                                                 ) : null}
                                               </div>
                                               {attempt.error ? (
-                                                <Text type='error' className='mt-4px block text-12px'>
-                                                  {attempt.error}
-                                                </Text>
+                                                <WorkflowRunErrorText
+                                                  error={attempt.error}
+                                                  className='mt-4px block text-12px'
+                                                />
                                               ) : null}
                                               {attempt.output !== undefined ? (
                                                 <pre className='mb-0 mt-4px max-h-120px overflow-auto whitespace-pre-wrap text-12px text-t-secondary'>
@@ -777,9 +800,12 @@ const AgentCenterDetailPage: React.FC = () => {
                     ) : null}
                     {run.status === 'failed' ? (
                       <div className='mt-8px flex items-center justify-between gap-8px'>
-                        <Text type='error' className='text-12px'>
-                          {run.nodes[run.current_node_index]?.error}
-                        </Text>
+                        <WorkflowRunErrorText
+                          error={run.nodes[run.current_node_index]?.error}
+                          className='text-12px'
+                          testId='agent-workflow-run-error'
+                          withStatusLabel
+                        />
                         {run.nodes[run.current_node_index]?.kind === 'agent' ||
                         run.nodes[run.current_node_index]?.kind === 'tool' ? (
                           canRetryWorkflowNode(run.nodes[run.current_node_index]) ? (

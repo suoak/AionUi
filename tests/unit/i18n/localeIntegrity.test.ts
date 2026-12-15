@@ -86,6 +86,7 @@ const SAME_AS_ENGLISH: Record<string, string[]> = {
     'agent.agentCenter.wizard.mcpReviewPrefix',
     'settings.wecom.callbackLan',
     'agent.agentCenter.workflow.outputFormats.json',
+    'agent.agentCenter.playbook.outputFormats.json',
     'settings.fontRegionMarkdown',
     'settings.skillsHub.review.import.kindUrl',
     'settings.assistantSourceCli',

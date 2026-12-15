@@ -74,13 +74,13 @@
         "name": "智慧體名稱",
         "instructions": "核心指令",
         "input": "輸入說明",
-        "nodes": "工作流程節點",
+        "nodes": "執行步驟",
         "ready": "已就緒",
         "missing": "待完善",
         "nameMissing": "釋出前請填寫智慧體名稱。",
         "instructionsMissing": "釋出前請填寫核心指令。",
         "inputMissing": "發布前請說明使用者需要提供什麼輸入。",
-        "nodesMissing": "發布前請完成所有可設定的工作流程節點。",
+        "nodesMissing": "發布前請完成劇本的執行步驟。",
         "output": "輸出結構",
         "outputMissing": "發布前請修正重複或無效的 JSON 輸出欄位。"
       }
@@ -248,7 +248,8 @@
         "skipped": "已略過",
         "rejected": "已拒絕",
         "failed": "失敗"
-      }
+      },
+      "failedWithStatus": "執行失敗（HTTP {{status}}）：{{message}}"
     },
     "actions": {
       "unpublish": "取消發布"
@@ -555,8 +556,8 @@
       "inputPlaceholder": "告訴使用者需要提供哪些上下文或檔案。",
       "outputLabel": "輸出格式",
       "outputFormats": {
-        "markdown": "结构化 Markdown",
-        "plainText": "纯文本",
+        "markdown": "結構化 Markdown",
+        "plainText": "純文本",
         "json": "JSON"
       },
       "contractSummary": "輸入：{{input}} · 輸出：{{output}} · 驗收：{{review}}",
