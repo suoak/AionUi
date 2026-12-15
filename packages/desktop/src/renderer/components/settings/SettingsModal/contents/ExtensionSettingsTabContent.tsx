@@ -4,14 +4,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { extensions as extensionsIpc } from '@/common/adapter/ipcBridge';
 import WebviewHost from '@/renderer/components/media/WebviewHost';
 import { ExtensionAssetRefusal } from '@/renderer/components/extensions/ExtensionReasonMessage';
 import { useExtensionAssetProbe } from '@/renderer/hooks/system/useExtensionAssetProbe';
 import { useExtensionAssetSessionUrl } from '@/renderer/hooks/system/useExtensionAssetSessionUrl';
 import { EXTENSION_SETTINGS_IFRAME_SANDBOX } from '@/renderer/hooks/system/extensionPanelCatalog';
+import { useExtensionHostBridge } from '@/renderer/hooks/system/useExtensionHostBridge';
 
 const isExternalSettingsUrl = (url?: string): boolean => /^https?:\/\//i.test(url || '');
 
@@ -27,73 +27,30 @@ interface ExtensionSettingsTabContentProps {
 /**
  * Renders an extension-contributed settings tab page.
  * - External URLs (https://) → WebviewHost with link interception, navigation, partition cache.
- * - Backend-served local URLs → sandboxed iframe with postMessage bridge.
+ * - Backend-served local URLs → sandboxed iframe with postMessage bridge (locale + host tokens).
  */
 const ExtensionSettingsTabContent: React.FC<ExtensionSettingsTabContentProps> = ({ url, tabId, extensionName }) => {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [loading, setLoading] = useState(true);
   const resolvedUrl = useExtensionAssetSessionUrl(url, extensionName);
   const isExternalTab = isExternalSettingsUrl(resolvedUrl);
   const probe = useExtensionAssetProbe(isExternalTab ? undefined : resolvedUrl);
+  const ready = !loading && probe.status === 'ready';
+
+  useExtensionHostBridge({
+    iframeRef,
+    extensionName,
+    disabled: isExternalTab || probe.status === 'refused',
+    ready,
+  });
 
   useEffect(() => {
     setLoading(true);
   }, [resolvedUrl]);
 
-  const postLocaleInit = useCallback(async () => {
-    if (isExternalTab) return;
-
-    const frameWindow = iframeRef.current?.contentWindow;
-    if (!frameWindow) return;
-
-    try {
-      const mergedI18n = await extensionsIpc.getExtI18nForLocale.invoke({ locale: i18n.language });
-      const translations = (mergedI18n?.[extensionName] as Record<string, unknown> | undefined) ?? {};
-
-      frameWindow.postMessage(
-        {
-          type: 'aion:init',
-          locale: i18n.language,
-          extensionName,
-          translations,
-        },
-        '*'
-      );
-    } catch (err) {
-      console.error('[ExtensionSettingsTabContent] Failed to post locale init:', err);
-    }
-  }, [extensionName, i18n.language, isExternalTab]);
-
-  // postMessage bridge for backend-served local iframe tabs
-  useEffect(() => {
-    if (isExternalTab) return;
-
-    const onMessage = async (event: MessageEvent) => {
-      const frameWindow = iframeRef.current?.contentWindow;
-      if (!frameWindow || event.source !== frameWindow) return;
-
-      const data = event.data as { type?: string; reqId?: string } | undefined;
-      if (!data) return;
-
-      if (data.type === 'aion:get-locale') {
-        void postLocaleInit();
-        return;
-      }
-    };
-
-    window.addEventListener('message', onMessage);
-    return () => window.removeEventListener('message', onMessage);
-  }, [isExternalTab, postLocaleInit]);
-
-  useEffect(() => {
-    if (!loading) {
-      void postLocaleInit();
-    }
-  }, [loading, postLocaleInit]);
-
   return (
-    <div className='relative w-full h-full min-h-200px'>
+    <div className='relative w-full h-full min-h-200px bg-[var(--wm-surface-panel,var(--bg-1))]'>
       {isExternalTab ? (
         <WebviewHost
           key={tabId}
@@ -117,17 +74,14 @@ const ExtensionSettingsTabContent: React.FC<ExtensionSettingsTabContentProps> = 
               key={tabId}
               src={resolvedUrl}
               onLoad={() => {
-                // No src yet while the asset token is in flight; ignore about:blank.
                 if (resolvedUrl) setLoading(false);
               }}
               sandbox={EXTENSION_SETTINGS_IFRAME_SANDBOX}
-              className='w-full h-full border-none'
-              style={{
-                minHeight: '200px',
-                opacity: loading ? 0 : 1,
-                transition: 'opacity 150ms ease-in',
-              }}
-              title={t('settings.extensionSettings.iframeTitle', { name: tabId })}
+              referrerPolicy='no-referrer'
+              className='w-full h-full border-none bg-[var(--wm-surface-panel,var(--bg-1))]'
+              style={{ opacity: loading ? 0 : 1, minHeight: '200px' }}
+              title={tabId}
+              data-testid='extension-settings-iframe'
             />
           )}
         </>
