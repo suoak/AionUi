@@ -1532,7 +1532,6 @@
     "hint": "O Leader deve atribuir este trabalho a um membro da equipe com team_send_message ou uma tarefa."
   },
   "batchJobs": {
-    "title": "Tarefas em lote",
     "description": "Execute uma tarefa em vários repositórios: teste alguns primeiro e depois escale",
     "newJob": "Novo lote",
     "empty": "Nenhuma tarefa em lote ainda",

@@ -382,7 +382,7 @@
   "automations": {
     "tabs": {
       "scheduled": "Agendadas",
-      "batch": "Lotes"
+      "batch": "Jobs em lote"
     }
   },
   "statusBar": {

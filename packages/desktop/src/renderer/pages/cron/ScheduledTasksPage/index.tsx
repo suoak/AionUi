@@ -132,7 +132,7 @@ const ScheduledTasksPage: React.FC = () => {
           <SettingsPageHeader
             sticky={false}
             data-testid='scheduled-tasks-header'
-            title={t('cron.scheduledTasks')}
+            title={t('common.primaryNav.automations')}
             description={t('cron.page.description')}
             {...automationsTabs}
             actions={

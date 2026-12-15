@@ -1532,7 +1532,6 @@
     "hint": "The Leader should assign this work to a team member with team_send_message or a task instead."
   },
   "batchJobs": {
-    "title": "Batch jobs",
     "description": "Run one task across many repositories, trial a few first, then scale",
     "newJob": "New batch",
     "empty": "No batch jobs yet",

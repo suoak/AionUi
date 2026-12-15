@@ -382,7 +382,7 @@
   "automations": {
     "tabs": {
       "scheduled": "예약",
-      "batch": "일괄"
+      "batch": "배치 작업"
     }
   },
   "statusBar": {

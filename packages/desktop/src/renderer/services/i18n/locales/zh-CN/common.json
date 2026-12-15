@@ -382,7 +382,7 @@
   "automations": {
     "tabs": {
       "scheduled": "定时",
-      "batch": "批量"
+      "batch": "批量任务"
     }
   },
   "statusBar": {

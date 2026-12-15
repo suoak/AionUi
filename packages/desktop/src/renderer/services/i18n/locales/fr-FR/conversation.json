@@ -1532,7 +1532,6 @@
     "hint": "Le Leader doit confier ce travail à un membre de l'équipe via team_send_message ou une tâche."
   },
   "batchJobs": {
-    "title": "Traitements par lots",
     "description": "Exécutez une tâche sur de nombreux dépôts : testez-en quelques-uns, puis passez à l’échelle",
     "newJob": "Nouveau lot",
     "empty": "Aucun traitement par lots",

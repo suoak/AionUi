@@ -1532,7 +1532,6 @@
     "hint": "El Leader debe asignar este trabajo a un miembro del equipo con team_send_message o una tarea."
   },
   "batchJobs": {
-    "title": "Trabajos por lotes",
     "description": "Ejecuta una tarea en muchos repositorios: prueba unos pocos primero y luego escala",
     "newJob": "Nuevo lote",
     "empty": "Aún no hay trabajos por lotes",

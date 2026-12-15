@@ -382,7 +382,7 @@
   "automations": {
     "tabs": {
       "scheduled": "Zamanlanmış",
-      "batch": "Toplu"
+      "batch": "Toplu işler"
     }
   },
   "statusBar": {

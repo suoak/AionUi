@@ -382,7 +382,7 @@
   "automations": {
     "tabs": {
       "scheduled": "Planifiées",
-      "batch": "Lots"
+      "batch": "Tâches par lots"
     }
   },
   "statusBar": {

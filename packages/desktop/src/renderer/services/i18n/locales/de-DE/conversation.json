@@ -1532,7 +1532,6 @@
     "hint": "Der Leader sollte diese Arbeit per team_send_message oder Aufgabe an ein Teammitglied übergeben."
   },
   "batchJobs": {
-    "title": "Batch-Jobs",
     "description": "Eine Aufgabe über viele Repositories ausführen – erst wenige testen, dann hochskalieren",
     "newJob": "Neuer Batch",
     "empty": "Noch keine Batch-Jobs",

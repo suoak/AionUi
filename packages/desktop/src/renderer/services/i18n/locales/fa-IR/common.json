@@ -382,7 +382,7 @@
   "automations": {
     "tabs": {
       "scheduled": "زمان‌بندی‌شده",
-      "batch": "دسته‌ای"
+      "batch": "کارهای دسته‌ای"
     }
   },
   "statusBar": {

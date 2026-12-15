@@ -1532,7 +1532,6 @@
     "hint": "Leader 应通过 team_send_message 或任务把这项工作交给团队成员。"
   },
   "batchJobs": {
-    "title": "批量任务",
     "description": "把同一任务跑在多个仓库上，先试跑少量，再放量",
     "newJob": "新建批量任务",
     "empty": "暂无批量任务",

@@ -382,7 +382,7 @@
   "automations": {
     "tabs": {
       "scheduled": "スケジュール",
-      "batch": "バッチ"
+      "batch": "バッチジョブ"
     }
   },
   "statusBar": {

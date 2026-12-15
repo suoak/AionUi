@@ -384,7 +384,7 @@
   "automations": {
     "tabs": {
       "scheduled": "По расписанию",
-      "batch": "Пакеты"
+      "batch": "Пакетные задания"
     }
   },
   "statusBar": {

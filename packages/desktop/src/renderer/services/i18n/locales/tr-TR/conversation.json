@@ -1532,7 +1532,6 @@
     "hint": "Leader bu işi team_send_message veya bir görevle bir ekip üyesine vermelidir."
   },
   "batchJobs": {
-    "title": "Toplu işler",
     "description": "Tek bir görevi birçok depoda çalıştırın: önce birkaçını deneyin, sonra ölçeklendirin",
     "newJob": "Yeni toplu iş",
     "empty": "Henüz toplu iş yok",

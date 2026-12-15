@@ -1532,7 +1532,6 @@
     "hint": "Leader 應透過 team_send_message 或任務把這項工作交給團隊成員。"
   },
   "batchJobs": {
-    "title": "批次任務",
     "description": "把同一任務跑在多個儲存庫上，先試跑少量，再放量",
     "newJob": "新增批次任務",
     "empty": "尚無批次任務",

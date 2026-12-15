@@ -382,7 +382,7 @@
   "automations": {
     "tabs": {
       "scheduled": "Scheduled",
-      "batch": "Batch"
+      "batch": "Batch jobs"
     }
   },
   "statusBar": {
