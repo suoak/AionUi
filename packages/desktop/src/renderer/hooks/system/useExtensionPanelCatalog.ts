@@ -10,6 +10,7 @@ import {
   type IExtensionPanel,
   type IExtensionWorkPanelView,
 } from '@/common/adapter/ipcBridge';
+import { rejectHiddenBuiltinExtensions } from './hiddenBuiltinExtensions';
 
 export type ExtensionPanelCatalog = {
   panels: IExtensionPanel[];
@@ -60,7 +61,10 @@ function fetchCatalog(): Promise<ExtensionPanelCatalog> {
       }),
   ])
     .then(([panels, views]) => {
-      const catalog = { panels, views };
+      const catalog = {
+        panels: rejectHiddenBuiltinExtensions(panels),
+        views: rejectHiddenBuiltinExtensions(views),
+      };
       lastFetchFailed = failed;
       notifySubscribers(catalog);
       return catalog;

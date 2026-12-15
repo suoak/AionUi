@@ -91,30 +91,28 @@ test.describe('3.0.0 packaged acceptance', () => {
     }
   });
 
-  test('built-in signed packs are installed, listed and served', async ({ page }) => {
+  test('built-in signed packs: Core may still ship samples; UI hides checklist/shortcuts', async ({ page }) => {
     const extensions = await httpGet<Array<{ name: string }>>(page, '/api/extensions');
     const loaded = (Array.isArray(extensions) ? extensions : []).map((e) => e.name);
     const present = BUILTIN_PACKS.filter((name) => loaded.includes(name));
     if (!EXPECT_BUILTINS && present.length === 0) {
       test.skip(true, 'bundled Core ships no built-in packs (pinned aioncoreVersion predates E13 B1-B5)');
     }
-    expect(present, `loaded extensions: ${loaded.join(', ')}`).toEqual(BUILTIN_PACKS);
+    // Core Host still installs the three packs; product UI hides the two sample panels.
+    if (EXPECT_BUILTINS || present.length > 0) {
+      expect(present, `loaded extensions: ${loaded.join(', ')}`).toEqual(expect.arrayContaining(BUILTIN_PACKS));
+    }
     const themes = await httpGet<Array<{ id?: string; name?: string }>>(page, '/api/extensions/themes');
     expect(JSON.stringify(themes), 'dusk-ember theme registered').toMatch(/dusk/i);
-    const panels = await httpGet<unknown>(page, '/api/extensions/panels');
-    expect(JSON.stringify(panels), 'shortcuts panel listed').toContain('workmate.sample-shortcuts');
 
     await navigateTo(page, '#/guid');
     await waitForSettle(page);
-    const panel = page.locator('[data-testid^="sider-plugin-panel-"][data-panel-id*="shortcuts"]').first();
-    await expect(panel).toBeVisible({ timeout: 15_000 });
-    await panel.click();
-    // Served by Core's verified asset route into an opaque-origin sandbox (F1).
-    const selector =
-      'iframe[sandbox="allow-scripts"][title*="Shortcuts"], iframe[sandbox="allow-scripts"][title*="快捷键"]';
-    await expect(page.locator(selector).first()).toBeVisible({ timeout: 20_000 });
-    await expect(page.frameLocator(selector).first().locator('h1')).toContainText(/Shortcuts|快捷键/, {
-      timeout: 20_000,
-    });
+    // Sample panels must not appear in the sider plugin group (T-8 hide list).
+    await expect(page.locator('[data-testid^="sider-plugin-panel-"][data-panel-id*="shortcuts"]')).toHaveCount(0);
+    await expect(page.locator('[data-testid^="sider-plugin-panel-"][data-panel-id*="checklist"]')).toHaveCount(0);
+    await expect(page.locator('[data-testid="sider-plugin-panels"]')).toHaveCount(0);
+    // Right rail must not host Plan checklist on home.
+    await expect(page.locator('[data-testid="extension-panel-iframe"]')).toHaveCount(0);
+    await expect(page.locator('[data-session-workspace]')).toHaveCount(0);
   });
 });

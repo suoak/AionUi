@@ -6,6 +6,7 @@
 
 import { useEffect, useState } from 'react';
 import { extensions as extensionsIpc, type IExtensionSettingsTab } from '@/common/adapter/ipcBridge';
+import { rejectHiddenBuiltinExtensions } from './hiddenBuiltinExtensions';
 
 // Module-scope cache: settings tabs rarely change during a session, and multiple
 // components (SettingsSider, SettingsPageWrapper, ExtensionSettingsPage, SettingsModal)
@@ -29,7 +30,7 @@ function fetchTabs(): Promise<IExtensionSettingsTab[]> {
   inflight = extensionsIpc.getSettingsTabs
     .invoke()
     .then((tabs) => {
-      const result = tabs ?? [];
+      const result = rejectHiddenBuiltinExtensions(tabs ?? []);
       notifySubscribers(result);
       return result;
     })

@@ -26,6 +26,8 @@ export type ExtensionPanelSessionValue = {
   openPanel: (id: string) => void;
   setActiveWorkspaceTab: (id: string) => void;
   closeOpenedPanel: (id: string) => void;
+  /** Drop opened plugin tabs (call when leaving a conversation / team workspace). */
+  clearSessionPanels: () => void;
 };
 
 const EMPTY_SESSION: ExtensionPanelSessionValue = {
@@ -39,6 +41,7 @@ const EMPTY_SESSION: ExtensionPanelSessionValue = {
   openPanel: () => undefined,
   setActiveWorkspaceTab: () => undefined,
   closeOpenedPanel: () => undefined,
+  clearSessionPanels: () => undefined,
 };
 
 /** Last chosen session-workspace view (Files or a plugin view id), restored on reload. */
@@ -117,6 +120,15 @@ export const ExtensionPanelSessionProvider: React.FC<React.PropsWithChildren> = 
     [workspaceEntries]
   );
 
+  const clearSessionPanels = useCallback(() => {
+    setOpenSidebarId(null);
+    setActiveWorkspaceTabIdState((current) => {
+      if (!current || current === SESSION_WORKSPACE_FILES_TAB_ID) return current;
+      // Drop plugin / work-panel tab ids; keep Files preference if that was stored.
+      return null;
+    });
+  }, []);
+
   const value = useMemo<ExtensionPanelSessionValue>(
     () => ({
       panels,
@@ -129,6 +141,7 @@ export const ExtensionPanelSessionProvider: React.FC<React.PropsWithChildren> = 
       openPanel,
       setActiveWorkspaceTab,
       closeOpenedPanel,
+      clearSessionPanels,
     }),
     [
       panels,
@@ -140,6 +153,7 @@ export const ExtensionPanelSessionProvider: React.FC<React.PropsWithChildren> = 
       openPanel,
       setActiveWorkspaceTab,
       closeOpenedPanel,
+      clearSessionPanels,
     ]
   );
 

@@ -9,6 +9,7 @@ import type { TaskBoardItem } from '@/common/types/agent/taskSession';
 import { laneForItem, needsYouReasonForItem } from '@/renderer/pages/tasks/laneModel';
 import { NEEDS_YOU_REASON_LABEL } from '@/renderer/hooks/system/needsYou/needsYouModel';
 import { getNeedsYouState, refreshNeedsYou } from '@/renderer/hooks/system/needsYou/needsYouStore';
+import { isHiddenBuiltinExtension } from '@/renderer/hooks/system/hiddenBuiltinExtensions';
 import { NEEDS_YOU_LIMIT, type PaletteCommand } from './commandRegistry';
 
 /**
@@ -195,7 +196,9 @@ export async function loadPluginCommands(): Promise<PaletteCommand[]> {
   const items = await ipcBridge.extensions.getCommands.invoke();
   if (!Array.isArray(items)) return [];
   return items
-    .filter((item) => item && clean(item.id) && clean(item.extensionName))
+    .filter(
+      (item) => item && clean(item.id) && clean(item.extensionName) && !isHiddenBuiltinExtension(item.extensionName)
+    )
     .map((item): PaletteCommand => {
       const id = clean(item.id);
       const extensionName = clean(item.extensionName);

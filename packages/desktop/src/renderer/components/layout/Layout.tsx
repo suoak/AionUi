@@ -186,11 +186,13 @@ const Layout: React.FC<{
   // [content | explorer] row, clamp the explorer width so chat (+ preview) keep
   // their reserve. Active only when a project is bound and on desktop.
   const currentProject = useCurrentProject();
-  const { workspaceColumnRequested, revealRequest } = useExtensionPanelSession();
+  const { workspaceColumnRequested, revealRequest, clearSessionPanels } = useExtensionPanelSession();
   const { containerRef: mainRowRef, containerWidth: mainRowWidth } = useContainerWidth();
   // The right session-workspace column is live for a bound project (explorer) and
   // also when plugin work-panel views or an opened standalone panel need a host.
-  const explorerActive = (Boolean(currentProject) || workspaceColumnRequested) && !isMobile;
+  // Plugin/workspace panels are conversation/team-scoped: never keep the right
+  // rail open on home, settings, agents, about, etc. (T-8 P0-1).
+  const explorerActive = workspaceAvailable && (Boolean(currentProject) || workspaceColumnRequested) && !isMobile;
   // The icon rail (always shown with the column) comes out of the row before the panel is clamped.
   const { widthPx: explorerWidthPx, createDragHandle: createExplorerDragHandle } = useProjectExplorerColumnWidth(
     Math.max(0, mainRowWidth - SESSION_RAIL_PX),
@@ -203,7 +205,7 @@ const Layout: React.FC<{
   const { collapsed: explorerCollapsed, setCollapsed: setExplorerCollapsed } = useProjectPanelCollapse({
     projectId: currentProject,
     isMobile,
-    active: Boolean(currentProject) || workspaceColumnRequested,
+    active: workspaceAvailable && (Boolean(currentProject) || workspaceColumnRequested),
   });
   const toggleExplorer = useCallback(() => {
     dispatchWorkspaceToggleEvent();
@@ -249,8 +251,11 @@ const Layout: React.FC<{
     // only when leaving both, so a stale target can't leak to a non-chat route.
     if (!workspaceAvailable) {
       setCurrentConversation(null);
+      // Leaving a conversation/team closes plugin panels so they do not linger
+      // on home / settings / agents (T-8 P0-1).
+      clearSessionPanels();
     }
-  }, [location.pathname, workspaceAvailable, closePreviewOnRouteChange]);
+  }, [location.pathname, workspaceAvailable, closePreviewOnRouteChange, clearSessionPanels]);
 
   const collapsedRef = useRef(collapsed);
 
@@ -549,7 +554,7 @@ const Layout: React.FC<{
                     </div>
                   </div>
                 )}
-                {!isMobile && (
+                {!isMobile && explorerActive && (
                   <ProjectPanelHost
                     widthPx={explorerWidthPx}
                     collapsed={explorerCollapsed}
