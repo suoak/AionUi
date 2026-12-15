@@ -16,6 +16,7 @@
  * breakpoints identical across Agents / Skills / Tools.
  */
 
+import { Button } from '@arco-design/web-react';
 import classNames from 'classnames';
 import React from 'react';
 
@@ -32,6 +33,11 @@ type SettingsPageHeaderProps = {
   description?: React.ReactNode;
   /** Right-aligned action slot (search, create button, dropdowns, …). */
   actions?: React.ReactNode;
+  /** Optional back control rendered above the title row (shared page chrome). */
+  onBack?: () => void;
+  /** Label for the back control; callers pass the destination name. */
+  backLabel?: React.ReactNode;
+  backTestId?: string;
   tabs?: SettingsPageTab[];
   activeTab?: string;
   onTabChange?: (key: string) => void;
@@ -45,6 +51,9 @@ const SettingsPageHeader: React.FC<SettingsPageHeaderProps> = ({
   title,
   description,
   actions,
+  onBack,
+  backLabel,
+  backTestId = 'wm-page-header-back',
   tabs,
   activeTab,
   onTabChange,
@@ -56,6 +65,11 @@ const SettingsPageHeader: React.FC<SettingsPageHeaderProps> = ({
       data-testid={dataTestId}
       className={classNames('bg-1', sticky && 'sticky top-0 z-10 -mt-14px pt-14px md:-mt-32px md:pt-32px')}
     >
+      {onBack ? (
+        <Button type='text' className='!px-0 mb-8px' data-testid={backTestId} onClick={onBack}>
+          ← {backLabel}
+        </Button>
+      ) : null}
       {/* The title keeps at least 200px: when the actions don't fit beside it they
           wrap onto their own line instead of squeezing the title (3.0 V12). */}
       <div className='flex flex-wrap items-center justify-between gap-x-16px gap-y-8px'>
