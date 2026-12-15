@@ -11,7 +11,6 @@ import {
   Computer,
   Earth,
   Inbox,
-  Info,
   Iphone,
   Keyboard,
   Lightning,
@@ -56,7 +55,6 @@ export const BUILTIN_TAB_IDS = [
   'governance',
   'usage',
   'archived',
-  'about',
 ] as const;
 
 export const getVisibleBuiltinSettingsTabIds = (isDesktop: boolean): (typeof BUILTIN_TAB_IDS)[number][] =>
@@ -175,7 +173,6 @@ const SettingsSider: React.FC<{ collapsed?: boolean; tooltipEnabled?: boolean }>
         icon: <Inbox />,
         path: 'archived',
       },
-      about: { id: 'about', label: t('settings.about'), icon: <Info />, path: 'about' },
     };
 
     const builtins: SiderItem[] = getVisibleBuiltinSettingsTabIds(isDesktop).map((id) => builtinMap[id]);

@@ -5,9 +5,10 @@
  */
 
 /**
- * 3.0 V7: settings are arranged in six groups (General · Models & agent
- * runtime · Workspace & connections · Extensions · Team & governance · About)
- * with a search box. Every tab keeps its `/settings/{id}` route.
+ * 3.0 V7: settings are arranged in five groups (General · Models & agent
+ * runtime · Workspace & connections · Extensions · Team & governance)
+ * with a search box. About lives inside System. Every tab keeps its
+ * `/settings/{id}` route (`/settings/about` redirects to System).
  *
  * Pure data and helpers so the sider, the mobile top nav and tests share one
  * ordering.
@@ -15,7 +16,7 @@
 
 import type { IExtensionSettingsTab } from '@/common/adapter/ipcBridge';
 
-export type SettingsGroupId = 'general' | 'runtime' | 'workspace' | 'extensions' | 'team' | 'about';
+export type SettingsGroupId = 'general' | 'runtime' | 'workspace' | 'extensions' | 'team';
 
 export type SettingsGroup = {
   id: SettingsGroupId;
@@ -35,7 +36,6 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
   { id: 'workspace', labelKey: 'settings.groups.workspace', tabs: ['webui', 'remote-host', 'devices', 'local-kb'] },
   { id: 'extensions', labelKey: 'settings.groups.extensions', tabs: ['extensions'] },
   { id: 'team', labelKey: 'settings.groups.team', tabs: ['governance', 'usage', 'archived'] },
-  { id: 'about', labelKey: 'settings.groups.about', tabs: ['about'] },
 ];
 
 /** Builtin tab ids in display order (group order, then tab order). */
@@ -53,7 +53,19 @@ export const settingsGroupOfTab = (tabId: string): SettingsGroupId | undefined =
  */
 export const SETTINGS_TAB_KEYWORDS: Readonly<Record<string, readonly string[]>> = {
   appearance: ['theme', 'dark', 'light', 'font', 'zoom', 'css', 'dusk', 'ember'],
-  system: ['language', 'startup', 'proxy', 'update', 'tray', 'log'],
+  system: [
+    'language',
+    'startup',
+    'proxy',
+    'update',
+    'tray',
+    'log',
+    'version',
+    'feedback',
+    'diagnostics',
+    'license',
+    'about',
+  ],
   notifications: ['notification', 'alert', 'scheduled', 'cron', 'browser permission'],
   shortcuts: ['keyboard', 'shortcut', 'hotkey', 'keybinding', 'keys'],
   pet: ['desktop pet'],
@@ -69,7 +81,6 @@ export const SETTINGS_TAB_KEYWORDS: Readonly<Record<string, readonly string[]>> 
   governance: ['policy', 'audit', 'yolo', 'permission', 'admin'],
   usage: ['tokens', 'cost', 'quota', 'spend'],
   archived: ['archive', 'history'],
-  about: ['version', 'feedback', 'diagnostics', 'license'],
 };
 
 export type ArrangedSettingsItem<T> = { item: T; group: SettingsGroupId };
@@ -87,7 +98,7 @@ export function arrangeSettingsNav<T extends { id: string }>(
 ): ArrangedSettingsItem<T>[] {
   const visible = new Map(builtins.map((item) => [item.id, item]));
   const ordered = SETTINGS_TAB_ORDER.filter((id) => visible.has(id)).map((id) => visible.get(id)!);
-  // Builtins that are not in any group (future tabs) keep their order at the end of "about".
+  // Builtins that are not in any group (future tabs) keep their order at the end of the last group.
   for (const item of builtins) {
     if (!GROUP_OF_TAB.has(item.id)) ordered.push(item);
   }
@@ -114,7 +125,7 @@ export function arrangeSettingsNav<T extends { id: string }>(
     for (const tab of unanchored) result.push({ item: toItem(tab), group: 'extensions' });
   };
   for (const item of ordered) {
-    const group = GROUP_OF_TAB.get(item.id) ?? 'about';
+    const group = GROUP_OF_TAB.get(item.id) ?? 'team';
     if (SETTINGS_GROUPS.findIndex((g) => g.id === group) > SETTINGS_GROUPS.findIndex((g) => g.id === 'extensions')) {
       placeExtensions();
     }
