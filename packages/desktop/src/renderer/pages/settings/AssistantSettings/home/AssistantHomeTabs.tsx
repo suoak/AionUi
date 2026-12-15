@@ -102,6 +102,7 @@ const AssistantHomeTabs: React.FC<AssistantHomeTabsProps> = ({
         <div className='mx-auto w-full max-w-800px'>
           <AgentLibrarySectionTabs active='assistants' />
           <SettingsPageHeader
+            sticky={false}
             data-testid='assistants-header'
             title={t('settings.assistants', { defaultValue: 'Assistants' })}
             description={t('settings.assistantHomeLeadShort', {
