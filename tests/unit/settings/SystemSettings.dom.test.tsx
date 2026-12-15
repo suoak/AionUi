@@ -9,12 +9,6 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import SystemSettings from '@/renderer/pages/settings/SystemSettings';
 
-const mockUseLocation = vi.fn();
-
-vi.mock('react-router-dom', () => ({
-  useLocation: () => mockUseLocation(),
-}));
-
 vi.mock('@/renderer/components/settings/SettingsModal/contents/SystemModalContent', () => ({
   default: () => <div data-testid='system-modal-content'>SystemModalContent</div>,
 }));
@@ -36,36 +30,20 @@ describe('SystemSettings', () => {
     vi.clearAllMocks();
   });
 
-  it('renders SystemModalContent when pathname is not /settings/about', () => {
-    mockUseLocation.mockReturnValue({ pathname: '/settings/system' });
+  it('renders System and About content together under System', () => {
     render(<SystemSettings />);
     expect(screen.getByTestId('system-modal-content')).toBeInTheDocument();
-    expect(screen.queryByTestId('about-modal-content')).not.toBeInTheDocument();
-  });
-
-  it('renders AboutModalContent when pathname is /settings/about', () => {
-    mockUseLocation.mockReturnValue({ pathname: '/settings/about' });
-    render(<SystemSettings />);
     expect(screen.getByTestId('about-modal-content')).toBeInTheDocument();
-    expect(screen.queryByTestId('system-modal-content')).not.toBeInTheDocument();
+    expect(screen.getByTestId('settings-system-about')).toBeInTheDocument();
   });
 
-  it('applies max-w-640px contentClassName for about page', () => {
-    mockUseLocation.mockReturnValue({ pathname: '/settings/about' });
-    render(<SystemSettings />);
-    const wrapper = screen.getByTestId('settings-page-wrapper');
-    expect(wrapper).toHaveAttribute('data-content-class', 'max-w-640px');
-  });
-
-  it('does not apply contentClassName for system page', () => {
-    mockUseLocation.mockReturnValue({ pathname: '/settings/system' });
+  it('does not apply a narrowed contentClassName', () => {
     render(<SystemSettings />);
     const wrapper = screen.getByTestId('settings-page-wrapper');
     expect(wrapper).not.toHaveAttribute('data-content-class');
   });
 
   it('wraps content in SettingsPageWrapper', () => {
-    mockUseLocation.mockReturnValue({ pathname: '/settings/system' });
     render(<SystemSettings />);
     expect(screen.getByTestId('settings-page-wrapper')).toBeInTheDocument();
   });
