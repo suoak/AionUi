@@ -1,7 +1,0 @@
-.card {
-  background: var(--color-fill-1, #fcf0e3);
-  border-color: var(--color-border-2);
-}
-.card:hover {
-  background: var(--color-fill-2, #f6e4d2);
-}
