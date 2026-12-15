@@ -3710,6 +3710,7 @@ export type I18nKey =
   | 'settings.governance.title'
   | 'settings.governance.yourRole'
   | 'settings.groups.about'
+  | 'settings.groups.advanced'
   | 'settings.groups.extensions'
   | 'settings.groups.general'
   | 'settings.groups.runtime'

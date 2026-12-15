@@ -1067,10 +1067,11 @@
     "runtime": "模型与智能体运行时",
     "workspace": "工作区与连接",
     "extensions": "扩展",
-    "team": "团队与治理",
+    "team": "团队",
     "about": "关于",
     "searchPlaceholder": "搜索设置",
-    "searchEmpty": "没有匹配的设置"
+    "searchEmpty": "没有匹配的设置",
+    "advanced": "高级"
   },
   "promptPreview": "预览",
   "webui.copyPasswordTooltip": "点击复制密码",

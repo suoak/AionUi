@@ -1067,10 +1067,11 @@
     "runtime": "Modelle & Agent-Laufzeit",
     "workspace": "Arbeitsbereich & Verbindungen",
     "extensions": "Erweiterungen",
-    "team": "Team & Governance",
+    "team": "Team",
     "about": "Info",
     "searchPlaceholder": "Einstellungen durchsuchen",
-    "searchEmpty": "Keine passenden Einstellungen"
+    "searchEmpty": "Keine passenden Einstellungen",
+    "advanced": "Erweitert"
   },
   "promptPreview": "Vorschau",
   "webui.copyPasswordTooltip": "Zum Kopieren des Passworts klicken",

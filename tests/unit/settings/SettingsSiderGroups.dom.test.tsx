@@ -57,16 +57,19 @@ afterEach(() => {
 });
 
 describe('SettingsSider groups and search (3.0 V7)', () => {
-  it('shows the five groups in order; Installed extensions leads the Extensions group', () => {
+  it('shows the six groups in order; Installed extensions leads the Extensions group', () => {
     renderSider();
-    expect(headers()).toEqual(['general', 'runtime', 'workspace', 'extensions', 'team']);
-    expect(rows().indexOf('extensions')).toBe(rows().indexOf('governance') - 1);
+    expect(headers()).toEqual(['general', 'runtime', 'workspace', 'extensions', 'team', 'advanced']);
+    expect(rows().indexOf('extensions')).toBeLessThan(rows().indexOf('usage'));
+    expect(rows().indexOf('devices')).toBeGreaterThan(rows().indexOf('archived'));
+    expect(rows()).toContain('remote-host');
+    expect(rows()).toContain('governance');
     cleanup();
     extensionTabs.current = [{ id: 'ext-a', name: 'Ext A' }];
     renderSider();
-    expect(headers()).toEqual(['general', 'runtime', 'workspace', 'extensions', 'team']);
+    expect(headers()).toEqual(['general', 'runtime', 'workspace', 'extensions', 'team', 'advanced']);
     expect(rows().indexOf('ext-a')).toBe(rows().indexOf('extensions') + 1);
-    expect(rows().indexOf('ext-a')).toBe(rows().indexOf('governance') - 1);
+    expect(rows().indexOf('ext-a')).toBeLessThan(rows().indexOf('usage'));
     expect(screen.getByText('settings.groups.extensions')).toBeTruthy();
   });
 

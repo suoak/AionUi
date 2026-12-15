@@ -122,6 +122,7 @@ export const LOCALE_COGNATES: Record<string, readonly string[]> = {
     'settings.governance.navLabel',
     'settings.governance.role.admin',
     'settings.governance.title',
+    'settings.groups.team',
     'settings.lark.optional',
     'settings.skillsHub.officialOnline.details',
     'settings.skillsHub.officialOnline.downloads',

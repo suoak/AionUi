@@ -5,10 +5,10 @@
  */
 
 /**
- * 3.0 V7: settings are arranged in five groups (General · Models & agent
- * runtime · Workspace & connections · Extensions · Team & governance)
- * with a search box. About lives inside System. Every tab keeps its
- * `/settings/{id}` route (`/settings/about` redirects to System).
+ * 3.0 V7: settings groups (General · Models & agent runtime · Workspace &
+ * connections · Extensions · Team · Advanced). About lives inside System.
+ * Remote Host is desktop-only (hidden on WebUI). Devices / local KB /
+ * governance sit under Advanced. Every tab keeps its `/settings/{id}` route.
  *
  * Pure data and helpers so the sider, the mobile top nav and tests share one
  * ordering.
@@ -16,7 +16,7 @@
 
 import type { IExtensionSettingsTab } from '@/common/adapter/ipcBridge';
 
-export type SettingsGroupId = 'general' | 'runtime' | 'workspace' | 'extensions' | 'team';
+export type SettingsGroupId = 'general' | 'runtime' | 'workspace' | 'extensions' | 'team' | 'advanced';
 
 export type SettingsGroup = {
   id: SettingsGroupId;
@@ -33,9 +33,10 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
     tabs: ['appearance', 'system', 'notifications', 'shortcuts', 'pet'],
   },
   { id: 'runtime', labelKey: 'settings.groups.runtime', tabs: ['model', 'agent', 'tools', 'skills'] },
-  { id: 'workspace', labelKey: 'settings.groups.workspace', tabs: ['webui', 'remote-host', 'devices', 'local-kb'] },
+  { id: 'workspace', labelKey: 'settings.groups.workspace', tabs: ['webui', 'remote-host'] },
   { id: 'extensions', labelKey: 'settings.groups.extensions', tabs: ['extensions'] },
-  { id: 'team', labelKey: 'settings.groups.team', tabs: ['governance', 'usage', 'archived'] },
+  { id: 'team', labelKey: 'settings.groups.team', tabs: ['usage', 'archived'] },
+  { id: 'advanced', labelKey: 'settings.groups.advanced', tabs: ['devices', 'local-kb', 'governance'] },
 ];
 
 /** Builtin tab ids in display order (group order, then tab order). */
@@ -125,7 +126,7 @@ export function arrangeSettingsNav<T extends { id: string }>(
     for (const tab of unanchored) result.push({ item: toItem(tab), group: 'extensions' });
   };
   for (const item of ordered) {
-    const group = GROUP_OF_TAB.get(item.id) ?? 'team';
+    const group = GROUP_OF_TAB.get(item.id) ?? 'advanced';
     if (SETTINGS_GROUPS.findIndex((g) => g.id === group) > SETTINGS_GROUPS.findIndex((g) => g.id === 'extensions')) {
       placeExtensions();
     }
