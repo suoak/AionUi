@@ -33,16 +33,12 @@ afterEach(cleanup);
 const at = (path: string, node: React.ReactNode) => render(<MemoryRouter initialEntries={[path]}>{node}</MemoryRouter>);
 
 describe('Legacy settings pages use the shared page header (3.0 V7)', () => {
-  it('System shows the header above its content', () => {
+  it('System shows the header above system and about content', () => {
     at('/settings/system', <SystemSettings />);
     expect(screen.getByTestId('settings-page-header-system').textContent).toContain('settings.pageIntro.system');
     expect(screen.getByTestId('system-content')).toBeTruthy();
-  });
-
-  it('About keeps its own hero and gets no extra header', () => {
-    at('/settings/about', <SystemSettings />);
-    expect(screen.queryByTestId('settings-page-header-system')).toBeNull();
     expect(screen.getByTestId('about-content')).toBeTruthy();
+    expect(screen.getByTestId('settings-system-about')).toBeTruthy();
   });
 
   it('Appearance shows the header above its content', () => {
