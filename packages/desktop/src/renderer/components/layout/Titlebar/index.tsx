@@ -419,6 +419,7 @@ const Titlebar: React.FC<TitlebarProps> = ({ workspaceAvailable }) => {
           <button
             type='button'
             className={classNames('app-titlebar__button', layout?.isMobile && 'app-titlebar__button--mobile')}
+            data-testid='titlebar-workspace-toggle'
             onClick={handleWorkspaceToggle}
             aria-label={workspaceTooltip}
           >

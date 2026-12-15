@@ -137,7 +137,13 @@ const ExtensionCard: React.FC<{
       ) : null}
 
       <div>
-        <Button size='mini' type='text' onClick={togglePermissions} data-testid='extension-permissions-toggle'>
+        <Button
+          size='mini'
+          type='text'
+          className='!text-t-secondary hover:!text-t-primary'
+          onClick={togglePermissions}
+          data-testid='extension-permissions-toggle'
+        >
           {open ? t('settings.extensionsPage.permissions.hide') : t('settings.extensionsPage.permissions.show')}
         </Button>
         {open ? (
