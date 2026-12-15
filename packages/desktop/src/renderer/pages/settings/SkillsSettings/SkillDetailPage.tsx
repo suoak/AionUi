@@ -188,7 +188,7 @@ const SkillDetailPage: React.FC = () => {
 
   const openAssistant = useCallback(
     (assistantId: string) => {
-      void navigate('/assistants', { state: { openAssistantEditor: true, openAssistantId: assistantId } });
+      void navigate('/agents/assistants', { state: { openAssistantEditor: true, openAssistantId: assistantId } });
     },
     [navigate]
   );

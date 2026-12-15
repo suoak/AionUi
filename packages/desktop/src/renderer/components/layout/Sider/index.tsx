@@ -322,9 +322,9 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
                 onSessionClick={onSessionClick}
               />
             )}
-            {/* 3.0 IA: five primary entries — sessions (toolbar + history), tasks, agents,
-                skills, automations (scheduled + batch). Secondary: assistants (until the
-                agents merge). Fixed area is at most six rows. */}
+            {/* 3.0 IA: five primary entries — sessions (toolbar + history), tasks, agents
+                (assistants live under /agents/assistants), skills, automations
+                (scheduled + batch). Fixed area is at most six rows. */}
             <SiderTasksBoardEntry
               isMobile={isMobile}
               isActive={isPrimaryNavActive(primaryNavEntryByKey('tasks'), pathname)}

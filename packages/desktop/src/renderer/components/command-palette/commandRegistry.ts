@@ -152,7 +152,7 @@ export const STATIC_PALETTE_COMMANDS: readonly PaletteCommand[] = [
     title: 'Assistants',
     titleKey: 'settings.assistants',
     group: 'agents',
-    path: '/assistants',
+    path: '/agents/assistants',
     keywords: ['assistant', 'preset', 'presets'],
   },
   {
