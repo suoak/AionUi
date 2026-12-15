@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ExtensionAssetRefusal } from '@/renderer/components/extensions/ExtensionReasonMessage';
 import { useExtensionAssetProbe } from '@/renderer/hooks/system/useExtensionAssetProbe';
@@ -13,6 +13,7 @@ import {
   EXTENSION_PANEL_IFRAME_SANDBOX,
   isLocalExtensionAssetPath,
 } from '@/renderer/hooks/system/extensionPanelCatalog';
+import { useExtensionHostBridge } from '@/renderer/hooks/system/useExtensionHostBridge';
 
 export type ExtensionPanelFrameProps = {
   id: string;
@@ -26,8 +27,9 @@ export type ExtensionPanelFrameProps = {
  *
  * Loads the entry through the verified asset-token / asset-serve channel
  * (`useExtensionAssetSessionUrl`). The iframe is an opaque origin
- * (`sandbox="allow-scripts"` only): no `allow-same-origin`, no top navigation,
- * and no host postMessage bridge in v1. Remote / non-asset entries are refused.
+ * (`sandbox="allow-scripts"` only): no `allow-same-origin`, no top navigation.
+ * Locale + host design tokens are posted via `aion:init` / `aion:theme`
+ * (`useExtensionHostBridge`). Remote / non-asset entries are refused.
  */
 export const ExtensionPanelFrame: React.FC<ExtensionPanelFrameProps> = ({ id, title, extensionName, entryPoint }) => {
   const { t } = useTranslation();
@@ -35,6 +37,15 @@ export const ExtensionPanelFrame: React.FC<ExtensionPanelFrameProps> = ({ id, ti
   const resolvedUrl = useExtensionAssetSessionUrl(hostable ? entryPoint : undefined, extensionName);
   const probe = useExtensionAssetProbe(resolvedUrl);
   const [loading, setLoading] = useState(true);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const ready = !loading && probe.status === 'ready';
+
+  useExtensionHostBridge({
+    iframeRef,
+    extensionName,
+    disabled: !hostable || probe.status === 'refused',
+    ready,
+  });
 
   useEffect(() => {
     setLoading(true);
@@ -72,7 +83,11 @@ export const ExtensionPanelFrame: React.FC<ExtensionPanelFrameProps> = ({ id, ti
   const showLoading = loading || probe.status !== 'ready';
 
   return (
-    <div className='relative w-full h-full min-h-0' data-testid='extension-panel-frame' data-panel-id={id}>
+    <div
+      className='relative w-full h-full min-h-0 bg-[var(--wm-surface-panel,var(--bg-1))]'
+      data-testid='extension-panel-frame'
+      data-panel-id={id}
+    >
       {showLoading && (
         <div className='absolute inset-0 flex items-center justify-center text-t-secondary text-13px'>
           <span className='animate-pulse'>{t('common.extensionPanels.loading', 'Loading panel…')}</span>
@@ -80,16 +95,16 @@ export const ExtensionPanelFrame: React.FC<ExtensionPanelFrameProps> = ({ id, ti
       )}
       {probe.status === 'ready' && (
         <iframe
+          ref={iframeRef}
           key={id}
           src={resolvedUrl}
           title={title}
           sandbox={EXTENSION_PANEL_IFRAME_SANDBOX}
           referrerPolicy='no-referrer'
           onLoad={() => {
-            // No src yet while the asset token is in flight; ignore about:blank.
             if (resolvedUrl) setLoading(false);
           }}
-          className='w-full h-full border-none'
+          className='w-full h-full border-none bg-[var(--wm-surface-panel,var(--bg-1))]'
           style={{
             opacity: showLoading ? 0 : 1,
             transition: 'opacity 150ms ease-in',

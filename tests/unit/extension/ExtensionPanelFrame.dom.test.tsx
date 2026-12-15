@@ -65,7 +65,7 @@ describe('ExtensionPanelFrame', () => {
     expect(iframe.getAttribute('referrerpolicy') || iframe.referrerPolicy).toMatch(/no-referrer/);
   });
 
-  it('does not install a host postMessage bridge', () => {
+  it('installs a host postMessage bridge for locale and design tokens', () => {
     useExtensionAssetSessionUrl.mockReturnValue('http://core/api/extensions/demo/asset-session/tok/board.html');
     const add = vi.spyOn(window, 'addEventListener');
     render(
@@ -77,7 +77,7 @@ describe('ExtensionPanelFrame', () => {
       />
     );
     const messageListeners = add.mock.calls.filter((call) => call[0] === 'message');
-    expect(messageListeners).toEqual([]);
+    expect(messageListeners.length).toBeGreaterThan(0);
     add.mockRestore();
   });
 

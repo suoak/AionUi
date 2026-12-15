@@ -16,9 +16,10 @@ export type ExtensionPanelEntry = IExtensionPanel & {
 export type WorkPanelSurface = 'sidebar' | 'workspace';
 
 /**
- * v1 panel iframe sandbox. Opaque origin: scripts may run, but the frame must
+ * Panel iframe sandbox. Opaque origin: scripts may run, but the frame must
  * not receive `allow-same-origin` (no DOM/cookie access to the host, no
  * `contentDocument` bridge) and must not be allowed to navigate the top window.
+ * Host posts locale + design tokens with `aion:init` / `aion:theme`.
  */
 export const EXTENSION_PANEL_IFRAME_SANDBOX = 'allow-scripts';
 

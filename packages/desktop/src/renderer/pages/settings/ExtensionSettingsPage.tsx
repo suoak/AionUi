@@ -4,10 +4,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { extensions as extensionsIpc, type IExtensionSettingsTab } from '@/common/adapter/ipcBridge';
+import type { IExtensionSettingsTab } from '@/common/adapter/ipcBridge';
 import { useExtI18n } from '@/renderer/hooks/system/useExtI18n';
 import { useExtensionSettingsTabs } from '@/renderer/hooks/system/useExtensionSettingsTabs';
 import WebviewHost from '@/renderer/components/media/WebviewHost';
@@ -15,6 +15,7 @@ import { ExtensionAssetRefusal } from '@/renderer/components/extensions/Extensio
 import { useExtensionAssetProbe } from '@/renderer/hooks/system/useExtensionAssetProbe';
 import { useExtensionAssetSessionUrl } from '@/renderer/hooks/system/useExtensionAssetSessionUrl';
 import { EXTENSION_SETTINGS_IFRAME_SANDBOX } from '@/renderer/hooks/system/extensionPanelCatalog';
+import { useExtensionHostBridge } from '@/renderer/hooks/system/useExtensionHostBridge';
 import SettingsPageWrapper from './components/SettingsPageWrapper';
 
 const isExternalSettingsUrl = (url?: string): boolean => /^https?:\/\//i.test(url || '');
@@ -25,7 +26,7 @@ const isExternalSettingsUrl = (url?: string): boolean => /^https?:\/\//i.test(ur
  */
 const ExtensionSettingsPage: React.FC = () => {
   const { tabId } = useParams<{ tabId: string }>();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { resolveExtTabName } = useExtI18n();
   const extensionTabs = useExtensionSettingsTabs();
   const [loading, setLoading] = useState(true);
@@ -55,55 +56,13 @@ const ExtensionSettingsPage: React.FC = () => {
     setLoading(true);
   }, [tab?.id, resolvedUrl]);
 
-  const postLocaleInit = useCallback(async () => {
-    if (!tab || isExternalTab) return;
-
-    const frameWindow = iframeRef.current?.contentWindow;
-    if (!frameWindow) return;
-
-    try {
-      const mergedI18n = await extensionsIpc.getExtI18nForLocale.invoke({ locale: i18n.language });
-      const translations = (mergedI18n?.[tab.extensionName] as Record<string, unknown> | undefined) ?? {};
-
-      frameWindow.postMessage(
-        {
-          type: 'aion:init',
-          locale: i18n.language,
-          extensionName: tab.extensionName,
-          translations,
-        },
-        '*'
-      );
-    } catch (err) {
-      console.error('[ExtensionSettingsPage] Failed to post locale init:', err);
-    }
-  }, [i18n.language, isExternalTab, tab]);
-
-  useEffect(() => {
-    if (!tab || isExternalTab) return;
-
-    const onMessage = async (event: MessageEvent) => {
-      const frameWindow = iframeRef.current?.contentWindow;
-      if (!frameWindow || event.source !== frameWindow) return;
-
-      const data = event.data as { type?: string; reqId?: string } | undefined;
-      if (!data) return;
-
-      if (data.type === 'aion:get-locale') {
-        void postLocaleInit();
-        return;
-      }
-    };
-
-    window.addEventListener('message', onMessage);
-    return () => window.removeEventListener('message', onMessage);
-  }, [isExternalTab, postLocaleInit, tab]);
-
-  useEffect(() => {
-    if (!loading) {
-      void postLocaleInit();
-    }
-  }, [loading, postLocaleInit]);
+  const ready = Boolean(tab) && !isExternalTab && !loading && probe.status === 'ready';
+  useExtensionHostBridge({
+    iframeRef,
+    extensionName: tab?.extensionName,
+    disabled: !tab || isExternalTab || probe.status === 'refused',
+    ready,
+  });
 
   return (
     <SettingsPageWrapper>
@@ -145,7 +104,7 @@ const ExtensionSettingsPage: React.FC = () => {
                     if (resolvedUrl) setLoading(false);
                   }}
                   sandbox={EXTENSION_SETTINGS_IFRAME_SANDBOX}
-                  className='w-full border-none'
+                  className='w-full border-none bg-[var(--wm-surface-panel,var(--bg-1))]'
                   style={{
                     minHeight: '400px',
                     height: 'calc(100vh - 200px)',
