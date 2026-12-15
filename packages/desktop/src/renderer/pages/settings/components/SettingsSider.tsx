@@ -35,7 +35,7 @@ import { arrangeSettingsNav, filterSettingsNav, SETTINGS_GROUPS, type SettingsGr
 
 /**
  * Builtin settings tab IDs in display order (must match router paths).
- * 3.0 V7: ordered by the six settings groups (see `settingsNav.ts`).
+ * 3.0 V7: ordered by settings groups (see `settingsNav.ts`).
  */
 export const BUILTIN_TAB_IDS = [
   'appearance',
@@ -49,16 +49,21 @@ export const BUILTIN_TAB_IDS = [
   'skills',
   'webui',
   'remote-host',
-  'devices',
-  'local-kb',
   'extensions',
-  'governance',
   'usage',
   'archived',
+  'devices',
+  'local-kb',
+  'governance',
 ] as const;
 
 export const getVisibleBuiltinSettingsTabIds = (isDesktop: boolean): (typeof BUILTIN_TAB_IDS)[number][] =>
-  BUILTIN_TAB_IDS.filter((id) => id !== 'pet' || (DESKTOP_PET_FEATURE_ENABLED && isDesktop));
+  BUILTIN_TAB_IDS.filter((id) => {
+    if (id === 'pet') return DESKTOP_PET_FEATURE_ENABLED && isDesktop;
+    // Remote Host / SSH tunnels are desktop-only — hide on WebUI (T-8 P1).
+    if (id === 'remote-host') return isDesktop;
+    return true;
+  });
 
 /**
  * Legacy anchor IDs that have been merged into other tabs.

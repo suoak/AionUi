@@ -13,7 +13,11 @@ import {
   SETTINGS_TAB_ORDER,
   settingsGroupOfTab,
 } from '@/renderer/pages/settings/components/settingsNav';
-import { BUILTIN_TAB_IDS, LEGACY_ANCHOR_REMAP } from '@/renderer/pages/settings/components/SettingsSider';
+import {
+  BUILTIN_TAB_IDS,
+  getVisibleBuiltinSettingsTabIds,
+  LEGACY_ANCHOR_REMAP,
+} from '@/renderer/pages/settings/components/SettingsSider';
 
 type Item = { id: string; label: string };
 
@@ -23,13 +27,26 @@ const ext = (id: string, position?: IExtensionSettingsTab['position']): IExtensi
 const toItem = (tab: IExtensionSettingsTab): Item => ({ id: tab.id, label: `ext:${tab.id}` });
 
 describe('settingsNav (3.0 V7)', () => {
-  it('has five groups that cover every builtin tab exactly once', () => {
-    expect(SETTINGS_GROUPS.map((g) => g.id)).toEqual(['general', 'runtime', 'workspace', 'extensions', 'team']);
+  it('hides Remote Host on WebUI and keeps it on desktop', () => {
+    expect(getVisibleBuiltinSettingsTabIds(true)).toContain('remote-host');
+    expect(getVisibleBuiltinSettingsTabIds(false)).not.toContain('remote-host');
+  });
+
+  it('has six groups that cover every builtin tab exactly once', () => {
+    expect(SETTINGS_GROUPS.map((g) => g.id)).toEqual([
+      'general',
+      'runtime',
+      'workspace',
+      'extensions',
+      'team',
+      'advanced',
+    ]);
     expect([...SETTINGS_TAB_ORDER].sort()).toEqual([...BUILTIN_TAB_IDS].sort());
     expect(SETTINGS_TAB_ORDER).toEqual([...BUILTIN_TAB_IDS]);
     expect(new Set(SETTINGS_TAB_ORDER).size).toBe(SETTINGS_TAB_ORDER.length);
-    expect(settingsGroupOfTab('devices')).toBe('workspace');
-    expect(settingsGroupOfTab('governance')).toBe('team');
+    expect(settingsGroupOfTab('governance')).toBe('advanced');
+    expect(settingsGroupOfTab('devices')).toBe('advanced');
+    expect(settingsGroupOfTab('local-kb')).toBe('advanced');
     expect(settingsGroupOfTab('extensions')).toBe('extensions');
     expect(settingsGroupOfTab('remote-host')).toBe('workspace');
     expect(settingsGroupOfTab('notifications')).toBe('general');
@@ -68,7 +85,7 @@ describe('settingsNav (3.0 V7)', () => {
       'workspace:webui',
       'extensions:free',
       'extensions:hidden-anchor',
-      'team:governance',
+      'advanced:governance',
     ]);
   });
 

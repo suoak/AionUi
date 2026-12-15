@@ -1067,10 +1067,11 @@
     "runtime": "Modeller ve ajan çalışma ortamı",
     "workspace": "Çalışma alanı ve bağlantılar",
     "extensions": "Uzantılar",
-    "team": "Ekip ve yönetişim",
+    "team": "Ekip",
     "about": "Hakkında",
     "searchPlaceholder": "Ayarlarda ara",
-    "searchEmpty": "Eşleşen ayar yok"
+    "searchEmpty": "Eşleşen ayar yok",
+    "advanced": "Gelişmiş"
   },
   "promptPreview": "Önizleme",
   "webui.copyPasswordTooltip": "Şifreyi kopyalamak için tıklayın",

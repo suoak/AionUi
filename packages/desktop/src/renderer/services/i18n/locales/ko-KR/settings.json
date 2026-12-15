@@ -1067,10 +1067,11 @@
     "runtime": "모델 및 에이전트 런타임",
     "workspace": "워크스페이스 및 연결",
     "extensions": "확장",
-    "team": "팀 및 거버넌스",
+    "team": "팀",
     "about": "정보",
     "searchPlaceholder": "설정 검색",
-    "searchEmpty": "일치하는 설정이 없습니다"
+    "searchEmpty": "일치하는 설정이 없습니다",
+    "advanced": "고급"
   },
   "promptPreview": "미리보기",
   "webui.copyPasswordTooltip": "클릭하여 비밀번호 복사",

@@ -1067,10 +1067,11 @@
     "runtime": "Modelos e ambiente dos agentes",
     "workspace": "Espaço de trabalho e conexões",
     "extensions": "Extensões",
-    "team": "Equipe e governança",
+    "team": "Equipe",
     "about": "Sobre",
     "searchPlaceholder": "Pesquisar configurações",
-    "searchEmpty": "Nenhuma configuração corresponde"
+    "searchEmpty": "Nenhuma configuração corresponde",
+    "advanced": "Avançado"
   },
   "promptPreview": "Visualizar",
   "webui.copyPasswordTooltip": "Clique para copiar a senha",
