@@ -1067,10 +1067,11 @@
     "runtime": "مدل‌ها و محیط اجرای عامل",
     "workspace": "فضای کار و اتصال‌ها",
     "extensions": "افزونه‌ها",
-    "team": "تیم و حاکمیت",
+    "team": "تیم",
     "about": "درباره",
     "searchPlaceholder": "جستجوی تنظیمات",
-    "searchEmpty": "هیچ تنظیمی مطابقت ندارد"
+    "searchEmpty": "هیچ تنظیمی مطابقت ندارد",
+    "advanced": "پیشرفته"
   },
   "promptPreview": "پیش‌نمایش",
   "webui.copyPasswordTooltip": "برای کپی رمز عبور کلیک کنید",

@@ -1067,10 +1067,11 @@
     "runtime": "Modèles et environnement des agents",
     "workspace": "Espace de travail et connexions",
     "extensions": "Extensions",
-    "team": "Équipe et gouvernance",
+    "team": "Équipe",
     "about": "À propos",
     "searchPlaceholder": "Rechercher dans les paramètres",
-    "searchEmpty": "Aucun paramètre ne correspond"
+    "searchEmpty": "Aucun paramètre ne correspond",
+    "advanced": "Avancé"
   },
   "promptPreview": "Aperçu",
   "webui.copyPasswordTooltip": "Cliquer pour copier le mot de passe",
