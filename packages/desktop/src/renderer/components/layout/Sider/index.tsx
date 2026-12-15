@@ -222,7 +222,7 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
     blurActiveElement();
     closePreview();
     setIsBatchMode(false);
-    Promise.resolve(navigate('/skills')).catch((error) => {
+    Promise.resolve(navigate('/settings/skills')).catch((error) => {
       console.error('Navigation failed:', error);
     });
     if (onSessionClick) {
