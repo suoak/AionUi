@@ -142,6 +142,6 @@ describe('Sider 3.0 IA navigation (U1)', () => {
     fireEvent.click(screen.getByTestId('sider-agents'));
     fireEvent.click(screen.getByTestId('sider-skills'));
     fireEvent.click(screen.getByTestId('sider-automations'));
-    expect(mocks.navigate.mock.calls.map((c) => c[0])).toEqual(['/tasks', '/agents', '/skills', '/automations']);
+    expect(mocks.navigate.mock.calls.map((c) => c[0])).toEqual(['/tasks', '/agents', '/settings/skills', '/automations']);
   });
 });
