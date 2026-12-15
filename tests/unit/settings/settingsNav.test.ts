@@ -23,15 +23,8 @@ const ext = (id: string, position?: IExtensionSettingsTab['position']): IExtensi
 const toItem = (tab: IExtensionSettingsTab): Item => ({ id: tab.id, label: `ext:${tab.id}` });
 
 describe('settingsNav (3.0 V7)', () => {
-  it('has six groups that cover every builtin tab exactly once', () => {
-    expect(SETTINGS_GROUPS.map((g) => g.id)).toEqual([
-      'general',
-      'runtime',
-      'workspace',
-      'extensions',
-      'team',
-      'about',
-    ]);
+  it('has five groups that cover every builtin tab exactly once', () => {
+    expect(SETTINGS_GROUPS.map((g) => g.id)).toEqual(['general', 'runtime', 'workspace', 'extensions', 'team']);
     expect([...SETTINGS_TAB_ORDER].sort()).toEqual([...BUILTIN_TAB_IDS].sort());
     expect(SETTINGS_TAB_ORDER).toEqual([...BUILTIN_TAB_IDS]);
     expect(new Set(SETTINGS_TAB_ORDER).size).toBe(SETTINGS_TAB_ORDER.length);
@@ -44,18 +37,18 @@ describe('settingsNav (3.0 V7)', () => {
   });
 
   it('orders builtins by group and hides tabs that are not visible', () => {
-    const arranged = arrangeSettingsNav(['about', 'model', 'appearance', 'usage'].map(builtin), [], toItem);
+    const arranged = arrangeSettingsNav(['system', 'model', 'appearance', 'usage'].map(builtin), [], toItem);
     expect(arranged.map(({ item, group }) => `${group}:${item.id}`)).toEqual([
       'general:appearance',
+      'general:system',
       'runtime:model',
       'team:usage',
-      'about:about',
     ]);
   });
 
   it('keeps anchored extension tabs next to their anchor and groups the rest under Extensions', () => {
     const arranged = arrangeSettingsNav(
-      ['appearance', 'model', 'skills', 'webui', 'governance', 'about'].map(builtin),
+      ['appearance', 'model', 'skills', 'webui', 'governance', 'system'].map(builtin),
       [
         ext('before-model', { relativeTo: 'model', placement: 'before' }),
         ext('legacy', { relativeTo: 'skills-hub', placement: 'after' }),
@@ -67,6 +60,7 @@ describe('settingsNav (3.0 V7)', () => {
     );
     expect(arranged.map(({ item, group }) => `${group}:${item.id}`)).toEqual([
       'general:appearance',
+      'general:system',
       'runtime:before-model',
       'runtime:model',
       'runtime:skills',
@@ -75,7 +69,6 @@ describe('settingsNav (3.0 V7)', () => {
       'extensions:free',
       'extensions:hidden-anchor',
       'team:governance',
-      'about:about',
     ]);
   });
 
