@@ -29,6 +29,7 @@ import {
   type ContributionCounts,
   type PermissionsView,
 } from './extensionsModel';
+import { rejectHiddenBuiltinExtensions } from '@/renderer/hooks/system/hiddenBuiltinExtensions';
 
 const RISK_COLOR: Record<string, string> = { safe: 'green', moderate: 'orange', dangerous: 'red' };
 
@@ -185,7 +186,7 @@ export const ExtensionsSettingsContent: React.FC = () => {
   const reload = useCallback(async () => {
     try {
       const extensions = await ipcBridge.extensions.getLoadedExtensions.invoke();
-      setList(sortExtensions(extensions ?? []));
+      setList(sortExtensions(rejectHiddenBuiltinExtensions(extensions ?? [])));
       setLoadError(null);
     } catch (err) {
       setLoadError(err);
