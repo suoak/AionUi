@@ -41,23 +41,14 @@ const decorative = (id: string, name: string, appearance: Theme['appearance'], c
 
 /**
  * Built-in themes, in gallery order:
- *  - `light` / `dark` are the 3.0 defaults, Ember and Dusk (ids kept so existing
- *    Light / Dark / Follow System selections move to them automatically).
- *  - `classic-light` / `classic-dark` are the pre-3.0 palette with no overrides,
- *    the one-click way back.
+ *  - `classic-light` / `classic-dark` are the pre-3.0 palette with no overrides
+ *    (neutral gray / white surfaces); the default look.
+ *  - `light` / `dark` are Ember and Dusk, kept selectable.
+ *    Existing selections still on `light`, `dark` or `system` move to the matching
+ *    classic selection once (see `classicDefaultMigrationTarget`).
  *  - The rest are decorative presets, shown under a collapsed "More themes" group.
  */
 export const BUILTIN_THEMES: Theme[] = [
-  {
-    id: LIGHT_THEME_ID,
-    name: 'Ember',
-    appearance: 'light',
-    css: emberCss,
-    builtin: true,
-    created_at: T0,
-    updated_at: T0,
-  },
-  { id: DARK_THEME_ID, name: 'Dusk', appearance: 'dark', css: duskCss, builtin: true, created_at: T0, updated_at: T0 },
   {
     id: CLASSIC_LIGHT_THEME_ID,
     name: 'Classic Light',
@@ -74,6 +65,16 @@ export const BUILTIN_THEMES: Theme[] = [
     created_at: T0,
     updated_at: T0,
   },
+  {
+    id: LIGHT_THEME_ID,
+    name: 'Ember',
+    appearance: 'light',
+    css: emberCss,
+    builtin: true,
+    created_at: T0,
+    updated_at: T0,
+  },
+  { id: DARK_THEME_ID, name: 'Dusk', appearance: 'dark', css: duskCss, builtin: true, created_at: T0, updated_at: T0 },
   decorative('misaka-mikoto-theme', 'Misaka Mikoto Theme', 'light', misakaMikotoCss, misakaMikotoCover),
   decorative('hello-kitty', 'Hello Kitty', 'light', helloKittyCss, helloKittyCover),
   decorative('retro-windows', 'Retro Windows', 'light', retroWindowsCss, retroWindowsCover),
@@ -93,10 +94,10 @@ export const BUILTIN_THEME_IDS = new Set(BUILTIN_THEMES.map((t) => t.id));
 
 /** Built-in ids shown in the primary row of the theme gallery (everything else is "More themes"). */
 export const PRIMARY_BUILTIN_THEME_IDS: ReadonlySet<string> = new Set([
-  LIGHT_THEME_ID,
-  DARK_THEME_ID,
   CLASSIC_LIGHT_THEME_ID,
   CLASSIC_DARK_THEME_ID,
+  LIGHT_THEME_ID,
+  DARK_THEME_ID,
 ]);
 
 /** Decorative presets: built-in, but not part of the primary row. */
