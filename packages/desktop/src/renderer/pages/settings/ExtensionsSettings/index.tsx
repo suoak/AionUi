@@ -30,6 +30,7 @@ import {
   type PermissionsView,
 } from './extensionsModel';
 import { rejectHiddenBuiltinExtensions } from '@/renderer/hooks/system/hiddenBuiltinExtensions';
+import { useExtI18n } from '@/renderer/hooks/system/useExtI18n';
 
 const RISK_COLOR: Record<string, string> = { safe: 'green', moderate: 'orange', dangerous: 'red' };
 
@@ -43,9 +44,11 @@ const ExtensionCard: React.FC<{
   onToggle: (ext: IExtensionInfo, next: boolean) => void;
 }> = ({ ext, counts, busy, error, onToggle }) => {
   const { t } = useTranslation();
+  const { resolveExtDisplayName, resolveExtDescription } = useExtI18n();
   const [open, setOpen] = useState(false);
   const [perm, setPerm] = useState<PermissionsState>({ loading: false });
-  const name = ext.display_name || ext.name;
+  const name = resolveExtDisplayName(ext.name, ext.display_name || ext.name);
+  const description = resolveExtDescription(ext.name, ext.description);
 
   const loadPermissions = useCallback(async () => {
     setPerm({ loading: true });
@@ -91,9 +94,9 @@ const ExtensionCard: React.FC<{
               </Tag>
             ) : null}
           </div>
-          {ext.description ? (
-            <div className='mt-6px text-13px text-t-secondary' title={ext.name}>
-              {ext.description}
+          {description ? (
+            <div className='mt-6px text-13px text-t-secondary' title={ext.name} data-testid='extension-description'>
+              {description}
             </div>
           ) : (
             <div className='mt-2px text-12px text-t-tertiary truncate' title={ext.name} dir='ltr'>

@@ -365,7 +365,7 @@ const AgentCenterDetailPage: React.FC = () => {
                 {chips.length ? (
                   <span className='flex flex-wrap gap-6px'>
                     {chips.map((c) => (
-                      <Tag key={c} size='small' color='arcoblue'>
+                      <Tag key={c} size='small' bordered className='!bg-fill-2 !text-t-secondary !border-border-2'>
                         {c}
                       </Tag>
                     ))}
@@ -493,7 +493,16 @@ const AgentCenterDetailPage: React.FC = () => {
               {detail.meta.workflow.nodes.map((node, index) => (
                 <React.Fragment key={node.id}>
                   {index > 0 ? <Text type='secondary'>→</Text> : null}
-                  <Tag color={node.kind === 'agent' ? 'purple' : node.kind === 'output' ? 'green' : 'arcoblue'}>
+                  <Tag
+                    bordered
+                    className={
+                      node.kind === 'agent'
+                        ? '!bg-[rgba(var(--primary-6),0.12)] !text-primary !border-[rgba(var(--primary-6),0.35)]'
+                        : node.kind === 'output'
+                          ? '!bg-fill-2 !text-t-primary !border-border-2'
+                          : '!bg-fill-1 !text-t-secondary !border-border-2'
+                    }
+                  >
                     {t(`agent.agentCenter.workflow.nodes.${node.kind as 'start' | 'agent' | 'output'}`)}
                   </Tag>
                 </React.Fragment>

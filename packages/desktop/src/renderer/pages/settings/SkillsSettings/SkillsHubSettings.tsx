@@ -755,9 +755,9 @@ const SkillsHubSettings: React.FC<SkillsHubSettingsProps> = ({ withWrapper = tru
     );
   };
 
-  const searchBox = (testId: string) => (
+  const searchBox = (testId: string, fullWidth = false) => (
     <WorkMateSearchInput
-      className='shrink-0 w-[200px] hidden md:flex'
+      className={fullWidth ? 'w-full' : 'shrink-0 w-full max-w-full md:w-[200px]'}
       data-testid={testId}
       placeholder={t('settings.skillsHub.searchPlaceholder', { defaultValue: 'Search skills...' })}
       value={search_query}
@@ -1081,7 +1081,6 @@ const SkillsHubSettings: React.FC<SkillsHubSettingsProps> = ({ withWrapper = tru
         })}
         actions={
           <>
-            {/* Mobile: the actions row is too crowded — drop the search box entirely. */}
             {!isMobile && activeTab !== 'online' && searchBox('input-search-my-skills')}
             <Button
               type='text'
@@ -1150,6 +1149,11 @@ const SkillsHubSettings: React.FC<SkillsHubSettingsProps> = ({ withWrapper = tru
           exitBatchMode();
         }}
       />
+      {isMobile && activeTab !== 'online' ? (
+        <div className='w-full' data-testid='skills-search-mobile'>
+          {searchBox('input-search-my-skills', true)}
+        </div>
+      ) : null}
       {activeTab === 'custom' ? (
         customPane
       ) : activeTab === 'official' ? (

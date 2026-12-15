@@ -25,11 +25,8 @@ function deepGet(obj: unknown, keyPath: string): string | undefined {
 }
 
 /**
- * Hook that provides a resolver function for extension settings tab names
- * with i18n support. Fetches extension i18n data for the current locale
- * and looks up `settingsTabs.{tabId}.name` in the extension's namespace.
- *
- * Falls back to `tab.label` when no translation is found.
+ * Hook that provides resolvers for extension settings tab names and package
+ * display copy (displayName / description) with i18n support.
  */
 function getLocalSettingsTabId(tab: IExtensionSettingsTab): string {
   const globalPrefix = `ext-${tab.extensionName}-`;
@@ -38,6 +35,8 @@ function getLocalSettingsTabId(tab: IExtensionSettingsTab): string {
 
 export function useExtI18n(): {
   resolveExtTabName: (tab: IExtensionSettingsTab) => string;
+  resolveExtDisplayName: (extensionName: string, fallback: string) => string;
+  resolveExtDescription: (extensionName: string, fallback?: string) => string | undefined;
 } {
   const { i18n } = useTranslation();
   const [extI18nData, setExtI18nData] = useState<Record<string, unknown>>({});
@@ -64,5 +63,29 @@ export function useExtI18n(): {
     [extI18nData]
   );
 
-  return { resolveExtTabName };
+  const resolveExtDisplayName = useCallback(
+    (extensionName: string, fallback: string): string => {
+      const nsData = extI18nData[extensionName] as NestedRecord | undefined;
+      if (nsData) {
+        const translated = deepGet(nsData, 'displayName') ?? deepGet(nsData, 'extension.displayName');
+        if (translated) return translated;
+      }
+      return fallback;
+    },
+    [extI18nData]
+  );
+
+  const resolveExtDescription = useCallback(
+    (extensionName: string, fallback?: string): string | undefined => {
+      const nsData = extI18nData[extensionName] as NestedRecord | undefined;
+      if (nsData) {
+        const translated = deepGet(nsData, 'description') ?? deepGet(nsData, 'extension.description');
+        if (translated) return translated;
+      }
+      return fallback;
+    },
+    [extI18nData]
+  );
+
+  return { resolveExtTabName, resolveExtDisplayName, resolveExtDescription };
 }
