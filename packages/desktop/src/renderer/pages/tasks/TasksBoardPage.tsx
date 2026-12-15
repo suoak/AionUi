@@ -82,8 +82,10 @@ const DroppableLane: React.FC<{
   lane: TaskLane;
   /** The card being dragged, if any. */
   dragItem: TaskBoardItem | null;
+  /** Narrow windows stack lanes in a 2×2 grid; wide windows share one row equally. */
+  stacked?: boolean;
   children: React.ReactNode;
-}> = ({ lane, dragItem, children }) => {
+}> = ({ lane, dragItem, stacked = false, children }) => {
   const allowed = dragItem !== null && laneDropAction(dragItem, lane) !== null;
   const dragFrom = dragItem ? laneForItem(dragItem) : null;
   const { setNodeRef, isOver } = useDroppable({ id: lane, disabled: dragItem !== null && !allowed });
@@ -93,7 +95,9 @@ const DroppableLane: React.FC<{
       data-testid={`tasks-board-lane-${lane}`}
       data-drop-allowed={dragItem === null ? undefined : String(allowed)}
       className={classNames(
-        'shrink-0 w-[200px] md:w-[260px] min-h-0 flex flex-col rd-10px bg-fill-1 box-border border-2 border-solid border-transparent overflow-hidden',
+        'min-h-0 flex flex-col rd-10px bg-fill-1 box-border border-2 border-solid border-transparent overflow-hidden',
+        // Equal share of the board so all four lanes stay fully readable — no clipped peek.
+        stacked ? 'min-h-220px' : 'flex-1 min-w-0 basis-0',
         dragFrom !== null && dragFrom !== lane && !allowed && 'opacity-50',
         isOver && allowed && 'border-[rgb(var(--primary-6))]'
       )}
@@ -455,7 +459,7 @@ const TasksBoardPage: React.FC = () => {
       className='relative w-full h-full min-h-0 box-border bg-1 flex flex-col overflow-hidden'
       data-testid='tasks-board-page'
     >
-      <div className={classNames('shrink-0 bg-1', isMobile ? 'px-16px pt-14px pb-10px' : 'px-40px pt-32px pb-12px')}>
+      <div className={classNames('shrink-0 bg-1', isMobile ? 'px-16px pt-14px pb-10px' : 'px-12px pt-32px pb-12px md:px-24px')}>
         <SettingsPageHeader
           sticky={false}
           title={t('conversation.taskBoard.title')}
@@ -590,29 +594,38 @@ const TasksBoardPage: React.FC = () => {
         >
           <div
             className={classNames(
-              'flex-1 min-h-0 min-w-0 flex gap-12px overflow-x-auto overflow-y-hidden box-border',
-              isMobile ? 'px-12px pb-16px' : 'px-16px pb-24px md:px-40px'
+              'flex-1 min-h-0 min-w-0 box-border',
+              // Narrow: 2×2 so every lane is fully on screen. Wide: one equal-width row.
+              isMobile || visibleLanes.length > 4
+                ? 'grid grid-cols-2 gap-8px overflow-y-auto px-12px pb-16px md:px-40px md:pb-24px'
+                : 'flex gap-10px overflow-x-hidden overflow-y-hidden px-12px pb-24px md:px-24px'
             )}
           >
             {visibleLanes.map((lane) => (
-              <DroppableLane key={lane} lane={lane} dragItem={dragItem}>
-                <header className='shrink-0 flex items-center justify-between px-12px pt-10px pb-8px'>
-                  <span className='text-13px font-medium text-t-primary'>
+              <DroppableLane
+                key={lane}
+                lane={lane}
+                dragItem={dragItem}
+                stacked={isMobile || visibleLanes.length > 4}
+              >
+                <header className='shrink-0 flex items-center justify-between gap-8px px-12px pt-10px pb-8px min-w-0'>
+                  <span className='text-13px font-medium text-t-primary truncate min-w-0'>
                     {t(`conversation.taskBoard.lanes.${lane}`)}
                   </span>
                   <span className='text-12px text-t-tertiary' data-testid={`tasks-board-lane-count-${lane}`}>
                     {lanes[lane].length}
                   </span>
                 </header>
-                <div className='flex-1 min-h-0 overflow-y-auto px-8px pb-8px flex flex-col gap-8px'>
+                <div className='flex-1 min-h-0 min-w-0 overflow-x-hidden overflow-y-auto px-8px pb-8px flex flex-col gap-8px'>
                   {lanes[lane].length === 0 ? (
-                    <EmptyState
-                      size='compact'
-                      className='py-16px px-4px'
-                      title={t('conversation.taskBoard.emptyColumnHint', {
+                    <div
+                      className='flex flex-1 min-h-80px w-full min-w-0 box-border items-center justify-center px-4px py-16px text-center text-12px leading-18px text-t-tertiary break-words overflow-hidden'
+                      data-testid='tasks-board-lane-empty'
+                    >
+                      {t('conversation.taskBoard.emptyColumnHint', {
                         defaultValue: 'No items yet',
                       })}
-                    />
+                    </div>
                   ) : (
                     lanes[lane].map((item) => (
                       <DraggableCard

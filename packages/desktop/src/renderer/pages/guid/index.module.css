@@ -454,6 +454,15 @@
 .lightPlaceholder :global(textarea::placeholder) {
   color: #b4b5bc !important;
   opacity: 1 !important;
+  /* Prefer the full welcome hint; wrap instead of clipping mid-phrase. */
+  white-space: pre-wrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.lightPlaceholder :global(textarea) {
+  white-space: pre-wrap;
 }
 
 @media (max-width: 768px) {

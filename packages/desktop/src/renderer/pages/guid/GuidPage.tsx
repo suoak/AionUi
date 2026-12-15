@@ -47,7 +47,6 @@ import { useWorktreePreparation } from '@/renderer/pages/conversation/fanout/use
 import { useFanoutSupported } from '@/renderer/pages/conversation/fanout/useFanoutSupported';
 import { defaultSlotAssistants } from '@/renderer/pages/conversation/fanout/fanoutModel';
 import WorktreePreparingCard from '@/renderer/pages/conversation/fanout/WorktreePreparingCard';
-import { useTypewriterPlaceholder } from './hooks/useTypewriterPlaceholder';
 import { ensureBackendMcpCatalog, type McpCatalogStatus } from '@/renderer/hooks/mcp/catalog';
 import { resolveGuidAssistantDefaults } from './utils/assistantDefaults';
 import SpeechInputButton from '@/renderer/components/chat/SpeechInputButton';
@@ -475,8 +474,8 @@ const GuidPage: React.FC = () => {
       })
       .catch((error) => console.error('[GuidPage] Failed to open directory dialog:', error));
   }, [guidInput.setDir]);
-  // Typewriter placeholder
-  const typewriterPlaceholder = useTypewriterPlaceholder(t('conversation.welcome.placeholder'));
+  // Full hint always — typewriter mid-frames cut mid-phrase in screenshots and narrow composers.
+  const welcomePlaceholder = t('conversation.welcome.placeholder');
   const selectedAssistantRecord = useMemo(() => {
     if (!selectedAssistantId) return undefined;
     const selectedId = agentSelection.selectedAssistantId;
@@ -974,7 +973,7 @@ const GuidPage: React.FC = () => {
             onFocus={guidInput.handleTextareaFocus}
             onBlur={guidInput.handleTextareaBlur}
             placeholder={
-              navState?.agentWorkflowInputPlaceholder || typewriterPlaceholder || t('conversation.welcome.placeholder')
+              navState?.agentWorkflowInputPlaceholder || welcomePlaceholder
             }
             isInputActive={guidInput.isInputFocused}
             isFileDragging={guidInput.isFileDragging}

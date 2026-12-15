@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Button, Tag, Typography } from '@arco-design/web-react';
+import { Tag, Typography } from '@arco-design/web-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -41,10 +41,11 @@ const AgentWorkflowTemplatePicker: React.FC<AgentWorkflowTemplatePickerProps> = 
             </Text>
             <div className='grid grid-cols-1 md:grid-cols-2 gap-8px'>
               {items.map((template) => (
-                <Button
+                <button
                   key={template.id}
-                  long
-                  className='!h-auto !min-h-64px !p-10px !whitespace-normal !text-left'
+                  type='button'
+                  className='w-full min-h-64px p-12px text-left rounded-12px border border-solid transition-colors cursor-pointer text-t-primary'
+                  style={{ background: 'var(--color-fill-1)', borderColor: 'var(--color-border-2)' }}
                   onClick={() => onSelect(template)}
                   data-testid={`agent-template-${template.id}`}
                 >
@@ -52,14 +53,14 @@ const AgentWorkflowTemplatePicker: React.FC<AgentWorkflowTemplatePickerProps> = 
                     <span className='flex items-center gap-6px font-medium text-t-primary'>
                       <span className='min-w-0'>{template.name}</span>
                       {template.deliverable ? (
-                        <Tag size='small' color='arcoblue' className='shrink-0'>
+                        <Tag size='small' className='shrink-0 !bg-fill-2 !text-t-secondary !border-border-2'>
                           .{template.deliverable}
                         </Tag>
                       ) : null}
                     </span>
                     <span className='block text-12px text-t-tertiary mt-2px'>{template.description}</span>
                   </span>
-                </Button>
+                </button>
               ))}
             </div>
           </div>

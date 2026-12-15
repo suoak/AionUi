@@ -45,7 +45,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
     <div
       data-testid={testId ?? 'wm-empty-state'}
       className={[
-        'flex flex-col items-center justify-center text-center',
+        'flex flex-col items-center justify-center text-center w-full min-w-0 overflow-hidden',
         compact ? 'gap-6px py-24px px-8px' : 'gap-8px py-48px px-24px',
         className,
       ]
