@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { agentLibraryPath } from '@renderer/pages/agent-center/agentLibraryRoutes';
 import { ipcBridge } from '@/common';
 import { buildGuidSlashCommands } from '@/common/chat/slash/guidSlashCommands';
 import type { SlashCommandItem } from '@/common/chat/slash/types';
@@ -964,7 +965,7 @@ const GuidPage: React.FC = () => {
                   <button
                     type='button'
                     className='text-12px text-primary-6 bg-transparent border-0 cursor-pointer p-0'
-                    onClick={() => navigate(`/agents/${navState.selectedAssistantId}`)}
+                    onClick={() => navigate(agentLibraryPath.detail(navState.selectedAssistantId))}
                   >
                     {t('guid.agentPreview.openAgent')}
                   </button>

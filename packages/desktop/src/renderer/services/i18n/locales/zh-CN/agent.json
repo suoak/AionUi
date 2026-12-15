@@ -54,8 +54,8 @@
     "clickToWake": "点击唤醒该成员"
   },
   "agentCenter": {
-    "title": "智能体中心",
-    "description": "创建 → 指令与个性 → 能力配置 → 试跑预览 → 发布与共享。知识库产品保持独立，不在此捆绑。",
+    "title": "智能体库",
+    "description": "在设置里管理身份、指令、能力、发布与 Playbook。开工请从新会话或任务里选择助手。",
     "emptyPinnedSkills": "暂无 pin 技能，可在编辑页中绑定。",
     "tryRunImprovementDescription": "预览 → 改指令 → 再发布。",
     "builder": {

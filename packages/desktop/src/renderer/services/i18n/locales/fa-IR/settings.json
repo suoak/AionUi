@@ -1092,6 +1092,7 @@
   "hardwareAccelerationAutoDisabledTitle": "شتاب‌دهی سخت‌افزاری غیرفعال شد",
   "modelSettingsApplyToSelected": "این تنظیمات برای همه مدل‌های انتخاب‌شده اعمال می‌شود و بعداً می‌توان هرکدام را جداگانه تغییر داد.",
   "agents": "زمان اجرای عامل‌ها",
+  "agentLibrary": "Agent library",
   "webui.featureChannelsDesc": "تلگرام، Lark، DingTalk و WeChat را متصل کنید تا از طریق برنامه‌های پیام‌رسان با CSBU WorkMate تعامل کنید.",
   "modelProvider": "ارائه‌دهنده مدل",
   "assistants": "دستیارها",

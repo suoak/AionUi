@@ -1,3 +1,5 @@
+import { agentLibraryPath } from './agentLibraryRoutes';
+import SettingsPageWrapper from '../settings/components/SettingsPageWrapper';
 import { Button, Input, Message, Select, Tag, Typography } from '@arco-design/web-react';
 import { ipcBridge } from '@/common';
 import type {
@@ -519,7 +521,7 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
       }
 
       if (!opts.stay) {
-        navigate('/agents');
+        navigate(agentLibraryPath.list);
       }
       return currentId;
     } catch (error) {
@@ -607,9 +609,10 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
   };
 
   return (
+    <SettingsPageWrapper contentClassName='!max-w-none'>
     <div className='h-full overflow-auto p-24px max-w-720px'>
       {messageContext}
-      <Button type='text' className='!px-0 mb-8px' onClick={() => navigate('/agents')}>
+      <Button type='text' className='!px-0 mb-8px' onClick={() => navigate(agentLibraryPath.list)}>
         ← {t('agent.agentCenter.wizard.back')}
       </Button>
       <Title heading={4} className='!mb-4px'>
@@ -909,7 +912,7 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
                 <Button size='mini' onClick={() => setStep(5)}>
                   {t('agent.agentCenter.wizard.goPublish')}
                 </Button>
-                <Button size='mini' type='text' onClick={() => navigate(`/agents/${agentId}`)}>
+                <Button size='mini' type='text' onClick={() => navigate(agentLibraryPath.detail(agentId))}>
                   {t('agent.agentCenter.wizard.openDetail')}
                 </Button>
               </div>
@@ -1024,6 +1027,7 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
         </div>
       </div>
     </div>
+    </SettingsPageWrapper>
   );
 };
 

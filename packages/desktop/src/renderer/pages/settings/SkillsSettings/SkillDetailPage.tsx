@@ -15,6 +15,7 @@
  * their update path only accepts agent/defaults fields.
  */
 
+import { agentLibraryPath } from '@renderer/pages/agent-center/agentLibraryRoutes';
 import { ipcBridge } from '@/common';
 import type { LarkCliStatus } from '@/common/adapter/ipcBridge';
 import type { Assistant, UpdateAssistantRequest } from '@/common/types/agent/assistantTypes';
@@ -188,7 +189,7 @@ const SkillDetailPage: React.FC = () => {
 
   const openAssistant = useCallback(
     (assistantId: string) => {
-      void navigate('/agents/assistants', { state: { openAssistantEditor: true, openAssistantId: assistantId } });
+      void navigate(agentLibraryPath.assistants, { state: { openAssistantEditor: true, openAssistantId: assistantId } });
     },
     [navigate]
   );

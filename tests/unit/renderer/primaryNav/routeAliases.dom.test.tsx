@@ -37,11 +37,11 @@ describe('3.0 IA route aliases (U1)', () => {
     ['/work-items', '/tasks'],
     ['/work-items/scheduled', '/scheduled'],
     ['/work-items/scheduled/job-42', '/scheduled/job-42'],
-    ['/agent-center', '/agents'],
-    ['/agent-center/new', '/agents/new'],
-    ['/agent-center/squads', '/agents/squads'],
-    ['/agent-center/abc', '/agents/abc'],
-    ['/agent-center/abc/edit', '/agents/abc/edit'],
+    ['/agent-center', '/settings/agent-library'],
+    ['/agent-center/new', '/settings/agent-library/new'],
+    ['/agent-center/squads', '/settings/agent-library'],
+    ['/agent-center/abc', '/settings/agent-library/abc'],
+    ['/agent-center/abc/edit', '/settings/agent-library/abc/edit'],
     ['/automations', '/scheduled'],
     ['/skills', '/skill-evolution'],
     ['/skills/new', '/skill-evolution/new'],
@@ -64,13 +64,13 @@ describe('3.0 IA route aliases (U1)', () => {
     renderAt('/tasks');
     expect(screen.getByTestId('where').textContent).toBe('/tasks');
     cleanup();
-    renderAt('/agents/abc');
-    expect(screen.getByTestId('where').textContent).toBe('/agents/abc');
+    renderAt('/settings/agent-library/abc');
+    expect(screen.getByTestId('where').textContent).toBe('/settings/agent-library/abc');
   });
 
   it('carries query strings through parameterised agent aliases', () => {
     renderAt('/agent-center/a%20b/edit?tab=skills');
-    expect(screen.getByTestId('where').textContent).toBe('/agents/a%20b/edit?tab=skills');
+    expect(screen.getByTestId('where').textContent).toBe('/settings/agent-library/a%20b/edit?tab=skills');
   });
 
   it('declares unique alias sources that never redirect to another alias', () => {

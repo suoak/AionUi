@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { agentLibraryPath } from '@renderer/pages/agent-center/agentLibraryRoutes';
 import type { AssistantListItem } from '../types';
 import EnabledAssistantsList from './EnabledAssistantsList';
 import MyAssistantsList from './MyAssistantsList';
@@ -105,7 +106,7 @@ const AssistantHomeTabs: React.FC<AssistantHomeTabsProps> = ({
             type='text'
             className='!px-0 mb-8px'
             data-testid='agent-assistants-back'
-            onClick={() => navigate('/agents')}
+            onClick={() => navigate(agentLibraryPath.list)}
           >
             ← {t('agent.agentCenter.wizard.back', { defaultValue: 'Back to Agent Center' })}
           </Button>

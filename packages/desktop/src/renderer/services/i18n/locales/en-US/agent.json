@@ -54,8 +54,8 @@
     "clickToWake": "Click to wake this member"
   },
   "agentCenter": {
-    "title": "Agent Center",
-    "description": "Create → instructions and personality → capabilities → preview → publish and share. Knowledge products remain independent.",
+    "title": "Agent library",
+    "description": "Manage identities, instructions, capabilities, publishing, and playbooks in Settings. Start work from a new chat or task by picking an assistant.",
     "emptyPinnedSkills": "No pinned skills. Bind skills from the edit page.",
     "tryRunImprovementDescription": "Preview, refine the instructions, then publish again.",
     "builder": {

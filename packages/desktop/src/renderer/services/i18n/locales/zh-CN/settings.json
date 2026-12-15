@@ -1092,6 +1092,7 @@
   "hardwareAccelerationAutoDisabledTitle": "已关闭硬件加速",
   "modelSettingsApplyToSelected": "这些设置会应用到全部已选模型，添加后仍可分别修改。",
   "agents": "智能体运行时",
+  "agentLibrary": "智能体库",
   "webui.featureChannelsDesc": "连接 Telegram、Lark、钉钉、微信，在即时通讯软件中与 CSBU WorkMate 交互。",
   "modelProvider": "模型供应商",
   "assistants": "助手",

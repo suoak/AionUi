@@ -11,15 +11,14 @@ import {
   primaryNavEntryByKey,
 } from '@renderer/components/layout/primaryNav/primaryNav';
 
-describe('primaryNav — 3.0 IA five entries (U1)', () => {
-  it('exposes exactly five primary entries in canonical order', () => {
-    expect(PRIMARY_NAV_ENTRIES.map((e) => e.key)).toEqual(['sessions', 'tasks', 'agents', 'skills', 'automations']);
+describe('primaryNav — 3.0 IA four entries (agent center cut)', () => {
+  it('exposes exactly four primary entries in canonical order', () => {
+    expect(PRIMARY_NAV_ENTRIES.map((e) => e.key)).toEqual(['sessions', 'tasks', 'skills', 'automations']);
   });
 
   it('maps keys to canonical routes', () => {
     expect(primaryNavEntryByKey('sessions').path).toBe('/sessions');
     expect(primaryNavEntryByKey('tasks').path).toBe('/tasks');
-    expect(primaryNavEntryByKey('agents').path).toBe('/agents');
     expect(primaryNavEntryByKey('skills').path).toBe('/skills');
     expect(primaryNavEntryByKey('automations').path).toBe('/automations');
   });
@@ -49,10 +48,7 @@ describe('primaryNav — 3.0 IA five entries (U1)', () => {
     expect(isPrimaryNavActive(automations, '/tasks')).toBe(false);
   });
 
-  it('agents covers /agents and the legacy /agent-center alias', () => {
-    const agents = primaryNavEntryByKey('agents');
-    expect(isPrimaryNavActive(agents, '/agents')).toBe(true);
-    expect(isPrimaryNavActive(agents, '/agents/abc/edit')).toBe(true);
-    expect(isPrimaryNavActive(agents, '/agent-center')).toBe(true);
+  it('does not expose agents as a primary entry', () => {
+    expect(PRIMARY_NAV_ENTRIES.some((e) => (e as { key: string }).key === 'agents')).toBe(false);
   });
 });

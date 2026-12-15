@@ -1,3 +1,5 @@
+import { agentLibraryPath } from './agentLibraryRoutes';
+import SettingsPageWrapper from '../settings/components/SettingsPageWrapper';
 import { Button, Collapse, Message, Modal, Tag, Tooltip, Typography } from '@arco-design/web-react';
 import { ipcBridge } from '@/common';
 import type {
@@ -404,7 +406,7 @@ const AgentCenterDetailPage: React.FC = () => {
         agentWorkflowInputPlaceholder: detail?.meta.workflow.input.placeholder,
         agentCenterPreviewMode: detail?.meta.status === 'published' ? 'published' : 'draft',
         focusPrefill: true,
-        agentCenterReturnTo: `/agents/${id}`,
+        agentCenterReturnTo: agentLibraryPath.detail(id),
       },
     });
   };
@@ -418,7 +420,7 @@ const AgentCenterDetailPage: React.FC = () => {
         selectedAssistantId: id,
         agentCenterFanoutTrial: true,
         focusPrefill: true,
-        agentCenterReturnTo: `/agents/${id}`,
+        agentCenterReturnTo: agentLibraryPath.detail(id),
       },
     });
   };
@@ -496,7 +498,7 @@ const AgentCenterDetailPage: React.FC = () => {
               agentWorkflowRetryRunId: run.id,
               prefillPrompt: node?.agent_plan?.message,
               focusPrefill: true,
-              agentCenterReturnTo: `/agents/${run.assistant_id}`,
+              agentCenterReturnTo: agentLibraryPath.detail(run.assistant_id),
             },
           });
           return;
@@ -561,7 +563,7 @@ const AgentCenterDetailPage: React.FC = () => {
   const handleEdit = () => {
     if (!id || !detail) return;
     if (detail.meta.status !== 'published') {
-      navigate(`/agents/${id}/edit`);
+      navigate(agentLibraryPath.edit(id));
       return;
     }
     Modal.confirm({
@@ -573,7 +575,7 @@ const AgentCenterDetailPage: React.FC = () => {
         setBusy(true);
         try {
           await ipcBridge.agentCenter.unpublish.invoke({ id });
-          navigate(`/agents/${id}/edit`);
+          navigate(agentLibraryPath.edit(id));
         } catch (error) {
           console.error(error);
           messageRef.current.error(formatAgentCenterError(error, t('agent.agentCenter.unpublish.error')));
@@ -594,9 +596,10 @@ const AgentCenterDetailPage: React.FC = () => {
   }
 
   return (
+    <SettingsPageWrapper contentClassName='!max-w-none'>
     <div className='h-full overflow-auto p-24px max-w-880px' data-testid='agent-center-detail'>
       {messageContext}
-      <Button type='text' className='!px-0 mb-8px' onClick={() => navigate('/agents')}>
+      <Button type='text' className='!px-0 mb-8px' onClick={() => navigate(agentLibraryPath.list)}>
         ← {t('agent.agentCenter.wizard.back')}
       </Button>
 
@@ -981,6 +984,7 @@ const AgentCenterDetailPage: React.FC = () => {
         </>
       ) : null}
     </div>
+    </SettingsPageWrapper>
   );
 };
 

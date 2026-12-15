@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { agentLibraryPath } from '@renderer/pages/agent-center/agentLibraryRoutes';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Button, Message, Typography } from '@arco-design/web-react';
 import { ArrowLeft, Connection } from '@icon-park/react';
@@ -78,7 +79,7 @@ const AgentRepairPage: React.FC = () => {
       } catch (error) {
         console.error('[AgentRepair] Failed to persist assistant open intent:', error);
       }
-      navigate('/agents/assistants', { state: { openAssistantEditor: true, openAssistantId: assistantId } });
+      navigate(agentLibraryPath.assistants, { state: { openAssistantEditor: true, openAssistantId: assistantId } });
     },
     [navigate]
   );

@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { agentLibraryPath } from '@renderer/pages/agent-center/agentLibraryRoutes';
 import { classicThemeIdFor } from '@/common/theme/resolveTheme';
 import { WorkMateModal } from '@/renderer/components/base';
 import WmIcon from '@/renderer/components/design/WmIcon';
@@ -48,7 +49,7 @@ const WhatsNewDialog: React.FC<WhatsNewDialogProps> = ({ visible, onFinish }) =>
       icon: Robot,
       title: t('guid.whatsNew.agents.title'),
       body: t('guid.whatsNew.agents.body'),
-      open: '/agents',
+      open: agentLibraryPath.list,
     },
     {
       id: 'theme',

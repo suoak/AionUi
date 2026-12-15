@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { agentLibraryPath } from '../agentLibraryRoutes';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -60,7 +61,7 @@ const SquadListPage: React.FC = () => {
     <div className='h-full overflow-auto p-24px' data-testid='squad-list-page'>
       <div className='flex items-center justify-between mb-16px gap-12px flex-wrap'>
         <div>
-          <Button size='mini' type='text' onClick={() => navigate('/agents')}>
+          <Button size='mini' type='text' onClick={() => navigate(agentLibraryPath.list)}>
             ← {t('agent.agentCenter.squad.back')}
           </Button>
           <Title heading={4} className='!mb-4px'>

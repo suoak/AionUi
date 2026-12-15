@@ -1092,6 +1092,7 @@
   "hardwareAccelerationAutoDisabledTitle": "Donanım hızlandırma devre dışı bırakıldı",
   "modelSettingsApplyToSelected": "Bu ayarlar seçilen tüm modellere uygulanır ve daha sonra ayrı ayrı değiştirilebilir.",
   "agents": "Ajan çalışma zamanları",
+  "agentLibrary": "Agent library",
   "webui.featureChannelsDesc": "Telegram, Lark, DingTalk ve WeChat'i bağlayarak IM uygulamalarından CSBU WorkMate ile etkileşime geçin.",
   "modelProvider": "Model Sağlayıcı",
   "assistants": "Asistanlar",

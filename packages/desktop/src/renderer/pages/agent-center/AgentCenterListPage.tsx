@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Button, Dropdown, Menu, Message, Modal, Tabs, Typography } from '@arco-design/web-react';
+import { Button, Message, Modal, Tabs, Typography } from '@arco-design/web-react';
 import { ipcBridge } from '@/common';
 import type { AgentCenterListItem } from '@/common/types/agent/agentCenterTypes';
 import { assistantRuntimeKey } from '@/common/types/agent/assistantTypes';
@@ -17,6 +17,8 @@ import { formatAgentCenterError } from './agentCenterErrors';
 import { isEmptyDueToPermissions } from './agentCenterEmpty';
 import PreflightBadge from './PreflightBadge';
 import { useAgentPreflight } from './useAgentPreflight';
+import { agentLibraryPath } from './agentLibraryRoutes';
+import SettingsPageWrapper from '../settings/components/SettingsPageWrapper';
 
 const { Title, Text } = Typography;
 const TabPane = Tabs.TabPane;
@@ -152,7 +154,8 @@ const AgentCenterListPage: React.FC = () => {
     KNOWN_STATUS.has(status) ? t(`agent.agentCenter.list.status.${status}`) : status;
 
   return (
-    <div className='h-full overflow-auto p-24px' data-testid='agent-center-list'>
+    <SettingsPageWrapper contentClassName='!max-w-none'>
+    <div className='h-full overflow-auto' data-testid='agent-center-list'>
       {messageContext}
       <div className='flex items-center justify-between mb-16px gap-12px flex-wrap'>
         <div>
@@ -162,24 +165,10 @@ const AgentCenterListPage: React.FC = () => {
           <Text type='secondary'>{t('agent.agentCenter.description')}</Text>
         </div>
         <div className='flex gap-8px'>
-          <Button data-testid='agent-center-assistants' onClick={() => navigate('/agents/assistants')}>
+          <Button data-testid='agent-center-assistants' onClick={() => navigate(agentLibraryPath.assistants)}>
             {t('settings.assistants', { defaultValue: 'Assistants' })}
           </Button>
-          {/* 3.0 U8: Squads are an advanced tool now. */}
-          <Dropdown
-            trigger='click'
-            position='br'
-            droplist={
-              <Menu onClickMenuItem={(key) => key === 'squads' && navigate('/agents/squads')}>
-                <Menu.Item key='squads' data-testid='agent-center-squads'>
-                  {t('agent.agentCenter.squad.entry')}
-                </Menu.Item>
-              </Menu>
-            }
-          >
-            <Button data-testid='agent-center-advanced'>{t('agent.agentCenter.list.advanced')}</Button>
-          </Dropdown>
-          <Button type='primary' onClick={() => navigate('/agents/new')} data-testid='agent-center-create'>
+                    <Button type='primary' onClick={() => navigate(agentLibraryPath.create)} data-testid='agent-center-create'>
             {t('agent.agentCenter.list.create')}
           </Button>
         </div>
@@ -246,11 +235,11 @@ const AgentCenterListPage: React.FC = () => {
               >
                 <div
                   className='flex items-start gap-10px min-w-0 cursor-pointer'
-                  onClick={() => navigate(`/agents/${id}`)}
+                  onClick={() => navigate(agentLibraryPath.detail(id))}
                   role='button'
                   tabIndex={0}
                   onKeyDown={(e) => {
-                    if (e.key === 'Enter') navigate(`/agents/${id}`);
+                    if (e.key === 'Enter') navigate(agentLibraryPath.detail(id));
                   }}
                 >
                   <AssistantAvatar assistant={item.assistant} size={36} />
@@ -281,7 +270,7 @@ const AgentCenterListPage: React.FC = () => {
                   <Button size='small' type='primary' loading={busy} onClick={() => void handleTryRun(id)}>
                     {t('agent.agentCenter.list.tryRun')}
                   </Button>
-                  <Button size='small' disabled={busy} onClick={() => navigate(`/agents/${id}/edit`)}>
+                  <Button size='small' disabled={busy} onClick={() => navigate(agentLibraryPath.edit(id))}>
                     {t('agent.agentCenter.list.edit')}
                   </Button>
                   {isDraft ? (
@@ -303,6 +292,7 @@ const AgentCenterListPage: React.FC = () => {
         </div>
       ) : null}
     </div>
+    </SettingsPageWrapper>
   );
 };
 

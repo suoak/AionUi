@@ -17,6 +17,7 @@
  * overrides. The full-page editor still renders builtin skills and prompts as
  * read-only so users can inspect what's bundled.
  */
+import SettingsPageWrapper from '../components/SettingsPageWrapper';
 import { Message } from '@arco-design/web-react';
 import { useAssistantEditor, useAssistantList } from '@/renderer/hooks/assistant';
 import { useManagedAgentRuntimeCatalog } from '@/renderer/hooks/agent/useManagedAgents';
@@ -217,6 +218,7 @@ const AssistantSettings: React.FC = () => {
   }, [assistants, editor, navigationState]);
 
   return (
+    <SettingsPageWrapper contentClassName='!max-w-none'>
     <div className='h-full w-full overflow-hidden bg-bg-0'>
       <div className='flex flex-col h-full w-full'>
         {messageContext}
@@ -288,6 +290,7 @@ const AssistantSettings: React.FC = () => {
         </div>
       </div>
     </div>
+    </SettingsPageWrapper>
   );
 };
 

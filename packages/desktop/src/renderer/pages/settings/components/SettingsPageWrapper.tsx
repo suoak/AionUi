@@ -20,6 +20,7 @@ import {
   Keyboard,
   Lightning,
   Protect,
+  People,
   LinkCloud,
   Puzzle,
   Remind,
@@ -53,6 +54,12 @@ export function getBuiltinSettingsNavItems(isDesktop: boolean, t: TranslateFn): 
       label: t('settings.agents', { defaultValue: 'Agent runtimes' }),
       icon: <Robot theme='outline' size='16' />,
       path: 'agent',
+    },
+    'agent-library': {
+      id: 'agent-library',
+      label: t('settings.agentLibrary', { defaultValue: 'Agent library' }),
+      icon: <People theme='outline' size='16' />,
+      path: 'agent-library',
     },
     skills: {
       id: 'skills',
@@ -203,7 +210,8 @@ const SettingsPageWrapper: React.FC<SettingsPageWrapperProps> = ({ children, cla
           {isMobile && (
             <div className='settings-mobile-top-nav'>
               {menuItems.map((item) => {
-                const active = pathname.includes(`/settings/${item.path}`);
+                const settingsPath = `/settings/${item.path}`;
+                const active = pathname === settingsPath || pathname.startsWith(`${settingsPath}/`);
                 return (
                   <button
                     key={item.path}

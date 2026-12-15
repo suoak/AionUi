@@ -1092,6 +1092,7 @@
   "hardwareAccelerationAutoDisabledTitle": "ハードウェアアクセラレーションを無効化しました",
   "modelSettingsApplyToSelected": "これらの設定は選択したすべてのモデルに適用され、後から個別に変更できます。",
   "agents": "エージェントランタイム",
+  "agentLibrary": "Agent library",
   "webui.featureChannelsDesc": "Telegram、Lark、DingTalk、WeChat を接続して、IM アプリから CSBU WorkMate とやり取りできます。",
   "modelProvider": "モデルプロバイダー",
   "assistants": "アシスタント",
