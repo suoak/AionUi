@@ -844,7 +844,7 @@
     "quickActionFeedback": "反馈问题",
     "useCliModel": "选择模型",
     "modelSwitchNotSupported": "首次连接后将显示可用模型列表。请先发送消息以连接并加载可用模型。",
-    "placeholder": "发消息、上传文件、打开文件夹、创建定时任务，或输入 / 唤起命令...",
+    "placeholder": "发消息、上传文件、打开文件夹或创建定时任务，输入 / 唤起命令…",
     "newConversation": "新会话"
   },
   "retainedOutput": {

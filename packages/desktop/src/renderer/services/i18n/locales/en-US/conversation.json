@@ -844,7 +844,7 @@
     "quickActionFeedback": "Report Issue",
     "useCliModel": "Select Model",
     "modelSwitchNotSupported": "Model list will be available after first connection. Send a message to connect and load available models.",
-    "placeholder": "Send a message, upload files, open a folder, create a scheduled task, or type / for commands...",
+    "placeholder": "Send a message, upload files, open a folder, or create a scheduled task. Type / for commands…",
     "newConversation": "New conversation"
   },
   "retainedOutput": {

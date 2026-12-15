@@ -126,6 +126,8 @@ const TasksBoardPage: React.FC = () => {
   const deepLinkTask = searchParams.get('task');
   const reviewTabRequested = searchParams.get('tab') === 'review';
   const isMobile = useLayoutContext()?.isMobile ?? false;
+  const boardHostRef = useRef<HTMLDivElement | null>(null);
+  const [boardNarrow, setBoardNarrow] = useState(isMobile);
   const [columns, setColumns] = useState<BoardItemColumns>(EMPTY_COLUMNS);
   const [source, setSource] = useState<DataSource>('board');
   const [loadState, setLoadState] = useState<LoadState>('loading');
@@ -135,6 +137,29 @@ const TasksBoardPage: React.FC = () => {
   const [selectedId, setSelectedId] = useState<string | null>(deepLinkTask);
   const [dragItemId, setDragItemId] = useState<string | null>(null);
   const view = searchParams.get('view') === 'list' ? 'list' : 'board';
+  useEffect(() => {
+    if (view !== 'board') {
+      setBoardNarrow(isMobile);
+      return;
+    }
+    // 2×2 only when the board host cannot fit four readable columns (~200px each + gaps).
+    // At 1280 with the app sider open the host is ~1000px — keep one equal-width row.
+    const update = () => {
+      const hostW = boardHostRef.current?.clientWidth ?? 0;
+      setBoardNarrow(isMobile || (hostW > 0 && hostW < 880));
+    };
+    const raf = requestAnimationFrame(update);
+    const host = boardHostRef.current;
+    const ro = host && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    if (host && ro) ro.observe(host);
+    window.addEventListener('resize', update);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro?.disconnect();
+      window.removeEventListener('resize', update);
+    };
+  }, [isMobile, view]);
+
   const [refreshKey, setRefreshKey] = useState(0);
   const [importOpen, setImportOpen] = useState(false);
   const [newTaskOpen, setNewTaskOpen] = useState(searchParams.get('new') === '1');
@@ -593,12 +618,14 @@ const TasksBoardPage: React.FC = () => {
           onDragCancel={() => setDragItemId(null)}
         >
           <div
+            ref={boardHostRef}
             className={classNames(
-              'flex-1 min-h-0 min-w-0 box-border',
-              // Narrow: 2×2 so every lane is fully on screen. Wide: one equal-width row.
-              isMobile || visibleLanes.length > 4
-                ? 'grid grid-cols-2 gap-8px overflow-y-auto px-12px pb-16px md:px-40px md:pb-24px'
-                : 'flex gap-10px overflow-x-hidden overflow-y-hidden px-12px pb-24px md:px-24px'
+              'tasks-board-lanes flex-1 min-h-0 min-w-0 box-border px-12px pb-16px md:px-24px md:pb-24px',
+              // One row of equal lanes when there is room; 2×2 only when the host is too narrow (e.g. 700).
+              boardNarrow || visibleLanes.length > 4
+                ? 'grid grid-cols-2 gap-8px overflow-y-auto'
+                : 'flex gap-10px overflow-x-hidden overflow-y-hidden'
+
             )}
           >
             {visibleLanes.map((lane) => (
@@ -606,7 +633,8 @@ const TasksBoardPage: React.FC = () => {
                 key={lane}
                 lane={lane}
                 dragItem={dragItem}
-                stacked={isMobile || visibleLanes.length > 4}
+                stacked={boardNarrow || visibleLanes.length > 4}
+
               >
                 <header className='shrink-0 flex items-center justify-between gap-8px px-12px pt-10px pb-8px min-w-0'>
                   <span className='text-13px font-medium text-t-primary truncate min-w-0'>
