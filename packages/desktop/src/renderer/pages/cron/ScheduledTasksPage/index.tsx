@@ -128,7 +128,7 @@ const ScheduledTasksPage: React.FC = () => {
           isMobile ? 'px-16px pt-14px pb-14px' : 'px-12px pt-14px pb-14px md:px-40px md:pt-32px md:pb-16px'
         )}
       >
-        <div className='mx-auto w-full max-w-800px box-border'>
+        <div className='w-full box-border'>
           <SettingsPageHeader
             sticky={false}
             data-testid='scheduled-tasks-header'
@@ -167,7 +167,7 @@ const ScheduledTasksPage: React.FC = () => {
       >
         <div
           className={classNames(
-            'mx-auto flex w-full max-w-800px box-border flex-col',
+            'flex w-full box-border flex-col',
             isMobile ? 'gap-14px' : 'gap-16px'
           )}
         >

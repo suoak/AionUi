@@ -110,6 +110,17 @@
   align-items: flex-start;
   flex-shrink: 0;
   pointer-events: none;
+  /* Resting ticks read as a dead dotted strip; reveal only while the rail is
+     hovered or focused so jump targets stay available without chrome noise. */
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.rail:hover .ticks,
+.rail:focus-within .ticks,
+.viewport:hover .ticks,
+.viewport:focus-within .ticks {
+  opacity: 1;
 }
 
 /* At rest the ticks are deliberately short, so the lifted selection stands out
@@ -155,6 +166,14 @@
   align-items: flex-start;
   gap: 2px;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease;
+}
+
+.rail:hover .scrollHint,
+.rail:focus-within .scrollHint,
+.viewport:hover .scrollHint {
+  opacity: 1;
 }
 
 /* Anchored to the viewport's top edge, so the group grows upward away from it. */

@@ -1385,7 +1385,7 @@
       }
     },
     "openScheduled": "定时任务",
-    "emptyColumnHint": "此列暂无工作项。可新建任务或打开定时任务。",
+    "emptyColumnHint": "此列暂无工作项",
     "lanes": {
       "todo": "待办",
       "in_progress": "进行中",

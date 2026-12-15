@@ -10,6 +10,7 @@ import useSWR, { mutate } from 'swr';
 import SkillUsedByStack, { getAssistantsUsingSkill } from './SkillUsedByStack';
 import SettingsPageWrapper from '../components/SettingsPageWrapper';
 import SettingsPageHeader from '../components/SettingsPageHeader';
+import EmptyState from '@/renderer/components/design/EmptyState';
 import TalkToButlerButton from '@/renderer/components/base/TalkToButlerButton';
 import { WorkMateSearchInput } from '@/renderer/components/base';
 import { formatDateTime } from '@/renderer/services/i18n/format';
@@ -981,12 +982,21 @@ const SkillsHubSettings: React.FC<SkillsHubSettingsProps> = ({ withWrapper = tru
           ))}
         </div>
       ) : (
-        <div className='text-center text-t-secondary text-13px py-40px bg-fill-1 rd-12px border border-border-2 border-dashed'>
-          {loading
-            ? t('common.loading', { defaultValue: 'Please wait...' })
-            : t('settings.skillsHub.noSkills', {
+        <div className='flex min-h-220px items-center justify-center rounded-12px border border-dashed border-border-2 bg-fill-1'>
+          {loading ? (
+            <div className='text-13px text-t-secondary py-40px'>{t('common.loading', { defaultValue: 'Please wait...' })}</div>
+          ) : (
+            <EmptyState
+              icon={Lightning}
+              title={t('settings.skillsHub.noSkills', {
                 defaultValue: 'No skills found. Import some to get started.',
               })}
+              action={{
+                label: t('settings.skillsHub.manualImport', { defaultValue: 'Import Skills' }),
+                onClick: handleManualImport,
+              }}
+            />
+          )}
         </div>
       )}
     </div>
@@ -1004,8 +1014,12 @@ const SkillsHubSettings: React.FC<SkillsHubSettingsProps> = ({ withWrapper = tru
         {officialSkills.length > 0 ? (
           <div className='flex flex-col gap-8px rounded-12px border border-border-2 bg-2 p-8px md:rounded-14px md:p-10px'>
             {filteredOfficialSkills.length === 0 && (
-              <div className='text-center text-t-secondary text-13px py-32px bg-fill-1 rd-12px border border-border-2 border-dashed'>
-                {t('settings.skillsHub.noSearchResults', { defaultValue: 'No matching skills.' })}
+              <div className='flex min-h-120px items-center justify-center rounded-12px border border-dashed border-border-2 bg-fill-1'>
+                <EmptyState
+                  icon={Lightning}
+                  size='compact'
+                  title={t('settings.skillsHub.noSearchResults', { defaultValue: 'No matching skills.' })}
+                />
               </div>
             )}
             {filteredOfficialSkills.map((skill) =>
@@ -1013,10 +1027,16 @@ const SkillsHubSettings: React.FC<SkillsHubSettingsProps> = ({ withWrapper = tru
             )}
           </div>
         ) : (
-          <div className='text-center text-t-secondary text-13px py-40px bg-fill-1 rd-12px border border-border-2 border-dashed'>
-            {loading
-              ? t('common.loading', { defaultValue: 'Please wait...' })
-              : t('settings.skillsHub.officialSkillsEmpty', { defaultValue: 'No official skills available.' })}
+          <div className='flex min-h-180px items-center justify-center rounded-12px border border-dashed border-border-2 bg-fill-1'>
+            {loading ? (
+              <div className='text-13px text-t-secondary py-40px'>{t('common.loading', { defaultValue: 'Please wait...' })}</div>
+            ) : (
+              <EmptyState
+                icon={Lightning}
+                size='compact'
+                title={t('settings.skillsHub.officialSkillsEmpty', { defaultValue: 'No official skills available.' })}
+              />
+            )}
           </div>
         )}
       </div>

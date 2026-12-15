@@ -34,6 +34,8 @@ import { formatAgentCenterError } from './agentCenterErrors';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import AppPageShell from '@/renderer/components/layout/AppPageShell';
+import SettingsPageHeader from '@/renderer/pages/settings/components/SettingsPageHeader';
 import CapabilityDefaultsFields from './CapabilityDefaultsFields';
 import CapabilityTogglePicker from './CapabilityTogglePicker';
 import ConversationStartersFields from './ConversationStartersFields';
@@ -41,7 +43,7 @@ import AgentWorkflowDefinitionFields from './AgentWorkflowDefinitionFields';
 import AgentWorkflowTemplatePicker from './AgentWorkflowTemplatePicker';
 import { INHERIT_MCP_COPY_KEYS } from './mcpPolicyCopy';
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 
 /**
  * ChatGPT-inspired agent workflow (WorkMate voice, not UI clone):
@@ -577,18 +579,20 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
   };
 
   return (
-    <div className='h-full overflow-auto p-24px max-w-720px'>
+    <AppPageShell data-testid='agent-center-wizard'>
       {messageContext}
-      <Button type='text' className='!px-0 mb-8px' onClick={() => navigate('/agents')}>
-        ← {t('agent.agentCenter.wizard.back')}
-      </Button>
-      <Title heading={4} className='!mb-4px'>
-        {mode === 'create' ? t('agent.agentCenter.wizard.createTitle') : t('agent.agentCenter.wizard.editTitle')}
-      </Title>
-      <Text type='secondary' className='mb-16px block'>
-        {t('agent.agentCenter.wizard.intro')}
-      </Text>
+      <div className='flex flex-col gap-16px'>
+        <SettingsPageHeader
+          sticky={false}
+          data-testid='agent-center-wizard-header'
+          onBack={() => navigate('/agents')}
+          backLabel={t('agent.agentCenter.wizard.back')}
+          backTestId='agent-center-wizard-back'
+          title={mode === 'create' ? t('agent.agentCenter.wizard.createTitle') : t('agent.agentCenter.wizard.editTitle')}
+          description={t('agent.agentCenter.wizard.intro')}
+        />
 
+      <div className='w-full max-w-720px'>
       <WorkMateSteps current={step} className='mb-8px' size='small'>
         {stepTitles.map((title) => (
           <WorkMateSteps.Step key={title} title={title} />
@@ -960,7 +964,9 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
           )}
         </div>
       </div>
-    </div>
+      </div>
+      </div>
+    </AppPageShell>
   );
 };
 

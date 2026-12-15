@@ -1385,7 +1385,7 @@
       }
     },
     "openScheduled": "排程任務",
-    "emptyColumnHint": "此欄暫無工作項。可新增任務或開啟排程任務。",
+    "emptyColumnHint": "此欄暫無工作項",
     "lanes": {
       "todo": "待辦",
       "in_progress": "進行中",

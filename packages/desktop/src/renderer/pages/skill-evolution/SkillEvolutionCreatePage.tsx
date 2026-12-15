@@ -5,8 +5,10 @@ import type { ExperienceVisibility, SkillEvolutionTrajectoryOverview } from '@/c
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import AppPageShell from '@/renderer/components/layout/AppPageShell';
+import SettingsPageHeader from '@/renderer/pages/settings/components/SettingsPageHeader';
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 const TextArea = Input.TextArea;
 
 const SkillEvolutionCreatePage: React.FC = () => {
@@ -162,19 +164,20 @@ const SkillEvolutionCreatePage: React.FC = () => {
   };
 
   return (
-    <div className='h-full overflow-auto p-24px max-w-880px'>
+    <AppPageShell data-testid='skill-evolution-create'>
       {messageContext}
-      <Button type='text' className='!px-0 mb-8px' onClick={() => navigate('/skill-evolution')}>
-        {t('agent.skillEvolution.create.back')}
-      </Button>
-      <Title heading={4} className='!mb-4px'>
-        {t('agent.skillEvolution.page.distill')}
-      </Title>
-      <Text type='secondary' className='block mb-16px'>
-        {t('agent.skillEvolution.create.intro')}
-      </Text>
+      <div className='flex flex-col gap-16px'>
+        <SettingsPageHeader
+          sticky={false}
+          data-testid='skill-evolution-create-header'
+          onBack={() => navigate('/skill-evolution')}
+          backLabel={t('agent.skillEvolution.create.back')}
+          backTestId='skill-evolution-create-back'
+          title={t('agent.skillEvolution.page.distill')}
+          description={t('agent.skillEvolution.create.intro')}
+        />
 
-      <div className='flex flex-col gap-12px'>
+      <div className='w-full max-w-880px flex flex-col gap-12px'>
         <div>
           <Text className='text-12px'>{t('agent.skillEvolution.create.pickConversation')}</Text>
           <Select
@@ -315,7 +318,8 @@ const SkillEvolutionCreatePage: React.FC = () => {
           </Button>
         </div>
       </div>
-    </div>
+      </div>
+    </AppPageShell>
   );
 };
 

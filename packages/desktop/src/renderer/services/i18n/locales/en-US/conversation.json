@@ -1385,7 +1385,7 @@
       }
     },
     "openScheduled": "Scheduled",
-    "emptyColumnHint": "No work items here yet. Create a task or open Scheduled.",
+    "emptyColumnHint": "No items yet",
     "lanes": {
       "todo": "To do",
       "in_progress": "In progress",

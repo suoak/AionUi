@@ -11,10 +11,12 @@ import {
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
+import AppPageShell from '@/renderer/components/layout/AppPageShell';
+import SettingsPageHeader from '@/renderer/pages/settings/components/SettingsPageHeader';
 import { formatAgentCenterError } from './agentCenterErrors';
 import { mcpPolicyChip } from './mcpPolicyCopy';
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 const ACTIVE_WORKFLOW_REFRESH_MS = 3000;
 const IDLE_WORKFLOW_REFRESH_MS = 15000;
 
@@ -332,19 +334,85 @@ const AgentCenterDetailPage: React.FC = () => {
 
   if (!id) {
     return (
-      <div className='p-24px'>
+      <AppPageShell data-testid='agent-center-detail'>
         <Text type='secondary'>{t('agent.agentCenter.detail.missingId')}</Text>
-      </div>
+      </AppPageShell>
     );
   }
 
-  return (
-    <div className='h-full overflow-auto p-24px max-w-880px' data-testid='agent-center-detail'>
-      {messageContext}
-      <Button type='text' className='!px-0 mb-8px' onClick={() => navigate('/agents')}>
-        ← {t('agent.agentCenter.wizard.back')}
-      </Button>
+  const headerTitle = detail?.assistant.profile.name ?? t('agent.agentCenter.title');
+  const headerDescription =
+    detail?.assistant.profile.description ||
+    (!loading && !loadError && !detail
+      ? t('agent.agentCenter.detail.notFound')
+      : t('agent.agentCenter.detail.noDescription'));
 
+  return (
+    <AppPageShell data-testid='agent-center-detail'>
+      {messageContext}
+      <div className='flex flex-col gap-16px'>
+        <SettingsPageHeader
+          sticky={false}
+          data-testid='agent-center-detail-header'
+          onBack={() => navigate('/agents')}
+          backLabel={t('agent.agentCenter.wizard.back')}
+          backTestId='agent-center-detail-back'
+          title={headerTitle}
+          description={
+            detail ? (
+              <span className='flex flex-col gap-8px'>
+                <span>{headerDescription}</span>
+                {chips.length ? (
+                  <span className='flex flex-wrap gap-6px'>
+                    {chips.map((c) => (
+                      <Tag key={c} size='small' color='arcoblue'>
+                        {c}
+                      </Tag>
+                    ))}
+                  </span>
+                ) : null}
+              </span>
+            ) : (
+              headerDescription
+            )
+          }
+          actions={
+            detail ? (
+              <>
+                <Button type='primary' loading={busy} onClick={() => void handleTryRun()}>
+                  {t('agent.agentCenter.list.tryRun')}
+                </Button>
+                {detail.meta.status === 'published' ? (
+                  <Tooltip content={t('agent.agentCenter.detail.fanoutTooltip')}>
+                    <Button loading={busy} onClick={handleFanoutTrial} data-testid='agent-center-fanout-trial'>
+                      {t('agent.agentCenter.detail.fanout')}
+                      <Tag size='small' color='orangered' className='ms-6px'>
+                        {t('common.beta')}
+                      </Tag>
+                    </Button>
+                  </Tooltip>
+                ) : null}
+                <Button loading={busy} onClick={handleEdit}>
+                  {t('agent.agentCenter.list.edit')}
+                </Button>
+                {detail.meta.status === 'draft' || detail.meta.status === 'published' ? (
+                  <Button loading={busy} onClick={() => void handlePublish()}>
+                    {detail.meta.status === 'draft'
+                      ? t('agent.agentCenter.list.publish')
+                      : t('agent.agentCenter.detail.republish')}
+                  </Button>
+                ) : null}
+                {detail.meta.status === 'published' ? (
+                  <Button status='danger' loading={busy} onClick={handleUnpublish}>
+                    {t('agent.agentCenter.actions.unpublish')}
+                  </Button>
+                ) : null}
+              </>
+            ) : undefined
+          }
+        />
+
+      <div className='w-full max-w-880px'>
       {loading && <Text type='secondary'>{t('agent.agentCenter.list.loading')}</Text>}
       {!loading && loadError && (
         <div className='mb-12px flex items-center justify-between gap-12px'>
@@ -354,57 +422,9 @@ const AgentCenterDetailPage: React.FC = () => {
           </Button>
         </div>
       )}
-      {!loading && !loadError && !detail && <Text type='secondary'>{t('agent.agentCenter.detail.notFound')}</Text>}
 
       {detail ? (
         <>
-          <div className='flex items-start justify-between gap-12px flex-wrap mb-16px'>
-            <div className='min-w-0'>
-              <Title heading={4} className='!mb-4px'>
-                {detail.assistant.profile.name}
-              </Title>
-              <Text type='secondary' className='block mb-8px'>
-                {detail.assistant.profile.description || t('agent.agentCenter.detail.noDescription')}
-              </Text>
-              <div className='flex flex-wrap gap-6px'>
-                {chips.map((c) => (
-                  <Tag key={c} size='small' color='arcoblue'>
-                    {c}
-                  </Tag>
-                ))}
-              </div>
-            </div>
-            <div className='flex gap-8px flex-wrap shrink-0'>
-              <Button type='primary' loading={busy} onClick={() => void handleTryRun()}>
-                {t('agent.agentCenter.list.tryRun')}
-              </Button>
-              {detail.meta.status === 'published' ? (
-                <Tooltip content={t('agent.agentCenter.detail.fanoutTooltip')}>
-                  <Button loading={busy} onClick={handleFanoutTrial} data-testid='agent-center-fanout-trial'>
-                    {t('agent.agentCenter.detail.fanout')}
-                    <Tag size='small' color='orangered' className='ms-6px'>
-                      {t('common.beta')}
-                    </Tag>
-                  </Button>
-                </Tooltip>
-              ) : null}
-              <Button loading={busy} onClick={handleEdit}>
-                {t('agent.agentCenter.list.edit')}
-              </Button>
-              {detail.meta.status === 'draft' || detail.meta.status === 'published' ? (
-                <Button loading={busy} onClick={() => void handlePublish()}>
-                  {detail.meta.status === 'draft'
-                    ? t('agent.agentCenter.list.publish')
-                    : t('agent.agentCenter.detail.republish')}
-                </Button>
-              ) : null}
-              {detail.meta.status === 'published' ? (
-                <Button status='danger' loading={busy} onClick={handleUnpublish}>
-                  {t('agent.agentCenter.actions.unpublish')}
-                </Button>
-              ) : null}
-            </div>
-          </div>
 
           <div className='grid grid-cols-1 lg:grid-cols-2 gap-16px mb-16px'>
             <div className='rounded-8px border border-[var(--color-border-2)] p-16px'>
@@ -765,7 +785,9 @@ const AgentCenterDetailPage: React.FC = () => {
           </div>
         </>
       ) : null}
-    </div>
+      </div>
+      </div>
+    </AppPageShell>
   );
 };
 

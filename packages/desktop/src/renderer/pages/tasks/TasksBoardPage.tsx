@@ -93,7 +93,7 @@ const DroppableLane: React.FC<{
       data-testid={`tasks-board-lane-${lane}`}
       data-drop-allowed={dragItem === null ? undefined : String(allowed)}
       className={classNames(
-        'shrink-0 w-260px min-h-0 flex flex-col rd-10px bg-fill-1 box-border border-2 border-solid border-transparent',
+        'shrink-0 w-[200px] md:w-[260px] min-h-0 flex flex-col rd-10px bg-fill-1 box-border border-2 border-solid border-transparent overflow-hidden',
         dragFrom !== null && dragFrom !== lane && !allowed && 'opacity-50',
         isOver && allowed && 'border-[rgb(var(--primary-6))]'
       )}
@@ -590,8 +590,8 @@ const TasksBoardPage: React.FC = () => {
         >
           <div
             className={classNames(
-              'flex-1 min-h-0 flex gap-12px overflow-x-auto overflow-y-hidden box-border',
-              isMobile ? 'px-16px pb-16px' : 'px-40px pb-24px'
+              'flex-1 min-h-0 min-w-0 flex gap-12px overflow-x-auto overflow-y-hidden box-border',
+              isMobile ? 'px-12px pb-16px' : 'px-16px pb-24px md:px-40px'
             )}
           >
             {visibleLanes.map((lane) => (
@@ -608,9 +608,9 @@ const TasksBoardPage: React.FC = () => {
                   {lanes[lane].length === 0 ? (
                     <EmptyState
                       size='compact'
-                      className='py-16px'
+                      className='py-16px px-4px'
                       title={t('conversation.taskBoard.emptyColumnHint', {
-                        defaultValue: 'No work items here yet. Create a task or open Scheduled.',
+                        defaultValue: 'No items yet',
                       })}
                     />
                   ) : (
