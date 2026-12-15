@@ -78,21 +78,28 @@ const ExtensionCard: React.FC<{
             <Tag size='small' bordered>
               <bdi>{t('settings.extensionsPage.version', { version: ext.version })}</bdi>
             </Tag>
-            <Tag size='small' color='arcoblue' data-testid='extension-source'>
-              {isKnownSource(ext.source)
-                ? t(`settings.extensionsPage.source.${ext.source}`)
-                : t('settings.extensionsPage.source.other', { source: ext.source })}
-            </Tag>
+            {ext.source !== 'builtin' ? (
+              <Tag size='small' color='arcoblue' data-testid='extension-source'>
+                {isKnownSource(ext.source)
+                  ? t(`settings.extensionsPage.source.${ext.source}`)
+                  : t('settings.extensionsPage.source.other', { source: ext.source })}
+              </Tag>
+            ) : null}
             {perm.view?.riskLevel ? (
               <Tag size='small' color={RISK_COLOR[perm.view.riskLevel]} data-testid='extension-risk'>
                 {t(`settings.extensionsPage.risk.${perm.view.riskLevel}`)}
               </Tag>
             ) : null}
           </div>
-          <div className='mt-2px text-12px text-t-tertiary font-mono truncate' dir='ltr'>
-            {ext.name}
-          </div>
-          {ext.description ? <div className='mt-6px text-13px text-t-secondary'>{ext.description}</div> : null}
+          {ext.description ? (
+            <div className='mt-6px text-13px text-t-secondary' title={ext.name}>
+              {ext.description}
+            </div>
+          ) : (
+            <div className='mt-2px text-12px text-t-tertiary truncate' title={ext.name} dir='ltr'>
+              {ext.name}
+            </div>
+          )}
         </div>
         <Switch
           checked={ext.enabled}
@@ -103,15 +110,15 @@ const ExtensionCard: React.FC<{
         />
       </div>
 
-      <div className='text-12px text-t-secondary' data-testid='extension-contributions'>
-        {!ext.enabled
-          ? t('settings.extensionsPage.contributions.hiddenWhileOff')
-          : listed.length === 0
-            ? t('settings.extensionsPage.contributions.none')
+      {!ext.enabled || listed.length > 0 ? (
+        <div className='text-12px text-t-secondary' data-testid='extension-contributions'>
+          {!ext.enabled
+            ? t('settings.extensionsPage.contributions.hiddenWhileOff')
             : listed
                 .map((kind) => t(`settings.extensionsPage.contributions.${kind}`, { count: counts?.[kind] ?? 0 }))
                 .join(t('settings.extensionsPage.contributions.separator'))}
-      </div>
+        </div>
+      ) : null}
 
       {error ? (
         <Alert
