@@ -16,7 +16,6 @@ import {
   Computer,
   Earth,
   Inbox,
-  Info,
   Iphone,
   Keyboard,
   Lightning,
@@ -135,7 +134,6 @@ export function getBuiltinSettingsNavItems(isDesktop: boolean, t: TranslateFn): 
       icon: <Inbox theme='outline' size='16' />,
       path: 'archived',
     },
-    about: { id: 'about', label: t('settings.about'), icon: <Info theme='outline' size='16' />, path: 'about' },
   };
 
   return getVisibleBuiltinSettingsTabIds(isDesktop).map((id) => builtinMap[id]);
