@@ -41,13 +41,23 @@ const WorkflowRunErrorText: React.FC<{
 }> = ({ error, className, testId, withStatusLabel }) => {
   const { t } = useTranslation();
   const summary = summarizeWorkflowRunError(error);
-  if (!summary.message) return null;
+  if (!summary.message && !summary.code) return null;
+  const localized =
+    summary.code === 'overloaded'
+      ? t('agent.agentCenter.workflowRuns.providerErrors.overloaded')
+      : summary.code === 'rate_limited'
+        ? t('agent.agentCenter.workflowRuns.providerErrors.rateLimited')
+        : summary.code === 'invalid_api_key'
+          ? t('agent.agentCenter.workflowRuns.providerErrors.invalidApiKey')
+          : summary.code === 'local_test_failure'
+            ? t('agent.agentCenter.workflowRuns.providerErrors.localTestFailure')
+            : summary.message;
   const text =
     withStatusLabel && summary.status
-      ? t('agent.agentCenter.workflowRuns.failedWithStatus', { status: summary.status, message: summary.message })
+      ? t('agent.agentCenter.workflowRuns.failedWithStatus', { status: summary.status, message: localized })
       : summary.status
-        ? `${summary.message} (HTTP ${summary.status})`
-        : summary.message;
+        ? `${localized} (HTTP ${summary.status})`
+        : localized;
   return (
     <Text type='error' className={className} data-testid={testId} title={error ?? undefined}>
       {text}
@@ -830,7 +840,6 @@ const AgentCenterDetailPage: React.FC = () => {
                             ? t('agent.agentCenter.workflowRuns.publishedRevision', { revision: run.revision })
                             : t('agent.agentCenter.workflowRuns.draftRevision')}
                         </Tag>
-                        <Text className='text-12px'>{run.id}</Text>
                       </div>
                       <Text type='secondary' className='text-12px'>
                         {new Date(run.updated_at).toLocaleString()}

@@ -250,7 +250,13 @@
         "rejected": "Abgelehnt",
         "failed": "Fehlgeschlagen"
       },
-      "failedWithStatus": "Fehlgeschlagen (HTTP {{status}}): {{message}}"
+      "failedWithStatus": "Fehlgeschlagen (HTTP {{status}}): {{message}}",
+      "providerErrors": {
+        "overloaded": "Der Modellanbieter ist vorübergehend überlastet. Versuchen Sie es gleich erneut.",
+        "rateLimited": "Der Modellanbieter hat die Anfrage begrenzt. Versuchen Sie es später erneut.",
+        "invalidApiKey": "Der API-Schlüssel ist ungültig oder fehlt.",
+        "localTestFailure": "Der lokale Testanbieter hat diesen Lauf fehlschlagen lassen."
+      }
     },
     "actions": {
       "unpublish": "Veröffentlichung zurücknehmen"

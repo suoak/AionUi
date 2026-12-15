@@ -250,7 +250,13 @@
         "rejected": "거부됨",
         "failed": "실패"
       },
-      "failedWithStatus": "실패(HTTP {{status}}): {{message}}"
+      "failedWithStatus": "실패(HTTP {{status}}): {{message}}",
+      "providerErrors": {
+        "overloaded": "모델 제공자가 일시적으로 과부하 상태입니다. 잠시 후 다시 시도하세요.",
+        "rateLimited": "모델 제공자가 요청을 제한했습니다. 나중에 다시 시도하세요.",
+        "invalidApiKey": "API 키가 잘못되었거나 없습니다.",
+        "localTestFailure": "로컬 테스트 제공자가 이 실행에 실패했습니다."
+      }
     },
     "actions": {
       "unpublish": "게시 취소"

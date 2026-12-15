@@ -118,7 +118,7 @@ type ConfirmConfig = Parameters<typeof Modal.confirm>[0];
 
 const renderDetail = async () => {
   render(<AgentCenterDetailPage />);
-  await screen.findByText('awrun-1');
+  await screen.findByTestId('agent-run-pipeline');
 };
 
 beforeEach(() => {
@@ -218,7 +218,7 @@ describe('AgentCenterDetailPage workflow refresh', () => {
     await act(async () => vi.advanceTimersByTimeAsync(3000));
 
     expect(mocks.listRuns).toHaveBeenCalledTimes(2);
-    expect(screen.getByText('awrun-1')).toBeInTheDocument();
+    expect(screen.getByTestId('agent-run-pipeline')).toBeInTheDocument();
     expect(screen.getByText('agent.agentCenter.workflowRuns.status.running')).toBeInTheDocument();
   });
 

@@ -250,7 +250,13 @@
         "rejected": "ردشده",
         "failed": "ناموفق"
       },
-      "failedWithStatus": "ناموفق (HTTP {{status}}): {{message}}"
+      "failedWithStatus": "ناموفق (HTTP {{status}}): {{message}}",
+      "providerErrors": {
+        "overloaded": "ارائه‌دهنده مدل موقتاً بیش‌ازحد بارگذاری شده است. کمی بعد دوباره تلاش کنید.",
+        "rateLimited": "ارائه‌دهنده مدل این درخواست را محدود کرده است. بعداً دوباره تلاش کنید.",
+        "invalidApiKey": "کلید API نامعتبر است یا وجود ندارد.",
+        "localTestFailure": "ارائه‌دهنده آزمایشی محلی این اجرا را ناموفق کرد."
+      }
     },
     "actions": {
       "unpublish": "لغو انتشار"

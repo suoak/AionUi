@@ -250,7 +250,13 @@
         "rejected": "Rechazado",
         "failed": "Error"
       },
-      "failedWithStatus": "Error (HTTP {{status}}): {{message}}"
+      "failedWithStatus": "Error (HTTP {{status}}): {{message}}",
+      "providerErrors": {
+        "overloaded": "El proveedor del modelo está temporalmente sobrecargado. Inténtalo de nuevo en un momento.",
+        "rateLimited": "El proveedor del modelo limitó esta solicitud. Inténtalo más tarde.",
+        "invalidApiKey": "La clave API no es válida o falta.",
+        "localTestFailure": "El proveedor de prueba local falló en esta ejecución."
+      }
     },
     "actions": {
       "unpublish": "Retirar publicación"

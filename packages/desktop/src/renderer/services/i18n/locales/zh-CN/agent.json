@@ -250,7 +250,13 @@
         "rejected": "已拒绝",
         "failed": "失败"
       },
-      "failedWithStatus": "运行失败（HTTP {{status}}）：{{message}}"
+      "failedWithStatus": "运行失败（HTTP {{status}}）：{{message}}",
+      "providerErrors": {
+        "overloaded": "模型服务暂时过载，请稍后再试。",
+        "rateLimited": "模型服务触发了限流，请稍后再试。",
+        "invalidApiKey": "API 密钥无效或未配置。",
+        "localTestFailure": "本地测试服务未能完成本次运行。"
+      }
     },
     "actions": {
       "unpublish": "撤销发布"

@@ -250,7 +250,13 @@
         "rejected": "Reddedildi",
         "failed": "Başarısız"
       },
-      "failedWithStatus": "Başarısız (HTTP {{status}}): {{message}}"
+      "failedWithStatus": "Başarısız (HTTP {{status}}): {{message}}",
+      "providerErrors": {
+        "overloaded": "Model sağlayıcısı geçici olarak aşırı yüklü. Biraz sonra yeniden deneyin.",
+        "rateLimited": "Model sağlayıcısı bu isteği sınırladı. Daha sonra yeniden deneyin.",
+        "invalidApiKey": "API anahtarı geçersiz veya eksik.",
+        "localTestFailure": "Yerel test sağlayıcısı bu çalıştırmayı başarısız kıldı."
+      }
     },
     "actions": {
       "unpublish": "Yayından kaldır"

@@ -250,7 +250,13 @@
         "rejected": "Refusé",
         "failed": "Échec"
       },
-      "failedWithStatus": "Échec (HTTP {{status}}) : {{message}}"
+      "failedWithStatus": "Échec (HTTP {{status}}) : {{message}}",
+      "providerErrors": {
+        "overloaded": "Le fournisseur de modèle est temporairement surchargé. Réessayez dans un instant.",
+        "rateLimited": "Le fournisseur de modèle a limité cette requête. Réessayez plus tard.",
+        "invalidApiKey": "La clé API est invalide ou manquante.",
+        "localTestFailure": "Le fournisseur de test local a fait échouer cette exécution."
+      }
     },
     "actions": {
       "unpublish": "Annuler la publication"

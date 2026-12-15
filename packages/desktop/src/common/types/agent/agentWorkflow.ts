@@ -227,21 +227,38 @@ export const getPipelineStagesForRun = (run: RunForPipeline): PipelineRunStage[]
 const READABLE_OUTPUT_KEYS = ['content', 'text', 'result', 'message', 'output'] as const;
 const OUTPUT_METADATA_KEYS: ReadonlySet<string> = new Set(['conversation_id', 'turn_id', 'execution_id', 'message_id']);
 
-/**
- * Readable text for a stored run or step output. Agent steps store
- * `{ conversation_id, turn_id, content }`; only the content is shown.
- * Returns undefined when there is nothing readable (for example only ids).
- */
+/** Strip local-provider wrappers and collapse clearly duplicated filler words for the default view. */
+export const presentWorkflowOutputText = (raw: string): string => {
+  let text = raw.trim();
+  if (!text) return text;
+  text = text.replace(/^Local test endpoint reply to:\s*/i, '');
+  // Collapse a single word/token repeated many times (e.g. "counting counting …").
+  text = text.replace(
+    /(?:^|[\s.])((?:[A-Za-z\u4e00-\u9fff]{2,}|[A-Za-z]{3,}))(?:\s+\1){4,}(?=$|[\s.])/g,
+    (match, word) => {
+      const prefix = match.startsWith(' ') || match.startsWith('.') ? match[0] : '';
+      const count = match
+        .trim()
+        .split(/\s+/)
+        .filter((part) => part === word).length;
+      return `${prefix}${word} ×${count}`;
+    }
+  );
+  // Drop a trailing collapsed filler block the local stub appends after the real reply.
+  text = text.replace(/\s*\.\s+\S+\s*×\d+\s*$/, '');
+  return text.trim();
+};
+
 export const getReadableWorkflowOutput = (output: unknown): string | undefined => {
   if (output === undefined || output === null) return undefined;
-  if (typeof output === 'string') return output.trim() ? output : undefined;
+  if (typeof output === 'string') return output.trim() ? presentWorkflowOutputText(output) : undefined;
   if (typeof output === 'number' || typeof output === 'boolean') return String(output);
   if (Array.isArray(output)) return output.length ? JSON.stringify(output, null, 2) : undefined;
   if (typeof output === 'object') {
     const record = output as Record<string, unknown>;
     for (const key of READABLE_OUTPUT_KEYS) {
       const value = record[key];
-      if (typeof value === 'string' && value.trim()) return value;
+      if (typeof value === 'string' && value.trim()) return presentWorkflowOutputText(value);
     }
     const rest = Object.fromEntries(Object.entries(record).filter(([key]) => !OUTPUT_METADATA_KEYS.has(key)));
     if ('decision' in rest && Object.keys(rest).every((key) => key === 'decision' || key === 'comment')) {

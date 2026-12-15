@@ -9,21 +9,42 @@ export type WorkflowRunErrorSummary = {
   message: string;
   /** HTTP status reported by the provider, when the error names one. */
   status?: number;
+  /** Known provider error code used for localization, when recognized. */
+  code?: 'overloaded' | 'invalid_api_key' | 'rate_limited' | 'local_test_failure';
 };
 
 const INTERNAL_PREFIX = /^(?:[\w.-]+ agent error:\s*)?(?:provider error:\s*)?/i;
 const API_STATUS = /API error (\d{3})\s*:?\s*/i;
+const LOCAL_TEST_PREFIX = /^Local test endpoint(?: is)?\s*/i;
 
-function readJsonMessage(payload: unknown): string | undefined {
-  if (typeof payload === 'string') return payload.trim() || undefined;
-  if (!payload || typeof payload !== 'object') return undefined;
+function readJsonMessage(payload: unknown): { message?: string; code?: string } {
+  if (typeof payload === 'string') return { message: payload.trim() || undefined };
+  if (!payload || typeof payload !== 'object') return {};
   const record = payload as Record<string, unknown>;
-  for (const key of ['error', 'message', 'detail', 'error_description']) {
-    const value = record[key];
-    if (typeof value === 'string' && value.trim()) return value.trim();
-    const nested = readJsonMessage(value);
-    if (nested) return nested;
+  const nested = record.error && typeof record.error === 'object' ? (record.error as Record<string, unknown>) : record;
+  const message =
+    (typeof nested.message === 'string' && nested.message.trim()) ||
+    (typeof record.message === 'string' && record.message.trim()) ||
+    (typeof record.detail === 'string' && record.detail.trim()) ||
+    (typeof record.error_description === 'string' && record.error_description.trim()) ||
+    undefined;
+  const code =
+    (typeof nested.code === 'string' && nested.code.trim()) ||
+    (typeof record.code === 'string' && record.code.trim()) ||
+    undefined;
+  if (!message && nested.error) {
+    return readJsonMessage(nested.error);
   }
+  return { message, code };
+}
+
+function classifyKnownError(message: string, code?: string): WorkflowRunErrorSummary['code'] | undefined {
+  const lower = message.toLowerCase();
+  const codeLower = code?.toLowerCase();
+  if (codeLower === 'overloaded' || /\boverloaded\b/.test(lower)) return 'overloaded';
+  if (codeLower === 'rate_limited' || /\brate[- ]?limit/.test(lower)) return 'rate_limited';
+  if (codeLower === 'invalid_api_key' || /invalid api key/.test(lower)) return 'invalid_api_key';
+  if (/local test endpoint/.test(lower)) return 'local_test_failure';
   return undefined;
 }
 
@@ -38,10 +59,12 @@ export function summarizeWorkflowRunError(raw: string | null | undefined): Workf
   if (!text) return { message: '' };
   const jsonStart = text.search(/[{[]/);
   let message = text;
+  let code: string | undefined;
   if (jsonStart >= 0) {
     try {
       const extracted = readJsonMessage(JSON.parse(text.slice(jsonStart)));
-      if (extracted) message = extracted;
+      if (extracted.message) message = extracted.message;
+      code = extracted.code;
     } catch {
       // Not JSON: keep the original text.
     }
@@ -53,5 +76,18 @@ export function summarizeWorkflowRunError(raw: string | null | undefined): Workf
     if (rest) message = rest;
   }
   message = message.replace(INTERNAL_PREFIX, '').trim() || text;
-  return status ? { message, status } : { message };
+  const known = classifyKnownError(message, code);
+  // Drop local-test boilerplate from the default message; keep meaning via known code.
+  if (known === 'overloaded' || known === 'local_test_failure') {
+    message =
+      message
+        .replace(LOCAL_TEST_PREFIX, '')
+        .replace(/\(scripted failure\)/gi, '')
+        .trim() || message;
+  }
+  return {
+    message,
+    ...(status ? { status } : {}),
+    ...(known ? { code: known } : {}),
+  };
 }

@@ -250,7 +250,13 @@
         "rejected": "Отклонено",
         "failed": "Ошибка"
       },
-      "failedWithStatus": "Ошибка (HTTP {{status}}): {{message}}"
+      "failedWithStatus": "Ошибка (HTTP {{status}}): {{message}}",
+      "providerErrors": {
+        "overloaded": "Поставщик модели временно перегружен. Повторите попытку чуть позже.",
+        "rateLimited": "Поставщик модели ограничил частоту запросов. Повторите попытку позже.",
+        "invalidApiKey": "Ключ API недействителен или отсутствует.",
+        "localTestFailure": "Локальный тестовый поставщик не выполнил этот запуск."
+      }
     },
     "actions": {
       "unpublish": "Отменить публикацию"

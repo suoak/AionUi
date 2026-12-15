@@ -250,7 +250,13 @@
         "rejected": "Відхилено",
         "failed": "Помилка"
       },
-      "failedWithStatus": "Помилка (HTTP {{status}}): {{message}}"
+      "failedWithStatus": "Помилка (HTTP {{status}}): {{message}}",
+      "providerErrors": {
+        "overloaded": "Постачальник моделі тимчасово перевантажений. Спробуйте знову трохи пізніше.",
+        "rateLimited": "Постачальник моделі обмежив частоту запитів. Спробуйте пізніше.",
+        "invalidApiKey": "Ключ API недійсний або відсутній.",
+        "localTestFailure": "Локальний тестовий постачальник не виконав цей запуск."
+      }
     },
     "actions": {
       "unpublish": "Скасувати публікацію"

@@ -122,4 +122,13 @@ describe('getReadableWorkflowOutput', () => {
     expect(getReadableWorkflowOutput('plain')).toBe('plain');
     expect(getReadableWorkflowOutput({ severity: 'high' })).toBe('{\n  "severity": "high"\n}');
   });
+
+  it('strips local-test wrappers and collapses duplicated filler', () => {
+    expect(
+      getReadableWorkflowOutput({
+        content:
+          'Local test endpoint reply to: 第五次审查：等待验收 . counting counting counting counting counting counting',
+      })
+    ).toBe('第五次审查：等待验收');
+  });
 });

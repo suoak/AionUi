@@ -250,7 +250,13 @@
         "rejected": "Rejected",
         "failed": "Failed"
       },
-      "failedWithStatus": "Failed (HTTP {{status}}): {{message}}"
+      "failedWithStatus": "Failed (HTTP {{status}}): {{message}}",
+      "providerErrors": {
+        "overloaded": "The model provider is temporarily overloaded. Try again in a moment.",
+        "rateLimited": "The model provider rate-limited this request. Try again later.",
+        "invalidApiKey": "The API key is invalid or missing.",
+        "localTestFailure": "The local test provider failed this run."
+      }
     },
     "actions": {
       "unpublish": "Unpublish"

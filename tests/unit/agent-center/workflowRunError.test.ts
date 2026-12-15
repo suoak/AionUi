@@ -2,18 +2,23 @@ import { describe, expect, it } from 'vitest';
 import { summarizeWorkflowRunError } from '@/renderer/pages/agent-center/workflowRunError';
 
 describe('summarizeWorkflowRunError', () => {
-  it('unwraps provider JSON and reports the HTTP status', () => {
+  it('unwraps provider JSON, reports the HTTP status, and classifies overloaded', () => {
     expect(
       summarizeWorkflowRunError(
         'Aionrs agent error: Provider error: API error 503: {"error":{"message":"Local test endpoint is overloaded (scripted failure)","type":"server_error","code":"overloaded"}}'
       )
-    ).toEqual({ message: 'Local test endpoint is overloaded (scripted failure)', status: 503 });
+    ).toEqual({
+      message: 'overloaded',
+      status: 503,
+      code: 'overloaded',
+    });
   });
 
   it('reads a top-level message field', () => {
     expect(summarizeWorkflowRunError('Provider error: API error 401: {"message":"invalid api key"}')).toEqual({
       message: 'invalid api key',
       status: 401,
+      code: 'invalid_api_key',
     });
   });
 

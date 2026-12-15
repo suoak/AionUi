@@ -250,7 +250,13 @@
         "rejected": "却下",
         "failed": "失敗"
       },
-      "failedWithStatus": "失敗（HTTP {{status}}）：{{message}}"
+      "failedWithStatus": "失敗（HTTP {{status}}）：{{message}}",
+      "providerErrors": {
+        "overloaded": "モデル提供元が一時的に過負荷です。しばらくしてから再試行してください。",
+        "rateLimited": "モデル提供元がリクエストを制限しました。しばらくしてから再試行してください。",
+        "invalidApiKey": "API キーが無効か未設定です。",
+        "localTestFailure": "ローカルのテスト用プロバイダーで実行に失敗しました。"
+      }
     },
     "actions": {
       "unpublish": "公開を取り消す"

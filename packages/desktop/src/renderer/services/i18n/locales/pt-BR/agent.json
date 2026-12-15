@@ -250,7 +250,13 @@
         "rejected": "Rejeitado",
         "failed": "Falhou"
       },
-      "failedWithStatus": "Falhou (HTTP {{status}}): {{message}}"
+      "failedWithStatus": "Falhou (HTTP {{status}}): {{message}}",
+      "providerErrors": {
+        "overloaded": "O provedor do modelo está temporariamente sobrecarregado. Tente novamente em instantes.",
+        "rateLimited": "O provedor do modelo limitou esta solicitação. Tente novamente mais tarde.",
+        "invalidApiKey": "A chave de API é inválida ou está ausente.",
+        "localTestFailure": "O provedor de teste local falhou nesta execução."
+      }
     },
     "actions": {
       "unpublish": "Despublicar"
