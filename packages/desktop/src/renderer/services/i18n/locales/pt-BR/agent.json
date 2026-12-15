@@ -63,9 +63,10 @@
         "basic": "Informações básicas",
         "instructions": "Instruções",
         "capabilities": "Recursos",
-        "workflow": "Fluxo de trabalho",
+        "workflow": "Playbook",
         "preview": "Pré-visualização",
-        "publish": "Publicar"
+        "publish": "Publicar",
+        "playbook": "Playbook"
       },
       "stepProgress": "Etapa {{current}} / {{total}} · {{title}}",
       "readiness": {
@@ -85,8 +86,8 @@
       }
     },
     "templates": {
-      "title": "Começar com um fluxo de trabalho corporativo",
-      "description": "Escolha um ponto de partida comprovado e depois ajuste as instruções e os recursos.",
+      "title": "Start from a playbook preset",
+      "description": "Presets fill name, instructions, starters, and the run contract. You can still edit everything.",
       "applied": "Modelo “{{name}}” aplicado",
       "codeReview": {
         "name": "Agente de revisão de código",
@@ -160,9 +161,9 @@
       }
     },
     "workflow": {
-      "description": "Defina um contrato em torno do runtime de agentes existente. Este MVP executa um agente e continua extensível.",
-      "executionPath": "Caminho de execução",
-      "futureHint": "Nós lineares de ferramenta, aprovação e condição estão disponíveis. Ramificações e subfluxos virão a seguir.",
+      "description": "Define how this agent runs one job: the input people should provide, the output shape, and whether a human must accept the result.",
+      "executionPath": "Run pipeline",
+      "futureHint": "Inspired by task pipelines: input → running → review → done. Tools and skills stay on Capabilities; automations stay under Automations.",
       "nodes": {
         "start": "Início",
         "agent": "Agente",
@@ -546,6 +547,66 @@
       "skillsCountLine": " · Habilidades {{count}}",
       "mcpPrefix": " · MCP ",
       "mcpReviewPrefix": "MCP: "
+    },
+    "playbook": {
+      "description": "Define how this agent runs one job: the input people should provide, the output shape, and whether a human must accept the result.",
+      "summaryTitle": "Run playbook",
+      "inputLabel": "Input guidance",
+      "inputPlaceholder": "Tell people what context or files to provide.",
+      "outputLabel": "Output format",
+      "outputFormats": {
+        "markdown": "Structured Markdown",
+        "plainText": "Plain text",
+        "json": "JSON"
+      },
+      "contractSummary": "Input: {{input}} · Output: {{output}} · Review: {{review}}",
+      "defaultInput": "Text request",
+      "reviewOn": "Required",
+      "reviewOff": "Skipped",
+      "requireReview": "Require human review",
+      "requireReviewHint": "After the agent finishes, the run waits for approve or reject before it completes.",
+      "advancedWarning": "This agent previously used advanced tool or condition steps. Saving the playbook replaces them with the simple pipeline (skills and MCP stay on the Capabilities step).",
+      "outputSchema": {
+        "title": "JSON output schema",
+        "description": "Optional fields the agent should fill when output format is JSON.",
+        "addField": "Add field",
+        "empty": "No fields yet. Add fields to shape the JSON output.",
+        "namePlaceholder": "Field name, e.g. severity",
+        "descriptionPlaceholder": "Optional field description",
+        "required": "Required",
+        "summary": "JSON schema · {{count}} fields",
+        "types": {
+          "string": "String",
+          "number": "Number",
+          "integer": "Integer",
+          "boolean": "Boolean"
+        }
+      },
+      "presets": {
+        "title": "Start from a playbook preset",
+        "description": "Presets fill name, instructions, starters, and the run contract. You can still edit everything.",
+        "categories": {
+          "engineering": "Engenharia e análise",
+          "office": "Office e apresentações"
+        }
+      }
+    },
+    "pipeline": {
+      "title": "Run pipeline",
+      "hint": "Inspired by task pipelines: input → running → review → done. Tools and skills stay on Capabilities; automations stay under Automations.",
+      "reviewSkipped": "skip",
+      "runsTitle": "Run history",
+      "runsEmpty": "No runs yet. Start from Home by messaging this agent, or use Start run on this page.",
+      "stages": {
+        "input": "Input",
+        "running": "Running",
+        "review": "Review",
+        "done": "Done"
+      }
+    },
+    "publishReadiness": {
+      "nodes": "Run contract",
+      "nodesMissing": "Finish the run contract before publishing."
     }
   },
   "skillEvolution": {

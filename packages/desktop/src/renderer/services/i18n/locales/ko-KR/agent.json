@@ -63,9 +63,10 @@
         "basic": "기본 정보",
         "instructions": "지침",
         "capabilities": "기능",
-        "workflow": "워크플로",
+        "workflow": "Playbook",
         "preview": "미리보기",
-        "publish": "게시"
+        "publish": "게시",
+        "playbook": "Playbook"
       },
       "stepProgress": "{{current}} / {{total}}단계 · {{title}}",
       "readiness": {
@@ -85,8 +86,8 @@
       }
     },
     "templates": {
-      "title": "엔터프라이즈 워크플로로 시작하기",
-      "description": "검증된 출발점을 선택한 다음 지침과 기능을 조정하세요.",
+      "title": "Start from a playbook preset",
+      "description": "Presets fill name, instructions, starters, and the run contract. You can still edit everything.",
       "applied": "\"{{name}}\" 템플릿을 적용했습니다",
       "codeReview": {
         "name": "코드 리뷰 에이전트",
@@ -160,9 +161,9 @@
       }
     },
     "workflow": {
-      "description": "기존 에이전트 런타임을 중심으로 계약을 정의합니다. 이 MVP는 에이전트 하나를 실행하며 확장할 수 있습니다.",
-      "executionPath": "실행 경로",
-      "futureHint": "도구, 승인, 조건 노드를 순서대로 사용할 수 있습니다. 분기와 하위 워크플로는 다음에 지원됩니다.",
+      "description": "Define how this agent runs one job: the input people should provide, the output shape, and whether a human must accept the result.",
+      "executionPath": "Run pipeline",
+      "futureHint": "Inspired by task pipelines: input → running → review → done. Tools and skills stay on Capabilities; automations stay under Automations.",
       "nodes": {
         "start": "시작",
         "agent": "에이전트",
@@ -192,19 +193,19 @@
       "contractSummary": "입력: {{input}} · 출력: {{output}}",
       "defaultInput": "텍스트 요청",
       "outputSchema": {
-        "title": "JSON ?? ???",
-        "description": "????? ??? ? ?? ??? ?????. ?? ???? ???, ??, ??? ??? ? ????.",
-        "addField": "?? ??",
-        "empty": "??? ??? ?? ?? ??? JSON ?? ?????.",
-        "namePlaceholder": "?? ??(?: severity)",
-        "descriptionPlaceholder": "?????? ? ??? ?????",
-        "required": "??",
-        "summary": "JSON ???: {{count}}? ??",
+        "title": "JSON output schema",
+        "description": "Optional fields the agent should fill when output format is JSON.",
+        "addField": "Add field",
+        "empty": "No fields yet. Add fields to shape the JSON output.",
+        "namePlaceholder": "Field name, e.g. severity",
+        "descriptionPlaceholder": "Optional field description",
+        "required": "Required",
+        "summary": "JSON schema · {{count}} fields",
         "types": {
-          "string": "???",
-          "number": "??",
-          "integer": "??",
-          "boolean": "???"
+          "string": "String",
+          "number": "Number",
+          "integer": "Integer",
+          "boolean": "Boolean"
         }
       }
     },
@@ -546,6 +547,66 @@
       "skillsCountLine": " · 스킬 {{count}}",
       "mcpPrefix": " · MCP ",
       "mcpReviewPrefix": "MCP: "
+    },
+    "playbook": {
+      "description": "Define how this agent runs one job: the input people should provide, the output shape, and whether a human must accept the result.",
+      "summaryTitle": "Run playbook",
+      "inputLabel": "Input guidance",
+      "inputPlaceholder": "Tell people what context or files to provide.",
+      "outputLabel": "Output format",
+      "outputFormats": {
+        "markdown": "Structured Markdown",
+        "plainText": "Plain text",
+        "json": "JSON"
+      },
+      "contractSummary": "Input: {{input}} · Output: {{output}} · Review: {{review}}",
+      "defaultInput": "Text request",
+      "reviewOn": "Required",
+      "reviewOff": "Skipped",
+      "requireReview": "Require human review",
+      "requireReviewHint": "After the agent finishes, the run waits for approve or reject before it completes.",
+      "advancedWarning": "This agent previously used advanced tool or condition steps. Saving the playbook replaces them with the simple pipeline (skills and MCP stay on the Capabilities step).",
+      "outputSchema": {
+        "title": "JSON output schema",
+        "description": "Optional fields the agent should fill when output format is JSON.",
+        "addField": "Add field",
+        "empty": "No fields yet. Add fields to shape the JSON output.",
+        "namePlaceholder": "Field name, e.g. severity",
+        "descriptionPlaceholder": "Optional field description",
+        "required": "Required",
+        "summary": "JSON schema · {{count}} fields",
+        "types": {
+          "string": "String",
+          "number": "Number",
+          "integer": "Integer",
+          "boolean": "Boolean"
+        }
+      },
+      "presets": {
+        "title": "Start from a playbook preset",
+        "description": "Presets fill name, instructions, starters, and the run contract. You can still edit everything.",
+        "categories": {
+          "engineering": "개발 및 분석",
+          "office": "Office 문서 및 프레젠테이션"
+        }
+      }
+    },
+    "pipeline": {
+      "title": "Run pipeline",
+      "hint": "Inspired by task pipelines: input → running → review → done. Tools and skills stay on Capabilities; automations stay under Automations.",
+      "reviewSkipped": "skip",
+      "runsTitle": "Run history",
+      "runsEmpty": "No runs yet. Start from Home by messaging this agent, or use Start run on this page.",
+      "stages": {
+        "input": "Input",
+        "running": "Running",
+        "review": "Review",
+        "done": "Done"
+      }
+    },
+    "publishReadiness": {
+      "nodes": "Run contract",
+      "nodesMissing": "Finish the run contract before publishing."
     }
   },
   "skillEvolution": {

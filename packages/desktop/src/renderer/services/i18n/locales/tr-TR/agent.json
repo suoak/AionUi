@@ -63,9 +63,10 @@
         "basic": "Temel bilgiler",
         "instructions": "Talimatlar",
         "capabilities": "Yetenekler",
-        "workflow": "İş akışı",
+        "workflow": "Playbook",
         "preview": "Önizleme",
-        "publish": "Yayımla"
+        "publish": "Yayımla",
+        "playbook": "Playbook"
       },
       "stepProgress": "Adım {{current}} / {{total}} · {{title}}",
       "readiness": {
@@ -85,8 +86,8 @@
       }
     },
     "templates": {
-      "title": "Kurumsal bir iş akışıyla başlayın",
-      "description": "Kanıtlanmış bir başlangıç noktası seçin, ardından talimatlarını ve yeteneklerini uyarlayın.",
+      "title": "Start from a playbook preset",
+      "description": "Presets fill name, instructions, starters, and the run contract. You can still edit everything.",
       "applied": "“{{name}}” şablonu uygulandı",
       "codeReview": {
         "name": "Kod İnceleme Ajanı",
@@ -160,9 +161,9 @@
       }
     },
     "workflow": {
-      "description": "Mevcut Ajan Çalışma Ortamı etrafında bir sözleşme tanımlayın. Bu MVP tek bir ajan çalıştırır ve genişletilebilir kalır.",
-      "executionPath": "Yürütme yolu",
-      "futureHint": "Doğrusal araç, onay ve koşul düğümleri kullanılabilir. Dallanma ve alt iş akışları sırada.",
+      "description": "Define how this agent runs one job: the input people should provide, the output shape, and whether a human must accept the result.",
+      "executionPath": "Run pipeline",
+      "futureHint": "Inspired by task pipelines: input → running → review → done. Tools and skills stay on Capabilities; automations stay under Automations.",
       "nodes": {
         "start": "Başlangıç",
         "agent": "Ajan",
@@ -192,19 +193,19 @@
       "contractSummary": "Girdi: {{input}} · Çıktı: {{output}}",
       "defaultInput": "Metin isteği",
       "outputSchema": {
-        "title": "JSON ??kt? ?emas?",
-        "description": "Arac?n?n d?nd?rebilece?i alanlar? tan?mlay?n. Alan adlar?nda harf, rakam ve alt ?izgi kullan?labilir.",
-        "addField": "Alan ekle",
-        "empty": "Alan tan?mlanmad?; t?m ge?erli JSON de?erleri kabul edilir.",
-        "namePlaceholder": "Alan ad?, ?rne?in severity",
-        "descriptionPlaceholder": "Bu alan? arac? i?in a??klay?n",
-        "required": "Zorunlu",
-        "summary": "JSON ?emas?: {{count}} alan",
+        "title": "JSON output schema",
+        "description": "Optional fields the agent should fill when output format is JSON.",
+        "addField": "Add field",
+        "empty": "No fields yet. Add fields to shape the JSON output.",
+        "namePlaceholder": "Field name, e.g. severity",
+        "descriptionPlaceholder": "Optional field description",
+        "required": "Required",
+        "summary": "JSON schema · {{count}} fields",
         "types": {
-          "string": "Metin",
-          "number": "Say?",
-          "integer": "Tam say?",
-          "boolean": "Boole"
+          "string": "String",
+          "number": "Number",
+          "integer": "Integer",
+          "boolean": "Boolean"
         }
       }
     },
@@ -546,6 +547,66 @@
       "skillsCountLine": " · Beceriler {{count}}",
       "mcpPrefix": " · MCP ",
       "mcpReviewPrefix": "MCP: "
+    },
+    "playbook": {
+      "description": "Define how this agent runs one job: the input people should provide, the output shape, and whether a human must accept the result.",
+      "summaryTitle": "Run playbook",
+      "inputLabel": "Input guidance",
+      "inputPlaceholder": "Tell people what context or files to provide.",
+      "outputLabel": "Output format",
+      "outputFormats": {
+        "markdown": "Structured Markdown",
+        "plainText": "Plain text",
+        "json": "JSON"
+      },
+      "contractSummary": "Input: {{input}} · Output: {{output}} · Review: {{review}}",
+      "defaultInput": "Text request",
+      "reviewOn": "Required",
+      "reviewOff": "Skipped",
+      "requireReview": "Require human review",
+      "requireReviewHint": "After the agent finishes, the run waits for approve or reject before it completes.",
+      "advancedWarning": "This agent previously used advanced tool or condition steps. Saving the playbook replaces them with the simple pipeline (skills and MCP stay on the Capabilities step).",
+      "outputSchema": {
+        "title": "JSON output schema",
+        "description": "Optional fields the agent should fill when output format is JSON.",
+        "addField": "Add field",
+        "empty": "No fields yet. Add fields to shape the JSON output.",
+        "namePlaceholder": "Field name, e.g. severity",
+        "descriptionPlaceholder": "Optional field description",
+        "required": "Required",
+        "summary": "JSON schema · {{count}} fields",
+        "types": {
+          "string": "String",
+          "number": "Number",
+          "integer": "Integer",
+          "boolean": "Boolean"
+        }
+      },
+      "presets": {
+        "title": "Start from a playbook preset",
+        "description": "Presets fill name, instructions, starters, and the run contract. You can still edit everything.",
+        "categories": {
+          "engineering": "Mühendislik ve analiz",
+          "office": "Office belgeleri ve sunumlar"
+        }
+      }
+    },
+    "pipeline": {
+      "title": "Run pipeline",
+      "hint": "Inspired by task pipelines: input → running → review → done. Tools and skills stay on Capabilities; automations stay under Automations.",
+      "reviewSkipped": "skip",
+      "runsTitle": "Run history",
+      "runsEmpty": "No runs yet. Start from Home by messaging this agent, or use Start run on this page.",
+      "stages": {
+        "input": "Input",
+        "running": "Running",
+        "review": "Review",
+        "done": "Done"
+      }
+    },
+    "publishReadiness": {
+      "nodes": "Run contract",
+      "nodesMissing": "Finish the run contract before publishing."
     }
   },
   "skillEvolution": {

@@ -63,9 +63,10 @@
         "basic": "基本信息",
         "instructions": "指令与个性",
         "capabilities": "能力配置",
-        "workflow": "工作流",
+        "workflow": "运行方式",
         "preview": "试跑预览",
-        "publish": "发布与共享"
+        "publish": "发布与共享",
+        "playbook": "运行方式"
       },
       "stepProgress": "步骤 {{current}} / {{total}} · {{title}}",
       "readiness": {
@@ -85,9 +86,9 @@
       }
     },
     "templates": {
-      "title": "从企业工作流模板开始",
-      "description": "选择成熟起点，再按业务调整指令与能力。",
-      "applied": "已应用“{{name}}”模板",
+      "title": "从剧本预设开始",
+      "description": "预设会填好名称、指令、开场提示和运行约定，之后仍可全部修改。",
+      "applied": "已套用剧本「{{name}}」",
       "codeReview": {
         "name": "代码 Review 智能体",
         "description": "审查正确性、安全性、可维护性和测试。",
@@ -160,9 +161,9 @@
       }
     },
     "workflow": {
-      "description": "在现有 Agent Runtime 外定义输入输出契约。MVP 运行单个智能体，同时保留可扩展结构。",
-      "executionPath": "执行路径",
-      "futureHint": "当前支持线性工具、审批和条件节点；下一阶段扩展分支与子工作流。",
+      "description": "定义这个智能体如何跑完一次任务：需要用户提供什么输入、输出长什么样，以及是否要人工验收。",
+      "executionPath": "运行流水线",
+      "futureHint": "参考任务流水线：输入 → 执行中 → 验收 → 完成。工具与技能在「能力」里配置，定时与批量在「自动化」里。",
       "nodes": {
         "start": "开始",
         "agent": "智能体",
@@ -192,19 +193,19 @@
       "contractSummary": "输入：{{input}} · 输出：{{output}}",
       "defaultInput": "文本请求",
       "outputSchema": {
-        "title": "JSON ?? Schema",
-        "description": "??????????????????????????????",
-        "addField": "????",
-        "empty": "??????????????? JSON ??",
-        "namePlaceholder": "?????? severity",
-        "descriptionPlaceholder": "?????????????",
-        "required": "??",
-        "summary": "JSON Schema?{{count}} ???",
+        "title": "JSON 输出结构",
+        "description": "当输出格式为 JSON 时，可选地规定智能体应填写的字段。",
+        "addField": "添加字段",
+        "empty": "还没有字段。添加字段以约束 JSON 输出。",
+        "namePlaceholder": "字段名，例如 severity",
+        "descriptionPlaceholder": "可选的字段说明",
+        "required": "必填",
+        "summary": "JSON 结构 · {{count}} 个字段",
         "types": {
-          "string": "???",
-          "number": "??",
-          "integer": "??",
-          "boolean": "???"
+          "string": "字符串",
+          "number": "数字",
+          "integer": "整数",
+          "boolean": "布尔值"
         }
       }
     },
@@ -546,7 +547,64 @@
       "skillsCountLine": " · 技能 {{count}}",
       "mcpPrefix": " · MCP ",
       "mcpReviewPrefix": "MCP："
-    }
+    },
+    "playbook": {
+      "description": "定义这个智能体如何跑完一次任务：需要用户提供什么输入、输出长什么样，以及是否要人工验收。",
+      "summaryTitle": "运行剧本",
+      "inputLabel": "输入说明",
+      "inputPlaceholder": "告诉用户需要提供哪些上下文或文件。",
+      "outputLabel": "输出格式",
+      "outputFormats": {
+        "markdown": "结构化 Markdown",
+        "plainText": "纯文本",
+        "json": "JSON"
+      },
+      "contractSummary": "输入：{{input}} · 输出：{{output}} · 验收：{{review}}",
+      "defaultInput": "文本请求",
+      "reviewOn": "需要",
+      "reviewOff": "跳过",
+      "requireReview": "需要人工验收",
+      "requireReviewHint": "智能体完成后，运行会停在验收步骤，需批准或拒绝后才结束。",
+      "advancedWarning": "这个智能体以前配置过工具或条件节点。保存剧本后会改成简单流水线（技能与 MCP 仍在「能力」步骤配置）。",
+      "outputSchema": {
+        "title": "JSON 输出结构",
+        "description": "当输出格式为 JSON 时，可选地规定智能体应填写的字段。",
+        "addField": "添加字段",
+        "empty": "还没有字段。添加字段以约束 JSON 输出。",
+        "namePlaceholder": "字段名，例如 severity",
+        "descriptionPlaceholder": "可选的字段说明",
+        "required": "必填",
+        "summary": "JSON 结构 · {{count}} 个字段",
+        "types": {
+          "string": "字符串",
+          "number": "数字",
+          "integer": "整数",
+          "boolean": "布尔值"
+        }
+      },
+      "presets": {
+        "title": "从剧本预设开始",
+        "description": "预设会填好名称、指令、开场提示和运行约定，之后仍可全部修改。",
+        "categories": {
+          "engineering": "研发与分析",
+          "office": "办公文档与演示"
+        }
+      }
+    },
+    "pipeline": {
+      "title": "运行流水线",
+      "hint": "参考任务流水线：输入 → 执行中 → 验收 → 完成。工具与技能在「能力」里配置，定时与批量在「自动化」里。",
+      "reviewSkipped": "跳过",
+      "runsTitle": "运行记录",
+      "runsEmpty": "还没有运行记录。可在首页对该智能体发消息，或点击本页的「开始运行」。",
+      "stages": {
+        "input": "输入",
+        "running": "执行中",
+        "review": "验收",
+        "done": "完成"
+      }
+    },
+    "publishReadiness": {}
   },
   "skillEvolution": {
     "title": "技能进化",

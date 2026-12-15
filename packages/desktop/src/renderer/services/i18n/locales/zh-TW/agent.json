@@ -63,9 +63,10 @@
         "basic": "基本資訊",
         "instructions": "指令與個性",
         "capabilities": "能力配置",
-        "workflow": "工作流",
+        "workflow": "執行方式",
         "preview": "試跑預覽",
-        "publish": "釋出與共享"
+        "publish": "釋出與共享",
+        "playbook": "執行方式"
       },
       "stepProgress": "步驟 {{current}} / {{total}} · {{title}}",
       "readiness": {
@@ -85,9 +86,9 @@
       }
     },
     "templates": {
-      "title": "從企業工作流模板開始",
-      "description": "選擇成熟起點，再按業務調整指令與能力。",
-      "applied": "已應用“{{name}}”模板",
+      "title": "從劇本預設開始",
+      "description": "預設會填好名稱、指令、開場提示與執行約定，之後仍可全部修改。",
+      "applied": "已套用劇本「{{name}}」",
       "codeReview": {
         "name": "程式碼 Review 智慧體",
         "description": "審查正確性、安全性、可維護性和測試。",
@@ -160,9 +161,9 @@
       }
     },
     "workflow": {
-      "description": "在現有 Agent Runtime 外定義輸入輸出契約。MVP 執行單個智慧體，同時保留可擴充套件結構。",
-      "executionPath": "執行路徑",
-      "futureHint": "目前支援線性工具、審批和條件節點；下一階段擴充分支與子工作流程。",
+      "description": "定義這個智慧體如何跑完一次任務：需要使用者提供什麼輸入、輸出長什麼樣，以及是否要人工驗收。",
+      "executionPath": "執行流水線",
+      "futureHint": "參考任務流水線：輸入 → 執行中 → 驗收 → 完成。工具與技能在「能力」裡設定，排程與批次在「自動化」裡。",
       "nodes": {
         "start": "開始",
         "agent": "智慧體",
@@ -192,19 +193,19 @@
       "contractSummary": "輸入：{{input}} · 輸出：{{output}}",
       "defaultInput": "文字請求",
       "outputSchema": {
-        "title": "JSON ?? Schema",
-        "description": "??????????????????????????????",
-        "addField": "????",
-        "empty": "??????????????? JSON ??",
-        "namePlaceholder": "??????? severity",
-        "descriptionPlaceholder": "?????????????",
-        "required": "??",
-        "summary": "JSON Schema?{{count}} ???",
+        "title": "JSON 輸出結構",
+        "description": "當輸出格式為 JSON 時，可選擇規定智慧體應填寫的欄位。",
+        "addField": "新增欄位",
+        "empty": "還沒有欄位。新增欄位以約束 JSON 輸出。",
+        "namePlaceholder": "欄位名，例如 severity",
+        "descriptionPlaceholder": "選填的欄位說明",
+        "required": "必填",
+        "summary": "JSON 結構 · {{count}} 個欄位",
         "types": {
-          "string": "??",
-          "number": "??",
-          "integer": "??",
-          "boolean": "???"
+          "string": "字串",
+          "number": "數字",
+          "integer": "整數",
+          "boolean": "布林值"
         }
       }
     },
@@ -546,6 +547,62 @@
       "skillsCountLine": " · 技能 {{count}}",
       "mcpPrefix": " · MCP ",
       "mcpReviewPrefix": "MCP："
+    },
+    "playbook": {
+      "description": "定義這個智慧體如何跑完一次任務：需要使用者提供什麼輸入、輸出長什麼樣，以及是否要人工驗收。",
+      "summaryTitle": "執行劇本",
+      "inputLabel": "輸入說明",
+      "inputPlaceholder": "告訴使用者需要提供哪些上下文或檔案。",
+      "outputLabel": "輸出格式",
+      "outputFormats": {
+        "markdown": "结构化 Markdown",
+        "plainText": "纯文本",
+        "json": "JSON"
+      },
+      "contractSummary": "輸入：{{input}} · 輸出：{{output}} · 驗收：{{review}}",
+      "defaultInput": "文字請求",
+      "reviewOn": "需要",
+      "reviewOff": "略過",
+      "requireReview": "需要人工驗收",
+      "requireReviewHint": "智慧體完成後，執行會停在驗收步驟，需批准或拒絕後才結束。",
+      "advancedWarning": "這個智慧體以前設定過工具或條件節點。儲存劇本後會改成簡單流水線（技能與 MCP 仍在「能力」步驟設定）。",
+      "outputSchema": {
+        "title": "JSON 輸出結構",
+        "description": "當輸出格式為 JSON 時，可選擇規定智慧體應填寫的欄位。",
+        "addField": "新增欄位",
+        "empty": "還沒有欄位。新增欄位以約束 JSON 輸出。",
+        "namePlaceholder": "欄位名，例如 severity",
+        "descriptionPlaceholder": "選填的欄位說明",
+        "required": "必填",
+        "summary": "JSON 結構 · {{count}} 個欄位",
+        "types": {
+          "string": "字串",
+          "number": "數字",
+          "integer": "整數",
+          "boolean": "布林值"
+        }
+      },
+      "presets": {
+        "title": "從劇本預設開始",
+        "description": "預設會填好名稱、指令、開場提示與執行約定，之後仍可全部修改。",
+        "categories": {
+          "engineering": "研發與分析",
+          "office": "辦公文件與簡報"
+        }
+      }
+    },
+    "pipeline": {
+      "title": "執行流水線",
+      "hint": "參考任務流水線：輸入 → 執行中 → 驗收 → 完成。工具與技能在「能力」裡設定，排程與批次在「自動化」裡。",
+      "reviewSkipped": "略過",
+      "runsTitle": "執行紀錄",
+      "runsEmpty": "還沒有執行紀錄。可在首頁對這個智慧體傳送訊息，或點本頁的「開始執行」。",
+      "stages": {
+        "input": "輸入",
+        "running": "執行中",
+        "review": "驗收",
+        "done": "完成"
+      }
     }
   },
   "skillEvolution": {
