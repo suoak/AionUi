@@ -95,9 +95,7 @@ const AgentIdRedirect: React.FC = () => {
 const AgentIdEditRedirect: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const { search, hash } = useLocation();
-  return (
-    <Navigate to={`${AGENT_LIBRARY_BASE}/${encodeURIComponent(id ?? '')}/edit${search}${hash}`} replace />
-  );
+  return <Navigate to={`${AGENT_LIBRARY_BASE}/${encodeURIComponent(id ?? '')}/edit${search}${hash}`} replace />;
 };
 
 const ProtectedLayout: React.FC<{ layout: React.ReactElement }> = ({ layout }) => {

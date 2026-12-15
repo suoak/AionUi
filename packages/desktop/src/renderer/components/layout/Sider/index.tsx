@@ -203,7 +203,6 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
     }
   };
 
-
   const handleSkillEvolutionClick = () => {
     cleanupSiderTooltips();
     blurActiveElement();

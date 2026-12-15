@@ -271,7 +271,7 @@
       "entry": "Squads",
       "title": "Squad templates",
       "description": "Combine a Leader and up to 5 member assistants into a reusable team template.",
-      "back": "Agent Center",
+      "back": "Agent library",
       "create": "New Squad",
       "edit": "Edit",
       "delete": "Delete",
@@ -467,7 +467,7 @@
       "modelAuto": "Model auto"
     },
     "wizard": {
-      "back": "Back to Agent Center",
+      "back": "Back to agent library",
       "loadFailed": "Could not load the agent",
       "notInstalled": "(not installed in this environment)",
       "notFoundInEnv": "(not found in this environment)",

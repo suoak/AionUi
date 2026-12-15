@@ -37,7 +37,6 @@ vi.mock('@/renderer/pages/settings/components/SettingsPageWrapper', () => ({
   getBuiltinSettingsNavItems: () => [],
 }));
 
-
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key: string, values?: Record<string, number>) => {

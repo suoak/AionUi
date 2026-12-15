@@ -72,7 +72,7 @@ export const SETTINGS_TAB_KEYWORDS: Readonly<Record<string, readonly string[]>> 
   pet: ['desktop pet'],
   model: ['provider', 'api key', 'llm', 'openai', 'anthropic', 'gemini'],
   agent: ['acp', 'cli', 'claude', 'codex', 'preflight', 'runtime'],
-  'agent-library': ['assistant', 'playbook', 'publish', 'identity', '智能体库', '助手'],
+  'agent-library': ['assistant', 'playbook', 'publish', 'identity', 'agent library'],
   tools: ['mcp', 'server', 'tool'],
   skills: ['skill', 'hub'],
   webui: ['web', 'browser', 'port', 'remote access', 'im', 'channel', 'telegram', 'lark', 'slack'],

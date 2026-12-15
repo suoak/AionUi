@@ -54,8 +54,8 @@
     "clickToWake": "クリックしてこのメンバーを起動"
   },
   "agentCenter": {
-    "title": "エージェントセンター",
-    "description": "作成 → 指示と個性 → 機能設定 → プレビュー → 公開と共有。ナレッジ製品は独立しています。",
+    "title": "エージェントライブラリ",
+    "description": "設定でアイデンティティ、指示、機能、公開、Playbook を管理します。作業を始めるときは、新しい会話またはタスクでアシスタントを選びます。",
     "emptyPinnedSkills": "固定されたスキルはありません。編集ページで設定できます。",
     "tryRunImprovementDescription": "プレビュー → 指示を改善 → 再公開。",
     "builder": {
@@ -271,7 +271,7 @@
       "entry": "Squad",
       "title": "Squad テンプレート",
       "description": "Leader と最大 5 人のメンバーアシスタントを再利用可能なチームテンプレートにまとめます。",
-      "back": "エージェントセンター",
+      "back": "エージェントライブラリ",
       "create": "Squad を作成",
       "edit": "編集",
       "delete": "削除",
@@ -467,7 +467,7 @@
       "modelAuto": "モデル 自動"
     },
     "wizard": {
-      "back": "エージェントセンターに戻る",
+      "back": "エージェントライブラリに戻る",
       "loadFailed": "エージェントを読み込めませんでした",
       "notInstalled": "（この環境には未インストール）",
       "notFoundInEnv": "（この環境では見つかりません）",

@@ -3087,6 +3087,8 @@ export type I18nKey =
   | 'settings.agentDisplayName'
   | 'settings.agentIdleTimeout'
   | 'settings.agentIdleTimeoutDesc'
+  | 'settings.agentLibrary'
+  | 'settings.agentLibraryAssistantsTab'
   | 'settings.agentManagement.addCustomAgent'
   | 'settings.agentManagement.boundAssistantsEmpty'
   | 'settings.agentManagement.boundAssistantsTitle'

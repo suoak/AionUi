@@ -219,77 +219,77 @@ const AssistantSettings: React.FC = () => {
 
   return (
     <SettingsPageWrapper contentClassName='!max-w-none'>
-    <div className='h-full w-full overflow-hidden bg-bg-0'>
-      <div className='flex flex-col h-full w-full'>
-        {messageContext}
-        <div className='flex-1 min-h-0'>
-          {showEditor ? (
-            <AssistantEditorPage
-              editor={editorViewModel}
+      <div className='h-full w-full overflow-hidden bg-bg-0'>
+        <div className='flex flex-col h-full w-full'>
+          {messageContext}
+          <div className='flex-1 min-h-0'>
+            {showEditor ? (
+              <AssistantEditorPage
+                editor={editorViewModel}
+                activeAssistant={activeAssistant}
+                onBack={() => editor.setEditVisible(false)}
+              />
+            ) : (
+              <AssistantHomeTabs
+                assistants={assistants}
+                assistantOrder={assistantOrder}
+                localeKey={localeKey}
+                initialTab={homeTab}
+                onTabChange={setHomeTab}
+                onOpenDetail={(assistant) => {
+                  setActiveAssistantId(assistant.id);
+                  void editor.handleEdit(assistant);
+                }}
+                onOpenSettings={(assistant) => {
+                  setActiveAssistantId(assistant.id);
+                  void editor.handleEdit(assistant);
+                }}
+                onDuplicate={(assistant) => {
+                  // A duplicate becomes a new user assistant, so return to My
+                  // Assistants after saving — not the Official tab it came from.
+                  setHomeTab('mine');
+                  void editor.handleDuplicate(assistant);
+                }}
+                onDelete={(assistant) => editor.handleDeleteRequest(assistant)}
+                onCreate={() => {
+                  setHomeTab('mine');
+                  void editor.handleCreate();
+                }}
+                onToggleEnabled={(assistant, checked) => void editor.handleToggleEnabled(assistant, checked)}
+                onReorderEnabled={async (activeId, overId) => {
+                  try {
+                    await reorderEnabledAssistants(activeId, overId);
+                  } catch {
+                    message.error(t('common.failed', { defaultValue: 'Failed' }));
+                  }
+                }}
+                onStartChat={handleStartChat}
+              />
+            )}
+
+            <DeleteAssistantModal
+              visible={editor.deleteConfirmVisible}
+              onCancel={() => editor.setDeleteConfirmVisible(false)}
+              onConfirm={editor.handleDeleteConfirm}
               activeAssistant={activeAssistant}
-              onBack={() => editor.setEditVisible(false)}
             />
-          ) : (
-            <AssistantHomeTabs
-              assistants={assistants}
-              assistantOrder={assistantOrder}
-              localeKey={localeKey}
-              initialTab={homeTab}
-              onTabChange={setHomeTab}
-              onOpenDetail={(assistant) => {
-                setActiveAssistantId(assistant.id);
-                void editor.handleEdit(assistant);
-              }}
-              onOpenSettings={(assistant) => {
-                setActiveAssistantId(assistant.id);
-                void editor.handleEdit(assistant);
-              }}
-              onDuplicate={(assistant) => {
-                // A duplicate becomes a new user assistant, so return to My
-                // Assistants after saving — not the Official tab it came from.
-                setHomeTab('mine');
-                void editor.handleDuplicate(assistant);
-              }}
-              onDelete={(assistant) => editor.handleDeleteRequest(assistant)}
-              onCreate={() => {
-                setHomeTab('mine');
-                void editor.handleCreate();
-              }}
-              onToggleEnabled={(assistant, checked) => void editor.handleToggleEnabled(assistant, checked)}
-              onReorderEnabled={async (activeId, overId) => {
-                try {
-                  await reorderEnabledAssistants(activeId, overId);
-                } catch {
-                  message.error(t('common.failed', { defaultValue: 'Failed' }));
-                }
-              }}
-              onStartChat={handleStartChat}
+
+            <SkillConfirmModals
+              deletePendingSkillName={editor.deletePendingSkillName}
+              setDeletePendingSkillName={editor.setDeletePendingSkillName}
+              pendingSkills={editor.pendingSkills}
+              setPendingSkills={editor.setPendingSkills}
+              deleteCustomSkillName={editor.deleteCustomSkillName}
+              setDeleteCustomSkillName={editor.setDeleteCustomSkillName}
+              customSkills={editor.customSkills}
+              setCustomSkills={editor.setCustomSkills}
+              selectedSkills={editor.selectedSkills}
+              setSelectedSkills={editor.setSelectedSkills}
+              message={message}
             />
-          )}
-
-          <DeleteAssistantModal
-            visible={editor.deleteConfirmVisible}
-            onCancel={() => editor.setDeleteConfirmVisible(false)}
-            onConfirm={editor.handleDeleteConfirm}
-            activeAssistant={activeAssistant}
-          />
-
-          <SkillConfirmModals
-            deletePendingSkillName={editor.deletePendingSkillName}
-            setDeletePendingSkillName={editor.setDeletePendingSkillName}
-            pendingSkills={editor.pendingSkills}
-            setPendingSkills={editor.setPendingSkills}
-            deleteCustomSkillName={editor.deleteCustomSkillName}
-            setDeleteCustomSkillName={editor.setDeleteCustomSkillName}
-            customSkills={editor.customSkills}
-            setCustomSkills={editor.setCustomSkills}
-            selectedSkills={editor.selectedSkills}
-            setSelectedSkills={editor.setSelectedSkills}
-            message={message}
-          />
+          </div>
         </div>
       </div>
-    </div>
     </SettingsPageWrapper>
   );
 };

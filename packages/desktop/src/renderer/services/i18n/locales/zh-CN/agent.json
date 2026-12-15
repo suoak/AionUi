@@ -271,7 +271,7 @@
       "entry": "Squad",
       "title": "Squad 模板",
       "description": "把一个 Leader 和最多 5 个成员助手组合成可复用的团队模板。",
-      "back": "智能体中心",
+      "back": "智能体库",
       "create": "组建 Squad",
       "edit": "编辑",
       "delete": "删除",
@@ -467,7 +467,7 @@
       "modelAuto": "模型 自动"
     },
     "wizard": {
-      "back": "返回智能体中心",
+      "back": "返回智能体库",
       "loadFailed": "加载智能体失败",
       "notInstalled": "（当前环境未安装）",
       "notFoundInEnv": "（当前环境未找到）",
@@ -682,7 +682,7 @@
       "viewAgent": "查看智能体",
       "tryRun": "试跑",
       "publishPin": "发布 pin",
-      "bindHint": "可在智能体中心绑定技能后试跑 / 发布",
+      "bindHint": "可在智能体库绑定技能后试跑 / 发布",
       "workspacePath": "工作区: {{path}}",
       "pinned": "已 pin: {{ref}}",
       "evolved": "已重新智能提炼",

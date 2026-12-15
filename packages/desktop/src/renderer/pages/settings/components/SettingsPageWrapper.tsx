@@ -150,13 +150,26 @@ const SettingsPageWrapper: React.FC<SettingsPageWrapperProps> = ({ children, cla
   const layout = useLayoutContext();
   const isMobile = layout?.isMobile ?? false;
   const navigate = useNavigate();
-  const { pathname } = useLocation();
   const { t } = useTranslation();
   const isDesktop = isElectronDesktop();
 
   const extensionTabs = useExtensionSettingsTabs();
 
   const { resolveExtTabName } = useExtI18n();
+  const mobileNavRef = React.useRef<HTMLDivElement>(null);
+  const { pathname } = useLocation();
+
+  // Narrow windows scroll the settings tab row; keep the active tab (e.g. the
+  // Agent library) in view instead of leaving it clipped off the right edge.
+  React.useEffect(() => {
+    if (!isMobile) return;
+    const nav = mobileNavRef.current;
+    const active = nav?.querySelector<HTMLElement>('.settings-mobile-top-nav__item--active');
+    if (!nav || !active) return;
+    const offset = active.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft;
+    const target = offset - (nav.clientWidth - active.offsetWidth) / 2;
+    nav.scrollLeft = Math.max(0, target);
+  }, [isMobile, pathname]);
 
   const menuItems = React.useMemo(() => {
     const builtins = getBuiltinSettingsNavItems(isDesktop, t);
@@ -208,7 +221,7 @@ const SettingsPageWrapper: React.FC<SettingsPageWrapperProps> = ({ children, cla
       <SettingsTabNavigateProvider value={navigateToTab}>
         <div className={containerClass}>
           {isMobile && (
-            <div className='settings-mobile-top-nav'>
+            <div ref={mobileNavRef} className='settings-mobile-top-nav'>
               {menuItems.map((item) => {
                 const settingsPath = `/settings/${item.path}`;
                 const active = pathname === settingsPath || pathname.startsWith(`${settingsPath}/`);

@@ -54,8 +54,8 @@
     "clickToWake": "Cliquez pour réveiller ce membre"
   },
   "agentCenter": {
-    "title": "Centre d’agents",
-    "description": "Créer → instructions → capacités → aperçu → publier. Les produits de connaissance restent indépendants.",
+    "title": "Bibliothèque d’agents",
+    "description": "Gérez les identités, instructions, capacités, publications et playbooks dans les Paramètres. Pour commencer, choisissez un assistant dans une nouvelle conversation ou une tâche.",
     "emptyPinnedSkills": "Aucune compétence épinglée. Vous pouvez les associer depuis la page de modification.",
     "tryRunImprovementDescription": "Aperçu → améliorer les instructions → republier.",
     "builder": {
@@ -271,7 +271,7 @@
       "entry": "Escouades",
       "title": "Modèles de Squad",
       "description": "Regroupez un Leader et jusqu’à 5 assistants membres dans un modèle d’équipe réutilisable.",
-      "back": "Centre des agents",
+      "back": "Bibliothèque d’agents",
       "create": "Nouveau Squad",
       "edit": "Modifier",
       "delete": "Supprimer",
@@ -467,7 +467,7 @@
       "modelAuto": "Modèle auto"
     },
     "wizard": {
-      "back": "Retour au centre des agents",
+      "back": "Retour à la bibliothèque d’agents",
       "loadFailed": "Impossible de charger l’agent",
       "notInstalled": "(non installé dans cet environnement)",
       "notFoundInEnv": "(introuvable dans cet environnement)",

@@ -54,8 +54,8 @@
     "clickToWake": "Clique para ativar este membro"
   },
   "agentCenter": {
-    "title": "Central de agentes",
-    "description": "Criar → instruções → capacidades → prévia → publicar. Os produtos de conhecimento permanecem independentes.",
+    "title": "Biblioteca de agentes",
+    "description": "Gerencie identidades, instruções, capacidades, publicação e playbooks nas Configurações. Para começar, escolha um assistente em uma nova conversa ou tarefa.",
     "emptyPinnedSkills": "Nenhuma habilidade fixada. Vincule habilidades na página de edição.",
     "tryRunImprovementDescription": "Prévia → aprimorar instruções → publicar novamente.",
     "builder": {
@@ -271,7 +271,7 @@
       "entry": "Esquadrões",
       "title": "Modelos de Squad",
       "description": "Combine um Leader e até 5 assistentes membros em um modelo de equipe reutilizável.",
-      "back": "Central de agentes",
+      "back": "Biblioteca de agentes",
       "create": "Novo Squad",
       "edit": "Editar",
       "delete": "Excluir",
@@ -467,7 +467,7 @@
       "modelAuto": "Modelo automático"
     },
     "wizard": {
-      "back": "Voltar ao centro de agentes",
+      "back": "Voltar à biblioteca de agentes",
       "loadFailed": "Não foi possível carregar o agente",
       "notInstalled": "(não instalado neste ambiente)",
       "notFoundInEnv": "(não encontrado neste ambiente)",

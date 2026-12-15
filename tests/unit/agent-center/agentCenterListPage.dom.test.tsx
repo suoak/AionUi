@@ -27,9 +27,11 @@ vi.mock('@/common', () => ({
     agentPreflight: { list: { invoke: mocks.preflight } },
   },
 }));
-vi.mock('react-router-dom', () => ({ useNavigate: () => mocks.navigate,
+vi.mock('react-router-dom', () => ({
+  useNavigate: () => mocks.navigate,
   useLocation: () => ({ pathname: '/settings/agent-library', search: '', hash: '' }),
-  useParams: () => ({}) }));
+  useParams: () => ({}),
+}));
 vi.mock('@/renderer/pages/settings/components/SettingsPageWrapper', () => ({
   default: ({ children }: { children: React.ReactNode }) => children,
   getBuiltinSettingsNavItems: () => [],

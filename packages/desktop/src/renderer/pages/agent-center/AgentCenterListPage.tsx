@@ -19,6 +19,7 @@ import PreflightBadge from './PreflightBadge';
 import { useAgentPreflight } from './useAgentPreflight';
 import { agentLibraryPath } from './agentLibraryRoutes';
 import SettingsPageWrapper from '../settings/components/SettingsPageWrapper';
+import AgentLibrarySectionTabs from './AgentLibrarySectionTabs';
 
 const { Title, Text } = Typography;
 const TabPane = Tabs.TabPane;
@@ -155,143 +156,147 @@ const AgentCenterListPage: React.FC = () => {
 
   return (
     <SettingsPageWrapper contentClassName='!max-w-none'>
-    <div className='h-full overflow-auto' data-testid='agent-center-list'>
-      {messageContext}
-      <div className='flex items-center justify-between mb-16px gap-12px flex-wrap'>
-        <div>
-          <Title heading={4} className='!mb-4px'>
-            {t('agent.agentCenter.title')}
-          </Title>
-          <Text type='secondary'>{t('agent.agentCenter.description')}</Text>
-        </div>
-        <div className='flex gap-8px'>
-          <Button data-testid='agent-center-assistants' onClick={() => navigate(agentLibraryPath.assistants)}>
-            {t('settings.assistants', { defaultValue: 'Assistants' })}
-          </Button>
-                    <Button type='primary' onClick={() => navigate(agentLibraryPath.create)} data-testid='agent-center-create'>
-            {t('agent.agentCenter.list.create')}
-          </Button>
-        </div>
-      </div>
-
-      {teamSharing ? (
-        <Tabs activeTab={activeScope} onChange={(key) => setScope(key as Scope)}>
-          <TabPane key='mine' title={t('agent.agentCenter.list.tabs.mine')} />
-          <TabPane key='team' title={t('agent.agentCenter.list.tabs.team')} />
-        </Tabs>
-      ) : null}
-
-      <div className='mt-16px flex flex-col gap-12px'>
-        {loading && <Text type='secondary'>{t('agent.agentCenter.list.loading')}</Text>}
-        {!loading && loadError && (
-          <div className='rounded-8px border border-[var(--color-danger-light-3)] bg-[var(--color-danger-light-1)] p-12px flex items-center justify-between gap-12px'>
-            <Text type='error'>{loadError}</Text>
-            <Button size='small' onClick={() => void load()}>
-              {t('agent.agentCenter.list.retry')}
+      <div className='h-full overflow-auto' data-testid='agent-center-list'>
+        {messageContext}
+        <div className='flex items-center justify-between mb-16px gap-12px flex-wrap'>
+          <div>
+            <Title heading={4} className='!mb-4px'>
+              {t('agent.agentCenter.title')}
+            </Title>
+            <Text type='secondary'>{t('agent.agentCenter.description')}</Text>
+          </div>
+          <div className='flex gap-8px'>
+            <Button type='primary' onClick={() => navigate(agentLibraryPath.create)} data-testid='agent-center-create'>
+              {t('agent.agentCenter.list.create')}
             </Button>
           </div>
-        )}
-        {!loading && !loadError && items.length === 0 && (
-          <div data-testid='agent-center-empty' className='flex flex-col gap-8px'>
-            {emptyDueToPermissions ? (
-              <>
-                <Text type='secondary' data-testid='agent-center-empty-permission-hint'>
-                  {t('agent.agentCenter.empty.permissionHint')}
-                </Text>
-                <Text type='secondary' className='text-12px'>
-                  {t('agent.agentCenter.empty.permissionHintDetail')}
-                </Text>
-              </>
-            ) : (
-              <Text type='secondary' data-testid='agent-center-empty-create-hint'>
-                {t('agent.agentCenter.empty.createHint')}
-              </Text>
-            )}
-          </div>
-        )}
-      </div>
+        </div>
 
-      {items.length > 0 ? (
-        <div className='grid gap-12px grid-cols-[repeat(auto-fill,minmax(280px,1fr))]' data-testid='agent-center-grid'>
-          {items.map((item) => {
-            const id = item.assistant.id;
-            const isDraft = item.meta.status === 'draft';
-            const busy = busyId === id;
-            const runtime = assistantRuntimeKey(item.assistant);
-            const preflight = item.assistant.agent_id ? preflightByAgent.get(item.assistant.agent_id) : undefined;
-            const meta = [
-              t(`agent.agentCenter.list.visibility.${item.meta.visibility}`),
-              statusText(item.meta.status),
-              item.meta.version > 0 ? `v${item.meta.version}` : t('agent.agentCenter.list.unpublished'),
-            ];
-            if (item.meta.skill_refs?.length) {
-              meta.push(t('agent.agentCenter.list.skills', { count: item.meta.skill_refs.length }));
-            }
-            return (
-              <div
-                key={id}
-                data-testid='agent-center-card'
-                className='rounded-12px border border-solid border-[var(--color-border-2)] bg-1 p-16px flex flex-col gap-10px min-w-0'
-              >
+        <AgentLibrarySectionTabs active='library' />
+
+        {teamSharing ? (
+          <Tabs activeTab={activeScope} onChange={(key) => setScope(key as Scope)}>
+            <TabPane key='mine' title={t('agent.agentCenter.list.tabs.mine')} />
+            <TabPane key='team' title={t('agent.agentCenter.list.tabs.team')} />
+          </Tabs>
+        ) : null}
+
+        <div className='mt-16px flex flex-col gap-12px'>
+          {loading && <Text type='secondary'>{t('agent.agentCenter.list.loading')}</Text>}
+          {!loading && loadError && (
+            <div className='rounded-8px border border-[var(--color-danger-light-3)] bg-[var(--color-danger-light-1)] p-12px flex items-center justify-between gap-12px'>
+              <Text type='error'>{loadError}</Text>
+              <Button size='small' onClick={() => void load()}>
+                {t('agent.agentCenter.list.retry')}
+              </Button>
+            </div>
+          )}
+          {!loading && !loadError && items.length === 0 && (
+            <div data-testid='agent-center-empty' className='flex flex-col gap-8px'>
+              {emptyDueToPermissions ? (
+                <>
+                  <Text type='secondary' data-testid='agent-center-empty-permission-hint'>
+                    {t('agent.agentCenter.empty.permissionHint')}
+                  </Text>
+                  <Text type='secondary' className='text-12px'>
+                    {t('agent.agentCenter.empty.permissionHintDetail')}
+                  </Text>
+                </>
+              ) : (
+                <Text type='secondary' data-testid='agent-center-empty-create-hint'>
+                  {t('agent.agentCenter.empty.createHint')}
+                </Text>
+              )}
+            </div>
+          )}
+        </div>
+
+        {items.length > 0 ? (
+          <div
+            className='grid gap-12px grid-cols-[repeat(auto-fill,minmax(280px,1fr))]'
+            data-testid='agent-center-grid'
+          >
+            {items.map((item) => {
+              const id = item.assistant.id;
+              const isDraft = item.meta.status === 'draft';
+              const busy = busyId === id;
+              const runtime = assistantRuntimeKey(item.assistant);
+              const preflight = item.assistant.agent_id ? preflightByAgent.get(item.assistant.agent_id) : undefined;
+              const meta = [
+                t(`agent.agentCenter.list.visibility.${item.meta.visibility}`),
+                statusText(item.meta.status),
+                item.meta.version > 0 ? `v${item.meta.version}` : t('agent.agentCenter.list.unpublished'),
+              ];
+              if (item.meta.skill_refs?.length) {
+                meta.push(t('agent.agentCenter.list.skills', { count: item.meta.skill_refs.length }));
+              }
+              return (
                 <div
-                  className='flex items-start gap-10px min-w-0 cursor-pointer'
-                  onClick={() => navigate(agentLibraryPath.detail(id))}
-                  role='button'
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') navigate(agentLibraryPath.detail(id));
-                  }}
+                  key={id}
+                  data-testid='agent-center-card'
+                  className='rounded-12px border border-solid border-[var(--color-border-2)] bg-1 p-16px flex flex-col gap-10px min-w-0'
                 >
-                  <AssistantAvatar assistant={item.assistant} size={36} />
-                  <div className='min-w-0 flex-1'>
-                    <div className='font-medium truncate'>{item.assistant.name}</div>
-                    <div className='flex items-center gap-6px flex-wrap mt-2px'>
-                      {runtime ? (
-                        <Text type='secondary' className='text-12px' data-testid='agent-center-runtime'>
-                          {runtime}
-                        </Text>
-                      ) : null}
-                      <PreflightBadge preflight={preflight} />
+                  <div
+                    className='flex items-start gap-10px min-w-0 cursor-pointer'
+                    onClick={() => navigate(agentLibraryPath.detail(id))}
+                    role='button'
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') navigate(agentLibraryPath.detail(id));
+                    }}
+                  >
+                    <AssistantAvatar assistant={item.assistant} size={36} />
+                    <div className='min-w-0 flex-1'>
+                      <div className='font-medium truncate'>{item.assistant.name}</div>
+                      <div className='flex items-center gap-6px flex-wrap mt-2px'>
+                        {runtime ? (
+                          <Text type='secondary' className='text-12px' data-testid='agent-center-runtime'>
+                            {runtime}
+                          </Text>
+                        ) : null}
+                        <PreflightBadge preflight={preflight} />
+                      </div>
                     </div>
                   </div>
-                </div>
-                {item.assistant.description ? (
-                  <div className='text-13px text-[var(--color-text-2)] line-clamp-2'>{item.assistant.description}</div>
-                ) : null}
-                <Text type='secondary' className='text-12px'>
-                  {meta.join(' · ')}
-                  {item.assistant.last_used_at
-                    ? ` · ${t('agent.agentCenter.list.lastUsed', {
-                        time: new Date(item.assistant.last_used_at).toLocaleDateString(),
-                      })}`
-                    : ''}
-                </Text>
-                <div className='flex gap-8px flex-wrap mt-auto'>
-                  <Button size='small' type='primary' loading={busy} onClick={() => void handleTryRun(id)}>
-                    {t('agent.agentCenter.list.tryRun')}
-                  </Button>
-                  <Button size='small' disabled={busy} onClick={() => navigate(agentLibraryPath.edit(id))}>
-                    {t('agent.agentCenter.list.edit')}
-                  </Button>
-                  {isDraft ? (
-                    <Button size='small' loading={busy} onClick={() => void handlePublish(id)}>
-                      {t('agent.agentCenter.list.publish')}
+                  {item.assistant.description ? (
+                    <div className='text-13px text-[var(--color-text-2)] line-clamp-2'>
+                      {item.assistant.description}
+                    </div>
+                  ) : null}
+                  <Text type='secondary' className='text-12px'>
+                    {meta.join(' · ')}
+                    {item.assistant.last_used_at
+                      ? ` · ${t('agent.agentCenter.list.lastUsed', {
+                          time: new Date(item.assistant.last_used_at).toLocaleDateString(),
+                        })}`
+                      : ''}
+                  </Text>
+                  <div className='flex gap-8px flex-wrap mt-auto'>
+                    <Button size='small' type='primary' loading={busy} onClick={() => void handleTryRun(id)}>
+                      {t('agent.agentCenter.list.tryRun')}
                     </Button>
-                  ) : (
-                    activeScope === 'mine' &&
-                    item.meta.status === 'published' && (
-                      <Button size='small' status='danger' disabled={busy} onClick={() => handleUnpublish(id)}>
-                        {t('agent.agentCenter.actions.unpublish')}
+                    <Button size='small' disabled={busy} onClick={() => navigate(agentLibraryPath.edit(id))}>
+                      {t('agent.agentCenter.list.edit')}
+                    </Button>
+                    {isDraft ? (
+                      <Button size='small' loading={busy} onClick={() => void handlePublish(id)}>
+                        {t('agent.agentCenter.list.publish')}
                       </Button>
-                    )
-                  )}
+                    ) : (
+                      activeScope === 'mine' &&
+                      item.meta.status === 'published' && (
+                        <Button size='small' status='danger' disabled={busy} onClick={() => handleUnpublish(id)}>
+                          {t('agent.agentCenter.actions.unpublish')}
+                        </Button>
+                      )
+                    )}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-      ) : null}
-    </div>
+              );
+            })}
+          </div>
+        ) : null}
+      </div>
     </SettingsPageWrapper>
   );
 };
