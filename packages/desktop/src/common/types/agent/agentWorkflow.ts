@@ -17,6 +17,19 @@ import type {
 const ACTIVE_WORKFLOW_STATUSES = new Set<AgentWorkflowRun['status']>(['running', 'waiting_approval']);
 export const MAX_WORKFLOW_NODE_ATTEMPTS = 3;
 
+export const DEFAULT_PLAYBOOK_APPROVAL_MESSAGE = 'Please review the agent output before this run is marked complete.';
+
+export type AgentPlaybookSettings = {
+  inputPlaceholder: string;
+  outputFormat: AgentWorkflowOutputFormat;
+  outputSchema: AgentWorkflowOutputFieldDefinition[];
+  requireReview: boolean;
+};
+
+export type PipelineStageId = 'input' | 'running' | 'review' | 'done';
+
+export const PIPELINE_STAGE_ORDER: PipelineStageId[] = ['input', 'running', 'review', 'done'];
+
 export const hasActiveWorkflowRuns = (
   runs: ReadonlyArray<Pick<AgentWorkflowRun, 'status' | 'cancellation_status'>>
 ): boolean =>
@@ -63,6 +76,42 @@ export const createDefaultAgentWorkflow = (): AgentWorkflowDefinition => ({
   edges: buildLinearWorkflowEdges(createDefaultWorkflowNodes()),
 });
 
+/** Playbook graph: start → agent → [approval] → output. No tool/condition canvas. */
+export const createPlaybookNodes = (
+  requireReview: boolean,
+  approvalMessage: string = DEFAULT_PLAYBOOK_APPROVAL_MESSAGE
+): AgentWorkflowNodeDefinition[] => {
+  if (!requireReview) return createDefaultWorkflowNodes();
+  return [
+    { id: 'start', kind: 'start' },
+    { id: 'agent', kind: 'agent' },
+    {
+      id: 'approval',
+      kind: 'approval',
+      config: { message: approvalMessage.trim() || DEFAULT_PLAYBOOK_APPROVAL_MESSAGE },
+    },
+    { id: 'output', kind: 'output' },
+  ];
+};
+
+export const playbookRequiresReview = (nodes: ReadonlyArray<Pick<AgentWorkflowNodeDefinition, 'kind'>>): boolean =>
+  nodes.some((node) => node.kind === 'approval');
+
+export const playbookHasAdvancedNodes = (nodes: ReadonlyArray<Pick<AgentWorkflowNodeDefinition, 'kind'>>): boolean =>
+  nodes.some((node) => node.kind === 'tool' || node.kind === 'condition');
+
+export const getPlaybookSettings = (
+  workflow: AgentWorkflowDefinition
+): AgentPlaybookSettings & {
+  hasAdvancedNodes: boolean;
+} => ({
+  inputPlaceholder: workflow.input.placeholder ?? '',
+  outputFormat: workflow.output.format,
+  outputSchema: workflow.output.schema ?? [],
+  requireReview: playbookRequiresReview(workflow.nodes),
+  hasAdvancedNodes: playbookHasAdvancedNodes(workflow.nodes),
+});
+
 export const createAgentWorkflow = (
   inputPlaceholder: string,
   outputFormat: AgentWorkflowOutputFormat,
@@ -83,6 +132,36 @@ export const createAgentWorkflow = (
   edges: buildLinearWorkflowEdges(nodes),
 });
 
+export const createAgentPlaybook = (
+  settings: AgentPlaybookSettings,
+  approvalMessage: string = DEFAULT_PLAYBOOK_APPROVAL_MESSAGE
+): AgentWorkflowDefinition =>
+  createAgentWorkflow(
+    settings.inputPlaceholder,
+    settings.outputFormat,
+    createPlaybookNodes(settings.requireReview, approvalMessage),
+    settings.outputSchema
+  );
+
+export const getPipelineStageForRun = (run: Pick<AgentWorkflowRun, 'status'>): PipelineStageId => {
+  switch (run.status) {
+    case 'running':
+      return 'running';
+    case 'waiting_approval':
+      return 'review';
+    case 'completed':
+    case 'rejected':
+    case 'failed':
+    case 'cancelled':
+      return 'done';
+    default:
+      return 'input';
+  }
+};
+
+export const getPipelineStageIndex = (stage: PipelineStageId): number => PIPELINE_STAGE_ORDER.indexOf(stage);
+
+/** @deprecated Node canvas mutators — kept for legacy definitions / tests; UI no longer edits free-form nodes. */
 export const insertWorkflowNode = (
   nodes: AgentWorkflowNodeDefinition[],
   kind: Exclude<AgentWorkflowNodeKind, 'start' | 'agent' | 'output'>,

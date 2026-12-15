@@ -4,15 +4,15 @@ import type {
   AgentCenterDetail,
   AgentMcpPolicy,
   AgentVisibility,
-  AgentWorkflowNodeDefinition,
   AgentWorkflowOutputFieldDefinition,
   AgentWorkflowOutputFormat,
   CreateAgentCenterRequest,
 } from '@/common/types/agent/agentCenterTypes';
 import {
-  createAgentWorkflow,
-  createDefaultWorkflowNodes,
+  createAgentPlaybook,
+  createPlaybookNodes,
   getAgentPublishReadiness,
+  getPlaybookSettings,
   hasValidWorkflowOutputSchema,
 } from '@/common/types/agent/agentWorkflow';
 import type { AgentWorkflowTemplate } from '@/common/types/agent/agentWorkflowTemplates';
@@ -37,8 +37,8 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import CapabilityDefaultsFields from './CapabilityDefaultsFields';
 import CapabilityTogglePicker from './CapabilityTogglePicker';
 import ConversationStartersFields from './ConversationStartersFields';
-import AgentWorkflowDefinitionFields from './AgentWorkflowDefinitionFields';
-import AgentWorkflowTemplatePicker from './AgentWorkflowTemplatePicker';
+import AgentPlaybookFields from './AgentPlaybookFields';
+import AgentPlaybookPresetPicker from './AgentPlaybookPresetPicker';
 import { INHERIT_MCP_COPY_KEYS } from './mcpPolicyCopy';
 
 const { Title, Text } = Typography;
@@ -48,7 +48,7 @@ const { Title, Text } = Typography;
  * 创建 → 指令与个性 → 能力配置 → 试跑预览 → 发布与共享
  * KnowHub / knowledge_scopes intentionally omitted from the primary flow.
  */
-const STEP_KEYS = ['basic', 'instructions', 'capabilities', 'workflow', 'preview', 'publish'] as const;
+const STEP_KEYS = ['basic', 'instructions', 'capabilities', 'playbook', 'preview', 'publish'] as const;
 
 type SkillOption = {
   name: string;
@@ -95,7 +95,8 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
   const [workflowInputPlaceholder, setWorkflowInputPlaceholder] = useState('');
   const [workflowOutputFormat, setWorkflowOutputFormat] = useState<AgentWorkflowOutputFormat>('markdown');
   const [workflowOutputSchema, setWorkflowOutputSchema] = useState<AgentWorkflowOutputFieldDefinition[]>([]);
-  const [workflowNodes, setWorkflowNodes] = useState<AgentWorkflowNodeDefinition[]>(createDefaultWorkflowNodes);
+  const [requireReview, setRequireReview] = useState(false);
+  const [playbookAdvancedWarning, setPlaybookAdvancedWarning] = useState(false);
   const [skillOptions, setSkillOptions] = useState<SkillOption[]>([]);
   const [mcpOptions, setMcpOptions] = useState<Array<{ id: string; name: string; description?: string }>>([]);
   // C-06: distinguish "no servers configured" from "catalog failed to load".
@@ -281,10 +282,14 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
         setDefaultThoughtLevelValue(detail.assistant.defaults.thought_level.value || '');
         setStatus(detail.meta.status);
         setVersion(detail.meta.version);
-        setWorkflowInputPlaceholder(detail.meta.workflow.input.placeholder ?? '');
-        setWorkflowOutputFormat(detail.meta.workflow.output.format);
-        setWorkflowOutputSchema(detail.meta.workflow.output.schema ?? []);
-        setWorkflowNodes(detail.meta.workflow.nodes);
+        {
+          const playbook = getPlaybookSettings(detail.meta.workflow);
+          setWorkflowInputPlaceholder(playbook.inputPlaceholder);
+          setWorkflowOutputFormat(playbook.outputFormat);
+          setWorkflowOutputSchema(playbook.outputSchema);
+          setRequireReview(playbook.requireReview);
+          setPlaybookAdvancedWarning(playbook.hasAdvancedNodes);
+        }
       } catch (error) {
         console.error(error);
         messageRef.current.error(formatAgentCenterError(error, t('agent.agentCenter.wizard.loadFailed')));
@@ -351,12 +356,12 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
       visibility,
       mcp_policy: mcpPolicy,
       skill_refs: skillRefs,
-      workflow: createAgentWorkflow(
-        workflowInputPlaceholder,
-        workflowOutputFormat,
-        workflowNodes,
-        workflowOutputSchema
-      ),
+      workflow: createAgentPlaybook({
+        inputPlaceholder: workflowInputPlaceholder,
+        outputFormat: workflowOutputFormat,
+        outputSchema: workflowOutputSchema,
+        requireReview,
+      }),
       mcp_ids: mcpPolicy === 'allowlist' ? selectedMcpIds : undefined,
       // KnowHub stays out of primary UX; API field remains optional and empty.
     }),
@@ -368,7 +373,7 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
       workflowInputPlaceholder,
       workflowOutputFormat,
       workflowOutputSchema,
-      workflowNodes,
+      requireReview,
     ]
   );
 
@@ -427,7 +432,7 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
         name,
         instructions,
         inputPlaceholder: workflowInputPlaceholder,
-        nodes: workflowNodes,
+        nodes: createPlaybookNodes(requireReview),
         outputFormat: workflowOutputFormat,
         outputSchema: workflowOutputSchema,
         allowedToolIds: mcpPolicy === 'allowlist' ? selectedMcpIds : undefined,
@@ -547,7 +552,7 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
         name,
         instructions,
         inputPlaceholder: workflowInputPlaceholder,
-        nodes: workflowNodes,
+        nodes: createPlaybookNodes(requireReview),
         outputFormat: workflowOutputFormat,
         outputSchema: workflowOutputSchema,
         allowedToolIds: mcpPolicy === 'allowlist' ? selectedMcpIds : undefined,
@@ -556,7 +561,7 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
       name,
       instructions,
       workflowInputPlaceholder,
-      workflowNodes,
+      requireReview,
       workflowOutputFormat,
       workflowOutputSchema,
       mcpPolicy,
@@ -572,7 +577,8 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
     setWorkflowInputPlaceholder(template.inputPlaceholder);
     setWorkflowOutputFormat(template.outputFormat);
     setWorkflowOutputSchema([]);
-    setWorkflowNodes(createDefaultWorkflowNodes());
+    setRequireReview(false);
+    setPlaybookAdvancedWarning(false);
     messageRef.current.success(t('agent.agentCenter.templates.applied', { name: template.name }));
   };
 
@@ -607,7 +613,7 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
 
       {step === 0 && (
         <div className='flex flex-col gap-12px'>
-          {mode === 'create' ? <AgentWorkflowTemplatePicker onSelect={handleTemplateSelect} /> : null}
+          {mode === 'create' ? <AgentPlaybookPresetPicker onSelect={handleTemplateSelect} /> : null}
           <Text type='secondary'>{t('agent.agentCenter.wizard.basicHint')}</Text>
           <label>
             <Text>{t('agent.agentCenter.wizard.name')}</Text>
@@ -750,20 +756,19 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
       )}
 
       {step === 3 && (
-        <AgentWorkflowDefinitionFields
+        <AgentPlaybookFields
           inputPlaceholder={workflowInputPlaceholder}
           onInputPlaceholderChange={setWorkflowInputPlaceholder}
           outputFormat={workflowOutputFormat}
           onOutputFormatChange={setWorkflowOutputFormat}
           outputSchema={workflowOutputSchema}
           onOutputSchemaChange={setWorkflowOutputSchema}
-          nodes={workflowNodes}
-          onNodesChange={setWorkflowNodes}
-          toolOptions={
-            mcpPolicy === 'inherit_user_enabled'
-              ? mcpToggleItemsWithOrphans
-              : mcpToggleItemsWithOrphans.filter((tool) => selectedMcpIds.includes(tool.id))
-          }
+          requireReview={requireReview}
+          onRequireReviewChange={(value) => {
+            setRequireReview(value);
+            setPlaybookAdvancedWarning(false);
+          }}
+          showAdvancedWarning={playbookAdvancedWarning}
         />
       )}
 

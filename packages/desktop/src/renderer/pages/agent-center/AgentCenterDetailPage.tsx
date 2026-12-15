@@ -3,8 +3,11 @@ import { ipcBridge } from '@/common';
 import type { AgentCenterDetail, AgentVisibility, AgentWorkflowRun } from '@/common/types/agent/agentCenterTypes';
 import {
   MAX_WORKFLOW_NODE_ATTEMPTS,
+  PIPELINE_STAGE_ORDER,
   canRetryWorkflowNode,
   formatWorkflowNodeOutput,
+  getPipelineStageForRun,
+  getPlaybookSettings,
   getWorkflowNodeDurationMs,
   hasActiveWorkflowRuns,
 } from '@/common/types/agent/agentWorkflow';
@@ -88,6 +91,7 @@ const AgentCenterDetailPage: React.FC = () => {
   }, [load]);
 
   const hasActiveRuns = useMemo(() => hasActiveWorkflowRuns(workflowRuns), [workflowRuns]);
+  const playbookSettings = useMemo(() => (detail ? getPlaybookSettings(detail.meta.workflow) : null), [detail]);
 
   const refreshWorkflowRuns = useCallback(async () => {
     if (!id || workflowRefreshPendingRef.current?.id === id) return;
@@ -465,43 +469,61 @@ const AgentCenterDetailPage: React.FC = () => {
               )}
             </div>
           </div>
-          <div className='rounded-8px border border-[var(--color-border-2)] p-16px'>
+          <div
+            className='rounded-8px border border-[var(--color-border-2)] p-16px'
+            data-testid='agent-playbook-summary'
+          >
             <Text bold className='block mb-8px'>
-              {t('agent.agentCenter.workflow.executionPath')}
+              {t('agent.agentCenter.playbook.summaryTitle')}
             </Text>
-            <div className='flex items-center gap-8px flex-wrap mb-8px'>
-              {detail.meta.workflow.nodes.map((node, index) => (
-                <React.Fragment key={node.id}>
+            <div className='flex items-center gap-6px flex-wrap mb-8px' data-testid='agent-detail-pipeline'>
+              {PIPELINE_STAGE_ORDER.map((stage, index) => (
+                <React.Fragment key={stage}>
                   {index > 0 ? <Text type='secondary'>→</Text> : null}
-                  <Tag color={node.kind === 'agent' ? 'purple' : node.kind === 'output' ? 'green' : 'arcoblue'}>
-                    {t(`agent.agentCenter.workflow.nodes.${node.kind as 'start' | 'agent' | 'output'}`)}
+                  <Tag
+                    size='small'
+                    color={
+                      stage === 'review' && playbookSettings?.requireReview
+                        ? 'orangered'
+                        : stage === 'done'
+                          ? 'green'
+                          : 'arcoblue'
+                    }
+                  >
+                    {t(`agent.agentCenter.pipeline.stages.${stage}`)}
+                    {stage === 'review' && !playbookSettings?.requireReview
+                      ? ` · ${t('agent.agentCenter.pipeline.reviewSkipped')}`
+                      : ''}
                   </Tag>
                 </React.Fragment>
               ))}
             </div>
             <Text type='secondary' className='text-12px block'>
-              {t('agent.agentCenter.workflow.contractSummary', {
-                input: detail.meta.workflow.input.placeholder || t('agent.agentCenter.workflow.defaultInput'),
+              {t('agent.agentCenter.playbook.contractSummary', {
+                input: detail.meta.workflow.input.placeholder || t('agent.agentCenter.playbook.defaultInput'),
                 output: t(
-                  `agent.agentCenter.workflow.outputFormats.${
+                  `agent.agentCenter.playbook.outputFormats.${
                     detail.meta.workflow.output.format === 'plain_text'
                       ? 'plainText'
                       : detail.meta.workflow.output.format
                   }`
                 ),
+                review: playbookSettings?.requireReview
+                  ? t('agent.agentCenter.playbook.reviewOn')
+                  : t('agent.agentCenter.playbook.reviewOff'),
               })}
             </Text>
             {detail.meta.workflow.output.schema?.length ? (
               <div className='mt-8px'>
                 <Text type='secondary' className='text-12px block mb-6px'>
-                  {t('agent.agentCenter.workflow.outputSchema.summary', {
+                  {t('agent.agentCenter.playbook.outputSchema.summary', {
                     count: detail.meta.workflow.output.schema.length,
                   })}
                 </Text>
                 <div className='flex items-center gap-6px flex-wrap'>
                   {detail.meta.workflow.output.schema.map((field) => (
                     <Tag key={field.name} size='small'>
-                      {field.name}: {t(`agent.agentCenter.workflow.outputSchema.types.${field.type}`)}
+                      {field.name}: {t(`agent.agentCenter.playbook.outputSchema.types.${field.type}`)}
                       {field.required ? ' *' : ''}
                     </Tag>
                   ))}
@@ -511,14 +533,14 @@ const AgentCenterDetailPage: React.FC = () => {
           </div>
           <div className='rounded-8px border border-[var(--color-border-2)] p-16px mt-16px'>
             <div className='flex items-center justify-between gap-8px mb-8px'>
-              <Text bold>{t('agent.agentCenter.workflowRuns.title')}</Text>
+              <Text bold>{t('agent.agentCenter.pipeline.runsTitle')}</Text>
               <Button size='mini' onClick={() => void load()}>
                 {t('agent.agentCenter.workflowRuns.refresh')}
               </Button>
             </div>
             {workflowRuns.length === 0 ? (
               <Text type='secondary' className='text-12px'>
-                {t('agent.agentCenter.workflowRuns.empty')}
+                {t('agent.agentCenter.pipeline.runsEmpty')}
               </Text>
             ) : (
               <div className='flex flex-col gap-8px'>
@@ -545,6 +567,9 @@ const AgentCenterDetailPage: React.FC = () => {
                               : run.status === 'cancelled'
                                 ? t('common.cancel')
                                 : t(`agent.agentCenter.workflowRuns.status.${run.status}`)}
+                        </Tag>
+                        <Tag size='small' color={getPipelineStageForRun(run) === 'review' ? 'orangered' : undefined}>
+                          {t(`agent.agentCenter.pipeline.stages.${getPipelineStageForRun(run)}`)}
                         </Tag>
                         <Tag size='small'>
                           {run.preview_mode === 'published'

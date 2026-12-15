@@ -5,7 +5,7 @@
  */
 
 import { Button, Tag, Typography } from '@arco-design/web-react';
-import React from 'react';
+import React, { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   AGENT_WORKFLOW_TEMPLATE_CATEGORIES,
@@ -15,29 +15,29 @@ import {
 
 const { Text } = Typography;
 
-type AgentWorkflowTemplatePickerProps = {
+export type AgentPlaybookPresetPickerProps = {
   onSelect: (template: AgentWorkflowTemplate) => void;
 };
 
-const AgentWorkflowTemplatePicker: React.FC<AgentWorkflowTemplatePickerProps> = ({ onSelect }) => {
+const AgentPlaybookPresetPicker: React.FC<AgentPlaybookPresetPickerProps> = ({ onSelect }) => {
   const { t } = useTranslation();
-  const templates = buildAgentWorkflowTemplates(t);
+  const templates = useMemo(() => buildAgentWorkflowTemplates(t), [t]);
 
   return (
-    <div className='flex flex-col gap-8px' data-testid='agent-template-picker'>
+    <div className='flex flex-col gap-8px' data-testid='agent-playbook-preset-picker'>
       <div>
-        <Text bold>{t('agent.agentCenter.templates.title')}</Text>
+        <Text bold>{t('agent.agentCenter.playbook.presets.title')}</Text>
         <Text type='secondary' className='block text-12px'>
-          {t('agent.agentCenter.templates.description')}
+          {t('agent.agentCenter.playbook.presets.description')}
         </Text>
       </div>
       {AGENT_WORKFLOW_TEMPLATE_CATEGORIES.map((category) => {
         const items = templates.filter((template) => template.category === category);
         if (items.length === 0) return null;
         return (
-          <div key={category} className='flex flex-col gap-6px' data-testid={`agent-template-group-${category}`}>
+          <div key={category} className='flex flex-col gap-6px' data-testid={`agent-playbook-preset-group-${category}`}>
             <Text type='secondary' className='text-12px'>
-              {t(`agent.agentCenter.templates.categories.${category}`)}
+              {t(`agent.agentCenter.playbook.presets.categories.${category}`)}
             </Text>
             <div className='grid grid-cols-1 md:grid-cols-2 gap-8px'>
               {items.map((template) => (
@@ -46,7 +46,7 @@ const AgentWorkflowTemplatePicker: React.FC<AgentWorkflowTemplatePickerProps> = 
                   long
                   className='!h-auto !min-h-64px !p-10px !whitespace-normal !text-left'
                   onClick={() => onSelect(template)}
-                  data-testid={`agent-template-${template.id}`}
+                  data-testid={`agent-playbook-preset-${template.id}`}
                 >
                   <span className='block min-w-0'>
                     <span className='flex items-center gap-6px font-medium text-t-primary'>
@@ -69,4 +69,4 @@ const AgentWorkflowTemplatePicker: React.FC<AgentWorkflowTemplatePickerProps> = 
   );
 };
 
-export default AgentWorkflowTemplatePicker;
+export default AgentPlaybookPresetPicker;
