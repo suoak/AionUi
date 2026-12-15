@@ -238,7 +238,8 @@
         "waiting_approval": "等待審批",
         "completed": "已完成",
         "rejected": "已拒絕",
-        "failed": "失敗"
+        "failed": "失敗",
+        "cancelled": "已取消"
       },
       "nodeStatus": {
         "pending": "待執行",
@@ -608,6 +609,18 @@
         "running": "執行中",
         "review": "驗收",
         "done": "完成"
+      },
+      "stageState": {
+        "completed": "已完成",
+        "skipped": "略過",
+        "failed": "失敗",
+        "rejected": "已拒絕",
+        "cancelled": "已取消"
+      },
+      "details": {
+        "noInput": "未記錄輸入。",
+        "noOutput": "暫無輸出。",
+        "rawData": "原始資料（ID 與原始內容）"
       }
     }
   },

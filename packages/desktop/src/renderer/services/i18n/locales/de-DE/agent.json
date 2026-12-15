@@ -238,7 +238,8 @@
         "waiting_approval": "Wartet auf Freigabe",
         "completed": "Abgeschlossen",
         "rejected": "Abgelehnt",
-        "failed": "Fehlgeschlagen"
+        "failed": "Fehlgeschlagen",
+        "cancelled": "Abgebrochen"
       },
       "nodeStatus": {
         "pending": "Ausstehend",
@@ -608,6 +609,18 @@
         "running": "Läuft",
         "review": "Freigabe",
         "done": "Abgeschlossen"
+      },
+      "stageState": {
+        "completed": "Abgeschlossen",
+        "skipped": "Übersprungen",
+        "failed": "Fehlgeschlagen",
+        "rejected": "Abgelehnt",
+        "cancelled": "Abgebrochen"
+      },
+      "details": {
+        "noInput": "Keine Eingabe aufgezeichnet.",
+        "noOutput": "Noch keine Ausgabe.",
+        "rawData": "Rohdaten (IDs und Nutzdaten)"
       }
     }
   },

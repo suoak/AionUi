@@ -238,7 +238,8 @@
         "waiting_approval": "Aguardando aprovação",
         "completed": "Concluído",
         "rejected": "Rejeitado",
-        "failed": "Falhou"
+        "failed": "Falhou",
+        "cancelled": "Cancelada"
       },
       "nodeStatus": {
         "pending": "Pendente",
@@ -608,6 +609,18 @@
         "running": "Em execução",
         "review": "Revisão",
         "done": "Concluído"
+      },
+      "stageState": {
+        "completed": "Concluído",
+        "skipped": "Ignorada",
+        "failed": "Falhou",
+        "rejected": "Rejeitada",
+        "cancelled": "Cancelada"
+      },
+      "details": {
+        "noInput": "Nenhuma entrada registrada.",
+        "noOutput": "Ainda não há saída.",
+        "rawData": "Dados brutos (IDs e conteúdo)"
       }
     }
   },

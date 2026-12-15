@@ -238,7 +238,8 @@
         "waiting_approval": "承認待ち",
         "completed": "完了",
         "rejected": "却下",
-        "failed": "失敗"
+        "failed": "失敗",
+        "cancelled": "キャンセル済み"
       },
       "nodeStatus": {
         "pending": "保留中",
@@ -608,6 +609,18 @@
         "running": "実行中",
         "review": "承認",
         "done": "完了"
+      },
+      "stageState": {
+        "completed": "完了",
+        "skipped": "スキップ",
+        "failed": "失敗",
+        "rejected": "却下",
+        "cancelled": "キャンセル済み"
+      },
+      "details": {
+        "noInput": "入力は記録されていません。",
+        "noOutput": "まだ出力はありません。",
+        "rawData": "生データ（ID とペイロード）"
       }
     }
   },

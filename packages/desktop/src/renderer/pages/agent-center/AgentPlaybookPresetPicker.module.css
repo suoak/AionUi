@@ -1,0 +1,66 @@
+/*
+ * Classic neutral gray for the playbook preset cards and their deliverable tags,
+ * independent of the warm appearance tokens. Scoped to this picker only.
+ */
+.card {
+  background-color: #ffffff;
+  border-color: #e5e6eb;
+}
+
+.card:hover {
+  background-color: #f2f3f5;
+  border-color: #c9cdd4;
+}
+
+.card:focus-visible {
+  outline: 2px solid #c9cdd4;
+  outline-offset: 1px;
+}
+
+.card .title {
+  color: #1d2129;
+}
+
+.card .description {
+  color: #86909c;
+}
+
+.card .tag:global(.arco-tag) {
+  background-color: #f2f3f5;
+  border-color: #e5e6eb;
+  color: #4e5969;
+}
+
+:global(html[data-theme='dark']) .card,
+:global(body[arco-theme='dark']) .card {
+  background-color: #232324;
+  border-color: #484849;
+}
+
+:global(html[data-theme='dark']) .card:hover,
+:global(body[arco-theme='dark']) .card:hover {
+  background-color: #2e2e30;
+  border-color: #5f5f60;
+}
+
+:global(html[data-theme='dark']) .card:focus-visible,
+:global(body[arco-theme='dark']) .card:focus-visible {
+  outline-color: #5f5f60;
+}
+
+:global(html[data-theme='dark']) .card .title,
+:global(body[arco-theme='dark']) .card .title {
+  color: #f6f6f6;
+}
+
+:global(html[data-theme='dark']) .card .description,
+:global(body[arco-theme='dark']) .card .description {
+  color: #929293;
+}
+
+:global(html[data-theme='dark']) .card .tag:global(.arco-tag),
+:global(body[arco-theme='dark']) .card .tag:global(.arco-tag) {
+  background-color: #2e2e30;
+  border-color: #484849;
+  color: #c5c5c5;
+}

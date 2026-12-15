@@ -17,7 +17,7 @@ import {
   hasValidWorkflowOutputSchema,
 } from '@/common/types/agent/agentWorkflow';
 import type { AgentWorkflowTemplate } from '@/common/types/agent/agentWorkflowTemplates';
-import { WorkMateInlineSearchInput, WorkMateSteps } from '@renderer/components/base';
+import { WorkMateInlineSearchInput } from '@renderer/components/base';
 import { DROPDOWN_SEARCH_THRESHOLD } from '@renderer/components/agent/runtimeSelectorOptions';
 import { useManagedAgentRuntimeCatalog } from '@renderer/hooks/agent/useManagedAgents';
 import { useModelProviderList } from '@renderer/hooks/agent/useModelProviderList';
@@ -619,11 +619,44 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
         {t('agent.agentCenter.wizard.intro')}
       </Text>
 
-      <WorkMateSteps current={step} className='mb-8px' size='small'>
-        {stepTitles.map((title) => (
-          <WorkMateSteps.Step key={title} title={title} />
-        ))}
-      </WorkMateSteps>
+      <ol
+        className='m-0 mb-8px flex list-none flex-wrap items-center gap-x-16px gap-y-8px p-0'
+        data-testid='agent-wizard-steps'
+      >
+        {stepTitles.map((title, index) => {
+          const done = index < step;
+          const active = index === step;
+          return (
+            <li
+              key={title}
+              className='flex items-center gap-6px'
+              aria-current={active ? 'step' : undefined}
+              data-testid={`agent-wizard-step-${index}`}
+            >
+              <span
+                className={`inline-flex shrink-0 items-center justify-center rounded-full text-12px ${
+                  active || done ? '' : 'bg-[var(--color-fill-2)] text-t-secondary'
+                }`}
+                style={{
+                  width: 22,
+                  height: 22,
+                  ...(active || done ? { background: 'rgb(var(--primary-6))', color: '#fff' } : {}),
+                }}
+                aria-hidden
+              >
+                {done ? '✓' : index + 1}
+              </span>
+              <span
+                className={`whitespace-nowrap text-14px ${
+                  active ? 'font-medium text-t-primary' : done ? 'text-t-primary' : 'text-t-secondary'
+                }`}
+              >
+                {title}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
       <Text type='secondary' className='text-12px mb-16px block'>
         {t('agent.agentCenter.builder.stepProgress', {
           current: step + 1,

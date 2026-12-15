@@ -238,7 +238,8 @@
         "waiting_approval": "等待审批",
         "completed": "已完成",
         "rejected": "已拒绝",
-        "failed": "失败"
+        "failed": "失败",
+        "cancelled": "已取消"
       },
       "nodeStatus": {
         "pending": "待执行",
@@ -608,6 +609,18 @@
         "running": "执行中",
         "review": "验收",
         "done": "完成"
+      },
+      "stageState": {
+        "completed": "已完成",
+        "skipped": "跳过",
+        "failed": "失败",
+        "rejected": "已拒绝",
+        "cancelled": "已取消"
+      },
+      "details": {
+        "noInput": "未记录输入。",
+        "noOutput": "暂无输出。",
+        "rawData": "原始数据（ID 与原始内容）"
       }
     }
   },

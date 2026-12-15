@@ -159,6 +159,99 @@ export const getPipelineStageForRun = (run: Pick<AgentWorkflowRun, 'status'>): P
   }
 };
 
+export type PipelineRunStageState =
+  | 'pending'
+  | 'active'
+  | 'waiting'
+  | 'completed'
+  | 'skipped'
+  | 'failed'
+  | 'rejected'
+  | 'cancelled';
+
+export type PipelineRunStage = { stage: PipelineStageId; state: PipelineRunStageState };
+
+type RunForPipeline = Pick<AgentWorkflowRun, 'status' | 'nodes' | 'current_node_index'>;
+
+const EXECUTION_KINDS: ReadonlySet<string> = new Set(['agent', 'tool', 'condition']);
+
+/**
+ * Maps a run onto the four pipeline stages (input, running, review, done) for the run history.
+ * Works for simple playbooks and for legacy definitions with tool or condition steps.
+ */
+export const getPipelineStagesForRun = (run: RunForPipeline): PipelineRunStage[] => {
+  const nodes = run.nodes ?? [];
+  const execution = nodes.filter((node) => EXECUTION_KINDS.has(node.kind));
+  const approvals = nodes.filter((node) => node.kind === 'approval');
+  const start = nodes.find((node) => node.kind === 'start');
+  const current = nodes[run.current_node_index];
+  const hasReview = approvals.length > 0;
+
+  const input: PipelineRunStageState = start && start.status === 'pending' ? 'active' : 'completed';
+
+  let running: PipelineRunStageState;
+  if (execution.some((node) => node.status === 'failed')) running = 'failed';
+  else if (execution.some((node) => node.status === 'running')) running = 'active';
+  else if (execution.length > 0 && execution.every((node) => node.status === 'completed' || node.status === 'skipped'))
+    running = 'completed';
+  else if (execution.some((node) => node.status === 'cancelled')) running = 'cancelled';
+  else running = run.status === 'cancelled' ? 'cancelled' : 'pending';
+
+  let review: PipelineRunStageState;
+  if (!hasReview) review = 'skipped';
+  else if (approvals.some((node) => node.status === 'rejected')) review = 'rejected';
+  else if (approvals.some((node) => node.status === 'waiting_approval')) review = 'waiting';
+  else if (approvals.every((node) => node.status === 'completed')) review = 'completed';
+  else if (approvals.some((node) => node.status === 'cancelled')) review = 'cancelled';
+  else review = 'pending';
+
+  let done: PipelineRunStageState;
+  if (run.status === 'completed') done = 'completed';
+  else if (run.status === 'failed') done = 'failed';
+  else if (run.status === 'rejected') done = 'rejected';
+  else if (run.status === 'cancelled') done = 'cancelled';
+  else done = 'pending';
+
+  // A run cancelled before execution finished stops at the stage it reached.
+  if (run.status === 'cancelled' && current && EXECUTION_KINDS.has(current.kind) && running !== 'completed') {
+    running = 'cancelled';
+  }
+  return [
+    { stage: 'input', state: input },
+    { stage: 'running', state: running },
+    { stage: 'review', state: review },
+    { stage: 'done', state: done },
+  ];
+};
+
+const READABLE_OUTPUT_KEYS = ['content', 'text', 'result', 'message', 'output'] as const;
+const OUTPUT_METADATA_KEYS: ReadonlySet<string> = new Set(['conversation_id', 'turn_id', 'execution_id', 'message_id']);
+
+/**
+ * Readable text for a stored run or step output. Agent steps store
+ * `{ conversation_id, turn_id, content }`; only the content is shown.
+ * Returns undefined when there is nothing readable (for example only ids).
+ */
+export const getReadableWorkflowOutput = (output: unknown): string | undefined => {
+  if (output === undefined || output === null) return undefined;
+  if (typeof output === 'string') return output.trim() ? output : undefined;
+  if (typeof output === 'number' || typeof output === 'boolean') return String(output);
+  if (Array.isArray(output)) return output.length ? JSON.stringify(output, null, 2) : undefined;
+  if (typeof output === 'object') {
+    const record = output as Record<string, unknown>;
+    for (const key of READABLE_OUTPUT_KEYS) {
+      const value = record[key];
+      if (typeof value === 'string' && value.trim()) return value;
+    }
+    const rest = Object.fromEntries(Object.entries(record).filter(([key]) => !OUTPUT_METADATA_KEYS.has(key)));
+    if ('decision' in rest && Object.keys(rest).every((key) => key === 'decision' || key === 'comment')) {
+      return undefined;
+    }
+    return Object.keys(rest).length ? JSON.stringify(rest, null, 2) : undefined;
+  }
+  return undefined;
+};
+
 export const getPipelineStageIndex = (stage: PipelineStageId): number => PIPELINE_STAGE_ORDER.indexOf(stage);
 
 /** @deprecated Node canvas mutators — kept for legacy definitions / tests; UI no longer edits free-form nodes. */

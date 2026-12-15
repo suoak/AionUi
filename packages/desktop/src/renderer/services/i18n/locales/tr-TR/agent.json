@@ -238,7 +238,8 @@
         "waiting_approval": "Onay bekliyor",
         "completed": "Tamamlandı",
         "rejected": "Reddedildi",
-        "failed": "Başarısız"
+        "failed": "Başarısız",
+        "cancelled": "İptal edildi"
       },
       "nodeStatus": {
         "pending": "Bekliyor",
@@ -608,6 +609,18 @@
         "running": "Çalışıyor",
         "review": "İnceleme",
         "done": "Tamamlandı"
+      },
+      "stageState": {
+        "completed": "Tamamlandı",
+        "skipped": "Atlandı",
+        "failed": "Başarısız",
+        "rejected": "Reddedildi",
+        "cancelled": "İptal edildi"
+      },
+      "details": {
+        "noInput": "Kaydedilmiş girdi yok.",
+        "noOutput": "Henüz çıktı yok.",
+        "rawData": "Ham veri (kimlikler ve içerik)"
       }
     }
   },

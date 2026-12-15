@@ -238,7 +238,8 @@
         "waiting_approval": "En attente d’approbation",
         "completed": "Terminé",
         "rejected": "Refusé",
-        "failed": "Échec"
+        "failed": "Échec",
+        "cancelled": "Annulée"
       },
       "nodeStatus": {
         "pending": "En attente",
@@ -608,6 +609,18 @@
         "running": "En cours",
         "review": "Validation",
         "done": "Terminé"
+      },
+      "stageState": {
+        "completed": "Terminé",
+        "skipped": "Ignorée",
+        "failed": "Échec",
+        "rejected": "Refusée",
+        "cancelled": "Annulée"
+      },
+      "details": {
+        "noInput": "Aucune entrée enregistrée.",
+        "noOutput": "Pas encore de sortie.",
+        "rawData": "Données brutes (identifiants et charges utiles)"
       }
     }
   },

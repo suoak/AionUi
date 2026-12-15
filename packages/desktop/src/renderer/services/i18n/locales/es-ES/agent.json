@@ -238,7 +238,8 @@
         "waiting_approval": "Esperando aprobación",
         "completed": "Completado",
         "rejected": "Rechazado",
-        "failed": "Error"
+        "failed": "Error",
+        "cancelled": "Cancelada"
       },
       "nodeStatus": {
         "pending": "Pendiente",
@@ -608,6 +609,18 @@
         "running": "En ejecución",
         "review": "Revisión",
         "done": "Completado"
+      },
+      "stageState": {
+        "completed": "Completado",
+        "skipped": "Omitida",
+        "failed": "Error",
+        "rejected": "Rechazada",
+        "cancelled": "Cancelada"
+      },
+      "details": {
+        "noInput": "No se registró ninguna entrada.",
+        "noOutput": "Aún no hay salida.",
+        "rawData": "Datos sin procesar (identificadores y contenido)"
       }
     }
   },

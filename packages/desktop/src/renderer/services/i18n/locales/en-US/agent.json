@@ -238,7 +238,8 @@
         "waiting_approval": "Waiting for approval",
         "completed": "Completed",
         "rejected": "Rejected",
-        "failed": "Failed"
+        "failed": "Failed",
+        "cancelled": "Cancelled"
       },
       "nodeStatus": {
         "pending": "Pending",
@@ -608,6 +609,18 @@
         "running": "Running",
         "review": "Review",
         "done": "Done"
+      },
+      "stageState": {
+        "completed": "Completed",
+        "skipped": "Skipped",
+        "failed": "Failed",
+        "rejected": "Rejected",
+        "cancelled": "Cancelled"
+      },
+      "details": {
+        "noInput": "No input recorded.",
+        "noOutput": "No output yet.",
+        "rawData": "Raw data (ids and payloads)"
       }
     }
   },

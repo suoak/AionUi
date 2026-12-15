@@ -238,7 +238,8 @@
         "waiting_approval": "승인 대기 중",
         "completed": "완료",
         "rejected": "거부됨",
-        "failed": "실패"
+        "failed": "실패",
+        "cancelled": "취소됨"
       },
       "nodeStatus": {
         "pending": "대기 중",
@@ -608,6 +609,18 @@
         "running": "실행 중",
         "review": "승인",
         "done": "완료"
+      },
+      "stageState": {
+        "completed": "완료",
+        "skipped": "건너뜀",
+        "failed": "실패",
+        "rejected": "거부됨",
+        "cancelled": "취소됨"
+      },
+      "details": {
+        "noInput": "기록된 입력이 없습니다.",
+        "noOutput": "아직 출력이 없습니다.",
+        "rawData": "원본 데이터(ID 및 페이로드)"
       }
     }
   },

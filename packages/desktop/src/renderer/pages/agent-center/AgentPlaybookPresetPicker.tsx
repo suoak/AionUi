@@ -6,6 +6,7 @@
 
 import { Tag, Typography } from '@arco-design/web-react';
 import React, { useMemo } from 'react';
+import styles from './AgentPlaybookPresetPicker.module.css';
 import { useTranslation } from 'react-i18next';
 import {
   AGENT_WORKFLOW_TEMPLATE_CATEGORIES,
@@ -44,19 +45,19 @@ const AgentPlaybookPresetPicker: React.FC<AgentPlaybookPresetPickerProps> = ({ o
                 <button
                   key={template.id}
                   type='button'
-                  className='flex min-h-64px w-full cursor-pointer flex-col items-start rounded-8px border border-[var(--color-border-2)] bg-[var(--color-bg-1)] p-10px text-left transition-colors hover:border-[var(--primary-6)] hover:bg-[var(--color-fill-1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-6)]'
+                  className={`${styles.card} flex min-h-64px w-full cursor-pointer flex-col items-start rounded-8px border p-10px text-left transition-colors`}
                   onClick={() => onSelect(template)}
                   data-testid={`agent-playbook-preset-${template.id}`}
                 >
-                  <span className='flex items-center gap-6px font-medium text-t-primary'>
+                  <span className={`${styles.title} flex items-center gap-6px font-medium`}>
                     <span className='min-w-0'>{template.name}</span>
                     {template.deliverable ? (
-                      <Tag size='small' bordered className='shrink-0'>
+                      <Tag size='small' bordered className={`${styles.tag} shrink-0`}>
                         .{template.deliverable}
                       </Tag>
                     ) : null}
                   </span>
-                  <span className='mt-2px block text-12px text-t-tertiary'>{template.description}</span>
+                  <span className={`${styles.description} mt-2px block text-12px`}>{template.description}</span>
                 </button>
               ))}
             </div>

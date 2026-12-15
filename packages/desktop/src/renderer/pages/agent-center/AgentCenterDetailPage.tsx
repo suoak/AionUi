@@ -1,13 +1,19 @@
 import { Button, Collapse, Message, Modal, Tag, Tooltip, Typography } from '@arco-design/web-react';
 import { ipcBridge } from '@/common';
-import type { AgentCenterDetail, AgentVisibility, AgentWorkflowRun } from '@/common/types/agent/agentCenterTypes';
+import type {
+  AgentCenterDetail,
+  AgentVisibility,
+  AgentWorkflowNodeRun,
+  AgentWorkflowRun,
+} from '@/common/types/agent/agentCenterTypes';
 import {
   DEFAULT_PLAYBOOK_APPROVAL_MESSAGE,
   MAX_WORKFLOW_NODE_ATTEMPTS,
   PIPELINE_STAGE_ORDER,
   canRetryWorkflowNode,
-  formatWorkflowNodeOutput,
+  getPipelineStagesForRun,
   getPlaybookSettings,
+  getReadableWorkflowOutput,
   getWorkflowNodeDurationMs,
   hasActiveWorkflowRuns,
 } from '@/common/types/agent/agentWorkflow';
@@ -49,10 +55,221 @@ const WorkflowRunErrorText: React.FC<{
   );
 };
 
+type RawRecord = Record<string, unknown>;
+
+const approvalDecision = (output: unknown): { decision: 'approve' | 'reject'; comment?: string } | undefined => {
+  if (!output || typeof output !== 'object') return undefined;
+  const record = output as RawRecord;
+  if (record.decision !== 'approve' && record.decision !== 'reject') return undefined;
+  return {
+    decision: record.decision,
+    comment: typeof record.comment === 'string' && record.comment.trim() ? record.comment : undefined,
+  };
+};
+
+const collectRunRawData = (run: AgentWorkflowRun): RawRecord => {
+  const raw: RawRecord = { run_id: run.id };
+  if (run.variables?.input !== undefined) raw.input = run.variables.input;
+  if (run.variables && Object.keys(run.variables).length > 0) raw.variables = run.variables;
+  if (run.output !== undefined) raw.output = run.output;
+  raw.steps = run.nodes.map((node) => {
+    const step: RawRecord = { id: node.node_id, kind: node.kind, status: node.status };
+    if (node.execution_id) step.execution_id = node.execution_id;
+    if (node.conversation_id) step.conversation_id = node.conversation_id;
+    if (node.output !== undefined) step.output = node.output;
+    if (node.error) step.error = node.error;
+    if (node.attempts?.length) step.attempts = node.attempts;
+    return step;
+  });
+  return raw;
+};
+
+export const hasWorkflowRunDetails = (run: AgentWorkflowRun): boolean =>
+  run.variables?.input !== undefined ||
+  run.output !== undefined ||
+  run.nodes.some(
+    (node) =>
+      node.output !== undefined ||
+      Boolean(node.error) ||
+      Boolean(node.conversation_id) ||
+      Boolean(node.attempts?.length)
+  );
+
+/**
+ * Technical details of one run, grouped by pipeline stage and limited to readable
+ * input, output and error text. Ids and raw payloads sit behind a closed "raw data" toggle.
+ */
+const WorkflowRunDetails: React.FC<{ run: AgentWorkflowRun }> = ({ run }) => {
+  const { t, i18n } = useTranslation();
+  const stages = getPipelineStagesForRun(run);
+  const stateOf = (stage: string) => stages.find((item) => item.stage === stage)?.state ?? 'pending';
+  const inputText = run.variables?.input !== undefined ? getReadableWorkflowOutput(run.variables.input) : undefined;
+  const executionNodes = run.nodes.filter((node) => ['agent', 'tool', 'condition'].includes(node.kind));
+  const reviewNodes = run.nodes.filter((node) => node.kind === 'approval');
+
+  const stateLabel = (state: string): string | undefined => {
+    if (state === 'pending') return undefined;
+    if (state === 'active') return t('agent.agentCenter.pipeline.stages.running');
+    if (state === 'waiting') return t('agent.agentCenter.workflowRuns.status.waiting_approval');
+    return t(`agent.agentCenter.pipeline.stageState.${state as 'completed'}`);
+  };
+
+  const formatDuration = (ms: number) =>
+    new Intl.NumberFormat(i18n.language, {
+      style: 'unit',
+      unit: 'second',
+      unitDisplay: 'short',
+      maximumFractionDigits: 1,
+    }).format(ms / 1000);
+
+  const renderExecutionNode = (node: AgentWorkflowNodeRun) => {
+    const duration = getWorkflowNodeDurationMs(node);
+    const output = getReadableWorkflowOutput(node.output);
+    const showKind = node.kind !== 'agent' || executionNodes.length > 1;
+    return (
+      <div key={node.node_id} className='flex flex-col gap-4px'>
+        {showKind || duration !== undefined ? (
+          <div className='flex items-center gap-6px flex-wrap'>
+            {showKind ? (
+              <Text bold className='text-12px'>
+                {t(`agent.agentCenter.workflow.nodes.${node.kind}`)}
+              </Text>
+            ) : null}
+            {node.kind === 'tool' && (node.attempt ?? 1) > 1 ? (
+              <Tag size='small' bordered>
+                {t('agent.agentCenter.workflowRuns.attempt', {
+                  attempt: node.attempt ?? 1,
+                  max: MAX_WORKFLOW_NODE_ATTEMPTS,
+                })}
+              </Tag>
+            ) : null}
+            {duration !== undefined ? (
+              <Text type='secondary' className='text-12px'>
+                {formatDuration(duration)}
+              </Text>
+            ) : null}
+          </div>
+        ) : null}
+        {node.error ? <WorkflowRunErrorText error={node.error} className='block text-12px' /> : null}
+        {output !== undefined ? (
+          <pre className='m-0 max-h-200px overflow-auto whitespace-pre-wrap break-words text-12px text-t-secondary'>
+            {output}
+          </pre>
+        ) : null}
+        {node.attempts && node.attempts.length > 0 ? (
+          <div className='mt-4px flex flex-col gap-4px border-t border-[var(--color-border-2)] pt-6px'>
+            <Text bold className='text-12px'>
+              {t('agent.agentCenter.workflowRuns.attemptHistory')}
+            </Text>
+            {node.attempts.map((attempt) => {
+              const attemptOutput = getReadableWorkflowOutput(attempt.output);
+              return (
+                <div key={`${attempt.attempt}-${attempt.execution_id ?? 'legacy'}`} className='flex flex-col gap-2px'>
+                  <div className='flex items-center gap-6px flex-wrap'>
+                    <Text className='text-12px'>
+                      {t('agent.agentCenter.workflowRuns.attemptNumber', { attempt: attempt.attempt })}
+                    </Text>
+                    <Text type='secondary' className='text-12px'>
+                      {attempt.status === 'cancelled'
+                        ? t('agent.agentCenter.workflowRuns.status.cancelled')
+                        : t(`agent.agentCenter.workflowRuns.nodeStatus.${attempt.status}`)}
+                    </Text>
+                  </div>
+                  {attempt.error ? <WorkflowRunErrorText error={attempt.error} className='block text-12px' /> : null}
+                  {attemptOutput !== undefined ? (
+                    <pre className='m-0 max-h-120px overflow-auto whitespace-pre-wrap break-words text-12px text-t-secondary'>
+                      {attemptOutput}
+                    </pre>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+        ) : null}
+      </div>
+    );
+  };
+
+  const section = (stage: 'input' | 'running' | 'review', body: React.ReactNode) => {
+    const label = stateLabel(stateOf(stage));
+    return (
+      <div className='flex flex-col gap-4px' data-testid={`agent-run-details-${stage}`}>
+        <div className='flex items-center gap-6px'>
+          <Text bold className='text-12px'>
+            {t(`agent.agentCenter.pipeline.stages.${stage}`)}
+          </Text>
+          {label ? (
+            <Text type='secondary' className='text-12px'>
+              · {label}
+            </Text>
+          ) : null}
+        </div>
+        {body}
+      </div>
+    );
+  };
+
+  const reviewState = stateOf('review');
+  const decisions = reviewNodes.map((node) => approvalDecision(node.output)).filter(Boolean);
+
+  return (
+    <div className='flex flex-col gap-10px' data-testid='agent-run-details'>
+      {section(
+        'input',
+        inputText ? (
+          <pre className='m-0 max-h-160px overflow-auto whitespace-pre-wrap break-words text-12px text-t-secondary'>
+            {inputText}
+          </pre>
+        ) : (
+          <Text type='secondary' className='text-12px'>
+            {t('agent.agentCenter.pipeline.details.noInput')}
+          </Text>
+        )
+      )}
+      {section(
+        'running',
+        executionNodes.some(
+          (node) =>
+            node.error || getReadableWorkflowOutput(node.output) !== undefined || (node.attempts?.length ?? 0) > 0
+        ) ? (
+          <div className='flex flex-col gap-6px'>{executionNodes.map(renderExecutionNode)}</div>
+        ) : (
+          <Text type='secondary' className='text-12px'>
+            {t('agent.agentCenter.pipeline.details.noOutput')}
+          </Text>
+        )
+      )}
+      {reviewState !== 'skipped'
+        ? section(
+            'review',
+            decisions.length ? (
+              <div className='flex flex-col gap-2px'>
+                {decisions.map((item, index) => (
+                  <Text key={index} type='secondary' className='text-12px'>
+                    {item!.decision === 'approve'
+                      ? t('agent.agentCenter.workflowRuns.approvalApproved')
+                      : t('agent.agentCenter.workflowRuns.approvalRejected')}
+                    {item!.comment ? `：${item!.comment}` : ''}
+                  </Text>
+                ))}
+              </div>
+            ) : null
+          )
+        : null}
+      <details className='text-12px' data-testid='agent-run-raw-data'>
+        <summary className='cursor-pointer text-t-secondary'>{t('agent.agentCenter.pipeline.details.rawData')}</summary>
+        <pre className='mb-0 mt-4px max-h-240px overflow-auto whitespace-pre-wrap break-words rounded-6px bg-[var(--color-fill-2)] p-8px text-12px text-t-secondary'>
+          {JSON.stringify(collectRunRawData(run), null, 2)}
+        </pre>
+      </details>
+    </div>
+  );
+};
+
 const AgentCenterDetailPage: React.FC = () => {
   const { id = '' } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const statusLabel: Record<string, string> = {
     draft: t('agent.agentCenter.list.status.draft'),
     published: t('agent.agentCenter.list.status.published'),
@@ -589,11 +806,15 @@ const AgentCenterDetailPage: React.FC = () => {
                           color={
                             run.status === 'completed'
                               ? 'green'
-                              : run.status === 'failed' || run.cancellation_status === 'failed'
+                              : run.status === 'failed' ||
+                                  run.status === 'rejected' ||
+                                  run.cancellation_status === 'failed'
                                 ? 'red'
                                 : run.cancellation_status === 'requested'
                                   ? 'orange'
-                                  : 'arcoblue'
+                                  : run.status === 'cancelled'
+                                    ? undefined
+                                    : 'arcoblue'
                           }
                         >
                           {run.status === 'cancelled' && run.cancellation_status === 'requested'
@@ -601,7 +822,7 @@ const AgentCenterDetailPage: React.FC = () => {
                             : run.status === 'cancelled' && run.cancellation_status === 'failed'
                               ? t('agent.agentCenter.workflowRuns.cancellationFailed')
                               : run.status === 'cancelled'
-                                ? t('common.cancel')
+                                ? t('agent.agentCenter.workflowRuns.status.cancelled')
                                 : t(`agent.agentCenter.workflowRuns.status.${run.status}`)}
                         </Tag>
                         <Tag size='small'>
@@ -615,134 +836,55 @@ const AgentCenterDetailPage: React.FC = () => {
                         {new Date(run.updated_at).toLocaleString()}
                       </Text>
                     </div>
-                    <div className='flex gap-4px flex-wrap mt-8px'>
-                      {run.nodes.map((node) => (
-                        <Tag key={node.node_id} size='small'>
-                          {t(`agent.agentCenter.workflow.nodes.${node.kind}`)} ·{' '}
-                          {node.status === 'cancelled'
-                            ? t('common.cancel')
-                            : t(`agent.agentCenter.workflowRuns.nodeStatus.${node.status}`)}
-                        </Tag>
+                    <div className='mt-8px flex items-center gap-6px flex-wrap' data-testid='agent-run-pipeline'>
+                      {getPipelineStagesForRun(run).map(({ stage, state }, index) => (
+                        <React.Fragment key={stage}>
+                          {index > 0 ? (
+                            <Text type='secondary' className='text-12px'>
+                              →
+                            </Text>
+                          ) : null}
+                          <Tag
+                            size='small'
+                            bordered
+                            className={
+                              state === 'pending' || state === 'skipped'
+                                ? 'opacity-60'
+                                : state === 'active' || state === 'waiting'
+                                  ? '!border-[rgb(var(--primary-6))] !text-[rgb(var(--primary-6))]'
+                                  : undefined
+                            }
+                            data-stage={stage}
+                            data-state={state}
+                          >
+                            {t(`agent.agentCenter.pipeline.stages.${stage}`)}
+                            {state === 'pending'
+                              ? null
+                              : ` · ${
+                                  state === 'active'
+                                    ? t('agent.agentCenter.pipeline.stages.running')
+                                    : state === 'waiting'
+                                      ? t('agent.agentCenter.workflowRuns.status.waiting_approval')
+                                      : t(`agent.agentCenter.pipeline.stageState.${state}`)
+                                }`}
+                          </Tag>
+                        </React.Fragment>
                       ))}
                     </div>
-                    {run.output !== undefined ? (
+                    {getReadableWorkflowOutput(run.output) !== undefined ? (
                       <div className='mt-8px rounded-6px border border-[var(--color-border-2)] p-8px'>
                         <Text bold className='text-12px'>
                           {t('agent.agentCenter.workflowRuns.output')}
                         </Text>
                         <pre className='mb-0 mt-4px max-h-240px overflow-auto whitespace-pre-wrap text-12px text-t-secondary'>
-                          {formatWorkflowNodeOutput(run.output)}
+                          {getReadableWorkflowOutput(run.output) ?? ''}
                         </pre>
                       </div>
                     ) : null}
-                    {run.nodes.some(
-                      (node) => node.output !== undefined || node.error || node.conversation_id || node.attempts?.length
-                    ) ? (
+                    {hasWorkflowRunDetails(run) ? (
                       <Collapse className='mt-8px' bordered={false}>
                         <Collapse.Item header={t('common.technical_details')} name='node-details'>
-                          <div className='flex flex-col gap-8px'>
-                            {run.nodes
-                              .filter(
-                                (node) =>
-                                  node.output !== undefined ||
-                                  node.error ||
-                                  node.conversation_id ||
-                                  node.attempts?.length
-                              )
-                              .map((node) => {
-                                const duration = getWorkflowNodeDurationMs(node);
-                                return (
-                                  <div key={node.node_id} className='rounded-6px bg-[var(--color-fill-2)] p-8px'>
-                                    <div className='flex items-center gap-6px'>
-                                      <Text bold className='text-12px'>
-                                        {t(`agent.agentCenter.workflow.nodes.${node.kind}`)}
-                                      </Text>
-                                      {node.kind === 'tool' ? (
-                                        <Tag size='small'>
-                                          {t('agent.agentCenter.workflowRuns.attempt', {
-                                            attempt: node.attempt ?? 1,
-                                            max: MAX_WORKFLOW_NODE_ATTEMPTS,
-                                          })}
-                                        </Tag>
-                                      ) : null}
-                                      {duration !== undefined ? (
-                                        <Text type='secondary' className='text-12px'>
-                                          {new Intl.NumberFormat(i18n.language, {
-                                            style: 'unit',
-                                            unit: 'second',
-                                            unitDisplay: 'short',
-                                            maximumFractionDigits: 1,
-                                          }).format(duration / 1000)}
-                                        </Text>
-                                      ) : null}
-                                      {node.conversation_id ? (
-                                        <Text type='secondary' className='text-12px'>
-                                          {node.conversation_id}
-                                        </Text>
-                                      ) : null}
-                                    </div>
-                                    {node.error ? (
-                                      <WorkflowRunErrorText error={node.error} className='mt-4px block text-12px' />
-                                    ) : null}
-                                    {node.output !== undefined ? (
-                                      <pre className='mb-0 mt-4px max-h-160px overflow-auto whitespace-pre-wrap text-12px text-t-secondary'>
-                                        {formatWorkflowNodeOutput(node.output)}
-                                      </pre>
-                                    ) : null}
-                                    {node.attempts?.length ? (
-                                      <div className='mt-8px border-t border-[var(--color-border-2)] pt-8px'>
-                                        <Text bold className='text-12px'>
-                                          {t('agent.agentCenter.workflowRuns.attemptHistory')}
-                                        </Text>
-                                        <div className='mt-6px flex flex-col gap-6px'>
-                                          {node.attempts.map((attempt) => (
-                                            <div
-                                              key={`${attempt.attempt}-${attempt.execution_id ?? 'legacy'}`}
-                                              className='rounded-6px bg-[var(--color-fill-1)] p-6px'
-                                            >
-                                              <div className='flex items-center gap-6px flex-wrap'>
-                                                <Tag size='small'>
-                                                  {t('agent.agentCenter.workflowRuns.attemptNumber', {
-                                                    attempt: attempt.attempt,
-                                                  })}
-                                                </Tag>
-                                                <Tag
-                                                  size='small'
-                                                  color={attempt.status === 'failed' ? 'red' : undefined}
-                                                >
-                                                  {t(`agent.agentCenter.workflowRuns.nodeStatus.${attempt.status}`)}
-                                                </Tag>
-                                                {attempt.execution_id ? (
-                                                  <Text type='secondary' className='text-12px'>
-                                                    {attempt.execution_id}
-                                                  </Text>
-                                                ) : null}
-                                                {attempt.conversation_id ? (
-                                                  <Text type='secondary' className='text-12px'>
-                                                    {attempt.conversation_id}
-                                                  </Text>
-                                                ) : null}
-                                              </div>
-                                              {attempt.error ? (
-                                                <WorkflowRunErrorText
-                                                  error={attempt.error}
-                                                  className='mt-4px block text-12px'
-                                                />
-                                              ) : null}
-                                              {attempt.output !== undefined ? (
-                                                <pre className='mb-0 mt-4px max-h-120px overflow-auto whitespace-pre-wrap text-12px text-t-secondary'>
-                                                  {formatWorkflowNodeOutput(attempt.output)}
-                                                </pre>
-                                              ) : null}
-                                            </div>
-                                          ))}
-                                        </div>
-                                      </div>
-                                    ) : null}
-                                  </div>
-                                );
-                              })}
-                          </div>
+                          <WorkflowRunDetails run={run} />
                         </Collapse.Item>
                       </Collapse>
                     ) : null}

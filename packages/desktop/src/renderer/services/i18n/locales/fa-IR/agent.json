@@ -238,7 +238,8 @@
         "waiting_approval": "در انتظار تأیید",
         "completed": "تکمیل‌شده",
         "rejected": "ردشده",
-        "failed": "ناموفق"
+        "failed": "ناموفق",
+        "cancelled": "لغوشده"
       },
       "nodeStatus": {
         "pending": "در انتظار",
@@ -608,6 +609,18 @@
         "running": "در حال اجرا",
         "review": "بازبینی",
         "done": "تکمیل‌شده"
+      },
+      "stageState": {
+        "completed": "تکمیل‌شده",
+        "skipped": "رد شده",
+        "failed": "ناموفق",
+        "rejected": "ردشده",
+        "cancelled": "لغوشده"
+      },
+      "details": {
+        "noInput": "ورودی‌ای ثبت نشده است.",
+        "noOutput": "هنوز خروجی‌ای نیست.",
+        "rawData": "داده‌های خام (شناسه‌ها و محتوا)"
       }
     }
   },
