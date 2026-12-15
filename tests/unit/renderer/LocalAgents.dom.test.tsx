@@ -194,9 +194,13 @@ describe('LocalAgents', () => {
 
     // Proves L30 (useManagedAgents) ran and fed the derived lists.
     expect(useManagedAgents).toHaveBeenCalled();
+    // Default filter is Available: official missing agents stay hidden until All.
     expect(screen.getByText('CSBU WorkMate')).toBeTruthy();
-    expect(screen.getByText('Claude Code')).toBeTruthy();
+    expect(screen.queryByText('Claude Code')).toBeNull();
     expect(screen.getByText('My Agent')).toBeTruthy();
+
+    fireEvent.click(screen.getByTestId('settings-tab-all'));
+    expect(screen.getByText('Claude Code')).toBeTruthy();
   });
 
   it('shows the empty state when no detected agents are present', () => {
@@ -220,11 +224,13 @@ describe('LocalAgents', () => {
 
     expect(screen.getByText('settings.agents')).toBeTruthy();
     expect(screen.getByText('settings.agentManagement.customAgents')).toBeTruthy();
-    // Only Claude Code shows 'missing' now; openclaw-gateway is filtered out as deprecated
-    expect(screen.getByText('settings.agentManagement.statusMissing')).toBeTruthy();
+    // Custom agents ignore the availability filter; offline custom still shows.
     expect(screen.getByText('settings.agentManagement.statusOffline')).toBeTruthy();
     expect(screen.queryByText('settings.agentManagement.goToChat')).toBeNull();
-    // Verify deprecated agent is filtered out
+
+    fireEvent.click(screen.getByTestId('settings-tab-all'));
+    // Only Claude Code shows 'missing' now; openclaw-gateway is filtered out as deprecated
+    expect(screen.getByText('settings.agentManagement.statusMissing')).toBeTruthy();
     expect(screen.queryByText('OpenClaw Gateway')).toBeNull();
   });
 
@@ -251,13 +257,15 @@ describe('LocalAgents', () => {
 
     render(<LocalAgents />);
 
-    // Agent names render
+    // Default Available shows online official agents only.
     expect(screen.getByText('CSBU WorkMate')).toBeInTheDocument();
+    expect(screen.queryByText('Claude Code')).toBeNull();
+    expect(screen.getByText('settings.agentManagement.statusOnline')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('settings-tab-all'));
     expect(screen.getByText('Claude Code')).toBeInTheDocument();
     // Deprecated openclaw-gateway agent is filtered out
     expect(screen.queryByText('OpenClaw Gateway')).toBeNull();
-    // Status tags render
-    expect(screen.getByText('settings.agentManagement.statusOnline')).toBeInTheDocument();
     expect(screen.getByText('settings.agentManagement.statusMissing')).toBeInTheDocument();
   });
 
@@ -349,6 +357,9 @@ describe('LocalAgents', () => {
 
     render(<LocalAgents />);
 
+    // Missing agents are hidden on the default Available tab; open All to assert pin order.
+    fireEvent.click(screen.getByTestId('settings-tab-all'));
+
     // Alphabetically Claude Code < Kimi, so this order proves the pin rule:
     // aionrs stays first, Kimi jumps ahead of the localeCompare ordering.
     const aion = screen.getByText('CSBU WorkMate');
@@ -417,19 +428,24 @@ describe('LocalAgents', () => {
     const unavailableTab = screen.getByTestId('settings-tab-unavailable');
     expect(allTab.tagName).toBe('BUTTON');
 
-    // Default "all": both official agents visible (CSBU WorkMate online, Claude Code missing).
-    expect(screen.getByText('CSBU WorkMate')).toBeInTheDocument();
-    expect(screen.getByText('Claude Code')).toBeInTheDocument();
-
-    // "available" keeps only the online agent.
-    fireEvent.click(availableTab);
+    // Default "available": only the online official agent.
     expect(screen.getByText('CSBU WorkMate')).toBeInTheDocument();
     expect(screen.queryByText('Claude Code')).toBeNull();
+
+    // "all" shows both official agents (CSBU WorkMate online, Claude Code missing).
+    fireEvent.click(allTab);
+    expect(screen.getByText('CSBU WorkMate')).toBeInTheDocument();
+    expect(screen.getByText('Claude Code')).toBeInTheDocument();
 
     // "unavailable" keeps only the non-online agent.
     fireEvent.click(unavailableTab);
     expect(screen.queryByText('CSBU WorkMate')).toBeNull();
     expect(screen.getByText('Claude Code')).toBeInTheDocument();
+
+    // Switching back to available restores the online-only view.
+    fireEvent.click(availableTab);
+    expect(screen.getByText('CSBU WorkMate')).toBeInTheDocument();
+    expect(screen.queryByText('Claude Code')).toBeNull();
   });
 
   it('hides disabled builtin agents retired by the backend', () => {
