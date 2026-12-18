@@ -1802,5 +1802,10 @@
     },
     "compare": "에이전트 비교",
     "remoteRunsInFolder": "원격 호스트는 프로젝트 폴더에서 실행되므로 별도 작업 사본이 없습니다."
+  },
+  "workflowRun": {
+    "label": "워크플로",
+    "title": "워크플로 실행",
+    "openRuns": "실행 기록 보기"
   }
 }

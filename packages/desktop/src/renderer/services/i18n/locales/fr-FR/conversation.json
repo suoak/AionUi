@@ -1802,5 +1802,10 @@
     },
     "compare": "Comparer des agents",
     "remoteRunsInFolder": "Un hôte distant s’exécute dans le dossier du projet : pas de copie de travail séparée."
+  },
+  "workflowRun": {
+    "label": "Flux de travail",
+    "title": "Exécution du workflow",
+    "openRuns": "Voir l'historique des exécutions"
   }
 }

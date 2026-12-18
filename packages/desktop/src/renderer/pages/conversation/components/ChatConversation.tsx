@@ -69,6 +69,7 @@ import LegacyReadOnlyConversation from '../platforms/legacy/LegacyReadOnlyConver
 import SingleChatEmptyState from './SingleChatEmptyState';
 import TaskReviewPanel from './taskReview/TaskReviewPanel';
 import ConversationTaskPill from './ConversationTaskPill';
+import ConversationWorkflowRunPill from './ConversationWorkflowRunPill';
 import NewTaskDialog from '@/renderer/pages/tasks/NewTaskDialog';
 import { remoteRunOwnsApproval } from '@/renderer/pages/tasks/remoteApprovalModel';
 import { useRemoteApprovalRequests } from '@/renderer/pages/tasks/useRemoteApprovalRequests';
@@ -624,6 +625,7 @@ const AionrsConversationPanel: React.FC<{ conversation: AionrsConversation; slid
     headerExtra: (
       <div className='flex items-center gap-8px min-w-0'>
         <TaskSessionControl conversation={conversation} />
+        <ConversationWorkflowRunPill conversationId={conversation.id} extra={conversation.extra} />
         <ConversationTrajectoryButton conversationId={conversation.id} />
         <ConversationToolsButton conversationId={conversation.id} />
         <CronJobManager conversation_id={conversation.id} cron_job_id={cronJobId} />
@@ -840,6 +842,7 @@ const ChatConversation: React.FC<{
       {conversation && (
         <>
           <TaskSessionControl conversation={conversation} />
+          <ConversationWorkflowRunPill conversationId={conversation.id} extra={conversation.extra} />
           <ConversationTrajectoryButton conversationId={conversation.id} />
           <ConversationToolsButton conversationId={conversation.id} />
           <CronJobManager conversation_id={conversation.id} cron_job_id={cronJobId} />

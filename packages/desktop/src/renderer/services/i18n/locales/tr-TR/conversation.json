@@ -1802,5 +1802,10 @@
     },
     "compare": "Ajanları karşılaştır",
     "remoteRunsInFolder": "Uzak Host proje klasöründe çalışır, bu yüzden ayrı çalışma kopyası yoktur."
+  },
+  "workflowRun": {
+    "label": "İş akışı",
+    "title": "İş akışı çalıştırması",
+    "openRuns": "Çalıştırma geçmişini görüntüle"
   }
 }

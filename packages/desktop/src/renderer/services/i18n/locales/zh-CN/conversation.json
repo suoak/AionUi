@@ -1802,5 +1802,10 @@
     },
     "compare": "多智能体对比",
     "remoteRunsInFolder": "远程模式在项目文件夹运行，没有独立工作副本。"
+  },
+  "workflowRun": {
+    "label": "工作流",
+    "title": "工作流运行",
+    "openRuns": "查看运行记录"
   }
 }

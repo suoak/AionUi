@@ -1802,5 +1802,10 @@
     },
     "compare": "Compare agents in separate copies",
     "remoteRunsInFolder": "A remote Host runs in the project folder, so there is no separate working copy."
+  },
+  "workflowRun": {
+    "label": "Workflow",
+    "title": "Workflow run",
+    "openRuns": "View run history"
   }
 }
