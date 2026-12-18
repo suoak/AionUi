@@ -22,8 +22,8 @@ export const IA_ROUTE_ALIASES: readonly { from: string; to: string }[] = [
   { from: '/work-items/scheduled', to: '/scheduled' },
   { from: '/agent-center', to: AGENT_LIBRARY_BASE },
   { from: '/agent-center/new', to: `${AGENT_LIBRARY_BASE}/new` },
-  // Squads stay hidden (empty page) — send old links to the library home.
-  { from: '/agent-center/squads', to: AGENT_LIBRARY_BASE },
+  // Squad templates live as a section of the Agent library.
+  { from: '/agent-center/squads', to: `${AGENT_LIBRARY_BASE}/squads` },
   { from: '/automations', to: '/scheduled' },
   { from: '/skills', to: '/skill-evolution' },
   { from: '/skills/new', to: '/skill-evolution/new' },

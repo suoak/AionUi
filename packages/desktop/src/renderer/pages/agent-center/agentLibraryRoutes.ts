@@ -16,4 +16,5 @@ export const agentLibraryPath = {
   detail: (id: string) => `${AGENT_LIBRARY_BASE}/${encodeURIComponent(id)}`,
   edit: (id: string) => `${AGENT_LIBRARY_BASE}/${encodeURIComponent(id)}/edit`,
   assistants: `${AGENT_LIBRARY_BASE}/assistants`,
+  squads: `${AGENT_LIBRARY_BASE}/squads`,
 } as const;

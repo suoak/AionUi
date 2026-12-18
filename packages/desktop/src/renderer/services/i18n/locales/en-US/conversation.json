@@ -1521,7 +1521,8 @@
       "squadPlaceholder": "Choose a Squad template",
       "assign": "Hand off",
       "unassign": "Take back",
-      "noSquads": "No Squad templates yet. Create one under Agents › Advanced › Squads."
+      "noSquads": "No Squad templates yet. Create one under Settings › Agent library › Squad templates.",
+      "manageSquads": "Manage Squad templates"
     }
   },
   "squadRouteOnly": {

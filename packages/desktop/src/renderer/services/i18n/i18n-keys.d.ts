@@ -1856,6 +1856,7 @@ export type I18nKey =
   | 'conversation.squadRouteOnly.hint'
   | 'conversation.squadRouteOnly.title'
   | 'conversation.taskBoard.advanced.assign'
+  | 'conversation.taskBoard.advanced.manageSquads'
   | 'conversation.taskBoard.advanced.noSquads'
   | 'conversation.taskBoard.advanced.squad'
   | 'conversation.taskBoard.advanced.squadHint'

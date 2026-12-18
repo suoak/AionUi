@@ -39,7 +39,7 @@ describe('3.0 IA route aliases (U1)', () => {
     ['/work-items/scheduled/job-42', '/scheduled/job-42'],
     ['/agent-center', '/settings/agent-library'],
     ['/agent-center/new', '/settings/agent-library/new'],
-    ['/agent-center/squads', '/settings/agent-library'],
+    ['/agent-center/squads', '/settings/agent-library/squads'],
     ['/agent-center/abc', '/settings/agent-library/abc'],
     ['/agent-center/abc/edit', '/settings/agent-library/abc/edit'],
     ['/automations', '/scheduled'],

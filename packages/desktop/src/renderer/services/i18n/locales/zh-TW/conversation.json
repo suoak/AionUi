@@ -1521,7 +1521,8 @@
       "squadPlaceholder": "選擇 Squad 範本",
       "assign": "交給 Squad",
       "unassign": "收回",
-      "noSquads": "尚無 Squad 範本。可在 智慧體 › 進階 › Squad 中建立。"
+      "noSquads": "尚無 Squad 範本。可在 設定 › 智慧體庫 › Squad 範本 中建立。",
+      "manageSquads": "管理 Squad 範本"
     }
   },
   "squadRouteOnly": {

@@ -16,6 +16,7 @@ const AgentRepairPage = React.lazy(() => import('@renderer/pages/settings/AgentS
 const AssistantSettings = React.lazy(() => import('@renderer/pages/settings/AssistantSettings'));
 const AgentCenterListPage = React.lazy(() => import('@renderer/pages/agent-center/AgentCenterListPage'));
 const AgentCenterDetailPage = React.lazy(() => import('@renderer/pages/agent-center/AgentCenterDetailPage'));
+const SquadListPage = React.lazy(() => import('@renderer/pages/agent-center/squad/SquadListPage'));
 const AgentCenterWizardPage = React.lazy(() => import('@renderer/pages/agent-center/AgentCenterWizardPage'));
 const SkillEvolutionListPage = React.lazy(() => import('@renderer/pages/skill-evolution/SkillEvolutionListPage'));
 const SkillEvolutionCreatePage = React.lazy(() => import('@renderer/pages/skill-evolution/SkillEvolutionCreatePage'));
@@ -149,6 +150,8 @@ const PanelRoute: React.FC<{ layout: React.ReactElement }> = ({ layout }) => {
             }
           />
           <Route path={`${AGENT_LIBRARY_BASE}/assistants`} element={withRouteFallback(AssistantSettings)} />
+          {/* Squad templates: Leader + members a task can be handed to (team mode). */}
+          <Route path={`${AGENT_LIBRARY_BASE}/squads`} element={withRouteFallback(SquadListPage)} />
           <Route path={`${AGENT_LIBRARY_BASE}/:id`} element={withRouteFallback(AgentCenterDetailPage)} />
           <Route
             path={`${AGENT_LIBRARY_BASE}/:id/edit`}
@@ -163,7 +166,7 @@ const PanelRoute: React.FC<{ layout: React.ReactElement }> = ({ layout }) => {
           <Route path='/agents' element={<Navigate to={AGENT_LIBRARY_BASE} replace />} />
           <Route path='/agents/new' element={<Navigate to={`${AGENT_LIBRARY_BASE}/new`} replace />} />
           <Route path='/agents/assistants' element={<Navigate to={`${AGENT_LIBRARY_BASE}/assistants`} replace />} />
-          <Route path='/agents/squads' element={<Navigate to={AGENT_LIBRARY_BASE} replace />} />
+          <Route path='/agents/squads' element={<Navigate to={`${AGENT_LIBRARY_BASE}/squads`} replace />} />
           <Route path='/agents/:id' element={<AgentIdRedirect />} />
           <Route path='/agents/:id/edit' element={<AgentIdEditRedirect />} />
           <Route path='/settings/assistants' element={<Navigate to={`${AGENT_LIBRARY_BASE}/assistants`} replace />} />

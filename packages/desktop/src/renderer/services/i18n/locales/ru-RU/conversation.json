@@ -1539,7 +1539,8 @@
       "squadPlaceholder": "Выберите шаблон Squad",
       "assign": "Передать",
       "unassign": "Забрать",
-      "noSquads": "Шаблонов Squad пока нет. Создайте его в разделе Агенты › Дополнительно › Squads."
+      "noSquads": "Шаблонов Squad пока нет. Создайте его в разделе Настройки › Библиотека агентов › Шаблоны Squad.",
+      "manageSquads": "Управление шаблонами Squad"
     }
   },
   "squadRouteOnly": {

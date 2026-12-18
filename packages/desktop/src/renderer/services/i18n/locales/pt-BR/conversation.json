@@ -1521,7 +1521,8 @@
       "squadPlaceholder": "Escolha um modelo de Squad",
       "assign": "Passar",
       "unassign": "Retomar",
-      "noSquads": "Ainda não há modelos de Squad. Crie um em Agentes › Avançado › Squads."
+      "noSquads": "Ainda não há modelos de Squad. Crie um em Configurações › Biblioteca de agentes › Modelos de Squad.",
+      "manageSquads": "Gerenciar modelos de Squad"
     }
   },
   "squadRouteOnly": {

@@ -10,13 +10,14 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { agentLibraryPath } from './agentLibraryRoutes';
 
-export type AgentLibrarySection = 'library' | 'assistants';
+export type AgentLibrarySection = 'library' | 'assistants' | 'squads';
 
 /**
  * Sections of the settings Agent library: the agent identities (instructions,
- * capabilities, publish, playbooks) and assistant availability / picker order.
- * Both live in the same secondary library, so switching is a tab, not a
- * separate catalog with its own back link.
+ * capabilities, publish, playbooks), assistant availability / picker order, and
+ * Squad templates (Leader + members) that tasks hand work to. They live in the
+ * same secondary library, so switching is a tab, not a separate catalog with
+ * its own back link.
  */
 const AgentLibrarySectionTabs: React.FC<{ active: AgentLibrarySection }> = ({ active }) => {
   const navigate = useNavigate();
@@ -31,6 +32,11 @@ const AgentLibrarySectionTabs: React.FC<{ active: AgentLibrarySection }> = ({ ac
       key: 'assistants',
       label: t('settings.agentLibraryAssistantsTab', { defaultValue: 'Assistants: enable & order' }),
       path: agentLibraryPath.assistants,
+    },
+    {
+      key: 'squads',
+      label: t('agent.agentCenter.squad.title', { defaultValue: 'Squad templates' }),
+      path: agentLibraryPath.squads,
     },
   ];
   return (
