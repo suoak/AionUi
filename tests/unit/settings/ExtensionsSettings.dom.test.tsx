@@ -149,4 +149,45 @@ describe('Installed extensions page (3.0 V7)', () => {
     render(<ExtensionsSettingsContent />);
     await waitFor(() => expect(screen.getByTestId('extensions-load-error')).toBeTruthy());
   });
+
+  it('keeps installed-extension cards quiet: hides the builtin source tag and empty contribution lines', async () => {
+    api.getLoadedExtensions.mockResolvedValue([
+      { name: 'builtin-notes', display_name: 'Notes', version: '1.0.0', source: 'builtin', enabled: true },
+      {
+        name: 'jira-bridge',
+        display_name: 'Jira Bridge',
+        version: '1.2.0',
+        source: 'appdata',
+        enabled: true,
+        description: 'Bridge to Jira',
+      },
+    ]);
+    api.getSettingsTabs.mockResolvedValue([]);
+    api.getCommands.mockResolvedValue([]);
+    render(<ExtensionsSettingsContent />);
+    await waitFor(() => expect(screen.getAllByTestId('extension-card')).toHaveLength(2));
+    const notes = within(card('builtin-notes'));
+    expect(notes.queryByTestId('extension-source')).toBeNull();
+    expect(notes.queryByTestId('extension-contributions')).toBeNull();
+    const jira = within(card('jira-bridge'));
+    expect(jira.getByTestId('extension-source').textContent).toBe('settings.extensionsPage.source.appdata');
+    // The raw package id is no longer printed as a monospace line; it survives as a tooltip.
+    expect(jira.queryByText('jira-bridge')).toBeNull();
+  });
+
+  it('shows a localized extension description when the extension ships locale copy', async () => {
+    api.getLoadedExtensions.mockResolvedValue([
+      {
+        name: 'jira-bridge',
+        display_name: 'Jira Bridge',
+        version: '1.2.0',
+        source: 'appdata',
+        enabled: true,
+        description: 'Bridge to Jira',
+      },
+    ]);
+    render(<ExtensionsSettingsContent />);
+    await waitFor(() => expect(screen.getAllByTestId('extension-card')).toHaveLength(1));
+    expect(within(card('jira-bridge')).getByTestId('extension-description').textContent).toBe('Bridge to Jira');
+  });
 });

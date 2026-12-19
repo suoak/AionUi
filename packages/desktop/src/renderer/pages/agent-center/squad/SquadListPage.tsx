@@ -6,6 +6,7 @@
 
 import AgentLibrarySectionTabs from '../AgentLibrarySectionTabs';
 import SettingsPageWrapper from '../../settings/components/SettingsPageWrapper';
+import SettingsPageHeader from '../../settings/components/SettingsPageHeader';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
@@ -60,19 +61,21 @@ const SquadListPage: React.FC = () => {
   return (
     <SettingsPageWrapper contentClassName='!max-w-none'>
       <div className='h-full' data-testid='squad-list-page'>
-        <div className='flex items-center justify-between mb-16px gap-12px flex-wrap'>
-          <div>
-            <Title heading={4} className='!mb-4px'>
-              {t('agent.agentCenter.title')}
-            </Title>
-            <Text type='secondary'>{t('agent.agentCenter.squad.description')}</Text>
-          </div>
-          <Button type='primary' onClick={() => openEditor(null)} data-testid='squad-create'>
-            {t('agent.agentCenter.squad.create')}
-          </Button>
-        </div>
+        <SettingsPageHeader
+          sticky={false}
+          data-testid='squad-header'
+          title={t('agent.agentCenter.title')}
+          description={t('agent.agentCenter.squad.description')}
+          actions={
+            <Button type='primary' onClick={() => openEditor(null)} data-testid='squad-create'>
+              {t('agent.agentCenter.squad.create')}
+            </Button>
+          }
+        />
 
-        <AgentLibrarySectionTabs active='squads' />
+        <div className='mt-16px'>
+          <AgentLibrarySectionTabs active='squads' />
+        </div>
 
         <SquadBlueprintsSection assistants={assistants} onTemplateCreated={() => void mutate()} />
 

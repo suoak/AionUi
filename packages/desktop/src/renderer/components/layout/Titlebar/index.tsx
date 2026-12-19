@@ -330,6 +330,8 @@ const Titlebar: React.FC<TitlebarProps> = ({ workspaceAvailable }) => {
             className={classNames('app-titlebar__button', layout?.isMobile && 'app-titlebar__button--mobile')}
             onClick={handleSiderToggle}
             aria-label={siderTooltip}
+            data-testid='titlebar-sider-toggle'
+            data-sider-collapsed={layout?.siderCollapsed ? 'true' : 'false'}
           >
             <SidebarIcon size={iconSize} strokeWidth={desktopIconStroke} />
           </button>
@@ -419,6 +421,7 @@ const Titlebar: React.FC<TitlebarProps> = ({ workspaceAvailable }) => {
           <button
             type='button'
             className={classNames('app-titlebar__button', layout?.isMobile && 'app-titlebar__button--mobile')}
+            data-testid='titlebar-workspace-toggle'
             onClick={handleWorkspaceToggle}
             aria-label={workspaceTooltip}
           >

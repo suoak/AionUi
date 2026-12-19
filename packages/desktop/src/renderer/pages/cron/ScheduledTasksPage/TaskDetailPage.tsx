@@ -9,7 +9,8 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Button, Message, Switch, Popconfirm, Spin, Tooltip, Checkbox, Modal } from '@arco-design/web-react';
 import EmptyState from '@/renderer/components/design/EmptyState';
-import { Left, Delete, Write, Attention, Robot, AlarmClock } from '@icon-park/react';
+import SettingsPageHeader from '@/renderer/pages/settings/components/SettingsPageHeader';
+import { Delete, Write, Attention, Robot, AlarmClock } from '@icon-park/react';
 import { ipcBridge } from '@/common';
 import type { ICronJob } from '@/common/adapter/ipcBridge';
 import type { TChatConversation } from '@/common/config/storage';
@@ -301,17 +302,16 @@ const TaskDetailPage: React.FC = () => {
 
   if (!job) {
     return (
-      <div className='w-full min-h-full box-border overflow-y-auto px-14px pt-28px pb-24px md:px-40px md:pt-52px md:pb-42px'>
-        <div className='mx-auto flex w-full max-w-800px flex-col gap-28px box-border'>
-          <Button
-            type='text'
-            size='small'
-            className='w-fit !px-0 !text-14px !text-t-secondary hover:!text-t-primary'
-            icon={<Left theme='outline' size={16} className='line-height-0 shrink-0' />}
-            onClick={() => navigate('/scheduled')}
-          >
-            {t('cron.detail.backToAll')}
-          </Button>
+      <div className='w-full min-h-full box-border overflow-y-auto px-14px pt-14px pb-24px md:px-40px md:pt-32px md:pb-42px'>
+        <div className='mx-auto flex w-full max-w-800px flex-col gap-16px box-border'>
+          <SettingsPageHeader
+            sticky={false}
+            data-testid='task-detail-header'
+            onBack={() => navigate('/scheduled')}
+            backLabel={t('cron.detail.backToAll')}
+            backTestId='task-detail-back'
+            title={t('cron.detail.notFound')}
+          />
           <div className='flex min-h-320px items-center justify-center'>
             <EmptyState icon={AlarmClock} title={t('cron.detail.notFound')} />
           </div>
@@ -337,58 +337,51 @@ const TaskDetailPage: React.FC = () => {
   const statusTag = <CronStatusTag job={job} />;
 
   return (
-    <div className='w-full min-h-full box-border overflow-y-auto px-14px pt-28px pb-24px md:px-40px md:pt-52px md:pb-42px'>
-      <div className='mx-auto flex w-full max-w-800px flex-col gap-28px box-border'>
-        <Button
-          type='text'
-          size='small'
-          className='w-fit !px-0 !text-14px !text-t-secondary hover:!text-t-primary'
-          icon={<Left theme='outline' size={16} className='line-height-0 shrink-0' />}
-          onClick={() => navigate('/scheduled')}
-        >
-          {t('cron.detail.backToAll')}
-        </Button>
-
-        <div className='flex flex-col gap-20px pb-8px'>
-          <div className='flex flex-col gap-12px'>
-            <div className='flex flex-wrap items-start justify-between gap-14px'>
-              <h1 className='m-0 min-w-0 flex-1 break-words text-28px font-bold leading-36px text-t-primary'>
-                {job.name}
-              </h1>
-              <div className='flex shrink-0 items-center gap-8px'>
+    <div className='w-full min-h-full box-border overflow-y-auto px-14px pt-14px pb-24px md:px-40px md:pt-32px md:pb-42px'>
+      <div className='mx-auto flex w-full max-w-800px flex-col gap-16px box-border'>
+        <SettingsPageHeader
+          sticky={false}
+          data-testid='task-detail-header'
+          onBack={() => navigate('/scheduled')}
+          backLabel={t('cron.detail.backToAll')}
+          backTestId='task-detail-back'
+          title={job.name}
+          description={
+            descriptionPreview ? <span data-testid='task-detail-summary'>{descriptionPreview}</span> : undefined
+          }
+          actions={
+            <>
+              <Button
+                size='mini'
+                type='text'
+                aria-label={t('common.edit')}
+                className='!h-20px !min-w-20px !w-20px !rounded-0 !border-none !bg-transparent !p-0 !text-t-secondary hover:!bg-transparent hover:!text-t-primary'
+                icon={<Write theme='outline' size={16} fill='currentColor' />}
+                onClick={() => setEditDialogVisible(true)}
+              />
+              <Popconfirm title={t('cron.confirmDeleteWithConversations')} onOk={handleDelete}>
                 <Button
                   size='mini'
                   type='text'
-                  className='!h-20px !min-w-20px !w-20px !rounded-0 !border-none !bg-transparent !p-0 !text-t-secondary hover:!bg-transparent hover:!text-t-primary translate-y-1px'
-                  icon={<Write theme='outline' size={16} fill='currentColor' />}
-                  onClick={() => setEditDialogVisible(true)}
+                  className='!h-20px !min-w-20px !w-20px !rounded-0 !border-none !bg-transparent !p-0 !text-t-secondary hover:!bg-transparent hover:!text-t-primary'
+                  icon={<Delete theme='outline' size={16} fill='currentColor' />}
                 />
-                <Popconfirm title={t('cron.confirmDeleteWithConversations')} onOk={handleDelete}>
-                  <Button
-                    size='mini'
-                    type='text'
-                    className='!h-20px !min-w-20px !w-20px !rounded-0 !border-none !bg-transparent !p-0 !text-t-secondary hover:!bg-transparent hover:!text-t-primary translate-y-1px'
-                    icon={<Delete theme='outline' size={16} fill='currentColor' />}
-                  />
-                </Popconfirm>
-                <Button
-                  type='primary'
-                  size='small'
-                  className='!h-32px !rounded-8px !px-14px'
-                  loading={runningNow}
-                  disabled={runningNow}
-                  onClick={handleRunNow}
-                >
-                  {t('cron.detail.runNow')}
-                </Button>
-              </div>
-            </div>
-            {descriptionPreview && (
-              <p data-testid='task-detail-summary' className='m-0 w-full text-14px leading-22px text-t-secondary'>
-                {descriptionPreview}
-              </p>
-            )}
-          </div>
+              </Popconfirm>
+              <Button
+                type='primary'
+                size='small'
+                className='!h-32px !rounded-8px !px-14px'
+                loading={runningNow}
+                disabled={runningNow}
+                onClick={handleRunNow}
+              >
+                {t('cron.detail.runNow')}
+              </Button>
+            </>
+          }
+        />
+
+        <div className='flex flex-col gap-20px pb-8px'>
           <div className='flex flex-wrap items-center gap-10px md:gap-12px'>
             {latestExecutionError ? (
               <Tooltip

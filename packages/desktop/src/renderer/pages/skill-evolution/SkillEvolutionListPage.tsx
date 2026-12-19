@@ -1,5 +1,7 @@
 import { agentLibraryPath } from '@renderer/pages/agent-center/agentLibraryRoutes';
 import { Button, Input, Message, Select, Tabs, Typography } from '@arco-design/web-react';
+import AppPageShell from '@/renderer/components/layout/AppPageShell';
+import SettingsPageHeader from '@/renderer/pages/settings/components/SettingsPageHeader';
 import { ipcBridge } from '@/common';
 import type {
   ExperienceArticle,
@@ -276,402 +278,399 @@ const SkillEvolutionListPage: React.FC = () => {
   };
 
   return (
-    <div className='h-full overflow-auto p-24px'>
+    <AppPageShell data-testid='skill-evolution-page'>
       {messageContext}
-      <Button
-        type='text'
-        className='!px-0 mb-8px'
-        data-testid='skill-evolution-back-to-library'
-        onClick={() => navigate('/settings/skills')}
-      >
-        ← {t('settings.skills', { defaultValue: 'Skill library' })}
-      </Button>
-      <div className='flex items-center justify-between mb-16px gap-12px flex-wrap'>
-        <div>
-          <Title heading={4} className='!mb-4px'>
-            {t('agent.skillEvolution.page.title')}
-          </Title>
-          <Text type='secondary'>
-            {t('agent.skillEvolution.page.description')}
-            {experienceCount > 0
-              ? ` · ${t('agent.skillEvolution.page.experienceCount', { count: experienceCount })}`
-              : ''}
-          </Text>
-          {assistantFilter ? (
-            <div className='mt-8px flex items-center gap-8px'>
-              <Text type='secondary' className='text-12px'>
-                {t('agent.skillEvolution.page.filteredByAgent', { id: assistantFilter.slice(0, 12) })}
-              </Text>
-              <Button
-                size='mini'
-                type='text'
-                onClick={() => {
-                  const next = new URLSearchParams(searchParams);
-                  next.delete('assistant_id');
-                  setSearchParams(next);
-                }}
-              >
-                {t('agent.skillEvolution.page.clearFilter')}
-              </Button>
-              <Button size='mini' type='text' onClick={() => navigate(agentLibraryPath.detail(assistantFilter))}>
-                {t('agent.skillEvolution.page.openAgent')}
-              </Button>
-            </div>
-          ) : null}
-        </div>
-        <div className='flex gap-8px'>
-          <Button
-            type='primary'
-            onClick={() =>
-              navigate(
-                assistantFilter
-                  ? `/skill-evolution/new?assistant_id=${encodeURIComponent(assistantFilter)}`
-                  : '/skill-evolution/new'
-              )
-            }
-          >
-            {t('agent.skillEvolution.page.distill')}
-          </Button>
-        </div>
-      </div>
-
-      <Tabs activeTab={filter} onChange={(key) => setFilter(key as Filter)}>
-        <TabPane key='pending_review' title={statusLabel.pending_review} />
-        <TabPane key='draft' title={statusLabel.draft} />
-        <TabPane key='approved' title={statusLabel.approved} />
-        <TabPane key='applied' title={statusLabel.applied} />
-        <TabPane key='rejected' title={statusLabel.rejected} />
-        <TabPane
-          key='experience'
-          title={
-            experienceCount
-              ? t('agent.skillEvolution.tabs.experienceCount', { count: experienceCount })
-              : t('agent.skillEvolution.tabs.experience')
+      <div className='flex flex-col gap-16px'>
+        <SettingsPageHeader
+          sticky={false}
+          data-testid='skill-evolution-header'
+          onBack={() => navigate('/settings/skills')}
+          backLabel={t('settings.skills', { defaultValue: 'Skill library' })}
+          backTestId='skill-evolution-back-to-library'
+          title={t('agent.skillEvolution.page.title')}
+          description={
+            <>
+              {t('agent.skillEvolution.page.description')}
+              {experienceCount > 0
+                ? ` · ${t('agent.skillEvolution.page.experienceCount', { count: experienceCount })}`
+                : ''}
+              {assistantFilter ? (
+                <span className='mt-8px flex flex-wrap items-center gap-8px'>
+                  <span className='text-12px text-t-secondary'>
+                    {t('agent.skillEvolution.page.filteredByAgent', { id: assistantFilter.slice(0, 12) })}
+                  </span>
+                  <Button
+                    size='mini'
+                    type='text'
+                    onClick={() => {
+                      const next = new URLSearchParams(searchParams);
+                      next.delete('assistant_id');
+                      setSearchParams(next);
+                    }}
+                  >
+                    {t('agent.skillEvolution.page.clearFilter')}
+                  </Button>
+                  <Button size='mini' type='text' onClick={() => navigate(agentLibraryPath.detail(assistantFilter))}>
+                    {t('agent.skillEvolution.page.openAgent')}
+                  </Button>
+                </span>
+              ) : null}
+            </>
+          }
+          actions={
+            <Button
+              type='primary'
+              onClick={() =>
+                navigate(
+                  assistantFilter
+                    ? `/skill-evolution/new?assistant_id=${encodeURIComponent(assistantFilter)}`
+                    : '/skill-evolution/new'
+                )
+              }
+            >
+              {t('agent.skillEvolution.page.distill')}
+            </Button>
           }
         />
-        <TabPane key='settings' title={t('agent.skillEvolution.tabs.settings')} />
-        <TabPane key='all' title={t('agent.skillEvolution.tabs.all')} />
-      </Tabs>
 
-      {filter === 'settings' ? (
-        <div className='mt-16px max-w-720px flex flex-col gap-16px'>
-          <Text type='secondary' className='text-12px'>
-            {t('agent.skillEvolution.settings.intro')}
-          </Text>
-          {!settings && loading ? <Text type='secondary'>{t('agent.skillEvolution.settings.loading')}</Text> : null}
-          {settings ? (
-            <>
-              <div>
-                <Text className='text-12px'>{t('agent.skillEvolution.settings.gateMode')}</Text>
-                <Select
-                  className='mt-4px w-full'
-                  value={settings.gate_mode}
-                  disabled={settingsBusy}
-                  onChange={(v) => {
-                    if (v === 'auto_apply_on_pass') {
-                      messageRef.current.warning(t('agent.skillEvolution.settings.autoApplyWarning'));
-                    }
-                    void saveSettings({ gate_mode: v });
-                  }}
-                  options={Object.entries(gateModeLabel).map(([value, label]) => ({ value, label }))}
-                />
-              </div>
-              <div className='flex gap-16px flex-wrap'>
+        <Tabs activeTab={filter} onChange={(key) => setFilter(key as Filter)}>
+          <TabPane key='pending_review' title={statusLabel.pending_review} />
+          <TabPane key='draft' title={statusLabel.draft} />
+          <TabPane key='approved' title={statusLabel.approved} />
+          <TabPane key='applied' title={statusLabel.applied} />
+          <TabPane key='rejected' title={statusLabel.rejected} />
+          <TabPane
+            key='experience'
+            title={
+              experienceCount
+                ? t('agent.skillEvolution.tabs.experienceCount', { count: experienceCount })
+                : t('agent.skillEvolution.tabs.experience')
+            }
+          />
+          <TabPane key='settings' title={t('agent.skillEvolution.tabs.settings')} />
+          <TabPane key='all' title={t('agent.skillEvolution.tabs.all')} />
+        </Tabs>
+
+        {filter === 'settings' ? (
+          <div className='mt-16px max-w-720px flex flex-col gap-16px'>
+            <Text type='secondary' className='text-12px'>
+              {t('agent.skillEvolution.settings.intro')}
+            </Text>
+            {!settings && loading ? <Text type='secondary'>{t('agent.skillEvolution.settings.loading')}</Text> : null}
+            {settings ? (
+              <>
                 <div>
-                  <Text className='text-12px'>{t('agent.skillEvolution.settings.assistThreshold')}</Text>
-                  <Input
-                    className='mt-4px w-120px'
-                    type='number'
-                    value={String(settings.assist_threshold)}
-                    onBlur={(e) => {
-                      const n = Number(e.target.value);
-                      if (!Number.isNaN(n)) void saveSettings({ assist_threshold: n });
+                  <Text className='text-12px'>{t('agent.skillEvolution.settings.gateMode')}</Text>
+                  <Select
+                    className='mt-4px w-full'
+                    value={settings.gate_mode}
+                    disabled={settingsBusy}
+                    onChange={(v) => {
+                      if (v === 'auto_apply_on_pass') {
+                        messageRef.current.warning(t('agent.skillEvolution.settings.autoApplyWarning'));
+                      }
+                      void saveSettings({ gate_mode: v });
                     }}
-                    onChange={(v) => setSettings({ ...settings, assist_threshold: Number(v) || 0 })}
+                    options={Object.entries(gateModeLabel).map(([value, label]) => ({ value, label }))}
                   />
                 </div>
+                <div className='flex gap-16px flex-wrap'>
+                  <div>
+                    <Text className='text-12px'>{t('agent.skillEvolution.settings.assistThreshold')}</Text>
+                    <Input
+                      className='mt-4px w-120px'
+                      type='number'
+                      value={String(settings.assist_threshold)}
+                      onBlur={(e) => {
+                        const n = Number(e.target.value);
+                        if (!Number.isNaN(n)) void saveSettings({ assist_threshold: n });
+                      }}
+                      onChange={(v) => setSettings({ ...settings, assist_threshold: Number(v) || 0 })}
+                    />
+                  </div>
+                  <div>
+                    <Text className='text-12px'>{t('agent.skillEvolution.settings.autoThreshold')}</Text>
+                    <Input
+                      className='mt-4px w-120px'
+                      type='number'
+                      value={String(settings.auto_threshold)}
+                      onBlur={(e) => {
+                        const n = Number(e.target.value);
+                        if (!Number.isNaN(n)) void saveSettings({ auto_threshold: n });
+                      }}
+                      onChange={(v) => setSettings({ ...settings, auto_threshold: Number(v) || 0 })}
+                    />
+                  </div>
+                </div>
                 <div>
-                  <Text className='text-12px'>{t('agent.skillEvolution.settings.autoThreshold')}</Text>
-                  <Input
-                    className='mt-4px w-120px'
-                    type='number'
-                    value={String(settings.auto_threshold)}
-                    onBlur={(e) => {
-                      const n = Number(e.target.value);
-                      if (!Number.isNaN(n)) void saveSettings({ auto_threshold: n });
-                    }}
-                    onChange={(v) => setSettings({ ...settings, auto_threshold: Number(v) || 0 })}
+                  <Text className='text-12px'>{t('agent.skillEvolution.settings.defaultVisibility')}</Text>
+                  <Select
+                    className='mt-4px w-full'
+                    value={settings.default_experience_visibility}
+                    disabled={settingsBusy}
+                    onChange={(v) => void saveSettings({ default_experience_visibility: v })}
+                    options={Object.entries(visibilityLabel).map(([value, label]) => ({ value, label }))}
                   />
                 </div>
+              </>
+            ) : null}
+            {crossNotes.length ? (
+              <div className='mt-8px'>
+                <Title heading={6}>{t('agent.skillEvolution.settings.crossModel')}</Title>
+                {crossNotes.map((n) => (
+                  <div key={n.title} className='mb-12px rounded-8px border border-[var(--color-border-2)] p-12px'>
+                    <div className='font-medium'>{n.title}</div>
+                    <pre className='mt-4px whitespace-pre-wrap text-12px'>{n.body_md}</pre>
+                  </div>
+                ))}
               </div>
-              <div>
-                <Text className='text-12px'>{t('agent.skillEvolution.settings.defaultVisibility')}</Text>
-                <Select
-                  className='mt-4px w-full'
-                  value={settings.default_experience_visibility}
-                  disabled={settingsBusy}
-                  onChange={(v) => void saveSettings({ default_experience_visibility: v })}
-                  options={Object.entries(visibilityLabel).map(([value, label]) => ({ value, label }))}
-                />
-              </div>
-            </>
-          ) : null}
-          {crossNotes.length ? (
-            <div className='mt-8px'>
-              <Title heading={6}>{t('agent.skillEvolution.settings.crossModel')}</Title>
-              {crossNotes.map((n) => (
-                <div key={n.title} className='mb-12px rounded-8px border border-[var(--color-border-2)] p-12px'>
-                  <div className='font-medium'>{n.title}</div>
-                  <pre className='mt-4px whitespace-pre-wrap text-12px'>{n.body_md}</pre>
-                </div>
-              ))}
-            </div>
-          ) : null}
-        </div>
-      ) : filter === 'experience' ? (
-        <div className='mt-16px grid grid-cols-1 lg:grid-cols-2 gap-16px'>
-          <div className='flex flex-col gap-12px'>
-            <div className='flex items-center gap-8px'>
-              <Text type='secondary' className='text-12px'>
-                {t('agent.skillEvolution.experience.intro')}
-              </Text>
-              <Select
-                size='small'
-                style={{ width: 140 }}
-                value={visibilityFilter}
-                onChange={setVisibilityFilter}
-                options={[
-                  { value: 'all', label: t('agent.skillEvolution.visibility.all') },
-                  ...VISIBILITIES.map((value) => ({ value, label: visibilityLabel[value] })),
-                ]}
-              />
-            </div>
-            {loading && <Text type='secondary'>{t('agent.skillEvolution.settings.loading')}</Text>}
-            {!loading && experience.length === 0 && (
-              <Text type='secondary'>{t('agent.skillEvolution.experience.empty')}</Text>
-            )}
-            {experience.map((item) => (
-              <div
-                key={item.id}
-                className='rounded-8px border border-[var(--color-border-2)] p-16px cursor-pointer hover:bg-[var(--color-fill-1)]'
-                onClick={() => {
-                  setSelectedArticle(item);
-                  setSelected(null);
-                }}
-              >
-                <div className='font-medium truncate flex items-center gap-8px'>
-                  <span className='truncate'>{item.title}</span>
-                  {item.visibility === 'team' ? (
-                    <span className='text-11px px-6px py-1px rounded-4px bg-[var(--color-primary-light-1)] text-[var(--color-primary-6)] shrink-0'>
-                      {visibilityLabel.team}
-                    </span>
-                  ) : null}
-                </div>
+            ) : null}
+          </div>
+        ) : filter === 'experience' ? (
+          <div className='mt-16px grid grid-cols-1 lg:grid-cols-2 gap-16px'>
+            <div className='flex flex-col gap-12px'>
+              <div className='flex items-center gap-8px'>
                 <Text type='secondary' className='text-12px'>
-                  {kindLabel[item.kind] ?? item.kind} ·{' '}
-                  {visibilityLabel[item.visibility ?? 'private'] ?? item.visibility} · {item.id.slice(0, 10)}…
-                  {item.source_conversation_ids[0]
-                    ? ` · ${t('agent.skillEvolution.experience.conversation', { id: item.source_conversation_ids[0].slice(0, 8) })}`
-                    : ''}
+                  {t('agent.skillEvolution.experience.intro')}
                 </Text>
+                <Select
+                  size='small'
+                  style={{ width: 140 }}
+                  value={visibilityFilter}
+                  onChange={setVisibilityFilter}
+                  options={[
+                    { value: 'all', label: t('agent.skillEvolution.visibility.all') },
+                    ...VISIBILITIES.map((value) => ({ value, label: visibilityLabel[value] })),
+                  ]}
+                />
               </div>
-            ))}
-          </div>
-          <div className='rounded-8px border border-[var(--color-border-2)] p-16px min-h-320px'>
-            {!selectedArticle ? (
-              <Text type='secondary'>{t('agent.skillEvolution.experience.pickHint')}</Text>
-            ) : (
-              <div className='flex flex-col gap-12px'>
-                <div>
-                  <div className='font-medium text-16px'>{selectedArticle.title}</div>
-                  <Text type='secondary' className='text-12px'>
-                    {kindLabel[selectedArticle.kind] ?? selectedArticle.kind} ·{' '}
-                    {visibilityLabel[selectedArticle.visibility ?? 'private'] ?? selectedArticle.visibility} ·{' '}
-                    {selectedArticle.id}
-                    {selectedArticle.team_id ? ` · team ${selectedArticle.team_id.slice(0, 8)}…` : ''}
-                  </Text>
-                </div>
-                <div>
-                  <Text className='text-12px'>{t('agent.skillEvolution.experience.body')}</Text>
-                  <pre className='mt-4px whitespace-pre-wrap text-12px bg-[var(--color-fill-1)] p-12px rounded-6px max-h-420px overflow-auto'>
-                    {selectedArticle.body_md}
-                  </pre>
-                </div>
-                {selectedArticle.source_conversation_ids.length ? (
-                  <Text type='secondary' className='text-12px'>
-                    {t('agent.skillEvolution.experience.sources', {
-                      ids: selectedArticle.source_conversation_ids.join(', '),
-                    })}
-                  </Text>
-                ) : null}
-                {selectedArticle.tags.length ? (
-                  <Text type='secondary' className='text-12px'>
-                    {t('agent.skillEvolution.experience.tags', { tags: selectedArticle.tags.join(', ') })}
-                  </Text>
-                ) : null}
-              </div>
-            )}
-          </div>
-        </div>
-      ) : (
-        <div className='mt-16px grid grid-cols-1 lg:grid-cols-2 gap-16px'>
-          <div className='flex flex-col gap-12px'>
-            {loading && <Text type='secondary'>{t('agent.skillEvolution.settings.loading')}</Text>}
-            {!loading && items.length === 0 && (
-              <Text type='secondary'>{t('agent.skillEvolution.proposals.empty')}</Text>
-            )}
-            {items.map((item) => {
-              const busy = busyId === item.id;
-              return (
+              {loading && <Text type='secondary'>{t('agent.skillEvolution.settings.loading')}</Text>}
+              {!loading && experience.length === 0 && (
+                <Text type='secondary'>{t('agent.skillEvolution.experience.empty')}</Text>
+              )}
+              {experience.map((item) => (
                 <div
                   key={item.id}
                   className='rounded-8px border border-[var(--color-border-2)] p-16px cursor-pointer hover:bg-[var(--color-fill-1)]'
-                  onClick={() => void openDetail(item.id)}
+                  onClick={() => {
+                    setSelectedArticle(item);
+                    setSelected(null);
+                  }}
                 >
-                  <div className='font-medium truncate'>{item.title}</div>
+                  <div className='font-medium truncate flex items-center gap-8px'>
+                    <span className='truncate'>{item.title}</span>
+                    {item.visibility === 'team' ? (
+                      <span className='text-11px px-6px py-1px rounded-4px bg-[var(--color-primary-light-1)] text-[var(--color-primary-6)] shrink-0'>
+                        {visibilityLabel.team}
+                      </span>
+                    ) : null}
+                  </div>
                   <Text type='secondary' className='text-12px'>
-                    {statusLabel[item.status]} ·{' '}
-                    {item.target_skill_key ?? t('agent.skillEvolution.proposals.untitledSkill')}
-                    {item.conversation_id
-                      ? ` · ${t('agent.skillEvolution.experience.conversation', { id: item.conversation_id.slice(0, 8) })}`
+                    {kindLabel[item.kind] ?? item.kind} ·{' '}
+                    {visibilityLabel[item.visibility ?? 'private'] ?? item.visibility} · {item.id.slice(0, 10)}…
+                    {item.source_conversation_ids[0]
+                      ? ` · ${t('agent.skillEvolution.experience.conversation', { id: item.source_conversation_ids[0].slice(0, 8) })}`
                       : ''}
-                    {renderGateBadge(item, t)}
                   </Text>
-                  <div className='mt-8px flex gap-8px flex-wrap' onClick={(e) => e.stopPropagation()}>
-                    {item.status === 'draft' || item.status === 'pending_review' || item.status === 'rejected' ? (
-                      <Button size='mini' loading={busy} onClick={() => void runAction(item.id, 'evolve')}>
-                        {t('agent.skillEvolution.proposals.evolveAgain')}
-                      </Button>
-                    ) : null}
-                    {item.status === 'draft' ? (
-                      <Button size='mini' loading={busy} onClick={() => void runAction(item.id, 'submit')}>
-                        {t('agent.skillEvolution.proposals.submit')}
-                      </Button>
-                    ) : null}
-                    {item.status === 'pending_review' || item.status === 'draft' ? (
-                      <>
+                </div>
+              ))}
+            </div>
+            <div className='rounded-8px border border-[var(--color-border-2)] p-16px min-h-320px'>
+              {!selectedArticle ? (
+                <Text type='secondary'>{t('agent.skillEvolution.experience.pickHint')}</Text>
+              ) : (
+                <div className='flex flex-col gap-12px'>
+                  <div>
+                    <div className='font-medium text-16px'>{selectedArticle.title}</div>
+                    <Text type='secondary' className='text-12px'>
+                      {kindLabel[selectedArticle.kind] ?? selectedArticle.kind} ·{' '}
+                      {visibilityLabel[selectedArticle.visibility ?? 'private'] ?? selectedArticle.visibility} ·{' '}
+                      {selectedArticle.id}
+                      {selectedArticle.team_id ? ` · team ${selectedArticle.team_id.slice(0, 8)}…` : ''}
+                    </Text>
+                  </div>
+                  <div>
+                    <Text className='text-12px'>{t('agent.skillEvolution.experience.body')}</Text>
+                    <pre className='mt-4px whitespace-pre-wrap text-12px bg-[var(--color-fill-1)] p-12px rounded-6px max-h-420px overflow-auto'>
+                      {selectedArticle.body_md}
+                    </pre>
+                  </div>
+                  {selectedArticle.source_conversation_ids.length ? (
+                    <Text type='secondary' className='text-12px'>
+                      {t('agent.skillEvolution.experience.sources', {
+                        ids: selectedArticle.source_conversation_ids.join(', '),
+                      })}
+                    </Text>
+                  ) : null}
+                  {selectedArticle.tags.length ? (
+                    <Text type='secondary' className='text-12px'>
+                      {t('agent.skillEvolution.experience.tags', { tags: selectedArticle.tags.join(', ') })}
+                    </Text>
+                  ) : null}
+                </div>
+              )}
+            </div>
+          </div>
+        ) : (
+          <div className='mt-16px grid grid-cols-1 lg:grid-cols-2 gap-16px'>
+            <div className='flex flex-col gap-12px'>
+              {loading && <Text type='secondary'>{t('agent.skillEvolution.settings.loading')}</Text>}
+              {!loading && items.length === 0 && (
+                <Text type='secondary'>{t('agent.skillEvolution.proposals.empty')}</Text>
+              )}
+              {items.map((item) => {
+                const busy = busyId === item.id;
+                return (
+                  <div
+                    key={item.id}
+                    className='rounded-8px border border-[var(--color-border-2)] p-16px cursor-pointer hover:bg-[var(--color-fill-1)]'
+                    onClick={() => void openDetail(item.id)}
+                  >
+                    <div className='font-medium truncate'>{item.title}</div>
+                    <Text type='secondary' className='text-12px'>
+                      {statusLabel[item.status]} ·{' '}
+                      {item.target_skill_key ?? t('agent.skillEvolution.proposals.untitledSkill')}
+                      {item.conversation_id
+                        ? ` · ${t('agent.skillEvolution.experience.conversation', { id: item.conversation_id.slice(0, 8) })}`
+                        : ''}
+                      {renderGateBadge(item, t)}
+                    </Text>
+                    <div className='mt-8px flex gap-8px flex-wrap' onClick={(e) => e.stopPropagation()}>
+                      {item.status === 'draft' || item.status === 'pending_review' || item.status === 'rejected' ? (
+                        <Button size='mini' loading={busy} onClick={() => void runAction(item.id, 'evolve')}>
+                          {t('agent.skillEvolution.proposals.evolveAgain')}
+                        </Button>
+                      ) : null}
+                      {item.status === 'draft' ? (
+                        <Button size='mini' loading={busy} onClick={() => void runAction(item.id, 'submit')}>
+                          {t('agent.skillEvolution.proposals.submit')}
+                        </Button>
+                      ) : null}
+                      {item.status === 'pending_review' || item.status === 'draft' ? (
+                        <>
+                          <Button
+                            size='mini'
+                            type='primary'
+                            loading={busy}
+                            onClick={() => void runAction(item.id, 'approve')}
+                          >
+                            {t('agent.skillEvolution.proposals.approve')}
+                          </Button>
+                          <Button
+                            size='mini'
+                            status='danger'
+                            loading={busy}
+                            onClick={() => void runAction(item.id, 'reject')}
+                          >
+                            {t('agent.skillEvolution.proposals.reject')}
+                          </Button>
+                        </>
+                      ) : null}
+                      {item.status === 'approved' ? (
                         <Button
                           size='mini'
                           type='primary'
                           loading={busy}
-                          onClick={() => void runAction(item.id, 'approve')}
+                          onClick={() => void runAction(item.id, 'apply')}
                         >
-                          {t('agent.skillEvolution.proposals.approve')}
+                          {t('agent.skillEvolution.proposals.writeHub')}
                         </Button>
-                        <Button
-                          size='mini'
-                          status='danger'
-                          loading={busy}
-                          onClick={() => void runAction(item.id, 'reject')}
-                        >
-                          {t('agent.skillEvolution.proposals.reject')}
+                      ) : null}
+                      {item.status === 'applied' || item.status === 'approved' ? (
+                        <Button size='mini' loading={busy} onClick={() => void runAction(item.id, 'rollback')}>
+                          {t('agent.skillEvolution.proposals.rollback')}
                         </Button>
-                      </>
-                    ) : null}
-                    {item.status === 'approved' ? (
-                      <Button
-                        size='mini'
-                        type='primary'
-                        loading={busy}
-                        onClick={() => void runAction(item.id, 'apply')}
-                      >
-                        {t('agent.skillEvolution.proposals.writeHub')}
-                      </Button>
-                    ) : null}
-                    {item.status === 'applied' || item.status === 'approved' ? (
-                      <Button size='mini' loading={busy} onClick={() => void runAction(item.id, 'rollback')}>
-                        {t('agent.skillEvolution.proposals.rollback')}
-                      </Button>
-                    ) : null}
+                      ) : null}
+                    </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
 
-          <div className='rounded-8px border border-[var(--color-border-2)] p-16px min-h-320px'>
-            {!selected ? (
-              <Text type='secondary'>{t('agent.skillEvolution.proposals.pickHint')}</Text>
-            ) : (
-              <div className='flex flex-col gap-12px'>
-                <div>
-                  <div className='font-medium text-16px'>{selected.title}</div>
-                  <Text type='secondary' className='text-12px'>
-                    {statusLabel[selected.status]} · {selected.id}
-                    {renderGateBadge(selected, t)}
-                  </Text>
-                </div>
-                {selected.gate_signals && selected.gate_signals.length ? (
+            <div className='rounded-8px border border-[var(--color-border-2)] p-16px min-h-320px'>
+              {!selected ? (
+                <Text type='secondary'>{t('agent.skillEvolution.proposals.pickHint')}</Text>
+              ) : (
+                <div className='flex flex-col gap-12px'>
                   <div>
-                    <Text className='text-12px'>{t('agent.skillEvolution.proposals.signals')}</Text>
-                    <ul className='mt-4px text-12px list-disc pl-18px'>
-                      {selected.gate_signals.map((s) => (
-                        <li key={s.id} style={{ color: s.passed ? 'inherit' : 'var(--color-danger-6)' }}>
-                          {s.passed ? '✓' : '✗'} {s.detail}{' '}
-                          {t('agent.skillEvolution.proposals.signalWeight', { weight: s.weight })}
-                        </li>
-                      ))}
-                    </ul>
-                    <Text type='secondary' className='text-11px'>
-                      {t('agent.skillEvolution.proposals.mode', {
-                        mode: gateModeLabel[selected.gate_mode ?? 'human_only'] ?? selected.gate_mode,
-                      })}
+                    <div className='font-medium text-16px'>{selected.title}</div>
+                    <Text type='secondary' className='text-12px'>
+                      {statusLabel[selected.status]} · {selected.id}
+                      {renderGateBadge(selected, t)}
                     </Text>
                   </div>
-                ) : null}
-                <div>
-                  <Text className='text-12px'>{t('agent.skillEvolution.proposals.summary')}</Text>
-                  <pre className='mt-4px whitespace-pre-wrap text-13px bg-[var(--color-fill-1)] p-12px rounded-6px max-h-160px overflow-auto'>
-                    {selected.experience_summary || t('agent.skillEvolution.proposals.emptyValue')}
-                  </pre>
-                </div>
-                {selected.experience_article_ids.length ? (
-                  <Text type='secondary' className='text-12px'>
-                    {t('agent.skillEvolution.proposals.linkedExperience', {
-                      ids: selected.experience_article_ids.join(', '),
-                    })}
-                  </Text>
-                ) : null}
-                <div>
-                  <Text className='text-12px'>{t('agent.skillEvolution.proposals.draft')}</Text>
-                  <pre className='mt-4px whitespace-pre-wrap text-12px bg-[var(--color-fill-1)] p-12px rounded-6px max-h-280px overflow-auto'>
-                    {selected.draft_skill_md}
-                  </pre>
-                </div>
-                <div>
-                  <Text className='text-12px'>{t('agent.skillEvolution.proposals.comment')}</Text>
-                  <TextArea
-                    className='mt-4px'
-                    value={comment}
-                    onChange={setComment}
-                    placeholder={t('agent.skillEvolution.proposals.commentPlaceholder')}
-                    autoSize={{ minRows: 2, maxRows: 4 }}
-                  />
-                </div>
-                {applyPaths ? (
-                  <Text type='success' className='text-12px'>
-                    {applyPaths}
-                  </Text>
-                ) : null}
-                {exportPreview ? (
-                  <div>
-                    <div className='flex items-center justify-between'>
-                      <Text className='text-12px'>{t('agent.skillEvolution.proposals.exportPreview')}</Text>
-                      <Button size='mini' onClick={() => void copyExport()}>
-                        {t('agent.skillEvolution.proposals.copySkill')}
-                      </Button>
+                  {selected.gate_signals && selected.gate_signals.length ? (
+                    <div>
+                      <Text className='text-12px'>{t('agent.skillEvolution.proposals.signals')}</Text>
+                      <ul className='mt-4px text-12px list-disc pl-18px'>
+                        {selected.gate_signals.map((s) => (
+                          <li key={s.id} style={{ color: s.passed ? 'inherit' : 'var(--color-danger-6)' }}>
+                            {s.passed ? '✓' : '✗'} {s.detail}{' '}
+                            {t('agent.skillEvolution.proposals.signalWeight', { weight: s.weight })}
+                          </li>
+                        ))}
+                      </ul>
+                      <Text type='secondary' className='text-11px'>
+                        {t('agent.skillEvolution.proposals.mode', {
+                          mode: gateModeLabel[selected.gate_mode ?? 'human_only'] ?? selected.gate_mode,
+                        })}
+                      </Text>
                     </div>
-                    <pre className='mt-4px whitespace-pre-wrap text-12px bg-[var(--color-fill-1)] p-12px rounded-6px max-h-200px overflow-auto'>
-                      {exportPreview}
+                  ) : null}
+                  <div>
+                    <Text className='text-12px'>{t('agent.skillEvolution.proposals.summary')}</Text>
+                    <pre className='mt-4px whitespace-pre-wrap text-13px bg-[var(--color-fill-1)] p-12px rounded-6px max-h-160px overflow-auto'>
+                      {selected.experience_summary || t('agent.skillEvolution.proposals.emptyValue')}
                     </pre>
                   </div>
-                ) : null}
-              </div>
-            )}
+                  {selected.experience_article_ids.length ? (
+                    <Text type='secondary' className='text-12px'>
+                      {t('agent.skillEvolution.proposals.linkedExperience', {
+                        ids: selected.experience_article_ids.join(', '),
+                      })}
+                    </Text>
+                  ) : null}
+                  <div>
+                    <Text className='text-12px'>{t('agent.skillEvolution.proposals.draft')}</Text>
+                    <pre className='mt-4px whitespace-pre-wrap text-12px bg-[var(--color-fill-1)] p-12px rounded-6px max-h-280px overflow-auto'>
+                      {selected.draft_skill_md}
+                    </pre>
+                  </div>
+                  <div>
+                    <Text className='text-12px'>{t('agent.skillEvolution.proposals.comment')}</Text>
+                    <TextArea
+                      className='mt-4px'
+                      value={comment}
+                      onChange={setComment}
+                      placeholder={t('agent.skillEvolution.proposals.commentPlaceholder')}
+                      autoSize={{ minRows: 2, maxRows: 4 }}
+                    />
+                  </div>
+                  {applyPaths ? (
+                    <Text type='success' className='text-12px'>
+                      {applyPaths}
+                    </Text>
+                  ) : null}
+                  {exportPreview ? (
+                    <div>
+                      <div className='flex items-center justify-between'>
+                        <Text className='text-12px'>{t('agent.skillEvolution.proposals.exportPreview')}</Text>
+                        <Button size='mini' onClick={() => void copyExport()}>
+                          {t('agent.skillEvolution.proposals.copySkill')}
+                        </Button>
+                      </div>
+                      <pre className='mt-4px whitespace-pre-wrap text-12px bg-[var(--color-fill-1)] p-12px rounded-6px max-h-200px overflow-auto'>
+                        {exportPreview}
+                      </pre>
+                    </div>
+                  ) : null}
+                </div>
+              )}
+            </div>
           </div>
-        </div>
-      )}
-    </div>
+        )}
+      </div>
+    </AppPageShell>
   );
 };
 

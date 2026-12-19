@@ -82,8 +82,10 @@ const DroppableLane: React.FC<{
   lane: TaskLane;
   /** The card being dragged, if any. */
   dragItem: TaskBoardItem | null;
+  /** Narrow boards stack lanes in a 2-column grid; wide boards share one row equally. */
+  stacked?: boolean;
   children: React.ReactNode;
-}> = ({ lane, dragItem, children }) => {
+}> = ({ lane, dragItem, stacked = false, children }) => {
   const allowed = dragItem !== null && laneDropAction(dragItem, lane) !== null;
   const dragFrom = dragItem ? laneForItem(dragItem) : null;
   const { setNodeRef, isOver } = useDroppable({ id: lane, disabled: dragItem !== null && !allowed });
@@ -93,7 +95,9 @@ const DroppableLane: React.FC<{
       data-testid={`tasks-board-lane-${lane}`}
       data-drop-allowed={dragItem === null ? undefined : String(allowed)}
       className={classNames(
-        'shrink-0 w-260px min-h-0 flex flex-col rd-10px bg-fill-1 box-border border-2 border-solid border-transparent',
+        'min-h-0 min-w-0 flex flex-col rd-10px bg-fill-1 box-border border-2 border-solid border-transparent overflow-hidden',
+        // Equal share of the row so every lane stays fully readable — no clipped peek.
+        stacked ? 'min-h-220px' : 'flex-1 basis-0',
         dragFrom !== null && dragFrom !== lane && !allowed && 'opacity-50',
         isOver && allowed && 'border-[rgb(var(--primary-6))]'
       )}
@@ -122,6 +126,8 @@ const TasksBoardPage: React.FC = () => {
   const deepLinkTask = searchParams.get('task');
   const reviewTabRequested = searchParams.get('tab') === 'review';
   const isMobile = useLayoutContext()?.isMobile ?? false;
+  const boardHostRef = useRef<HTMLDivElement | null>(null);
+  const [boardNarrow, setBoardNarrow] = useState(isMobile);
   const [columns, setColumns] = useState<BoardItemColumns>(EMPTY_COLUMNS);
   const [source, setSource] = useState<DataSource>('board');
   const [loadState, setLoadState] = useState<LoadState>('loading');
@@ -131,6 +137,29 @@ const TasksBoardPage: React.FC = () => {
   const [selectedId, setSelectedId] = useState<string | null>(deepLinkTask);
   const [dragItemId, setDragItemId] = useState<string | null>(null);
   const view = searchParams.get('view') === 'list' ? 'list' : 'board';
+  useEffect(() => {
+    if (view !== 'board') {
+      setBoardNarrow(isMobile);
+      return;
+    }
+    // Stack into a grid only when the board host cannot fit four readable
+    // columns (~200px each + gaps). At 1280 with the sider open the host is
+    // ~1000px, so the four lanes stay in one equal-width row.
+    const update = () => {
+      const hostW = boardHostRef.current?.clientWidth ?? 0;
+      setBoardNarrow(isMobile || (hostW > 0 && hostW < 880));
+    };
+    const raf = requestAnimationFrame(update);
+    const host = boardHostRef.current;
+    const ro = host && typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    if (host && ro) ro.observe(host);
+    window.addEventListener('resize', update);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro?.disconnect();
+      window.removeEventListener('resize', update);
+    };
+  }, [isMobile, view]);
   const [refreshKey, setRefreshKey] = useState(0);
   const [importOpen, setImportOpen] = useState(false);
   const [newTaskOpen, setNewTaskOpen] = useState(searchParams.get('new') === '1');
@@ -230,6 +259,8 @@ const TasksBoardPage: React.FC = () => {
   // M8 Q12: one shared worktree per work item (branch on the card, details in the drawer).
   const { byItem: worktrees } = useWorkItemWorktrees(interactive && loadState === 'ready', refreshKey);
   const visibleLanes: TaskLane[] = showCancelled ? [...VISIBLE_LANES, 'cancelled'] : [...VISIBLE_LANES];
+  // Five lanes (cancelled shown) never fit one readable row — use the grid.
+  const boardStacked = boardNarrow || visibleLanes.length > 4;
   const lanes = lanesFromColumns(columns);
   const dragItem = findBoardItem(columns, dragItemId);
   const selectedTask = findBoardItem(columns, selectedId);
@@ -455,7 +486,12 @@ const TasksBoardPage: React.FC = () => {
       className='relative w-full h-full min-h-0 box-border bg-1 flex flex-col overflow-hidden'
       data-testid='tasks-board-page'
     >
-      <div className={classNames('shrink-0 bg-1', isMobile ? 'px-16px pt-14px pb-10px' : 'px-40px pt-32px pb-12px')}>
+      <div
+        className={classNames(
+          'shrink-0 bg-1',
+          isMobile ? 'px-16px pt-14px pb-10px' : 'px-12px pt-32px pb-12px md:px-24px'
+        )}
+      >
         <SettingsPageHeader
           sticky={false}
           title={t('conversation.taskBoard.title')}
@@ -589,22 +625,28 @@ const TasksBoardPage: React.FC = () => {
           onDragCancel={() => setDragItemId(null)}
         >
           <div
+            ref={boardHostRef}
+            data-testid='tasks-board-lanes'
+            data-layout={boardStacked ? 'grid' : 'row'}
             className={classNames(
-              'flex-1 min-h-0 flex gap-12px overflow-x-auto overflow-y-hidden box-border',
-              isMobile ? 'px-16px pb-16px' : 'px-40px pb-24px'
+              'flex-1 min-h-0 min-w-0 box-border px-12px pb-16px md:px-24px md:pb-24px',
+              // One row of equal lanes when there is room; 2-column grid only when the host is too narrow.
+              boardStacked
+                ? 'grid grid-cols-2 gap-8px overflow-y-auto overflow-x-hidden'
+                : 'flex gap-10px overflow-x-hidden overflow-y-hidden'
             )}
           >
             {visibleLanes.map((lane) => (
-              <DroppableLane key={lane} lane={lane} dragItem={dragItem}>
-                <header className='shrink-0 flex items-center justify-between px-12px pt-10px pb-8px'>
-                  <span className='text-13px font-medium text-t-primary'>
+              <DroppableLane key={lane} lane={lane} dragItem={dragItem} stacked={boardStacked}>
+                <header className='shrink-0 flex items-center justify-between gap-8px px-12px pt-10px pb-8px min-w-0'>
+                  <span className='text-13px font-medium text-t-primary truncate min-w-0'>
                     {t(`conversation.taskBoard.lanes.${lane}`)}
                   </span>
                   <span className='text-12px text-t-tertiary' data-testid={`tasks-board-lane-count-${lane}`}>
                     {lanes[lane].length}
                   </span>
                 </header>
-                <div className='flex-1 min-h-0 overflow-y-auto px-8px pb-8px flex flex-col gap-8px'>
+                <div className='flex-1 min-h-0 min-w-0 overflow-x-hidden overflow-y-auto px-8px pb-8px flex flex-col gap-8px'>
                   {lanes[lane].length === 0 ? (
                     <EmptyState
                       size='compact'

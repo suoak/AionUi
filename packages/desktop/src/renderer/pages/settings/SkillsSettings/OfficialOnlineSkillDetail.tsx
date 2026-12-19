@@ -2,11 +2,12 @@ import { ipcBridge } from '@/common';
 import type { OfficialSkillDetail, OfficialSkillFile } from '@/common/adapter/ipcBridge';
 import { Alert, Button, Descriptions, Message, Modal, Spin, Table, Tag } from '@arco-design/web-react';
 import EmptyState from '@/renderer/components/design/EmptyState';
-import { ArrowLeft, Download, FileCode } from '@icon-park/react';
+import { Download, FileCode } from '@icon-park/react';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import SettingsPageWrapper from '../components/SettingsPageWrapper';
+import SettingsPageHeader from '../components/SettingsPageHeader';
 import { getSkillRegistryConflictName, getSkillRegistryErrorMessage } from './skillRegistryMessages';
 import { formatDateTime } from '@/renderer/services/i18n/format';
 
@@ -104,15 +105,44 @@ const OfficialOnlineSkillDetail: React.FC = () => {
   return (
     <SettingsPageWrapper>
       <div className='flex flex-col gap-18px'>
-        <div>
-          <Button
-            type='text'
-            icon={<ArrowLeft />}
-            onClick={() => void navigate('/settings/skills', { state: { skillsTab: 'online' } })}
-          >
-            {t('settings.skillsHub.officialOnline.back')}
-          </Button>
-        </div>
+        <SettingsPageHeader
+          sticky={false}
+          data-testid='official-online-skill-detail-header'
+          onBack={() => void navigate('/settings/skills', { state: { skillsTab: 'online' } })}
+          backLabel={t('settings.skillsHub.officialOnline.back')}
+          backTestId='official-online-skill-detail-back'
+          title={skill?.display_name || t('settings.skillsHub.officialOnline.unavailableTitle')}
+          description={
+            loading ? undefined : unavailable || !skill ? (
+              t('settings.skillsHub.officialOnline.unavailableDescription')
+            ) : (
+              <span className='flex flex-col gap-8px'>
+                <span className='flex flex-wrap items-center gap-8px'>
+                  {skill.install_status === 'update_available' ? (
+                    <Tag color='orange'>{t('settings.skillsHub.officialOnline.updateAvailable')}</Tag>
+                  ) : skill.install_status === 'installed' ? (
+                    <Tag color='green'>{t('settings.skillsHub.officialOnline.installed')}</Tag>
+                  ) : skill.install_status === 'unavailable' ? (
+                    <Tag color='red'>{t('settings.skillsHub.officialOnline.unavailableSkill')}</Tag>
+                  ) : null}
+                </span>
+                <span>{skill.summary}</span>
+                {skill.install_status === 'unavailable' ? (
+                  <span className='text-danger-6'>{t('settings.skillsHub.officialOnline.remoteUnavailable')}</span>
+                ) : null}
+              </span>
+            )
+          }
+          actions={
+            skill && skill.install_status !== 'installed' && skill.install_status !== 'unavailable' ? (
+              <Button type='primary' loading={operating} onClick={operate}>
+                {skill.install_status === 'update_available'
+                  ? t('settings.skillsHub.officialOnline.update')
+                  : t('settings.skillsHub.officialOnline.install')}
+              </Button>
+            ) : undefined
+          }
+        />
         {loading ? (
           <div className='flex min-h-320px items-center justify-center'>
             <Spin />
@@ -125,34 +155,6 @@ const OfficialOnlineSkillDetail: React.FC = () => {
           />
         ) : (
           <>
-            <div className='flex flex-col gap-14px rounded-12px border border-border-2 bg-2 p-18px sm:flex-row sm:items-start sm:justify-between'>
-              <div className='min-w-0'>
-                <div className='flex flex-wrap items-center gap-8px'>
-                  <h1 className='m-0 text-20px font-700 text-t-primary'>{skill.display_name}</h1>
-                  {skill.install_status === 'update_available' ? (
-                    <Tag color='orange'>{t('settings.skillsHub.officialOnline.updateAvailable')}</Tag>
-                  ) : skill.install_status === 'installed' ? (
-                    <Tag color='green'>{t('settings.skillsHub.officialOnline.installed')}</Tag>
-                  ) : skill.install_status === 'unavailable' ? (
-                    <Tag color='red'>{t('settings.skillsHub.officialOnline.unavailableSkill')}</Tag>
-                  ) : null}
-                </div>
-                <p className='mb-0 mt-10px max-w-760px text-14px leading-relaxed text-t-secondary'>{skill.summary}</p>
-                {skill.install_status === 'unavailable' ? (
-                  <p className='mb-0 mt-8px text-13px text-danger-6'>
-                    {t('settings.skillsHub.officialOnline.remoteUnavailable')}
-                  </p>
-                ) : null}
-              </div>
-              {skill.install_status !== 'installed' && skill.install_status !== 'unavailable' ? (
-                <Button type='primary' loading={operating} onClick={operate}>
-                  {skill.install_status === 'update_available'
-                    ? t('settings.skillsHub.officialOnline.update')
-                    : t('settings.skillsHub.officialOnline.install')}
-                </Button>
-              ) : null}
-            </div>
-
             <Descriptions
               column={1}
               data={[

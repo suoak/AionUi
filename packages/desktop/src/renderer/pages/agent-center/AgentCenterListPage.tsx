@@ -19,9 +19,10 @@ import PreflightBadge from './PreflightBadge';
 import { useAgentPreflight } from './useAgentPreflight';
 import { agentLibraryPath } from './agentLibraryRoutes';
 import SettingsPageWrapper from '../settings/components/SettingsPageWrapper';
+import SettingsPageHeader from '../settings/components/SettingsPageHeader';
 import AgentLibrarySectionTabs from './AgentLibrarySectionTabs';
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 const TabPane = Tabs.TabPane;
 
 type Scope = 'mine' | 'team';
@@ -158,21 +159,21 @@ const AgentCenterListPage: React.FC = () => {
     <SettingsPageWrapper contentClassName='!max-w-none'>
       <div className='h-full overflow-auto' data-testid='agent-center-list'>
         {messageContext}
-        <div className='flex items-center justify-between mb-16px gap-12px flex-wrap'>
-          <div>
-            <Title heading={4} className='!mb-4px'>
-              {t('agent.agentCenter.title')}
-            </Title>
-            <Text type='secondary'>{t('agent.agentCenter.description')}</Text>
-          </div>
-          <div className='flex gap-8px'>
+        <SettingsPageHeader
+          sticky={false}
+          data-testid='agent-center-header'
+          title={t('agent.agentCenter.title')}
+          description={t('agent.agentCenter.description')}
+          actions={
             <Button type='primary' onClick={() => navigate(agentLibraryPath.create)} data-testid='agent-center-create'>
               {t('agent.agentCenter.list.create')}
             </Button>
-          </div>
-        </div>
+          }
+        />
 
-        <AgentLibrarySectionTabs active='library' />
+        <div className='mt-16px'>
+          <AgentLibrarySectionTabs active='library' />
+        </div>
 
         {teamSharing ? (
           <Tabs activeTab={activeScope} onChange={(key) => setScope(key as Scope)}>

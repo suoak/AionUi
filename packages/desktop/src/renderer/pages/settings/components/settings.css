@@ -1,19 +1,13 @@
-/* Settings mobile top nav */
+/* Settings mobile top nav — wrap so every entry stays reachable at ~700px */
 @media (max-width: 767px) {
   .settings-mobile-top-nav {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+    overflow: visible;
     padding-top: 14px;
     padding-bottom: 10px;
     margin-bottom: 12px;
-  }
-
-  .settings-mobile-top-nav::-webkit-scrollbar {
-    display: none;
   }
 
   .settings-mobile-top-nav__item {
