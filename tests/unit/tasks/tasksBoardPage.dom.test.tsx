@@ -946,3 +946,54 @@ describe('3.0 V12 tasks header', () => {
     expect(screen.getByTestId('task-board-card-v')).toBeTruthy();
   });
 });
+
+const setHostWidth = (width: number) => {
+  Object.defineProperty(HTMLElement.prototype, 'clientWidth', {
+    configurable: true,
+    get() {
+      return (this as HTMLElement).getAttribute?.('data-testid') === 'tasks-board-lanes' ? width : 0;
+    },
+  });
+};
+
+describe('Task board lane layout (unified chrome, narrow windows)', () => {
+  afterEach(() => {
+    delete (HTMLElement.prototype as unknown as Record<string, unknown>).clientWidth;
+  });
+
+  it('keeps the four lanes in one equal-width row when the board host is wide enough', async () => {
+    setHostWidth(1000);
+    mocks.boardGet.mockResolvedValue(board(item('t1', 'todo')));
+    render(<TasksBoardPage />);
+    await screen.findByTestId('tasks-board-lane-todo');
+    const lanes = await screen.findByTestId('tasks-board-lanes');
+    await waitFor(() => expect(lanes.getAttribute('data-layout')).toBe('row'));
+    expect(lanes.className).toContain('flex');
+    expect(lanes.className).not.toContain('grid-cols-2');
+    const lane = screen.getByTestId('tasks-board-lane-todo');
+    expect(lane.className).toContain('flex-1');
+    expect(lane.className).not.toContain('w-260px');
+  });
+
+  it('stacks the lanes into a 2-column grid when the board host is narrow', async () => {
+    setHostWidth(640);
+    mocks.boardGet.mockResolvedValue(board(item('t1', 'todo')));
+    render(<TasksBoardPage />);
+    await screen.findByTestId('tasks-board-lane-todo');
+    const lanes = await screen.findByTestId('tasks-board-lanes');
+    await waitFor(() => expect(lanes.getAttribute('data-layout')).toBe('grid'));
+    expect(lanes.className).toContain('grid-cols-2');
+    expect(screen.getByTestId('tasks-board-lane-todo').className).toContain('min-h-220px');
+  });
+
+  it('uses the grid when the cancelled lane makes five lanes', async () => {
+    setHostWidth(1200);
+    mocks.boardGet.mockResolvedValue(board(item('t1', 'todo')));
+    render(<TasksBoardPage />);
+    await screen.findByTestId('tasks-board-lane-todo');
+    fireEvent.click(screen.getByTestId('tasks-board-more'));
+    fireEvent.click(await screen.findByText('conversation.taskBoard.showCancelled'));
+    await screen.findByTestId('tasks-board-lane-cancelled');
+    await waitFor(() => expect(screen.getByTestId('tasks-board-lanes').getAttribute('data-layout')).toBe('grid'));
+  });
+});
