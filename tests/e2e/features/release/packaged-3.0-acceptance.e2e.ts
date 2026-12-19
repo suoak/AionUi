@@ -4,7 +4,7 @@
  * Runs against the packaged app under out/ (E2E_PACKAGED=1, as the M3 release gate does) on
  * Linux (xvfb), macOS and Windows. It checks what only a packaged build can prove:
  *   - branding: app name, window title, no legacy "AionUi" text in the shell;
- *   - the five primary entries in the sider (IA-1);
+ *   - the four primary entries in the sider, and no Agent Center entry;
  *   - the E11 worktree terminal: node-pty is packaged and a real shell round-trips a command;
  *   - built-in signed packs (E13 B1–B5): installed through the signed host path (on Windows the
  *     verified reader), listed, the theme registered, and the panel served into its sandboxed
@@ -27,7 +27,6 @@ const EXPECT_BUILTINS = process.env.E2E_EXPECT_BUILTIN_PACKS === '1';
 /** Sider labels in either shipped locale (en-US / zh-CN). */
 const PRIMARY_LABELS: Record<string, RegExp> = {
   tasks: /^(Tasks|任务)$/,
-  agents: /^(Agents|智能体)$/,
   skills: /^(Skills|Skill library|Skill-Bibliothek|技能库|技能庫|スキルライブラリ|스킬 라이브러리)$/,
   automations: /^(Automations|自动化)$/,
 };
@@ -49,7 +48,7 @@ test.describe('3.0.0 packaged acceptance', () => {
     expect(shellText).not.toMatch(/AionUi/);
   });
 
-  test('five primary entries are in the sider', async ({ page }) => {
+  test('four primary entries are in the sider and Agent Center is gone', async ({ page }) => {
     await navigateTo(page, '#/guid');
     await waitForSettle(page);
     await expect(page.getByTestId('sider-tasks-board-entry').first()).toBeVisible({ timeout: 15_000 });
@@ -63,6 +62,8 @@ test.describe('3.0.0 packaged acceptance', () => {
         .catch(() => false);
       expect(found, `primary entry ${key} not visible; sider text: ${text.slice(0, 400)}`).toBe(true);
     }
+    // Agent Center left the primary sider; its library lives under Settings.
+    await expect(page.getByTestId('sider-agents-entry')).toHaveCount(0);
     // Sessions is the toolbar "new conversation" entry plus history.
     await expect(page.getByText(/^(New conversation|New Chat|新对话|新建对话|新会话)$/).first()).toBeVisible();
   });

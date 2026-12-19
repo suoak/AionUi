@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { agentLibraryPath } from '@renderer/pages/agent-center/agentLibraryRoutes';
 import { resolveAgentLogo, useAgentLogos } from '@/renderer/utils/model/agentLogo';
 import { iconColors } from '@/renderer/styles/colors';
 import { Robot } from '@icon-park/react';
@@ -76,7 +77,7 @@ const AgentBadge: React.FC<AgentBadgeProps> = ({
   const navigate = useNavigate();
   const handleClick = useCallback(() => {
     if (!assistantId) return;
-    navigate(`/agents/assistants?highlight=${encodeURIComponent(assistantId)}`);
+    navigate(`${agentLibraryPath.assistants}?highlight=${encodeURIComponent(assistantId)}`);
   }, [assistantId, navigate]);
 
   return (

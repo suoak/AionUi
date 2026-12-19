@@ -1092,6 +1092,8 @@
   "hardwareAccelerationAutoDisabledTitle": "Aceleração de hardware desativada",
   "modelSettingsApplyToSelected": "Estas configurações se aplicam a todos os modelos selecionados e podem ser alteradas individualmente depois.",
   "agents": "Runtimes de agentes",
+  "agentLibrary": "Biblioteca de agentes",
+  "agentLibraryAssistantsTab": "Assistentes: ativar e ordenar",
   "webui.featureChannelsDesc": "Conecte o Telegram, Lark, DingTalk e WeChat para interagir com o CSBU WorkMate em apps de mensagens.",
   "modelProvider": "Provedor do Modelo",
   "assistants": "Assistentes",

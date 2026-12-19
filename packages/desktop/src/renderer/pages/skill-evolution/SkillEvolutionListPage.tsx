@@ -1,3 +1,4 @@
+import { agentLibraryPath } from '@renderer/pages/agent-center/agentLibraryRoutes';
 import { Button, Input, Message, Select, Tabs, Typography } from '@arco-design/web-react';
 import { ipcBridge } from '@/common';
 import type {
@@ -193,7 +194,7 @@ const SkillEvolutionListPage: React.FC = () => {
                     className='ml-4px'
                     onClick={(e) => {
                       e.preventDefault();
-                      navigate(`/agents/${aid}`);
+                      navigate(agentLibraryPath.detail(aid));
                     }}
                   >
                     {t('agent.skillEvolution.toast.viewAgent')}
@@ -215,7 +216,7 @@ const SkillEvolutionListPage: React.FC = () => {
                             },
                           });
                         } catch {
-                          navigate(`/agents/${aid}`);
+                          navigate(agentLibraryPath.detail(aid));
                         }
                       })();
                     }}
@@ -227,7 +228,7 @@ const SkillEvolutionListPage: React.FC = () => {
                     className='ml-4px'
                     onClick={(e) => {
                       e.preventDefault();
-                      navigate(`/agents/${aid}/edit`, { state: { focusStep: 4 } });
+                      navigate(agentLibraryPath.edit(aid), { state: { focusStep: 4 } });
                     }}
                   >
                     {t('agent.skillEvolution.toast.publishPin')}
@@ -312,7 +313,7 @@ const SkillEvolutionListPage: React.FC = () => {
               >
                 {t('agent.skillEvolution.page.clearFilter')}
               </Button>
-              <Button size='mini' type='text' onClick={() => navigate(`/agents/${assistantFilter}`)}>
+              <Button size='mini' type='text' onClick={() => navigate(agentLibraryPath.detail(assistantFilter))}>
                 {t('agent.skillEvolution.page.openAgent')}
               </Button>
             </div>

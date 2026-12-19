@@ -5,14 +5,14 @@
  */
 
 /**
- * CSBU WorkMate 3.0 information architecture — five primary entries.
+ * CSBU WorkMate 3.0 information architecture — four primary entries.
  *
- * `sessions` (new chat + history) · `tasks` · `agents` · `skills` · `automations`.
- * Legacy paths (`/work-items`, `/agent-center`, `/batch`, …) keep working through
- * redirects in `routeAliases.tsx` or stay as routes highlighted under their new entry.
+ * `sessions` (new chat + history) · `tasks` · `skills` · `automations`.
+ * Agent identities / playbooks live under Settings → Agent library
+ * (`/settings/agent-library`). Legacy `/agents` paths redirect there.
  */
 
-export type PrimaryNavKey = 'sessions' | 'tasks' | 'agents' | 'skills' | 'automations';
+export type PrimaryNavKey = 'sessions' | 'tasks' | 'skills' | 'automations';
 
 export type PrimaryNavEntry = {
   key: PrimaryNavKey;
@@ -25,7 +25,7 @@ export type PrimaryNavEntry = {
   keywords: readonly string[];
 };
 
-/** Canonical order of the five primary entries. */
+/** Canonical order of the four primary entries. */
 export const PRIMARY_NAV_ENTRIES: readonly PrimaryNavEntry[] = [
   {
     key: 'sessions',
@@ -40,13 +40,6 @@ export const PRIMARY_NAV_ENTRIES: readonly PrimaryNavEntry[] = [
     path: '/tasks',
     activePrefixes: ['/tasks', '/work-items'],
     keywords: ['board', 'work items', 'kanban', '任务', '工作项'],
-  },
-  {
-    key: 'agents',
-    labelKey: 'common.primaryNav.agents',
-    path: '/agents',
-    activePrefixes: ['/agents', '/agent-center'],
-    keywords: ['assistant', 'agent center', '智能体', '助手'],
   },
   {
     key: 'skills',

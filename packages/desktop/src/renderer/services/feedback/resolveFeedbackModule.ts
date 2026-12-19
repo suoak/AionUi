@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { AGENT_LIBRARY_BASE } from '@renderer/pages/agent-center/agentLibraryRoutes';
 import type { FeedbackModuleTag } from '@/common/types/feedbackDiagnostics';
 
 /**
@@ -26,11 +27,13 @@ const ROUTE_MODULE_MAP: ReadonlyArray<readonly [prefix: string, tag: FeedbackMod
   ['/batch', 'conversation-session'],
   ['/team', 'agent-team'],
   ['/scheduled', 'scheduled-task'],
-  ['/agents/assistants', 'assistant-preset'],
+  [`${AGENT_LIBRARY_BASE}/assistants`, 'assistant-preset'],
   ['/assistants', 'assistant-preset'],
   ['/skill-evolution', 'skills-plugin'],
+  [AGENT_LIBRARY_BASE, 'assistant-preset'],
+  // Legacy Agent Center URLs still resolve while redirects settle.
+  ['/agents/assistants', 'assistant-preset'],
   ['/agents', 'assistant-preset'],
-  // Legacy /agent-center/* paths redirect to /agents or /skill-evolution; keep them mapped.
   ['/agent-center', 'assistant-preset'],
   ['/settings/agent', 'agent-detection'],
   ['/settings/model', 'model-auth'],

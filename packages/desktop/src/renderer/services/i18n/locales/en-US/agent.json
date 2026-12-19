@@ -54,8 +54,8 @@
     "clickToWake": "Click to wake this member"
   },
   "agentCenter": {
-    "title": "Agent Center",
-    "description": "Create → instructions and personality → capabilities → preview → publish and share. Knowledge products remain independent.",
+    "title": "Agent library",
+    "description": "Manage identities, instructions, capabilities, publishing, and playbooks in Settings. Start work from a new chat or task by picking an assistant.",
     "emptyPinnedSkills": "No pinned skills. Bind skills from the edit page.",
     "tryRunImprovementDescription": "Preview, refine the instructions, then publish again.",
     "builder": {
@@ -271,7 +271,7 @@
       "entry": "Squads",
       "title": "Squad templates",
       "description": "Combine a Leader and up to 5 member assistants into a reusable team template.",
-      "back": "Agent Center",
+      "back": "Agent library",
       "create": "New Squad",
       "edit": "Edit",
       "delete": "Delete",
@@ -524,7 +524,7 @@
       "modelAuto": "Model auto"
     },
     "wizard": {
-      "back": "Back to Agent Center",
+      "back": "Back to agent library",
       "loadFailed": "Could not load the agent",
       "notInstalled": "(not installed in this environment)",
       "notFoundInEnv": "(not found in this environment)",

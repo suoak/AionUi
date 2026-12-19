@@ -54,8 +54,8 @@
     "clickToWake": "Klicken, um dieses Mitglied zu aktivieren"
   },
   "agentCenter": {
-    "title": "Agenten-Center",
-    "description": "Erstellen → Anweisungen → Fähigkeiten → Vorschau → Veröffentlichen. Wissensprodukte bleiben unabhängig.",
+    "title": "Agentenbibliothek",
+    "description": "Identitäten, Anweisungen, Fähigkeiten, Veröffentlichung und Playbooks in den Einstellungen verwalten. Zum Starten einer Aufgabe im neuen Chat oder in Aufgaben einen Assistenten wählen.",
     "emptyPinnedSkills": "Keine angehefteten Skills. Skills können auf der Bearbeitungsseite verknüpft werden.",
     "tryRunImprovementDescription": "Vorschau → Anweisungen verbessern → erneut veröffentlichen.",
     "builder": {
@@ -271,7 +271,7 @@
       "entry": "Squads",
       "title": "Squad-Vorlagen",
       "description": "Fasse einen Leader und bis zu 5 Mitglieds-Assistenten zu einer wiederverwendbaren Teamvorlage zusammen.",
-      "back": "Agent-Center",
+      "back": "Agentenbibliothek",
       "create": "Neuer Squad",
       "edit": "Bearbeiten",
       "delete": "Löschen",
@@ -524,7 +524,7 @@
       "modelAuto": "Modell automatisch"
     },
     "wizard": {
-      "back": "Zurück zum Agent Center",
+      "back": "Zurück zur Agentenbibliothek",
       "loadFailed": "Agent konnte nicht geladen werden",
       "notInstalled": "(in dieser Umgebung nicht installiert)",
       "notFoundInEnv": "(in dieser Umgebung nicht gefunden)",

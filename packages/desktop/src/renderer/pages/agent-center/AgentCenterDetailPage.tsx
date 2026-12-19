@@ -1,3 +1,5 @@
+import { agentLibraryPath } from './agentLibraryRoutes';
+import SettingsPageWrapper from '../settings/components/SettingsPageWrapper';
 import { Button, Collapse, Message, Modal, Tag, Tooltip, Typography } from '@arco-design/web-react';
 import { ipcBridge } from '@/common';
 import type {
@@ -404,7 +406,7 @@ const AgentCenterDetailPage: React.FC = () => {
         agentWorkflowInputPlaceholder: detail?.meta.workflow.input.placeholder,
         agentCenterPreviewMode: detail?.meta.status === 'published' ? 'published' : 'draft',
         focusPrefill: true,
-        agentCenterReturnTo: `/agents/${id}`,
+        agentCenterReturnTo: agentLibraryPath.detail(id),
       },
     });
   };
@@ -418,7 +420,7 @@ const AgentCenterDetailPage: React.FC = () => {
         selectedAssistantId: id,
         agentCenterFanoutTrial: true,
         focusPrefill: true,
-        agentCenterReturnTo: `/agents/${id}`,
+        agentCenterReturnTo: agentLibraryPath.detail(id),
       },
     });
   };
@@ -496,7 +498,7 @@ const AgentCenterDetailPage: React.FC = () => {
               agentWorkflowRetryRunId: run.id,
               prefillPrompt: node?.agent_plan?.message,
               focusPrefill: true,
-              agentCenterReturnTo: `/agents/${run.assistant_id}`,
+              agentCenterReturnTo: agentLibraryPath.detail(run.assistant_id),
             },
           });
           return;
@@ -561,7 +563,7 @@ const AgentCenterDetailPage: React.FC = () => {
   const handleEdit = () => {
     if (!id || !detail) return;
     if (detail.meta.status !== 'published') {
-      navigate(`/agents/${id}/edit`);
+      navigate(agentLibraryPath.edit(id));
       return;
     }
     Modal.confirm({
@@ -573,7 +575,7 @@ const AgentCenterDetailPage: React.FC = () => {
         setBusy(true);
         try {
           await ipcBridge.agentCenter.unpublish.invoke({ id });
-          navigate(`/agents/${id}/edit`);
+          navigate(agentLibraryPath.edit(id));
         } catch (error) {
           console.error(error);
           messageRef.current.error(formatAgentCenterError(error, t('agent.agentCenter.unpublish.error')));
@@ -594,393 +596,395 @@ const AgentCenterDetailPage: React.FC = () => {
   }
 
   return (
-    <div className='h-full overflow-auto p-24px max-w-880px' data-testid='agent-center-detail'>
-      {messageContext}
-      <Button type='text' className='!px-0 mb-8px' onClick={() => navigate('/agents')}>
-        ← {t('agent.agentCenter.wizard.back')}
-      </Button>
+    <SettingsPageWrapper contentClassName='!max-w-none'>
+      <div className='h-full overflow-auto p-24px max-w-880px' data-testid='agent-center-detail'>
+        {messageContext}
+        <Button type='text' className='!px-0 mb-8px' onClick={() => navigate(agentLibraryPath.list)}>
+          ← {t('agent.agentCenter.wizard.back')}
+        </Button>
 
-      {loading && <Text type='secondary'>{t('agent.agentCenter.list.loading')}</Text>}
-      {!loading && loadError && (
-        <div className='mb-12px flex items-center justify-between gap-12px'>
-          <Text type='error'>{loadError}</Text>
-          <Button size='small' onClick={() => void load()}>
-            {t('agent.agentCenter.list.retry')}
-          </Button>
-        </div>
-      )}
-      {!loading && !loadError && !detail && <Text type='secondary'>{t('agent.agentCenter.detail.notFound')}</Text>}
+        {loading && <Text type='secondary'>{t('agent.agentCenter.list.loading')}</Text>}
+        {!loading && loadError && (
+          <div className='mb-12px flex items-center justify-between gap-12px'>
+            <Text type='error'>{loadError}</Text>
+            <Button size='small' onClick={() => void load()}>
+              {t('agent.agentCenter.list.retry')}
+            </Button>
+          </div>
+        )}
+        {!loading && !loadError && !detail && <Text type='secondary'>{t('agent.agentCenter.detail.notFound')}</Text>}
 
-      {detail ? (
-        <>
-          <div className='flex items-start justify-between gap-12px flex-wrap mb-16px'>
-            <div className='min-w-0'>
-              <Title heading={4} className='!mb-4px'>
-                {detail.assistant.profile.name}
-              </Title>
-              <Text type='secondary' className='block mb-8px'>
-                {detail.assistant.profile.description || t('agent.agentCenter.detail.noDescription')}
-              </Text>
-              <div className='flex flex-wrap gap-6px'>
-                {chips.map((c) => (
-                  <Tag key={c} size='small' color='arcoblue'>
-                    {c}
-                  </Tag>
-                ))}
+        {detail ? (
+          <>
+            <div className='flex items-start justify-between gap-12px flex-wrap mb-16px'>
+              <div className='min-w-0'>
+                <Title heading={4} className='!mb-4px'>
+                  {detail.assistant.profile.name}
+                </Title>
+                <Text type='secondary' className='block mb-8px'>
+                  {detail.assistant.profile.description || t('agent.agentCenter.detail.noDescription')}
+                </Text>
+                <div className='flex flex-wrap gap-6px'>
+                  {chips.map((c) => (
+                    <Tag key={c} size='small' color='arcoblue'>
+                      {c}
+                    </Tag>
+                  ))}
+                </div>
+              </div>
+              <div className='flex gap-8px flex-wrap shrink-0'>
+                <Button type='primary' loading={busy} onClick={() => void handleTryRun()}>
+                  {t('agent.agentCenter.list.tryRun')}
+                </Button>
+                {detail.meta.status === 'published' ? (
+                  <Tooltip content={t('agent.agentCenter.detail.fanoutTooltip')}>
+                    <Button loading={busy} onClick={handleFanoutTrial} data-testid='agent-center-fanout-trial'>
+                      {t('agent.agentCenter.detail.fanout')}
+                      <Tag size='small' color='orangered' className='ms-6px'>
+                        {t('common.beta')}
+                      </Tag>
+                    </Button>
+                  </Tooltip>
+                ) : null}
+                <Button loading={busy} onClick={handleEdit}>
+                  {t('agent.agentCenter.list.edit')}
+                </Button>
+                {detail.meta.status === 'draft' || detail.meta.status === 'published' ? (
+                  <Button loading={busy} onClick={() => void handlePublish()}>
+                    {detail.meta.status === 'draft'
+                      ? t('agent.agentCenter.list.publish')
+                      : t('agent.agentCenter.detail.republish')}
+                  </Button>
+                ) : null}
+                {detail.meta.status === 'published' ? (
+                  <Button status='danger' loading={busy} onClick={handleUnpublish}>
+                    {t('agent.agentCenter.actions.unpublish')}
+                  </Button>
+                ) : null}
               </div>
             </div>
-            <div className='flex gap-8px flex-wrap shrink-0'>
-              <Button type='primary' loading={busy} onClick={() => void handleTryRun()}>
-                {t('agent.agentCenter.list.tryRun')}
-              </Button>
-              {detail.meta.status === 'published' ? (
-                <Tooltip content={t('agent.agentCenter.detail.fanoutTooltip')}>
-                  <Button loading={busy} onClick={handleFanoutTrial} data-testid='agent-center-fanout-trial'>
-                    {t('agent.agentCenter.detail.fanout')}
-                    <Tag size='small' color='orangered' className='ms-6px'>
-                      {t('common.beta')}
-                    </Tag>
-                  </Button>
-                </Tooltip>
-              ) : null}
-              <Button loading={busy} onClick={handleEdit}>
-                {t('agent.agentCenter.list.edit')}
-              </Button>
-              {detail.meta.status === 'draft' || detail.meta.status === 'published' ? (
-                <Button loading={busy} onClick={() => void handlePublish()}>
-                  {detail.meta.status === 'draft'
-                    ? t('agent.agentCenter.list.publish')
-                    : t('agent.agentCenter.detail.republish')}
-                </Button>
-              ) : null}
-              {detail.meta.status === 'published' ? (
-                <Button status='danger' loading={busy} onClick={handleUnpublish}>
-                  {t('agent.agentCenter.actions.unpublish')}
-                </Button>
-              ) : null}
-            </div>
-          </div>
 
-          <div className='grid grid-cols-1 lg:grid-cols-2 gap-16px mb-16px'>
-            <div className='rounded-8px border border-[var(--color-border-2)] p-16px'>
-              <Text bold className='block mb-8px'>
-                {t('agent.agentCenter.detail.instructionsHeading')}
-              </Text>
-              {instructions.trim() ? (
-                <pre className='m-0 whitespace-pre-wrap text-12px text-[var(--color-text-2)] max-h-220px overflow-auto'>
-                  {instructions.trim().slice(0, 1200)}
-                  {instructions.trim().length > 1200 ? '…' : ''}
-                </pre>
-              ) : (
-                <Text type='secondary' className='text-12px'>
-                  {t('agent.agentCenter.detail.noInstructions')}
+            <div className='grid grid-cols-1 lg:grid-cols-2 gap-16px mb-16px'>
+              <div className='rounded-8px border border-[var(--color-border-2)] p-16px'>
+                <Text bold className='block mb-8px'>
+                  {t('agent.agentCenter.detail.instructionsHeading')}
                 </Text>
-              )}
-              {(detail.assistant.prompts?.recommended?.length ?? 0) > 0 ? (
-                <div className='mt-12px'>
-                  <Text bold className='text-12px block mb-4px'>
-                    {t('agent.agentCenter.starters.title')}
+                {instructions.trim() ? (
+                  <pre className='m-0 whitespace-pre-wrap text-12px text-[var(--color-text-2)] max-h-220px overflow-auto'>
+                    {instructions.trim().slice(0, 1200)}
+                    {instructions.trim().length > 1200 ? '…' : ''}
+                  </pre>
+                ) : (
+                  <Text type='secondary' className='text-12px'>
+                    {t('agent.agentCenter.detail.noInstructions')}
                   </Text>
-                  <ul className='m-0 pl-18px text-12px text-t-secondary'>
-                    {detail.assistant.prompts.recommended.slice(0, 5).map((p, i) => (
-                      <li key={`${p}-${i}`}>{p}</li>
-                    ))}
-                  </ul>
-                </div>
-              ) : (
-                <Text type='secondary' className='text-12px mt-8px block'>
-                  {t('agent.agentCenter.detail.noStarters')}
-                </Text>
-              )}
-            </div>
+                )}
+                {(detail.assistant.prompts?.recommended?.length ?? 0) > 0 ? (
+                  <div className='mt-12px'>
+                    <Text bold className='text-12px block mb-4px'>
+                      {t('agent.agentCenter.starters.title')}
+                    </Text>
+                    <ul className='m-0 pl-18px text-12px text-t-secondary'>
+                      {detail.assistant.prompts.recommended.slice(0, 5).map((p, i) => (
+                        <li key={`${p}-${i}`}>{p}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : (
+                  <Text type='secondary' className='text-12px mt-8px block'>
+                    {t('agent.agentCenter.detail.noStarters')}
+                  </Text>
+                )}
+              </div>
 
-            <div className='rounded-8px border border-[var(--color-border-2)] p-16px'>
+              <div className='rounded-8px border border-[var(--color-border-2)] p-16px'>
+                <Text bold className='block mb-8px'>
+                  {t('agent.agentCenter.detail.pinnedSkills')}
+                </Text>
+                {detail.meta.skill_refs.length === 0 ? (
+                  <Text type='secondary' className='text-12px'>
+                    {t('agent.agentCenter.emptyPinnedSkills')}
+                  </Text>
+                ) : (
+                  <div className='flex flex-col gap-8px'>
+                    {detail.meta.skill_refs.map((ref) => (
+                      <div
+                        key={`${ref.skill_key}-${ref.pinned_version ?? 'latest'}`}
+                        className='text-13px flex justify-between gap-8px'
+                      >
+                        <span className='truncate font-medium'>{ref.skill_key}</span>
+                        <Text type='secondary' className='text-12px shrink-0'>
+                          {ref.version_policy === 'pin' ? `pin ${ref.pinned_version ?? ''}` : 'latest'}
+                          {ref.source ? ` · ${ref.source}` : ''}
+                        </Text>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+            <div
+              className='rounded-8px border border-[var(--color-border-2)] p-16px'
+              data-testid='agent-playbook-summary'
+            >
               <Text bold className='block mb-8px'>
-                {t('agent.agentCenter.detail.pinnedSkills')}
+                {t('agent.agentCenter.playbook.summaryTitle')}
               </Text>
-              {detail.meta.skill_refs.length === 0 ? (
+              <div className='flex items-center gap-6px flex-wrap mb-8px' data-testid='agent-detail-pipeline'>
+                {PIPELINE_STAGE_ORDER.map((stage, index) => (
+                  <React.Fragment key={stage}>
+                    {index > 0 ? <Text type='secondary'>→</Text> : null}
+                    <Tag
+                      size='small'
+                      bordered
+                      className={stage === 'review' && !playbookSettings?.requireReview ? 'opacity-60' : undefined}
+                    >
+                      {t(`agent.agentCenter.pipeline.stages.${stage}`)}
+                      {stage === 'review' && !playbookSettings?.requireReview
+                        ? ` · ${t('agent.agentCenter.pipeline.reviewSkipped')}`
+                        : ''}
+                    </Tag>
+                  </React.Fragment>
+                ))}
+              </div>
+              {playbookSettings?.hasAdvancedNodes ? (
+                <div className='flex items-center gap-6px flex-wrap mb-8px' data-testid='agent-detail-advanced-steps'>
+                  {detail.meta.workflow.nodes
+                    .filter((node) => node.kind !== 'start' && node.kind !== 'output')
+                    .map((node, index) => (
+                      <React.Fragment key={node.id}>
+                        {index > 0 ? <Text type='secondary'>→</Text> : null}
+                        <Tag size='small' bordered>
+                          {t(`agent.agentCenter.workflow.nodes.${node.kind}`)}
+                        </Tag>
+                      </React.Fragment>
+                    ))}
+                  <Text type='secondary' className='text-12px'>
+                    {t('agent.agentCenter.playbook.advancedDetail')}
+                  </Text>
+                </div>
+              ) : null}
+              <Text type='secondary' className='text-12px block'>
+                {t('agent.agentCenter.playbook.contractSummary', {
+                  input: detail.meta.workflow.input.placeholder || t('agent.agentCenter.playbook.defaultInput'),
+                  output: t(
+                    `agent.agentCenter.playbook.outputFormats.${
+                      detail.meta.workflow.output.format === 'plain_text'
+                        ? 'plainText'
+                        : detail.meta.workflow.output.format
+                    }`
+                  ),
+                  review: playbookSettings?.requireReview
+                    ? t('agent.agentCenter.playbook.reviewOn')
+                    : t('agent.agentCenter.playbook.reviewOff'),
+                })}
+              </Text>
+              {detail.meta.workflow.output.schema?.length ? (
+                <div className='mt-8px'>
+                  <Text type='secondary' className='text-12px block mb-6px'>
+                    {t('agent.agentCenter.playbook.outputSchema.summary', {
+                      count: detail.meta.workflow.output.schema.length,
+                    })}
+                  </Text>
+                  <div className='flex items-center gap-6px flex-wrap'>
+                    {detail.meta.workflow.output.schema.map((field) => (
+                      <Tag key={field.name} size='small'>
+                        {field.name}: {t(`agent.agentCenter.playbook.outputSchema.types.${field.type}`)}
+                        {field.required ? ' *' : ''}
+                      </Tag>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+            <div className='rounded-8px border border-[var(--color-border-2)] p-16px mt-16px'>
+              <div className='flex items-center justify-between gap-8px mb-8px'>
+                <Text bold>{t('agent.agentCenter.pipeline.runsTitle')}</Text>
+                <Button size='mini' onClick={() => void load()}>
+                  {t('agent.agentCenter.workflowRuns.refresh')}
+                </Button>
+              </div>
+              {workflowRuns.length === 0 ? (
                 <Text type='secondary' className='text-12px'>
-                  {t('agent.agentCenter.emptyPinnedSkills')}
+                  {t('agent.agentCenter.pipeline.runsEmpty')}
                 </Text>
               ) : (
                 <div className='flex flex-col gap-8px'>
-                  {detail.meta.skill_refs.map((ref) => (
-                    <div
-                      key={`${ref.skill_key}-${ref.pinned_version ?? 'latest'}`}
-                      className='text-13px flex justify-between gap-8px'
-                    >
-                      <span className='truncate font-medium'>{ref.skill_key}</span>
-                      <Text type='secondary' className='text-12px shrink-0'>
-                        {ref.version_policy === 'pin' ? `pin ${ref.pinned_version ?? ''}` : 'latest'}
-                        {ref.source ? ` · ${ref.source}` : ''}
-                      </Text>
+                  {workflowRuns.slice(0, 10).map((run) => (
+                    <div key={run.id} className='rounded-6px bg-[var(--color-fill-1)] p-10px'>
+                      <div className='flex items-center justify-between gap-8px flex-wrap'>
+                        <div className='flex items-center gap-6px min-w-0'>
+                          <Tag
+                            size='small'
+                            color={
+                              run.status === 'completed'
+                                ? 'green'
+                                : run.status === 'failed' ||
+                                    run.status === 'rejected' ||
+                                    run.cancellation_status === 'failed'
+                                  ? 'red'
+                                  : run.cancellation_status === 'requested'
+                                    ? 'orange'
+                                    : run.status === 'cancelled'
+                                      ? undefined
+                                      : 'arcoblue'
+                            }
+                          >
+                            {run.status === 'cancelled' && run.cancellation_status === 'requested'
+                              ? t('agent.agentCenter.workflowRuns.cancellationRequested')
+                              : run.status === 'cancelled' && run.cancellation_status === 'failed'
+                                ? t('agent.agentCenter.workflowRuns.cancellationFailed')
+                                : run.status === 'cancelled'
+                                  ? t('agent.agentCenter.workflowRuns.status.cancelled')
+                                  : t(`agent.agentCenter.workflowRuns.status.${run.status}`)}
+                          </Tag>
+                          <Tag size='small'>
+                            {run.preview_mode === 'published'
+                              ? t('agent.agentCenter.workflowRuns.publishedRevision', { revision: run.revision })
+                              : t('agent.agentCenter.workflowRuns.draftRevision')}
+                          </Tag>
+                        </div>
+                        <Text type='secondary' className='text-12px'>
+                          {new Date(run.updated_at).toLocaleString()}
+                        </Text>
+                      </div>
+                      <div className='mt-8px flex items-center gap-6px flex-wrap' data-testid='agent-run-pipeline'>
+                        {getPipelineStagesForRun(run).map(({ stage, state }, index) => (
+                          <React.Fragment key={stage}>
+                            {index > 0 ? (
+                              <Text type='secondary' className='text-12px'>
+                                →
+                              </Text>
+                            ) : null}
+                            <Tag
+                              size='small'
+                              bordered
+                              className={
+                                state === 'pending' || state === 'skipped'
+                                  ? 'opacity-60'
+                                  : state === 'active' || state === 'waiting'
+                                    ? '!border-[rgb(var(--primary-6))] !text-[rgb(var(--primary-6))]'
+                                    : undefined
+                              }
+                              data-stage={stage}
+                              data-state={state}
+                            >
+                              {t(`agent.agentCenter.pipeline.stages.${stage}`)}
+                              {state === 'pending'
+                                ? null
+                                : ` · ${
+                                    state === 'active'
+                                      ? t('agent.agentCenter.pipeline.stages.running')
+                                      : state === 'waiting'
+                                        ? t('agent.agentCenter.workflowRuns.status.waiting_approval')
+                                        : t(`agent.agentCenter.pipeline.stageState.${state}`)
+                                  }`}
+                            </Tag>
+                          </React.Fragment>
+                        ))}
+                      </div>
+                      {getReadableWorkflowOutput(run.output) !== undefined ? (
+                        <div className='mt-8px rounded-6px border border-[var(--color-border-2)] p-8px'>
+                          <Text bold className='text-12px'>
+                            {t('agent.agentCenter.workflowRuns.output')}
+                          </Text>
+                          <pre className='mb-0 mt-4px max-h-240px overflow-auto whitespace-pre-wrap text-12px text-t-secondary'>
+                            {getReadableWorkflowOutput(run.output) ?? ''}
+                          </pre>
+                        </div>
+                      ) : null}
+                      {hasWorkflowRunDetails(run) ? (
+                        <Collapse className='mt-8px' bordered={false}>
+                          <Collapse.Item header={t('common.technical_details')} name='node-details'>
+                            <WorkflowRunDetails run={run} />
+                          </Collapse.Item>
+                        </Collapse>
+                      ) : null}
+                      {run.next_action?.kind === 'invoke_tool' ? (
+                        <div className='mt-8px rounded-6px border border-[var(--color-border-2)] p-8px'>
+                          <Text className='text-12px block'>
+                            {t('agent.agentCenter.workflow.nodes.tool')}: {run.next_action.mcp_server_id} /{' '}
+                            {run.next_action.tool_name}
+                          </Text>
+                          <pre className='mb-0 mt-6px max-h-120px overflow-auto whitespace-pre-wrap text-12px text-t-secondary'>
+                            {JSON.stringify(run.next_action.arguments, null, 2)}
+                          </pre>
+                        </div>
+                      ) : null}
+                      {run.next_action?.kind === 'await_approval' ? (
+                        <div className='mt-8px flex items-center justify-between gap-8px flex-wrap'>
+                          <Text className='text-12px'>
+                            {!run.next_action.message || run.next_action.message === DEFAULT_PLAYBOOK_APPROVAL_MESSAGE
+                              ? t('agent.agentCenter.playbook.approvalPrompt')
+                              : run.next_action.message}
+                          </Text>
+                          <div className='flex gap-6px'>
+                            <Button
+                              size='mini'
+                              type='primary'
+                              loading={busy}
+                              onClick={() => void handleApproval(run.id, 'approve')}
+                            >
+                              {t('agent.agentCenter.workflowRuns.approve')}
+                            </Button>
+                            <Button
+                              size='mini'
+                              status='danger'
+                              loading={busy}
+                              onClick={() => void handleApproval(run.id, 'reject')}
+                            >
+                              {t('agent.agentCenter.workflowRuns.reject')}
+                            </Button>
+                          </div>
+                        </div>
+                      ) : null}
+                      {run.status === 'running' || run.status === 'waiting_approval' ? (
+                        <div className='mt-8px flex justify-end'>
+                          <Button size='mini' status='danger' loading={busy} onClick={() => handleCancelRun(run)}>
+                            {t('common.cancel')}
+                          </Button>
+                        </div>
+                      ) : null}
+                      {run.status === 'cancelled' && run.cancellation_status === 'failed' ? (
+                        <div className='mt-8px flex justify-end'>
+                          <Button size='mini' status='danger' loading={busy} onClick={() => handleCancelRun(run)}>
+                            {t('agent.agentCenter.workflowRuns.retryCancellation')}
+                          </Button>
+                        </div>
+                      ) : null}
+                      {run.status === 'failed' ? (
+                        <div className='mt-8px flex items-center justify-between gap-8px'>
+                          <WorkflowRunErrorText
+                            error={run.nodes[run.current_node_index]?.error}
+                            className='text-12px'
+                            testId='agent-workflow-run-error'
+                            withStatusLabel
+                          />
+                          {run.nodes[run.current_node_index]?.kind === 'agent' ||
+                          run.nodes[run.current_node_index]?.kind === 'tool' ? (
+                            canRetryWorkflowNode(run.nodes[run.current_node_index]) ? (
+                              <Button size='mini' loading={busy} onClick={() => handleRetryRun(run)}>
+                                {t('common.retry')}
+                              </Button>
+                            ) : (
+                              <Text type='secondary' className='text-12px'>
+                                {t('agent.agentCenter.workflowRuns.retryLimitReached', {
+                                  max: MAX_WORKFLOW_NODE_ATTEMPTS,
+                                })}
+                              </Text>
+                            )
+                          ) : null}
+                        </div>
+                      ) : null}
                     </div>
                   ))}
                 </div>
               )}
             </div>
-          </div>
-          <div
-            className='rounded-8px border border-[var(--color-border-2)] p-16px'
-            data-testid='agent-playbook-summary'
-          >
-            <Text bold className='block mb-8px'>
-              {t('agent.agentCenter.playbook.summaryTitle')}
-            </Text>
-            <div className='flex items-center gap-6px flex-wrap mb-8px' data-testid='agent-detail-pipeline'>
-              {PIPELINE_STAGE_ORDER.map((stage, index) => (
-                <React.Fragment key={stage}>
-                  {index > 0 ? <Text type='secondary'>→</Text> : null}
-                  <Tag
-                    size='small'
-                    bordered
-                    className={stage === 'review' && !playbookSettings?.requireReview ? 'opacity-60' : undefined}
-                  >
-                    {t(`agent.agentCenter.pipeline.stages.${stage}`)}
-                    {stage === 'review' && !playbookSettings?.requireReview
-                      ? ` · ${t('agent.agentCenter.pipeline.reviewSkipped')}`
-                      : ''}
-                  </Tag>
-                </React.Fragment>
-              ))}
-            </div>
-            {playbookSettings?.hasAdvancedNodes ? (
-              <div className='flex items-center gap-6px flex-wrap mb-8px' data-testid='agent-detail-advanced-steps'>
-                {detail.meta.workflow.nodes
-                  .filter((node) => node.kind !== 'start' && node.kind !== 'output')
-                  .map((node, index) => (
-                    <React.Fragment key={node.id}>
-                      {index > 0 ? <Text type='secondary'>→</Text> : null}
-                      <Tag size='small' bordered>
-                        {t(`agent.agentCenter.workflow.nodes.${node.kind}`)}
-                      </Tag>
-                    </React.Fragment>
-                  ))}
-                <Text type='secondary' className='text-12px'>
-                  {t('agent.agentCenter.playbook.advancedDetail')}
-                </Text>
-              </div>
-            ) : null}
-            <Text type='secondary' className='text-12px block'>
-              {t('agent.agentCenter.playbook.contractSummary', {
-                input: detail.meta.workflow.input.placeholder || t('agent.agentCenter.playbook.defaultInput'),
-                output: t(
-                  `agent.agentCenter.playbook.outputFormats.${
-                    detail.meta.workflow.output.format === 'plain_text'
-                      ? 'plainText'
-                      : detail.meta.workflow.output.format
-                  }`
-                ),
-                review: playbookSettings?.requireReview
-                  ? t('agent.agentCenter.playbook.reviewOn')
-                  : t('agent.agentCenter.playbook.reviewOff'),
-              })}
-            </Text>
-            {detail.meta.workflow.output.schema?.length ? (
-              <div className='mt-8px'>
-                <Text type='secondary' className='text-12px block mb-6px'>
-                  {t('agent.agentCenter.playbook.outputSchema.summary', {
-                    count: detail.meta.workflow.output.schema.length,
-                  })}
-                </Text>
-                <div className='flex items-center gap-6px flex-wrap'>
-                  {detail.meta.workflow.output.schema.map((field) => (
-                    <Tag key={field.name} size='small'>
-                      {field.name}: {t(`agent.agentCenter.playbook.outputSchema.types.${field.type}`)}
-                      {field.required ? ' *' : ''}
-                    </Tag>
-                  ))}
-                </div>
-              </div>
-            ) : null}
-          </div>
-          <div className='rounded-8px border border-[var(--color-border-2)] p-16px mt-16px'>
-            <div className='flex items-center justify-between gap-8px mb-8px'>
-              <Text bold>{t('agent.agentCenter.pipeline.runsTitle')}</Text>
-              <Button size='mini' onClick={() => void load()}>
-                {t('agent.agentCenter.workflowRuns.refresh')}
-              </Button>
-            </div>
-            {workflowRuns.length === 0 ? (
-              <Text type='secondary' className='text-12px'>
-                {t('agent.agentCenter.pipeline.runsEmpty')}
-              </Text>
-            ) : (
-              <div className='flex flex-col gap-8px'>
-                {workflowRuns.slice(0, 10).map((run) => (
-                  <div key={run.id} className='rounded-6px bg-[var(--color-fill-1)] p-10px'>
-                    <div className='flex items-center justify-between gap-8px flex-wrap'>
-                      <div className='flex items-center gap-6px min-w-0'>
-                        <Tag
-                          size='small'
-                          color={
-                            run.status === 'completed'
-                              ? 'green'
-                              : run.status === 'failed' ||
-                                  run.status === 'rejected' ||
-                                  run.cancellation_status === 'failed'
-                                ? 'red'
-                                : run.cancellation_status === 'requested'
-                                  ? 'orange'
-                                  : run.status === 'cancelled'
-                                    ? undefined
-                                    : 'arcoblue'
-                          }
-                        >
-                          {run.status === 'cancelled' && run.cancellation_status === 'requested'
-                            ? t('agent.agentCenter.workflowRuns.cancellationRequested')
-                            : run.status === 'cancelled' && run.cancellation_status === 'failed'
-                              ? t('agent.agentCenter.workflowRuns.cancellationFailed')
-                              : run.status === 'cancelled'
-                                ? t('agent.agentCenter.workflowRuns.status.cancelled')
-                                : t(`agent.agentCenter.workflowRuns.status.${run.status}`)}
-                        </Tag>
-                        <Tag size='small'>
-                          {run.preview_mode === 'published'
-                            ? t('agent.agentCenter.workflowRuns.publishedRevision', { revision: run.revision })
-                            : t('agent.agentCenter.workflowRuns.draftRevision')}
-                        </Tag>
-                      </div>
-                      <Text type='secondary' className='text-12px'>
-                        {new Date(run.updated_at).toLocaleString()}
-                      </Text>
-                    </div>
-                    <div className='mt-8px flex items-center gap-6px flex-wrap' data-testid='agent-run-pipeline'>
-                      {getPipelineStagesForRun(run).map(({ stage, state }, index) => (
-                        <React.Fragment key={stage}>
-                          {index > 0 ? (
-                            <Text type='secondary' className='text-12px'>
-                              →
-                            </Text>
-                          ) : null}
-                          <Tag
-                            size='small'
-                            bordered
-                            className={
-                              state === 'pending' || state === 'skipped'
-                                ? 'opacity-60'
-                                : state === 'active' || state === 'waiting'
-                                  ? '!border-[rgb(var(--primary-6))] !text-[rgb(var(--primary-6))]'
-                                  : undefined
-                            }
-                            data-stage={stage}
-                            data-state={state}
-                          >
-                            {t(`agent.agentCenter.pipeline.stages.${stage}`)}
-                            {state === 'pending'
-                              ? null
-                              : ` · ${
-                                  state === 'active'
-                                    ? t('agent.agentCenter.pipeline.stages.running')
-                                    : state === 'waiting'
-                                      ? t('agent.agentCenter.workflowRuns.status.waiting_approval')
-                                      : t(`agent.agentCenter.pipeline.stageState.${state}`)
-                                }`}
-                          </Tag>
-                        </React.Fragment>
-                      ))}
-                    </div>
-                    {getReadableWorkflowOutput(run.output) !== undefined ? (
-                      <div className='mt-8px rounded-6px border border-[var(--color-border-2)] p-8px'>
-                        <Text bold className='text-12px'>
-                          {t('agent.agentCenter.workflowRuns.output')}
-                        </Text>
-                        <pre className='mb-0 mt-4px max-h-240px overflow-auto whitespace-pre-wrap text-12px text-t-secondary'>
-                          {getReadableWorkflowOutput(run.output) ?? ''}
-                        </pre>
-                      </div>
-                    ) : null}
-                    {hasWorkflowRunDetails(run) ? (
-                      <Collapse className='mt-8px' bordered={false}>
-                        <Collapse.Item header={t('common.technical_details')} name='node-details'>
-                          <WorkflowRunDetails run={run} />
-                        </Collapse.Item>
-                      </Collapse>
-                    ) : null}
-                    {run.next_action?.kind === 'invoke_tool' ? (
-                      <div className='mt-8px rounded-6px border border-[var(--color-border-2)] p-8px'>
-                        <Text className='text-12px block'>
-                          {t('agent.agentCenter.workflow.nodes.tool')}: {run.next_action.mcp_server_id} /{' '}
-                          {run.next_action.tool_name}
-                        </Text>
-                        <pre className='mb-0 mt-6px max-h-120px overflow-auto whitespace-pre-wrap text-12px text-t-secondary'>
-                          {JSON.stringify(run.next_action.arguments, null, 2)}
-                        </pre>
-                      </div>
-                    ) : null}
-                    {run.next_action?.kind === 'await_approval' ? (
-                      <div className='mt-8px flex items-center justify-between gap-8px flex-wrap'>
-                        <Text className='text-12px'>
-                          {!run.next_action.message || run.next_action.message === DEFAULT_PLAYBOOK_APPROVAL_MESSAGE
-                            ? t('agent.agentCenter.playbook.approvalPrompt')
-                            : run.next_action.message}
-                        </Text>
-                        <div className='flex gap-6px'>
-                          <Button
-                            size='mini'
-                            type='primary'
-                            loading={busy}
-                            onClick={() => void handleApproval(run.id, 'approve')}
-                          >
-                            {t('agent.agentCenter.workflowRuns.approve')}
-                          </Button>
-                          <Button
-                            size='mini'
-                            status='danger'
-                            loading={busy}
-                            onClick={() => void handleApproval(run.id, 'reject')}
-                          >
-                            {t('agent.agentCenter.workflowRuns.reject')}
-                          </Button>
-                        </div>
-                      </div>
-                    ) : null}
-                    {run.status === 'running' || run.status === 'waiting_approval' ? (
-                      <div className='mt-8px flex justify-end'>
-                        <Button size='mini' status='danger' loading={busy} onClick={() => handleCancelRun(run)}>
-                          {t('common.cancel')}
-                        </Button>
-                      </div>
-                    ) : null}
-                    {run.status === 'cancelled' && run.cancellation_status === 'failed' ? (
-                      <div className='mt-8px flex justify-end'>
-                        <Button size='mini' status='danger' loading={busy} onClick={() => handleCancelRun(run)}>
-                          {t('agent.agentCenter.workflowRuns.retryCancellation')}
-                        </Button>
-                      </div>
-                    ) : null}
-                    {run.status === 'failed' ? (
-                      <div className='mt-8px flex items-center justify-between gap-8px'>
-                        <WorkflowRunErrorText
-                          error={run.nodes[run.current_node_index]?.error}
-                          className='text-12px'
-                          testId='agent-workflow-run-error'
-                          withStatusLabel
-                        />
-                        {run.nodes[run.current_node_index]?.kind === 'agent' ||
-                        run.nodes[run.current_node_index]?.kind === 'tool' ? (
-                          canRetryWorkflowNode(run.nodes[run.current_node_index]) ? (
-                            <Button size='mini' loading={busy} onClick={() => handleRetryRun(run)}>
-                              {t('common.retry')}
-                            </Button>
-                          ) : (
-                            <Text type='secondary' className='text-12px'>
-                              {t('agent.agentCenter.workflowRuns.retryLimitReached', {
-                                max: MAX_WORKFLOW_NODE_ATTEMPTS,
-                              })}
-                            </Text>
-                          )
-                        ) : null}
-                      </div>
-                    ) : null}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </>
-      ) : null}
-    </div>
+          </>
+        ) : null}
+      </div>
+    </SettingsPageWrapper>
   );
 };
 

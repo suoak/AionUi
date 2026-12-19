@@ -54,8 +54,8 @@
     "clickToWake": "点击唤醒该成员"
   },
   "agentCenter": {
-    "title": "智能体中心",
-    "description": "创建 → 指令与个性 → 能力配置 → 试跑预览 → 发布与共享。知识库产品保持独立，不在此捆绑。",
+    "title": "智能体库",
+    "description": "在设置里管理身份、指令、能力、发布与 Playbook。开工请从新会话或任务里选择助手。",
     "emptyPinnedSkills": "暂无 pin 技能，可在编辑页中绑定。",
     "tryRunImprovementDescription": "预览 → 改指令 → 再发布。",
     "builder": {
@@ -271,7 +271,7 @@
       "entry": "Squad",
       "title": "Squad 模板",
       "description": "把一个 Leader 和最多 5 个成员助手组合成可复用的团队模板。",
-      "back": "智能体中心",
+      "back": "智能体库",
       "create": "组建 Squad",
       "edit": "编辑",
       "delete": "删除",
@@ -524,7 +524,7 @@
       "modelAuto": "模型 自动"
     },
     "wizard": {
-      "back": "返回智能体中心",
+      "back": "返回智能体库",
       "loadFailed": "加载智能体失败",
       "notInstalled": "（当前环境未安装）",
       "notFoundInEnv": "（当前环境未找到）",
@@ -739,7 +739,7 @@
       "viewAgent": "查看智能体",
       "tryRun": "试跑",
       "publishPin": "发布 pin",
-      "bindHint": "可在智能体中心绑定技能后试跑 / 发布",
+      "bindHint": "可在智能体库绑定技能后试跑 / 发布",
       "workspacePath": "工作区: {{path}}",
       "pinned": "已 pin: {{ref}}",
       "evolved": "已重新智能提炼",

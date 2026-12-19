@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { agentLibraryPath } from '@renderer/pages/agent-center/agentLibraryRoutes';
 import { ipcBridge } from '@/common';
 import type { TaskBoardItem } from '@/common/types/agent/taskSession';
 import { laneForItem, needsYouReasonForItem } from '@/renderer/pages/tasks/laneModel';
@@ -143,7 +144,7 @@ export async function loadAgentCommands(): Promise<PaletteCommand[]> {
         id: `agent.${assistant.id}`,
         title: clean(assistant.name) || assistant.id,
         group: 'agents',
-        path: `/agents/${encodeURIComponent(assistant.id)}`,
+        path: agentLibraryPath.detail(assistant.id),
         subtitleKey: 'common.commandPalette.badge.agent',
         keywords: [
           clean(assistant.description),

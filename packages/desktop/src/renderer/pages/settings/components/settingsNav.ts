@@ -35,7 +35,7 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
   {
     id: 'runtime',
     labelKey: 'settings.groups.runtime',
-    tabs: ['model', 'provider-accounts', 'agent', 'tools', 'skills'],
+    tabs: ['model', 'provider-accounts', 'agent', 'agent-library', 'tools', 'skills'],
   },
   { id: 'workspace', labelKey: 'settings.groups.workspace', tabs: ['webui', 'remote-host'] },
   { id: 'extensions', labelKey: 'settings.groups.extensions', tabs: ['extensions'] },
@@ -89,6 +89,7 @@ export const SETTINGS_TAB_KEYWORDS: Readonly<Record<string, readonly string[]>> 
     'provider',
   ],
   agent: ['acp', 'cli', 'claude', 'codex', 'preflight', 'runtime'],
+  'agent-library': ['assistant', 'playbook', 'publish', 'identity', 'agent library'],
   tools: ['mcp', 'server', 'tool'],
   skills: ['skill', 'hub'],
   webui: ['web', 'browser', 'port', 'remote access', 'im', 'channel', 'telegram', 'lark', 'slack'],

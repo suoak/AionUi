@@ -1,5 +1,5 @@
 import React, { Suspense, useEffect } from 'react';
-import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import AppLoader from '@renderer/components/layout/AppLoader';
 import { renderIaRouteAliases } from '@renderer/components/layout/primaryNav/routeAliases';
@@ -7,6 +7,7 @@ import { useCrossSessionRateLimitNotice } from '@/renderer/hooks/system/useCross
 import { useAuth } from '@renderer/hooks/context/AuthContext';
 import { DESKTOP_PET_FEATURE_ENABLED, TEAM_MODE_ENABLED } from '@/common/config/constants';
 import { legacySkillEvolutionPath } from '@renderer/pages/skill-evolution/routes';
+import { AGENT_LIBRARY_BASE } from '@renderer/pages/agent-center/agentLibraryRoutes';
 const Conversation = React.lazy(() => import('@renderer/pages/conversation'));
 const Guid = React.lazy(() => import('@renderer/pages/guid'));
 const FanoutGroupPage = React.lazy(() => import('@renderer/pages/conversation/fanout/FanoutGroupPage'));
@@ -16,7 +17,6 @@ const AssistantSettings = React.lazy(() => import('@renderer/pages/settings/Assi
 const AgentCenterListPage = React.lazy(() => import('@renderer/pages/agent-center/AgentCenterListPage'));
 const AgentCenterDetailPage = React.lazy(() => import('@renderer/pages/agent-center/AgentCenterDetailPage'));
 const AgentCenterWizardPage = React.lazy(() => import('@renderer/pages/agent-center/AgentCenterWizardPage'));
-const SquadListPage = React.lazy(() => import('@renderer/pages/agent-center/squad/SquadListPage'));
 const SkillEvolutionListPage = React.lazy(() => import('@renderer/pages/skill-evolution/SkillEvolutionListPage'));
 const SkillEvolutionCreatePage = React.lazy(() => import('@renderer/pages/skill-evolution/SkillEvolutionCreatePage'));
 const SkillsSettings = React.lazy(() => import('@renderer/pages/settings/SkillsSettings/SkillsHubSettings'));
@@ -87,6 +87,18 @@ const SkillEvolutionRedirect: React.FC<{ create?: boolean }> = ({ create = false
   return <Navigate to={legacySkillEvolutionPath(create, search)} replace />;
 };
 
+const AgentIdRedirect: React.FC = () => {
+  const { id } = useParams<{ id: string }>();
+  const { search, hash } = useLocation();
+  return <Navigate to={`${AGENT_LIBRARY_BASE}/${encodeURIComponent(id ?? '')}${search}${hash}`} replace />;
+};
+
+const AgentIdEditRedirect: React.FC = () => {
+  const { id } = useParams<{ id: string }>();
+  const { search, hash } = useLocation();
+  return <Navigate to={`${AGENT_LIBRARY_BASE}/${encodeURIComponent(id ?? '')}/edit${search}${hash}`} replace />;
+};
+
 const ProtectedLayout: React.FC<{ layout: React.ReactElement }> = ({ layout }) => {
   const { status, user } = useAuth();
   // Mounted once for every authenticated route: the loop warning has to reach
@@ -127,35 +139,40 @@ const PanelRoute: React.FC<{ layout: React.ReactElement }> = ({ layout }) => {
           />
           <Route path='/settings/model' element={withRouteFallback(ModeSettings)} />
           <Route path='/settings/provider-accounts' element={withRouteFallback(ProviderAccountsSettings)} />
-          <Route path='/assistants' element={<Navigate to='/agents/assistants' replace />} />
-          <Route path='/agents/assistants' element={withRouteFallback(AssistantSettings)} />
-          <Route path='/agents' element={withRouteFallback(AgentCenterListPage)} />
-          <Route path='/skill-evolution' element={withRouteFallback(SkillEvolutionListPage)} />
-          <Route path='/skill-evolution/new' element={withRouteFallback(SkillEvolutionCreatePage)} />
+          {/* Agent library (secondary): identities, playbooks, publish, assistants.
+              Primary nav no longer has Agent Center; old /agents* deep links redirect here. */}
+          <Route path={AGENT_LIBRARY_BASE} element={withRouteFallback(AgentCenterListPage)} />
           <Route
-            path='/agents/new'
+            path={`${AGENT_LIBRARY_BASE}/new`}
             element={
               <Suspense fallback={<AppLoader />}>
                 <AgentCenterWizardPage mode='create' />
               </Suspense>
             }
           />
-
-          <Route path='/agents/squads' element={withRouteFallback(SquadListPage)} />
-          <Route path='/agent-center/skill-evolution' element={<SkillEvolutionRedirect />} />
-          <Route path='/agent-center/skill-evolution/new' element={<SkillEvolutionRedirect create />} />
-          <Route path='/agents/:id' element={withRouteFallback(AgentCenterDetailPage)} />
+          <Route path={`${AGENT_LIBRARY_BASE}/assistants`} element={withRouteFallback(AssistantSettings)} />
+          <Route path={`${AGENT_LIBRARY_BASE}/:id`} element={withRouteFallback(AgentCenterDetailPage)} />
           <Route
-            path='/agents/:id/edit'
+            path={`${AGENT_LIBRARY_BASE}/:id/edit`}
             element={
               <Suspense fallback={<AppLoader />}>
                 <AgentCenterWizardPage mode='edit' />
               </Suspense>
             }
           />
-          {/* Assistants moved out of Settings to a top-level entry; keep a redirect
-              so old deep links / back-nav still land on the new page. */}
-          <Route path='/settings/assistants' element={<Navigate to='/agents/assistants' replace />} />
+          {/* Legacy Agent Center / assistants URLs → library */}
+          <Route path='/assistants' element={<Navigate to={`${AGENT_LIBRARY_BASE}/assistants`} replace />} />
+          <Route path='/agents' element={<Navigate to={AGENT_LIBRARY_BASE} replace />} />
+          <Route path='/agents/new' element={<Navigate to={`${AGENT_LIBRARY_BASE}/new`} replace />} />
+          <Route path='/agents/assistants' element={<Navigate to={`${AGENT_LIBRARY_BASE}/assistants`} replace />} />
+          <Route path='/agents/squads' element={<Navigate to={AGENT_LIBRARY_BASE} replace />} />
+          <Route path='/agents/:id' element={<AgentIdRedirect />} />
+          <Route path='/agents/:id/edit' element={<AgentIdEditRedirect />} />
+          <Route path='/settings/assistants' element={<Navigate to={`${AGENT_LIBRARY_BASE}/assistants`} replace />} />
+          <Route path='/skill-evolution' element={withRouteFallback(SkillEvolutionListPage)} />
+          <Route path='/skill-evolution/new' element={withRouteFallback(SkillEvolutionCreatePage)} />
+          <Route path='/agent-center/skill-evolution' element={<SkillEvolutionRedirect />} />
+          <Route path='/agent-center/skill-evolution/new' element={<SkillEvolutionRedirect create />} />
           <Route path='/settings/agent' element={withRouteFallback(AgentSettings)} />
           <Route path='/settings/agent/:id/repair' element={withRouteFallback(AgentRepairPage)} />
           {/* Skills and Tools are top-level settings entries. */}

@@ -54,8 +54,8 @@
     "clickToWake": "Bu üyeyi uyandırmak için tıklayın"
   },
   "agentCenter": {
-    "title": "Aracı Merkezi",
-    "description": "Oluştur → talimatlar → yetenekler → önizleme → yayımla. Bilgi ürünleri bağımsız kalır.",
+    "title": "Ajan kitaplığı",
+    "description": "Kimlikleri, talimatları, yetenekleri, yayımlamayı ve playbook’ları Ayarlar’da yönetin. Çalışmaya başlamak için yeni sohbette veya görevde bir asistan seçin.",
     "emptyPinnedSkills": "Sabitlenmiş beceri yok. Düzenleme sayfasından bağlayabilirsiniz.",
     "tryRunImprovementDescription": "Önizle → talimatları iyileştir → yeniden yayımla.",
     "builder": {
@@ -271,7 +271,7 @@
       "entry": "Squad'lar",
       "title": "Squad şablonları",
       "description": "Bir Leader ve en fazla 5 üye asistanı yeniden kullanılabilir bir ekip şablonunda birleştirin.",
-      "back": "Ajan Merkezi",
+      "back": "Ajan kitaplığı",
       "create": "Yeni Squad",
       "edit": "Düzenle",
       "delete": "Sil",
@@ -524,7 +524,7 @@
       "modelAuto": "Model otomatik"
     },
     "wizard": {
-      "back": "Ajan Merkezi’ne dön",
+      "back": "Ajan kitaplığına dön",
       "loadFailed": "Ajan yüklenemedi",
       "notInstalled": "(bu ortamda yüklü değil)",
       "notFoundInEnv": "(bu ortamda bulunamadı)",

@@ -29,7 +29,12 @@ vi.mock('@/common', () => ({
 
 vi.mock('react-router-dom', () => ({
   useNavigate: () => mocks.navigate,
+  useLocation: () => ({ pathname: '/settings/agent-library', search: '', hash: '' }),
   useParams: () => ({ id: 'assistant-1' }),
+}));
+vi.mock('@/renderer/pages/settings/components/SettingsPageWrapper', () => ({
+  default: ({ children }: { children: React.ReactNode }) => children,
+  getBuiltinSettingsNavItems: () => [],
 }));
 
 vi.mock('react-i18next', () => ({

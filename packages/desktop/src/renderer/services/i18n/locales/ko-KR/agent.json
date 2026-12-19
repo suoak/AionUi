@@ -54,8 +54,8 @@
     "clickToWake": "클릭하여 이 멤버를 깨우기"
   },
   "agentCenter": {
-    "title": "에이전트 센터",
-    "description": "생성 → 지침과 개성 → 기능 설정 → 미리보기 → 게시 및 공유. 지식 제품은 독립적으로 유지됩니다.",
+    "title": "에이전트 라이브러리",
+    "description": "설정에서 ID, 지침, 기능, 게시 및 Playbook을 관리합니다. 작업을 시작하려면 새 대화나 작업에서 어시스턴트를 선택하세요.",
     "emptyPinnedSkills": "고정된 스킬이 없습니다. 편집 페이지에서 연결할 수 있습니다.",
     "tryRunImprovementDescription": "미리보기 → 지침 개선 → 다시 게시.",
     "builder": {
@@ -271,7 +271,7 @@
       "entry": "Squad",
       "title": "Squad 템플릿",
       "description": "Leader와 최대 5명의 멤버 어시스턴트를 재사용 가능한 팀 템플릿으로 묶습니다.",
-      "back": "에이전트 센터",
+      "back": "에이전트 라이브러리",
       "create": "Squad 만들기",
       "edit": "편집",
       "delete": "삭제",
@@ -524,7 +524,7 @@
       "modelAuto": "모델 자동"
     },
     "wizard": {
-      "back": "에이전트 센터로 돌아가기",
+      "back": "에이전트 라이브러리로 돌아가기",
       "loadFailed": "에이전트를 불러오지 못했습니다",
       "notInstalled": "(이 환경에 설치되지 않음)",
       "notFoundInEnv": "(이 환경에서 찾을 수 없음)",

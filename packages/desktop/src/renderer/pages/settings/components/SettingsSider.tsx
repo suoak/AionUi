@@ -16,6 +16,7 @@ import {
   Keyboard,
   Lightning,
   Protect,
+  People,
   LinkCloud,
   Puzzle,
   Remind,
@@ -47,6 +48,7 @@ export const BUILTIN_TAB_IDS = [
   'model',
   'provider-accounts',
   'agent',
+  'agent-library',
   'tools',
   'skills',
   'webui',
@@ -115,6 +117,12 @@ const SettingsSider: React.FC<{ collapsed?: boolean; tooltipEnabled?: boolean }>
         label: t('settings.agents', { defaultValue: 'Agent runtimes' }),
         icon: <Speed />,
         path: 'agent',
+      },
+      'agent-library': {
+        id: 'agent-library',
+        label: t('settings.agentLibrary', { defaultValue: 'Agent library' }),
+        icon: <People />,
+        path: 'agent-library',
       },
       skills: {
         id: 'skills',
@@ -256,7 +264,8 @@ const SettingsSider: React.FC<{ collapsed?: boolean; tooltipEnabled?: boolean }>
         </div>
       )}
       {visible.map(({ item, group }, index) => {
-        const isSelected = pathname.includes(item.path);
+        const settingsPath = `/settings/${item.path}`;
+        const isSelected = pathname === settingsPath || pathname.startsWith(`${settingsPath}/`);
         const showHeader = !collapsed && (index === 0 || visible[index - 1].group !== group);
         const groupHeader = showHeader ? (
           <div

@@ -54,8 +54,8 @@
     "clickToWake": "點擊喚醒該成員"
   },
   "agentCenter": {
-    "title": "智慧體中心",
-    "description": "建立 → 指令與個性 → 能力設定 → 試跑預覽 → 發布與分享。知識庫產品保持獨立。",
+    "title": "智慧體庫",
+    "description": "在設定裡管理身分、指令、能力、發布與 Playbook。開始工作請從新對話或任務裡選擇助手。",
     "emptyPinnedSkills": "暫無釘選技能，可在編輯頁中綁定。",
     "tryRunImprovementDescription": "預覽 → 修改指令 → 再次發布。",
     "builder": {
@@ -271,7 +271,7 @@
       "entry": "Squad",
       "title": "Squad 範本",
       "description": "把一個 Leader 和最多 5 個成員助理組合成可重複使用的團隊範本。",
-      "back": "智慧體中心",
+      "back": "智慧體庫",
       "create": "組建 Squad",
       "edit": "編輯",
       "delete": "刪除",
@@ -524,7 +524,7 @@
       "modelAuto": "模型 自動"
     },
     "wizard": {
-      "back": "返回智慧體中心",
+      "back": "返回智慧體庫",
       "loadFailed": "載入智慧體失敗",
       "notInstalled": "（目前環境未安裝）",
       "notFoundInEnv": "（目前環境找不到）",
@@ -739,7 +739,7 @@
       "viewAgent": "查看智慧體",
       "tryRun": "試跑",
       "publishPin": "發布 pin",
-      "bindHint": "可在智慧體中心綁定技能後試跑 / 發布",
+      "bindHint": "可在智慧體庫綁定技能後試跑 / 發布",
       "workspacePath": "工作區: {{path}}",
       "pinned": "已 pin: {{ref}}",
       "evolved": "已重新智慧提煉",

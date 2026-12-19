@@ -1102,6 +1102,8 @@
   "hardwareAccelerationAutoDisabledTitle": "Апаратне прискорення вимкнено",
   "modelSettingsApplyToSelected": "Ці налаштування застосовуються до всіх вибраних моделей і згодом можуть змінюватися окремо.",
   "agents": "Середовища агентів",
+  "agentLibrary": "Бібліотека агентів",
+  "agentLibraryAssistantsTab": "Асистенти: увімкнення та порядок",
   "webui.featureChannelsDesc": "Підключіть Telegram, Lark, DingTalk та WeChat для взаємодії з CSBU WorkMate з месенджерів.",
   "modelProvider": "Провайдер моделей",
   "assistants": "Асистенти",

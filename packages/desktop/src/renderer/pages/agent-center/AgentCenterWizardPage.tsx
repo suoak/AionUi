@@ -1,3 +1,5 @@
+import { agentLibraryPath } from './agentLibraryRoutes';
+import SettingsPageWrapper from '../settings/components/SettingsPageWrapper';
 import { Button, Input, Message, Select, Tag, Typography } from '@arco-design/web-react';
 import { ipcBridge } from '@/common';
 import type {
@@ -519,7 +521,7 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
       }
 
       if (!opts.stay) {
-        navigate('/agents');
+        navigate(agentLibraryPath.list);
       }
       return currentId;
     } catch (error) {
@@ -607,423 +609,425 @@ const AgentCenterWizardPage: React.FC<{ mode: 'create' | 'edit' }> = ({ mode }) 
   };
 
   return (
-    <div className='h-full overflow-auto p-24px max-w-720px'>
-      {messageContext}
-      <Button type='text' className='!px-0 mb-8px' onClick={() => navigate('/agents')}>
-        ← {t('agent.agentCenter.wizard.back')}
-      </Button>
-      <Title heading={4} className='!mb-4px'>
-        {mode === 'create' ? t('agent.agentCenter.wizard.createTitle') : t('agent.agentCenter.wizard.editTitle')}
-      </Title>
-      <Text type='secondary' className='mb-16px block'>
-        {t('agent.agentCenter.wizard.intro')}
-      </Text>
+    <SettingsPageWrapper contentClassName='!max-w-none'>
+      <div className='h-full overflow-auto p-24px max-w-720px'>
+        {messageContext}
+        <Button type='text' className='!px-0 mb-8px' onClick={() => navigate(agentLibraryPath.list)}>
+          ← {t('agent.agentCenter.wizard.back')}
+        </Button>
+        <Title heading={4} className='!mb-4px'>
+          {mode === 'create' ? t('agent.agentCenter.wizard.createTitle') : t('agent.agentCenter.wizard.editTitle')}
+        </Title>
+        <Text type='secondary' className='mb-16px block'>
+          {t('agent.agentCenter.wizard.intro')}
+        </Text>
 
-      <ol
-        className='m-0 mb-8px flex list-none flex-wrap items-center gap-x-16px gap-y-8px p-0'
-        data-testid='agent-wizard-steps'
-      >
-        {stepTitles.map((title, index) => {
-          const done = index < step;
-          const active = index === step;
-          return (
-            <li
-              key={title}
-              className='flex items-center gap-6px'
-              aria-current={active ? 'step' : undefined}
-              data-testid={`agent-wizard-step-${index}`}
-            >
-              <span
-                className={`inline-flex shrink-0 items-center justify-center rounded-full text-12px ${
-                  active || done ? '' : 'bg-[var(--color-fill-2)] text-t-secondary'
-                }`}
-                style={{
-                  width: 22,
-                  height: 22,
-                  ...(active || done ? { background: 'rgb(var(--primary-6))', color: '#fff' } : {}),
-                }}
-                aria-hidden
+        <ol
+          className='m-0 mb-8px flex list-none flex-wrap items-center gap-x-16px gap-y-8px p-0'
+          data-testid='agent-wizard-steps'
+        >
+          {stepTitles.map((title, index) => {
+            const done = index < step;
+            const active = index === step;
+            return (
+              <li
+                key={title}
+                className='flex items-center gap-6px'
+                aria-current={active ? 'step' : undefined}
+                data-testid={`agent-wizard-step-${index}`}
               >
-                {done ? '✓' : index + 1}
-              </span>
-              <span
-                className={`whitespace-nowrap text-14px ${
-                  active ? 'font-medium text-t-primary' : done ? 'text-t-primary' : 'text-t-secondary'
-                }`}
-              >
-                {title}
-              </span>
-            </li>
-          );
-        })}
-      </ol>
-      <Text type='secondary' className='text-12px mb-16px block'>
-        {t('agent.agentCenter.builder.stepProgress', {
-          current: step + 1,
-          total: STEP_KEYS.length,
-          title: stepTitles[step],
-        })}
-        {status === 'published'
-          ? t('agent.agentCenter.wizard.publishedSuffix', { version })
-          : t('agent.agentCenter.wizard.draftSuffix')}
-      </Text>
+                <span
+                  className={`inline-flex shrink-0 items-center justify-center rounded-full text-12px ${
+                    active || done ? '' : 'bg-[var(--color-fill-2)] text-t-secondary'
+                  }`}
+                  style={{
+                    width: 22,
+                    height: 22,
+                    ...(active || done ? { background: 'rgb(var(--primary-6))', color: '#fff' } : {}),
+                  }}
+                  aria-hidden
+                >
+                  {done ? '✓' : index + 1}
+                </span>
+                <span
+                  className={`whitespace-nowrap text-14px ${
+                    active ? 'font-medium text-t-primary' : done ? 'text-t-primary' : 'text-t-secondary'
+                  }`}
+                >
+                  {title}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+        <Text type='secondary' className='text-12px mb-16px block'>
+          {t('agent.agentCenter.builder.stepProgress', {
+            current: step + 1,
+            total: STEP_KEYS.length,
+            title: stepTitles[step],
+          })}
+          {status === 'published'
+            ? t('agent.agentCenter.wizard.publishedSuffix', { version })
+            : t('agent.agentCenter.wizard.draftSuffix')}
+        </Text>
 
-      {step === 0 && (
-        <div className='flex flex-col gap-12px'>
-          {mode === 'create' ? <AgentPlaybookPresetPicker onSelect={handleTemplateSelect} /> : null}
-          <Text type='secondary'>{t('agent.agentCenter.wizard.basicHint')}</Text>
-          <label>
-            <Text>{t('agent.agentCenter.wizard.name')}</Text>
-            <Input value={name} onChange={setName} placeholder={t('agent.agentCenter.wizard.namePlaceholder')} />
-          </label>
-          <label>
-            <Text>{t('agent.agentCenter.wizard.summary')}</Text>
-            <Input.TextArea
-              value={description}
-              onChange={setDescription}
-              placeholder={t('agent.agentCenter.wizard.summaryPlaceholder')}
-              autoSize={{ minRows: 2, maxRows: 4 }}
-            />
-          </label>
-        </div>
-      )}
-
-      {step === 1 && (
-        <div className='flex flex-col gap-16px'>
-          <Text type='secondary'>{t('agent.agentCenter.wizard.instructionsHint')}</Text>
-          <Input.TextArea
-            value={instructions}
-            onChange={setInstructions}
-            placeholder={t('agent.agentCenter.wizard.instructionsPlaceholder')}
-            autoSize={{ minRows: 8, maxRows: 18 }}
-          />
-          <ConversationStartersFields items={recommendedPrompts} onChange={setRecommendedPrompts} />
-        </div>
-      )}
-
-      {step === 2 && (
-        <div className='flex flex-col gap-16px'>
-          <div className='flex flex-col gap-8px'>
-            <Text bold>{t('agent.agentCenter.wizard.engineLabel')}</Text>
-            <Text type='secondary'>{t('agent.agentCenter.wizard.engineHint')}</Text>
-            <Select
-              allowClear
-              placeholder={t('agent.agentCenter.wizard.enginePlaceholder')}
-              value={engineAgentId || undefined}
-              onChange={(v) => setEngineAgentId((v as string) || '')}
-              onVisibleChange={(visible) => {
-                if (!visible) setAgentQuery('');
-              }}
-              dropdownRender={(menu) =>
-                showAgentSearch ? (
-                  <div>
-                    <div className='px-6px pt-4px pb-6px' style={{ background: 'var(--color-bg-popup)' }}>
-                      <WorkMateInlineSearchInput
-                        value={agentQuery}
-                        onChange={setAgentQuery}
-                        placeholder={t('agent.agentCenter.wizard.engineSearch')}
-                        data-testid='agent-center-engine-search'
-                      />
-                    </div>
-                    {menu}
-                  </div>
-                ) : (
-                  menu
-                )
-              }
-              notFoundContent={
-                <div className='px-12px py-10px text-12px text-t-tertiary text-center'>
-                  {t('agent.agentCenter.wizard.engineEmpty')}
-                </div>
-              }
-              renderFormat={(_option, value) => {
-                const selected = availableBackends.find((item) => item.id === value);
-                return selected?.name || (value as string) || '';
-              }}
-              data-testid='agent-center-engine-select'
-            >
-              {filteredBackends.map((option) => (
-                <Select.Option key={option.id} value={option.id}>
-                  <span className='truncate'>{option.name}</span>
-                </Select.Option>
-              ))}
-            </Select>
-          </div>
-          <CapabilityDefaultsFields
-            localeKey={localeKey}
-            modelMode={defaultModelMode}
-            setModelMode={setDefaultModelMode}
-            modelValue={defaultModelValue}
-            setModelValue={setDefaultModelValue}
-            modelOptions={modelOptions}
-            permissionMode={defaultPermissionMode}
-            setPermissionMode={setDefaultPermissionMode}
-            permissionValue={defaultPermissionValue}
-            setPermissionValue={setDefaultPermissionValue}
-            permissionOptions={permissionOptions}
-            showThoughtLevel={thoughtLevelOption !== null}
-            thoughtLevelMode={defaultThoughtLevelMode}
-            setThoughtLevelMode={setDefaultThoughtLevelMode}
-            thoughtLevelValue={defaultThoughtLevelValue}
-            setThoughtLevelValue={setDefaultThoughtLevelValue}
-            thoughtLevelOptions={thoughtLevelOptions}
-          />
-          <div className='flex flex-col gap-8px'>
-            <Text bold>{t('agent.agentCenter.wizard.skillsLabel')}</Text>
-            <Text type='secondary'>{t('agent.agentCenter.wizard.skillsHint')}</Text>
-            <CapabilityTogglePicker
-              items={skillToggleItemsWithOrphans}
-              value={selectedSkillKeys}
-              onChange={setSelectedSkillKeys}
-              searchPlaceholder={t('agent.agentCenter.wizard.skillsSearch')}
-              emptyText={
-                skillOptions.length === 0
-                  ? t('agent.agentCenter.wizard.skillsEmptyNone')
-                  : t('agent.agentCenter.wizard.skillsEmptyMatch')
-              }
-              testId='agent-center-skills-picker'
-            />
-          </div>
-          <div className='flex flex-col gap-8px'>
-            <Text bold>{t('agent.agentCenter.wizard.mcpLabel')}</Text>
-            <Text type='secondary'>{t('agent.agentCenter.wizard.mcpHint')}</Text>
-            <Select value={mcpPolicy} onChange={(v) => setMcpPolicy(v as AgentMcpPolicy)}>
-              <Select.Option value='allowlist'>{t('agent.agentCenter.wizard.mcpAllowlistOption')}</Select.Option>
-              <Select.Option value='inherit_user_enabled'>{t(INHERIT_MCP_COPY_KEYS.option)}</Select.Option>
-            </Select>
-            {mcpPolicy === 'allowlist' && (
-              <CapabilityTogglePicker
-                items={mcpToggleItemsWithOrphans}
-                value={selectedMcpIds}
-                onChange={setSelectedMcpIds}
-                searchPlaceholder={t('agent.agentCenter.wizard.mcpSearch')}
-                emptyText={
-                  mcpCatalogFailed
-                    ? t('agent.agentCenter.wizard.mcpLoadFailed')
-                    : mcpOptions.length === 0
-                      ? t('agent.agentCenter.wizard.mcpEmptyNone')
-                      : t('agent.agentCenter.wizard.mcpEmptyMatch')
-                }
-                footerHint={t('agent.agentCenter.wizard.mcpFooterHint')}
-                testId='agent-center-mcp-picker'
+        {step === 0 && (
+          <div className='flex flex-col gap-12px'>
+            {mode === 'create' ? <AgentPlaybookPresetPicker onSelect={handleTemplateSelect} /> : null}
+            <Text type='secondary'>{t('agent.agentCenter.wizard.basicHint')}</Text>
+            <label>
+              <Text>{t('agent.agentCenter.wizard.name')}</Text>
+              <Input value={name} onChange={setName} placeholder={t('agent.agentCenter.wizard.namePlaceholder')} />
+            </label>
+            <label>
+              <Text>{t('agent.agentCenter.wizard.summary')}</Text>
+              <Input.TextArea
+                value={description}
+                onChange={setDescription}
+                placeholder={t('agent.agentCenter.wizard.summaryPlaceholder')}
+                autoSize={{ minRows: 2, maxRows: 4 }}
               />
-            )}
+            </label>
           </div>
-        </div>
-      )}
+        )}
 
-      {step === 3 && (
-        <AgentPlaybookFields
-          inputPlaceholder={workflowInputPlaceholder}
-          onInputPlaceholderChange={setWorkflowInputPlaceholder}
-          outputFormat={workflowOutputFormat}
-          onOutputFormatChange={setWorkflowOutputFormat}
-          outputSchema={workflowOutputSchema}
-          onOutputSchemaChange={setWorkflowOutputSchema}
-          requireReview={requireReview}
-          onRequireReviewChange={setRequireReview}
-          showAdvancedWarning={playbookAdvancedWarning}
-          advancedKept={!replaceLegacyWorkflow}
-          legacyNodeKinds={legacyWorkflow?.nodes.map((node) => node.kind)}
-          onReplaceAdvancedNodes={legacyWorkflow ? () => setReplaceLegacyWorkflow(true) : undefined}
-          onKeepAdvancedNodes={legacyWorkflow ? () => setReplaceLegacyWorkflow(false) : undefined}
-        />
-      )}
-
-      {step === 4 && (
-        <div className='flex flex-col gap-12px'>
-          <Text type='secondary'>{t('agent.agentCenter.wizard.previewHint')}</Text>
-          <div className='rounded-8px border border-[var(--color-border-2)] p-16px flex flex-col gap-6px'>
-            <Text bold>{name || t('agent.agentCenter.wizard.unnamed')}</Text>
-            <Text type='secondary' className='text-12px'>
-              {status === 'published'
-                ? t('agent.agentCenter.wizard.publishedVersion', { version })
-                : t('agent.agentCenter.list.status.draft')}
-              {t('agent.agentCenter.wizard.engineLine', { engine: engineLabel })}
-              {t('agent.agentCenter.wizard.modelPrefix')}
-              {defaultModelMode === 'fixed' && defaultModelValue
-                ? defaultModelValue
-                : t('agent.agentCenter.wizard.auto')}
-              {t('agent.agentCenter.wizard.permissionPrefix')}
-              {defaultPermissionMode === 'fixed' && defaultPermissionValue
-                ? defaultPermissionValue
-                : t('agent.agentCenter.wizard.auto')}
-              {thoughtLevelOption
-                ? t('agent.agentCenter.wizard.thoughtLine', {
-                    value:
-                      defaultThoughtLevelMode === 'fixed' && defaultThoughtLevelValue
-                        ? defaultThoughtLevelValue
-                        : t('agent.agentCenter.wizard.auto'),
-                  })
-                : ''}
-              {t('agent.agentCenter.wizard.skillsCountLine', { count: skillRefs.length })}
-              {t('agent.agentCenter.wizard.mcpPrefix')}
-              {mcpPolicy === 'allowlist'
-                ? t('agent.agentCenter.wizard.allowlistCount', { count: selectedMcpIds.length })
-                : t(INHERIT_MCP_COPY_KEYS.short)}
-            </Text>
-            {description ? <Text className='text-13px'>{description}</Text> : null}
-            {instructions.trim() ? (
-              <Text type='secondary' className='text-12px line-clamp-4 whitespace-pre-wrap'>
-                {instructions.trim()}
-              </Text>
-            ) : (
-              <Text type='secondary' className='text-12px'>
-                {t('agent.agentCenter.wizard.noInstructions')}
-              </Text>
-            )}
-            {recommendedPrompts.length > 0 ? (
-              <div className='mt-8px flex flex-col gap-4px'>
-                <Text bold className='text-12px'>
-                  {t('agent.agentCenter.wizard.startersCount', { count: recommendedPrompts.length })}
-                </Text>
-                <ul className='m-0 pl-18px text-12px text-t-secondary'>
-                  {recommendedPrompts.map((prompt, index) => (
-                    <li key={`${prompt}-${index}`} className='leading-18px'>
-                      {prompt}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ) : (
-              <Text type='secondary' className='text-12px mt-4px'>
-                {t('agent.agentCenter.wizard.noStarters')}
-              </Text>
-            )}
-          </div>
-          <Button type='primary' loading={trying || saving} onClick={() => void handleTryRun()}>
-            {t('agent.agentCenter.wizard.tryConversation')}
-          </Button>
-          {agentId ? (
-            <div className='rounded-8px bg-[var(--color-fill-1)] p-12px flex flex-col gap-8px mt-4px'>
-              <Text bold className='text-12px'>
-                {t('agent.agentCenter.wizard.afterTry')}
-              </Text>
-              <Text type='secondary' className='text-12px'>
-                {t('agent.agentCenter.tryRunImprovementDescription')}
-              </Text>
-              <div className='flex flex-wrap gap-8px'>
-                <Button size='mini' onClick={() => setStep(1)}>
-                  {t('agent.agentCenter.wizard.improveInstructions')}
-                </Button>
-                <Button size='mini' onClick={() => setStep(5)}>
-                  {t('agent.agentCenter.wizard.goPublish')}
-                </Button>
-                <Button size='mini' type='text' onClick={() => navigate(`/agents/${agentId}`)}>
-                  {t('agent.agentCenter.wizard.openDetail')}
-                </Button>
-              </div>
-            </div>
-          ) : null}
-        </div>
-      )}
-
-      {step === 5 && (
-        <div className='flex flex-col gap-12px'>
-          <Text type='secondary'>{t('agent.agentCenter.wizard.publishHint')}</Text>
-          <label>
-            <Text>{t('agent.agentCenter.wizard.visibilityLabel')}</Text>
-            <Select value={visibility} onChange={(v) => setVisibility(v as AgentVisibility)}>
-              <Select.Option value='private'>{t('agent.agentCenter.wizard.visibility.private')}</Select.Option>
-              <Select.Option value='team'>{t('agent.agentCenter.list.visibility.team')}</Select.Option>
-              <Select.Option value='enterprise' disabled>
-                {t('agent.agentCenter.wizard.visibility.enterpriseSoon')}
-              </Select.Option>
-            </Select>
-          </label>
-          <div className='rounded-8px border border-[var(--color-border-2)] p-12px'>
-            <Text bold className='text-12px block mb-8px'>
-              {t('agent.agentCenter.builder.readiness.title')}
-            </Text>
-            <div className='flex flex-col gap-6px'>
-              {publishReadiness.map((item) => (
-                <div key={item.key} className='flex items-center justify-between gap-8px'>
-                  <Text className='text-12px'>{t(`agent.agentCenter.builder.readiness.${item.key}`)}</Text>
-                  <Tag size='small' color={item.ready ? 'green' : 'orange'}>
-                    {item.ready
-                      ? t('agent.agentCenter.builder.readiness.ready')
-                      : t('agent.agentCenter.builder.readiness.missing')}
-                  </Tag>
-                </div>
-              ))}
-            </div>
-          </div>
-          <label>
-            <Text>{t('agent.agentCenter.wizard.changelog')}</Text>
+        {step === 1 && (
+          <div className='flex flex-col gap-16px'>
+            <Text type='secondary'>{t('agent.agentCenter.wizard.instructionsHint')}</Text>
             <Input.TextArea
-              value={changelog}
-              onChange={setChangelog}
-              placeholder={t('agent.agentCenter.wizard.changelogPlaceholder')}
-              autoSize={{ minRows: 2, maxRows: 4 }}
+              value={instructions}
+              onChange={setInstructions}
+              placeholder={t('agent.agentCenter.wizard.instructionsPlaceholder')}
+              autoSize={{ minRows: 8, maxRows: 18 }}
             />
-          </label>
-          <div className='rounded-8px border border-[var(--color-border-2)] p-12px sticky bottom-0 bg-[var(--color-bg-2)]'>
-            <Text bold className='text-12px block mb-6px'>
-              {t('agent.agentCenter.wizard.publishSummary')}
-            </Text>
-            <Text type='secondary' className='text-12px block'>
-              {name || t('agent.agentCenter.wizard.unnamed')} · {visibilityLabel[visibility]}
-              {version > 0
-                ? t('agent.agentCenter.wizard.versionBump', { current: version, next: version + 1 })
-                : t('agent.agentCenter.wizard.firstPublish')}
-            </Text>
-            <Text type='secondary' className='text-12px block mt-4px'>
-              {t('agent.agentCenter.wizard.pinSkills', {
-                list: skillRefs.length
-                  ? skillRefs.map((sk) => sk.skill_key).join(t('agent.agentCenter.wizard.listSep'))
-                  : t('agent.agentCenter.wizard.none'),
-              })}
-            </Text>
-            <Text type='secondary' className='text-12px block'>
-              {t('agent.agentCenter.wizard.mcpReviewPrefix')}
-              {mcpPolicy === 'allowlist'
-                ? selectedMcpIds.length
-                  ? t('agent.agentCenter.wizard.allowlistItems', { count: selectedMcpIds.length })
-                  : t('agent.agentCenter.wizard.allowlistEmptyMeans')
-                : t(INHERIT_MCP_COPY_KEYS.option)}
-              {t('agent.agentCenter.wizard.enginePrefix')}
-              {engineLabel}
-            </Text>
-            {changelog.trim() ? (
-              <Text type='secondary' className='text-12px block mt-4px'>
-                {t('agent.agentCenter.wizard.changelogLine', { text: changelog.trim() })}
+            <ConversationStartersFields items={recommendedPrompts} onChange={setRecommendedPrompts} />
+          </div>
+        )}
+
+        {step === 2 && (
+          <div className='flex flex-col gap-16px'>
+            <div className='flex flex-col gap-8px'>
+              <Text bold>{t('agent.agentCenter.wizard.engineLabel')}</Text>
+              <Text type='secondary'>{t('agent.agentCenter.wizard.engineHint')}</Text>
+              <Select
+                allowClear
+                placeholder={t('agent.agentCenter.wizard.enginePlaceholder')}
+                value={engineAgentId || undefined}
+                onChange={(v) => setEngineAgentId((v as string) || '')}
+                onVisibleChange={(visible) => {
+                  if (!visible) setAgentQuery('');
+                }}
+                dropdownRender={(menu) =>
+                  showAgentSearch ? (
+                    <div>
+                      <div className='px-6px pt-4px pb-6px' style={{ background: 'var(--color-bg-popup)' }}>
+                        <WorkMateInlineSearchInput
+                          value={agentQuery}
+                          onChange={setAgentQuery}
+                          placeholder={t('agent.agentCenter.wizard.engineSearch')}
+                          data-testid='agent-center-engine-search'
+                        />
+                      </div>
+                      {menu}
+                    </div>
+                  ) : (
+                    menu
+                  )
+                }
+                notFoundContent={
+                  <div className='px-12px py-10px text-12px text-t-tertiary text-center'>
+                    {t('agent.agentCenter.wizard.engineEmpty')}
+                  </div>
+                }
+                renderFormat={(_option, value) => {
+                  const selected = availableBackends.find((item) => item.id === value);
+                  return selected?.name || (value as string) || '';
+                }}
+                data-testid='agent-center-engine-select'
+              >
+                {filteredBackends.map((option) => (
+                  <Select.Option key={option.id} value={option.id}>
+                    <span className='truncate'>{option.name}</span>
+                  </Select.Option>
+                ))}
+              </Select>
+            </div>
+            <CapabilityDefaultsFields
+              localeKey={localeKey}
+              modelMode={defaultModelMode}
+              setModelMode={setDefaultModelMode}
+              modelValue={defaultModelValue}
+              setModelValue={setDefaultModelValue}
+              modelOptions={modelOptions}
+              permissionMode={defaultPermissionMode}
+              setPermissionMode={setDefaultPermissionMode}
+              permissionValue={defaultPermissionValue}
+              setPermissionValue={setDefaultPermissionValue}
+              permissionOptions={permissionOptions}
+              showThoughtLevel={thoughtLevelOption !== null}
+              thoughtLevelMode={defaultThoughtLevelMode}
+              setThoughtLevelMode={setDefaultThoughtLevelMode}
+              thoughtLevelValue={defaultThoughtLevelValue}
+              setThoughtLevelValue={setDefaultThoughtLevelValue}
+              thoughtLevelOptions={thoughtLevelOptions}
+            />
+            <div className='flex flex-col gap-8px'>
+              <Text bold>{t('agent.agentCenter.wizard.skillsLabel')}</Text>
+              <Text type='secondary'>{t('agent.agentCenter.wizard.skillsHint')}</Text>
+              <CapabilityTogglePicker
+                items={skillToggleItemsWithOrphans}
+                value={selectedSkillKeys}
+                onChange={setSelectedSkillKeys}
+                searchPlaceholder={t('agent.agentCenter.wizard.skillsSearch')}
+                emptyText={
+                  skillOptions.length === 0
+                    ? t('agent.agentCenter.wizard.skillsEmptyNone')
+                    : t('agent.agentCenter.wizard.skillsEmptyMatch')
+                }
+                testId='agent-center-skills-picker'
+              />
+            </div>
+            <div className='flex flex-col gap-8px'>
+              <Text bold>{t('agent.agentCenter.wizard.mcpLabel')}</Text>
+              <Text type='secondary'>{t('agent.agentCenter.wizard.mcpHint')}</Text>
+              <Select value={mcpPolicy} onChange={(v) => setMcpPolicy(v as AgentMcpPolicy)}>
+                <Select.Option value='allowlist'>{t('agent.agentCenter.wizard.mcpAllowlistOption')}</Select.Option>
+                <Select.Option value='inherit_user_enabled'>{t(INHERIT_MCP_COPY_KEYS.option)}</Select.Option>
+              </Select>
+              {mcpPolicy === 'allowlist' && (
+                <CapabilityTogglePicker
+                  items={mcpToggleItemsWithOrphans}
+                  value={selectedMcpIds}
+                  onChange={setSelectedMcpIds}
+                  searchPlaceholder={t('agent.agentCenter.wizard.mcpSearch')}
+                  emptyText={
+                    mcpCatalogFailed
+                      ? t('agent.agentCenter.wizard.mcpLoadFailed')
+                      : mcpOptions.length === 0
+                        ? t('agent.agentCenter.wizard.mcpEmptyNone')
+                        : t('agent.agentCenter.wizard.mcpEmptyMatch')
+                  }
+                  footerHint={t('agent.agentCenter.wizard.mcpFooterHint')}
+                  testId='agent-center-mcp-picker'
+                />
+              )}
+            </div>
+          </div>
+        )}
+
+        {step === 3 && (
+          <AgentPlaybookFields
+            inputPlaceholder={workflowInputPlaceholder}
+            onInputPlaceholderChange={setWorkflowInputPlaceholder}
+            outputFormat={workflowOutputFormat}
+            onOutputFormatChange={setWorkflowOutputFormat}
+            outputSchema={workflowOutputSchema}
+            onOutputSchemaChange={setWorkflowOutputSchema}
+            requireReview={requireReview}
+            onRequireReviewChange={setRequireReview}
+            showAdvancedWarning={playbookAdvancedWarning}
+            advancedKept={!replaceLegacyWorkflow}
+            legacyNodeKinds={legacyWorkflow?.nodes.map((node) => node.kind)}
+            onReplaceAdvancedNodes={legacyWorkflow ? () => setReplaceLegacyWorkflow(true) : undefined}
+            onKeepAdvancedNodes={legacyWorkflow ? () => setReplaceLegacyWorkflow(false) : undefined}
+          />
+        )}
+
+        {step === 4 && (
+          <div className='flex flex-col gap-12px'>
+            <Text type='secondary'>{t('agent.agentCenter.wizard.previewHint')}</Text>
+            <div className='rounded-8px border border-[var(--color-border-2)] p-16px flex flex-col gap-6px'>
+              <Text bold>{name || t('agent.agentCenter.wizard.unnamed')}</Text>
+              <Text type='secondary' className='text-12px'>
+                {status === 'published'
+                  ? t('agent.agentCenter.wizard.publishedVersion', { version })
+                  : t('agent.agentCenter.list.status.draft')}
+                {t('agent.agentCenter.wizard.engineLine', { engine: engineLabel })}
+                {t('agent.agentCenter.wizard.modelPrefix')}
+                {defaultModelMode === 'fixed' && defaultModelValue
+                  ? defaultModelValue
+                  : t('agent.agentCenter.wizard.auto')}
+                {t('agent.agentCenter.wizard.permissionPrefix')}
+                {defaultPermissionMode === 'fixed' && defaultPermissionValue
+                  ? defaultPermissionValue
+                  : t('agent.agentCenter.wizard.auto')}
+                {thoughtLevelOption
+                  ? t('agent.agentCenter.wizard.thoughtLine', {
+                      value:
+                        defaultThoughtLevelMode === 'fixed' && defaultThoughtLevelValue
+                          ? defaultThoughtLevelValue
+                          : t('agent.agentCenter.wizard.auto'),
+                    })
+                  : ''}
+                {t('agent.agentCenter.wizard.skillsCountLine', { count: skillRefs.length })}
+                {t('agent.agentCenter.wizard.mcpPrefix')}
+                {mcpPolicy === 'allowlist'
+                  ? t('agent.agentCenter.wizard.allowlistCount', { count: selectedMcpIds.length })
+                  : t(INHERIT_MCP_COPY_KEYS.short)}
               </Text>
+              {description ? <Text className='text-13px'>{description}</Text> : null}
+              {instructions.trim() ? (
+                <Text type='secondary' className='text-12px line-clamp-4 whitespace-pre-wrap'>
+                  {instructions.trim()}
+                </Text>
+              ) : (
+                <Text type='secondary' className='text-12px'>
+                  {t('agent.agentCenter.wizard.noInstructions')}
+                </Text>
+              )}
+              {recommendedPrompts.length > 0 ? (
+                <div className='mt-8px flex flex-col gap-4px'>
+                  <Text bold className='text-12px'>
+                    {t('agent.agentCenter.wizard.startersCount', { count: recommendedPrompts.length })}
+                  </Text>
+                  <ul className='m-0 pl-18px text-12px text-t-secondary'>
+                    {recommendedPrompts.map((prompt, index) => (
+                      <li key={`${prompt}-${index}`} className='leading-18px'>
+                        {prompt}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : (
+                <Text type='secondary' className='text-12px mt-4px'>
+                  {t('agent.agentCenter.wizard.noStarters')}
+                </Text>
+              )}
+            </div>
+            <Button type='primary' loading={trying || saving} onClick={() => void handleTryRun()}>
+              {t('agent.agentCenter.wizard.tryConversation')}
+            </Button>
+            {agentId ? (
+              <div className='rounded-8px bg-[var(--color-fill-1)] p-12px flex flex-col gap-8px mt-4px'>
+                <Text bold className='text-12px'>
+                  {t('agent.agentCenter.wizard.afterTry')}
+                </Text>
+                <Text type='secondary' className='text-12px'>
+                  {t('agent.agentCenter.tryRunImprovementDescription')}
+                </Text>
+                <div className='flex flex-wrap gap-8px'>
+                  <Button size='mini' onClick={() => setStep(1)}>
+                    {t('agent.agentCenter.wizard.improveInstructions')}
+                  </Button>
+                  <Button size='mini' onClick={() => setStep(5)}>
+                    {t('agent.agentCenter.wizard.goPublish')}
+                  </Button>
+                  <Button size='mini' type='text' onClick={() => navigate(agentLibraryPath.detail(agentId))}>
+                    {t('agent.agentCenter.wizard.openDetail')}
+                  </Button>
+                </div>
+              </div>
             ) : null}
           </div>
-        </div>
-      )}
+        )}
 
-      <div className='flex justify-between mt-24px'>
-        <Button disabled={step === 0 || saving || trying} onClick={() => setStep((s) => Math.max(0, s - 1))}>
-          {t('agent.agentCenter.wizard.previous')}
-        </Button>
-        <div className='flex gap-8px'>
-          {step < STEP_KEYS.length - 1 ? (
-            <>
-              {step === 4 && (
-                <Button loading={saving} onClick={() => void persist({ publish: false })}>
-                  {t('agent.agentCenter.wizard.saveDraftAndBack')}
-                </Button>
-              )}
-              <Button type='primary' onClick={() => setStep((s) => Math.min(STEP_KEYS.length - 1, s + 1))}>
-                {t('agent.agentCenter.wizard.next')}
-              </Button>
-            </>
-          ) : (
-            <>
-              <Button loading={saving} onClick={() => void persist({ publish: false })}>
-                {t('agent.agentCenter.wizard.saveDraft')}
-              </Button>
-              <Button type='primary' loading={saving} onClick={() => void persist({ publish: true })}>
+        {step === 5 && (
+          <div className='flex flex-col gap-12px'>
+            <Text type='secondary'>{t('agent.agentCenter.wizard.publishHint')}</Text>
+            <label>
+              <Text>{t('agent.agentCenter.wizard.visibilityLabel')}</Text>
+              <Select value={visibility} onChange={(v) => setVisibility(v as AgentVisibility)}>
+                <Select.Option value='private'>{t('agent.agentCenter.wizard.visibility.private')}</Select.Option>
+                <Select.Option value='team'>{t('agent.agentCenter.list.visibility.team')}</Select.Option>
+                <Select.Option value='enterprise' disabled>
+                  {t('agent.agentCenter.wizard.visibility.enterpriseSoon')}
+                </Select.Option>
+              </Select>
+            </label>
+            <div className='rounded-8px border border-[var(--color-border-2)] p-12px'>
+              <Text bold className='text-12px block mb-8px'>
+                {t('agent.agentCenter.builder.readiness.title')}
+              </Text>
+              <div className='flex flex-col gap-6px'>
+                {publishReadiness.map((item) => (
+                  <div key={item.key} className='flex items-center justify-between gap-8px'>
+                    <Text className='text-12px'>{t(`agent.agentCenter.builder.readiness.${item.key}`)}</Text>
+                    <Tag size='small' color={item.ready ? 'green' : 'orange'}>
+                      {item.ready
+                        ? t('agent.agentCenter.builder.readiness.ready')
+                        : t('agent.agentCenter.builder.readiness.missing')}
+                    </Tag>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <label>
+              <Text>{t('agent.agentCenter.wizard.changelog')}</Text>
+              <Input.TextArea
+                value={changelog}
+                onChange={setChangelog}
+                placeholder={t('agent.agentCenter.wizard.changelogPlaceholder')}
+                autoSize={{ minRows: 2, maxRows: 4 }}
+              />
+            </label>
+            <div className='rounded-8px border border-[var(--color-border-2)] p-12px sticky bottom-0 bg-[var(--color-bg-2)]'>
+              <Text bold className='text-12px block mb-6px'>
+                {t('agent.agentCenter.wizard.publishSummary')}
+              </Text>
+              <Text type='secondary' className='text-12px block'>
+                {name || t('agent.agentCenter.wizard.unnamed')} · {visibilityLabel[visibility]}
                 {version > 0
-                  ? t('agent.agentCenter.wizard.publishAs', { version: version + 1 })
-                  : t('agent.agentCenter.list.publish')}
-              </Button>
-            </>
-          )}
+                  ? t('agent.agentCenter.wizard.versionBump', { current: version, next: version + 1 })
+                  : t('agent.agentCenter.wizard.firstPublish')}
+              </Text>
+              <Text type='secondary' className='text-12px block mt-4px'>
+                {t('agent.agentCenter.wizard.pinSkills', {
+                  list: skillRefs.length
+                    ? skillRefs.map((sk) => sk.skill_key).join(t('agent.agentCenter.wizard.listSep'))
+                    : t('agent.agentCenter.wizard.none'),
+                })}
+              </Text>
+              <Text type='secondary' className='text-12px block'>
+                {t('agent.agentCenter.wizard.mcpReviewPrefix')}
+                {mcpPolicy === 'allowlist'
+                  ? selectedMcpIds.length
+                    ? t('agent.agentCenter.wizard.allowlistItems', { count: selectedMcpIds.length })
+                    : t('agent.agentCenter.wizard.allowlistEmptyMeans')
+                  : t(INHERIT_MCP_COPY_KEYS.option)}
+                {t('agent.agentCenter.wizard.enginePrefix')}
+                {engineLabel}
+              </Text>
+              {changelog.trim() ? (
+                <Text type='secondary' className='text-12px block mt-4px'>
+                  {t('agent.agentCenter.wizard.changelogLine', { text: changelog.trim() })}
+                </Text>
+              ) : null}
+            </div>
+          </div>
+        )}
+
+        <div className='flex justify-between mt-24px'>
+          <Button disabled={step === 0 || saving || trying} onClick={() => setStep((s) => Math.max(0, s - 1))}>
+            {t('agent.agentCenter.wizard.previous')}
+          </Button>
+          <div className='flex gap-8px'>
+            {step < STEP_KEYS.length - 1 ? (
+              <>
+                {step === 4 && (
+                  <Button loading={saving} onClick={() => void persist({ publish: false })}>
+                    {t('agent.agentCenter.wizard.saveDraftAndBack')}
+                  </Button>
+                )}
+                <Button type='primary' onClick={() => setStep((s) => Math.min(STEP_KEYS.length - 1, s + 1))}>
+                  {t('agent.agentCenter.wizard.next')}
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button loading={saving} onClick={() => void persist({ publish: false })}>
+                  {t('agent.agentCenter.wizard.saveDraft')}
+                </Button>
+                <Button type='primary' loading={saving} onClick={() => void persist({ publish: true })}>
+                  {version > 0
+                    ? t('agent.agentCenter.wizard.publishAs', { version: version + 1 })
+                    : t('agent.agentCenter.list.publish')}
+                </Button>
+              </>
+            )}
+          </div>
         </div>
       </div>
-    </div>
+    </SettingsPageWrapper>
   );
 };
 

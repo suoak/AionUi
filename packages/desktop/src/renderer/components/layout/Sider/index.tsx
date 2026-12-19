@@ -10,7 +10,6 @@ import { useThemeContext } from '@renderer/hooks/context/ThemeContext';
 import {
   SiderToolbar,
   SiderSearchEntry,
-  SiderAgentsEntry,
   SiderSkillEvolutionEntry,
   SiderUsageEntry,
   SiderInboxEntry,
@@ -204,19 +203,6 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
     }
   };
 
-  const handleAgentsClick = () => {
-    cleanupSiderTooltips();
-    blurActiveElement();
-    closePreview();
-    setIsBatchMode(false);
-    Promise.resolve(navigate('/agents')).catch((error) => {
-      console.error('Navigation failed:', error);
-    });
-    if (onSessionClick) {
-      onSessionClick();
-    }
-  };
-
   const handleSkillEvolutionClick = () => {
     cleanupSiderTooltips();
     blurActiveElement();
@@ -322,9 +308,8 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
                 onSessionClick={onSessionClick}
               />
             )}
-            {/* 3.0 IA: five primary entries — sessions (toolbar + history), tasks, agents
-                (assistants live under /agents/assistants), skills, automations
-                (scheduled + batch). Fixed area is at most six rows. */}
+            {/* 3.0 IA: four primary entries — sessions (toolbar + history), tasks, skills, automations.
+              Agent library lives under Settings. */}
             <SiderTasksBoardEntry
               isMobile={isMobile}
               isActive={isPrimaryNavActive(primaryNavEntryByKey('tasks'), pathname)}
@@ -332,13 +317,7 @@ const Sider: React.FC<SiderProps> = ({ onSessionClick, collapsed = false }) => {
               siderTooltipProps={siderTooltipProps}
               onClick={handleTasksBoardClick}
             />
-            <SiderAgentsEntry
-              isMobile={isMobile}
-              isActive={isPrimaryNavActive(primaryNavEntryByKey('agents'), pathname)}
-              collapsed={collapsed}
-              siderTooltipProps={siderTooltipProps}
-              onClick={handleAgentsClick}
-            />
+
             <SiderSkillEvolutionEntry
               isMobile={isMobile}
               isActive={isPrimaryNavActive(primaryNavEntryByKey('skills'), pathname)}

@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { agentLibraryPath } from '@renderer/pages/agent-center/agentLibraryRoutes';
 import { PRIMARY_NAV_ENTRIES } from '@renderer/components/layout/primaryNav/primaryNav';
 
 export type CommandGroup =
@@ -78,7 +79,6 @@ export type PaletteCommand = {
 const PRIMARY_NAV_TITLES: Record<(typeof PRIMARY_NAV_ENTRIES)[number]['key'], string> = {
   sessions: 'Sessions',
   tasks: 'Tasks',
-  agents: 'Agents',
   skills: 'Skills',
   automations: 'Automations',
 };
@@ -142,7 +142,7 @@ export const STATIC_PALETTE_COMMANDS: readonly PaletteCommand[] = [
     title: 'Create agent',
     titleKey: 'common.commandPalette.commands.createAgent',
     group: 'agents',
-    path: '/agents/new',
+    path: agentLibraryPath.create,
     keywords: ['new agent', 'wizard'],
   },
   {
@@ -152,7 +152,7 @@ export const STATIC_PALETTE_COMMANDS: readonly PaletteCommand[] = [
     title: 'Assistants',
     titleKey: 'settings.assistants',
     group: 'agents',
-    path: '/agents/assistants',
+    path: agentLibraryPath.assistants,
     keywords: ['assistant', 'preset', 'presets'],
   },
   {
