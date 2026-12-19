@@ -322,7 +322,12 @@
         "generic": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
         "squad_instantiate_unavailable": "Teams aus Squads zu erstellen ist derzeit nicht möglich",
         "squad_spawn_forbidden": "Squad-Teams haben eine feste Besetzung; Agenten hinzufügen ist nicht erlaubt",
-        "squad_leader_backend_unenforceable": "Das Backend des Leaders kann die Nur-Verteilen-Einschränkungen nicht erzwingen"
+        "squad_leader_backend_unenforceable": "Das Backend des Leaders kann die Nur-Verteilen-Einschränkungen nicht erzwingen",
+        "squad_blueprint_not_found": "Workflow-Blaupause nicht gefunden.",
+        "squad_blueprint_invalid_objective": "Das Workflow-Ziel muss zwischen 1 und 4000 Zeichen lang sein.",
+        "squad_blueprint_insufficient_assistants": "Nicht genügend geeignete Assistenten für diese Blaupause.",
+        "squad_work_item_provision_failed": "Task-Board-Arbeitselement konnte nicht erstellt werden.",
+        "squad_work_item_provision_unavailable": "Die automatische Erstellung von Board-Elementen ist nicht verfügbar."
       },
       "previewAction": "Vorschau & Team erstellen",
       "preview": {
@@ -351,6 +356,58 @@
           "member": "Das Backend {{backend}} kann die nativen Sub-Agent-Tools dieses Mitglieds nicht entfernen; das Erzeugungsverbot stützt sich nur auf den Prompt."
         },
         "leaderUnenforceableNamed": "{{name}} läuft auf {{backend}} und kann die Nur-Verteilen-Einschränkungen des Leaders nicht erzwingen"
+      },
+      "savedTemplatesTitle": "Gespeicherte Squad-Vorlagen",
+      "blueprints": {
+        "title": "Enterprise-Workflow-Blaupausen",
+        "description": "Ausführbare Multi-Agent-Vorlagen mit Live-Bereitschaftsprüfung gegen Ihre Assistenten.",
+        "loading": "Workflow-Blaupausen werden geladen…",
+        "empty": "Keine Blaupausen in dieser Kategorie.",
+        "unavailableTitle": "Workflow-Blaupausen nicht verfügbar",
+        "unavailableDescription": "Die verbundene Core-Version unterstützt die Blaupausen-API noch nicht.",
+        "categories": {
+          "all": "Alle",
+          "engineering": "Entwicklung",
+          "quality": "Qualität",
+          "operations": "Betrieb",
+          "release": "Veröffentlichung"
+        },
+        "readiness": {
+          "ready": "Bereit",
+          "fallback": "Fallback-Modus",
+          "missing": "{{count}} Assistent(en) fehlen"
+        },
+        "fallbackDetail": "Kein erzwingbares Route-Only-Backend verfügbar; Start erfolgt im Modus route_and_work.",
+        "rolesHeading": "Rollen ({{count}})",
+        "leaderRole": "Leitung",
+        "unassigned": "Nicht zugewiesen",
+        "tasksHeading": "Start-Aufgaben-DAG ({{count}})",
+        "moreTasks": "+{{count}} weitere Aufgabe(n)…",
+        "dependsOn": "Abhängig von: {{deps}}",
+        "summaryCounts": "{{roles}} Rollen · {{tasks}} Startaufgaben",
+        "launchAction": "Workflow starten",
+        "saveTemplateAction": "Als Squad-Vorlage speichern",
+        "savedAsTemplate": "Als Squad-Vorlage „{{name}}“ gespeichert",
+        "viewDetails": "Einzelheiten",
+        "detailTitle": "Blaupausen-Details",
+        "missingTooltip": "Es werden {{count}} weitere geeignete Assistenten benötigt",
+        "launch": {
+          "title": "Workflow starten · {{name}}",
+          "confirm": "Jetzt starten",
+          "goalLabel": "Workflow-Ziel",
+          "goalPlaceholder": "Beschreiben Sie Ziel, Umfang und Abnahmekriterien…",
+          "runTitleLabel": "Titel (optional)",
+          "runTitlePlaceholder": "Standard: „{{name}}: <Ziel>“",
+          "workspaceLabel": "Arbeitsverzeichnis (optional)",
+          "workspacePlaceholder": "Gemeinsames Arbeitsverzeichnis eingeben oder wählen",
+          "workspaceDefaultHint": "Mit dem aktuellen Arbeitsverzeichnis vorausgefüllt.",
+          "browse": "Durchsuchen",
+          "notesLabel": "Hinweise (optional)",
+          "notesPlaceholder": "Optionale Randbedingungen, Branch oder Links…",
+          "provisionHint": "Erstellt ein Team, verknüpft ein Board-Element und legt {{count}} Startaufgaben an.",
+          "launched": "Team „{{team}}“ mit {{tasks}} Startaufgaben gestartet",
+          "launchedWithWorkItem": "Team „{{team}}“ gestartet, Board-Element verknüpft und {{tasks}} Aufgaben angelegt"
+        }
       }
     },
     "empty": {

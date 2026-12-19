@@ -11,7 +11,9 @@ import {
   SQUAD_MAX_PARALLEL,
   SQUAD_NAME_MAX,
   SQUAD_ROLE_DESCRIPTION_MAX,
+  SQUAD_BLUEPRINT_OBJECTIVE_MAX,
   SQUAD_ROLE_TITLE_MAX,
+  type SquadBlueprint,
   type SquadPreview,
   type SquadTemplate,
   type SquadTemplateInput,
@@ -37,6 +39,11 @@ const KNOWN_ERRORS = new Set([
   'squad_instantiate_unavailable',
   'squad_spawn_forbidden',
   'squad_leader_backend_unenforceable',
+  'squad_blueprint_not_found',
+  'squad_blueprint_invalid_objective',
+  'squad_blueprint_insufficient_assistants',
+  'squad_work_item_provision_failed',
+  'squad_work_item_provision_unavailable',
 ]);
 
 /** Squad routes put the specific reason in `code`; fall back to the `code:` message prefix. */
@@ -149,3 +156,46 @@ export const squadPreviewBlockers = (preview: SquadPreview): SquadBlockerView[] 
     const p = preview.participants.find((x) => x.assistant_id === b.assistant_id);
     return { key, assistantName: p?.assistant.name || b.assistant_id };
   });
+
+// ---------------------------------------------------------------------------
+// Enterprise Squad workflow blueprints helpers
+// ---------------------------------------------------------------------------
+
+export type SquadBlueprintReadiness = 'ready' | 'fallback' | 'missing';
+
+/**
+ * Older Core builds without #332 return 404 or 501 for /api/squads/blueprints.
+ * Treat those as a calm unavailable state instead of a hard error.
+ */
+export const isSquadBlueprintsUnavailable = (error: unknown): boolean =>
+  isBackendHttpError(error) && (error.status === 404 || error.status === 501);
+
+/** Live readiness state derived directly from Core's resolved SquadBlueprint. */
+export const squadBlueprintReadiness = (blueprint: SquadBlueprint): SquadBlueprintReadiness => {
+  if (!blueprint.ready || blueprint.missing_assistants > 0) return 'missing';
+  if (blueprint.suggested_leader_mode !== blueprint.recommended_leader_mode) return 'fallback';
+  return 'ready';
+};
+
+/** Combine required goal with optional notes into Core's objective field (1..=4000 chars). */
+export const composeBlueprintObjective = (goal: string, notes?: string): string => {
+  const trimmedGoal = goal.trim();
+  const trimmedNotes = (notes ?? '').trim();
+  if (!trimmedGoal) return '';
+  if (!trimmedNotes) return trimmedGoal;
+  return `${trimmedGoal}\n\n${trimmedNotes}`;
+};
+
+export const isValidBlueprintObjective = (objective: string): boolean => {
+  const trimmed = objective.trim();
+  return trimmed.length > 0 && trimmed.length <= SQUAD_BLUEPRINT_OBJECTIVE_MAX;
+};
+
+/** Resolve an assistant id to its display name when the catalog is loaded. */
+export const resolveAssistantLabel = (
+  assistantId: string | null | undefined,
+  assistantNames: ReadonlyMap<string, string>
+): string | null => {
+  if (!assistantId) return null;
+  return assistantNames.get(assistantId) ?? assistantId;
+};

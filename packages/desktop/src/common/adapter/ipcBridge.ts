@@ -263,6 +263,9 @@ import type { Theme } from '@/common/theme/types';
 import type { AttachFolderRequest, ProjectDetailDto, ProjectEntryDto } from '@/common/types/project';
 import type { ChatFileRef, ContentEncoding } from '@/common/types/chatFile';
 import type {
+  SquadBlueprint,
+  SquadBlueprintCreateInput,
+  SquadBlueprintLaunchInput,
   SquadInstantiateInput,
   SquadPreview,
   SquadTemplate,
@@ -4136,6 +4139,37 @@ export const squads = {
       work_item_id: res.work_item_id ?? null,
       // M8 Q12 (aioncore ≥ #201): the work item's shared worktree, when one is used.
       worktree: res.worktree ?? null,
+    })
+  ),
+  // Enterprise Squad workflow blueprints (aioncore #332)
+  listBlueprints: httpGet<SquadBlueprint[], void>('/api/squads/blueprints'),
+  getBlueprint: httpGet<SquadBlueprint, { id: string }>((p) => `/api/squads/blueprints/${encodeURIComponent(p.id)}`),
+  createFromBlueprint: httpPost<SquadTemplate, { id: string; input?: SquadBlueprintCreateInput }>(
+    (p) => `/api/squads/blueprints/${encodeURIComponent(p.id)}/create`,
+    (p) => p.input ?? {}
+  ),
+  launchBlueprint: withResponseMap(
+    httpPost<
+      {
+        blueprint_id: string;
+        squad_template: SquadTemplate;
+        work_item_id?: string;
+        team: unknown;
+        worktree?: SquadWorkItemWorktree;
+        seeded_tasks?: ITeamTaskItem[];
+      },
+      { id: string; input: SquadBlueprintLaunchInput }
+    >(
+      (p) => `/api/squads/blueprints/${encodeURIComponent(p.id)}/launch`,
+      (p) => p.input
+    ),
+    (res) => ({
+      blueprint_id: res.blueprint_id,
+      squad_template: res.squad_template,
+      work_item_id: res.work_item_id ?? null,
+      team: fromBackendTeam(res.team),
+      worktree: res.worktree ?? null,
+      seeded_tasks: Array.isArray(res.seeded_tasks) ? res.seeded_tasks : [],
     })
   ),
 };
