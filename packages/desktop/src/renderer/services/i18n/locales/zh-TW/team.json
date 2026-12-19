@@ -179,6 +179,21 @@
       "continuationFailed": {
         "title": "Leader 續接失敗",
         "description": "{{leader}} 達到上下文上限且無法自動恢復。為避免重試循環，續接已停止。請檢查任務看板，並傳送更簡短的後續訊息或重設工作階段。"
+      },
+      "proactiveCompact": {
+        "title": "Leader 上下文已壓縮",
+        "description": "{{leader}} 在喚醒前主動壓縮了上下文，以避免溢位。Leader 將繼續正常運作。",
+        "usage": "壓縮前上下文使用量：約 {{percent}}%。"
+      },
+      "overflowCompactReplay": {
+        "title": "Leader 上下文已壓縮並重播喚醒",
+        "description": "{{leader}} 達到上下文上限，已壓縮對話並重播本次喚醒回合。Leader 已自動復原。"
+      },
+      "mailboxDeferred": {
+        "title": "Leader 信箱訊息已延後",
+        "description": "{{leader}} 本輪只處理了部分信箱訊息。較早或多餘的訊息保留未讀，將在下次喚醒時投遞。",
+        "delivered": "本輪已投遞：{{count}} 則",
+        "deferred": "延後至下次喚醒：{{count}} 則"
       }
     },
     "delivery": {

@@ -7,7 +7,7 @@
 import type { I18nKey } from '@/renderer/services/i18n/i18n-keys';
 
 /**
- * Parsers for the team resilience notices Core writes (AionCore #330 / #336).
+ * Parsers for the team resilience notices Core writes (AionCore #330 / #336 / #338).
  *
  * Core emits plain text, so the UI matches its exact wording:
  * - Leader conversation system bubbles (sender `team_system`) and linked work-item
@@ -15,13 +15,22 @@ import type { I18nKey } from '@/renderer/services/i18n/i18n-keys';
  *   - `[Leader Truncation Warning] {leader} reached the output token limit (max_tokens) ...`
  *   - `[Host-Side Continuation] {leader} ({backend}) hit a context limit ... ({n} active task(s), {m} team member(s)) ...`
  *   - `[Host-Side Continuation Failed] {leader} ({backend}) hit a context limit and could not recover automatically ({reason}). ...`
+ *   - `[Leader Context Compacted] {leader} ({backend}) proactively compacted context before wake (~{pct}% usage) to prevent overflow.`
+ *   - `[Leader Context Compacted] {leader} ({backend}) hit a context limit, compacted the conversation, and replayed the wake turn.`
+ *   - `[Leader Mailbox Deferred] {leader} received {delivered} message(s) this turn and deferred {deferred} older/excess message(s) to the next wake.`
  * - Linked work-item agent comments for teammate delivery failures, which start with
  *   the Chinese marker below followed by `成员：` / `原因：` / optional `消息：` / `结果：` lines.
  *
  * Anything that does not match exactly is left untouched and rendered as before.
  */
 
-export type LeaderResilienceKind = 'truncation' | 'continuation' | 'continuationFailed';
+export type LeaderResilienceKind =
+  | 'truncation'
+  | 'continuation'
+  | 'continuationFailed'
+  | 'proactiveCompact'
+  | 'overflowCompactReplay'
+  | 'mailboxDeferred';
 
 export type LeaderResilienceNotice = {
   kind: LeaderResilienceKind;
@@ -32,6 +41,12 @@ export type LeaderResilienceNotice = {
   memberCount: number | null;
   /** Failure reason Core reported, only present on `continuationFailed`. */
   reason: string | null;
+  /** Context usage percent Core reported, only present on `proactiveCompact`. */
+  usagePercent: number | null;
+  /** Messages the leader received this turn, only present on `mailboxDeferred`. */
+  deliveredCount: number | null;
+  /** Older/excess messages deferred to the next wake, only present on `mailboxDeferred`. */
+  deferredCount: number | null;
   /** The original Core text, shown verbatim under "technical details". */
   raw: string;
 };
@@ -39,6 +54,8 @@ export type LeaderResilienceNotice = {
 export const LEADER_TRUNCATION_PREFIX = '[Leader Truncation Warning] ';
 export const LEADER_CONTINUATION_PREFIX = '[Host-Side Continuation] ';
 export const LEADER_CONTINUATION_FAILED_PREFIX = '[Host-Side Continuation Failed] ';
+export const LEADER_CONTEXT_COMPACTED_PREFIX = '[Leader Context Compacted] ';
+export const LEADER_MAILBOX_DEFERRED_PREFIX = '[Leader Mailbox Deferred] ';
 
 const TRUNCATION_RE =
   /^\[Leader Truncation Warning\] (.+?) reached the output token limit \(max_tokens\) before producing an actionable reply or tool call\./;
@@ -46,10 +63,63 @@ const CONTINUATION_RE =
   /^\[Host-Side Continuation\] (.+?) \((.+?)\) hit a context limit on a non-compactable backend and rolled over to a fresh session\.(?: Durable team state was preserved outside the transcript \((\d+) active task\(s\), (\d+) team member\(s\)\))?/;
 const CONTINUATION_FAILED_RE =
   /^\[Host-Side Continuation Failed\] (.+?) \((.+?)\) hit a context limit and could not recover automatically \(([\s\S]*?)\)\. Host-side continuation failed closed/;
+const PROACTIVE_COMPACT_RE =
+  /^\[Leader Context Compacted\] (.+?) \((.+?)\) proactively compacted context before wake \(~(\d+)% usage\) to prevent overflow\.$/;
+const OVERFLOW_COMPACT_REPLAY_RE =
+  /^\[Leader Context Compacted\] (.+?) \((.+?)\) hit a context limit, compacted the conversation, and replayed the wake turn\.$/;
+const MAILBOX_DEFERRED_RE =
+  /^\[Leader Mailbox Deferred\] (.+?) received (\d+) message\(s\) this turn and deferred (\d+) older\/excess message\(s\) to the next wake\.$/;
 
 export const parseLeaderResilienceNotice = (content: unknown): LeaderResilienceNotice | null => {
   if (typeof content !== 'string') return null;
   const text = content.trim();
+  if (text.startsWith(LEADER_CONTEXT_COMPACTED_PREFIX)) {
+    const proactive = PROACTIVE_COMPACT_RE.exec(text);
+    if (proactive) {
+      return {
+        kind: 'proactiveCompact',
+        leaderName: proactive[1],
+        backend: proactive[2],
+        activeTaskCount: null,
+        memberCount: null,
+        reason: null,
+        usagePercent: Number(proactive[3]),
+        deliveredCount: null,
+        deferredCount: null,
+        raw: text,
+      };
+    }
+    const replay = OVERFLOW_COMPACT_REPLAY_RE.exec(text);
+    if (!replay) return null;
+    return {
+      kind: 'overflowCompactReplay',
+      leaderName: replay[1],
+      backend: replay[2],
+      activeTaskCount: null,
+      memberCount: null,
+      reason: null,
+      usagePercent: null,
+      deliveredCount: null,
+      deferredCount: null,
+      raw: text,
+    };
+  }
+  if (text.startsWith(LEADER_MAILBOX_DEFERRED_PREFIX)) {
+    const match = MAILBOX_DEFERRED_RE.exec(text);
+    if (!match) return null;
+    return {
+      kind: 'mailboxDeferred',
+      leaderName: match[1],
+      backend: null,
+      activeTaskCount: null,
+      memberCount: null,
+      reason: null,
+      usagePercent: null,
+      deliveredCount: Number(match[2]),
+      deferredCount: Number(match[3]),
+      raw: text,
+    };
+  }
   if (text.startsWith(LEADER_CONTINUATION_FAILED_PREFIX)) {
     const match = CONTINUATION_FAILED_RE.exec(text);
     if (!match) return null;
@@ -60,6 +130,9 @@ export const parseLeaderResilienceNotice = (content: unknown): LeaderResilienceN
       activeTaskCount: null,
       memberCount: null,
       reason: match[3].trim() || null,
+      usagePercent: null,
+      deliveredCount: null,
+      deferredCount: null,
       raw: text,
     };
   }
@@ -73,6 +146,9 @@ export const parseLeaderResilienceNotice = (content: unknown): LeaderResilienceN
       activeTaskCount: match[3] !== undefined ? Number(match[3]) : null,
       memberCount: match[4] !== undefined ? Number(match[4]) : null,
       reason: null,
+      usagePercent: null,
+      deliveredCount: null,
+      deferredCount: null,
       raw: text,
     };
   }
@@ -86,6 +162,9 @@ export const parseLeaderResilienceNotice = (content: unknown): LeaderResilienceN
       activeTaskCount: null,
       memberCount: null,
       reason: null,
+      usagePercent: null,
+      deliveredCount: null,
+      deferredCount: null,
       raw: text,
     };
   }
@@ -208,12 +287,18 @@ export const LEADER_RESILIENCE_TITLE_KEYS: Record<LeaderResilienceKind, I18nKey>
   truncation: 'team.resilience.leader.truncation.title',
   continuation: 'team.resilience.leader.continuation.title',
   continuationFailed: 'team.resilience.leader.continuationFailed.title',
+  proactiveCompact: 'team.resilience.leader.proactiveCompact.title',
+  overflowCompactReplay: 'team.resilience.leader.overflowCompactReplay.title',
+  mailboxDeferred: 'team.resilience.leader.mailboxDeferred.title',
 };
 
 export const LEADER_RESILIENCE_DESCRIPTION_KEYS: Record<LeaderResilienceKind, I18nKey> = {
   truncation: 'team.resilience.leader.truncation.description',
   continuation: 'team.resilience.leader.continuation.description',
   continuationFailed: 'team.resilience.leader.continuationFailed.description',
+  proactiveCompact: 'team.resilience.leader.proactiveCompact.description',
+  overflowCompactReplay: 'team.resilience.leader.overflowCompactReplay.description',
+  mailboxDeferred: 'team.resilience.leader.mailboxDeferred.description',
 };
 
 /** Localized reason keys for the known Core delivery failure classifications. */

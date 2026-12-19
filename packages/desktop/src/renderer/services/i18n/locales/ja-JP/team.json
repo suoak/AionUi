@@ -179,6 +179,21 @@
       "continuationFailed": {
         "title": "Leader セッションの引き継ぎに失敗しました",
         "description": "{{leader}} はコンテキスト上限に達し、自動的に復旧できませんでした。再試行ループを防ぐため引き継ぎは停止されました。タスクボードを確認し、より短いフォローアップを送信するかセッションをリセットしてください。"
+      },
+      "proactiveCompact": {
+        "title": "Leader のコンテキストを圧縮しました",
+        "description": "{{leader}} はオーバーフローを防ぐため、ウェイク前にコンテキストを事前に圧縮しました。Leader は通常どおり続行します。",
+        "usage": "圧縮前のコンテキスト使用率：約 {{percent}}%。"
+      },
+      "overflowCompactReplay": {
+        "title": "Leader のコンテキストを圧縮し、ウェイクを再実行しました",
+        "description": "{{leader}} はコンテキスト上限に達したため、会話を圧縮してウェイクターンを再実行しました。Leader は自動的に復旧しました。"
+      },
+      "mailboxDeferred": {
+        "title": "Leader のメールボックスのメッセージを繰り越しました",
+        "description": "{{leader}} はこのターンでメールボックスの一部のみを処理しました。古い、または超過したメッセージは未読のまま保持され、次回のウェイクで配信されます。",
+        "delivered": "このターンで配信：{{count}} 件",
+        "deferred": "次回のウェイクへ繰り越し：{{count}} 件"
       }
     },
     "delivery": {

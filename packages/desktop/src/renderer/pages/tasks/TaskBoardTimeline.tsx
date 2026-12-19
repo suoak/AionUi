@@ -223,7 +223,7 @@ const TaskBoardTimeline: React.FC<TaskBoardTimelineProps> = ({ taskId, refreshKe
       .finally(() => setSavingEdit(false));
   };
 
-  // Core #330 / #336 write teammate delivery failures and leader resilience notices as agent comments.
+  // Core #330 / #336 / #338 write teammate delivery failures and leader resilience notices as agent comments.
   const resilienceOf = (entry: TaskComment): React.ReactNode => {
     if (entry.kind !== 'comment' || entry.author_kind !== 'agent') return null;
     const failure = parseMemberDeliveryFailure(entry.body);

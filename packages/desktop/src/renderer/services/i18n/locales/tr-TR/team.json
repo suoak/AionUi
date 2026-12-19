@@ -179,6 +179,21 @@
       "continuationFailed": {
         "title": "Lider oturumu sürdürülemedi",
         "description": "{{leader}} bir bağlam sınırına ulaştı ve otomatik olarak kurtarılamadı. Yeniden deneme döngüsünü önlemek için sürdürme durduruldu. Görev panosunu inceleyin ve daha kısa bir takip mesajı gönderin ya da oturumu sıfırlayın."
+      },
+      "proactiveCompact": {
+        "title": "Lider bağlamı sıkıştırıldı",
+        "description": "{{leader}}, taşmayı önlemek için uyandırmadan önce bağlamını proaktif olarak sıkıştırdı. Lider normal şekilde devam ediyor.",
+        "usage": "Sıkıştırmadan önceki bağlam kullanımı: yaklaşık %{{percent}}."
+      },
+      "overflowCompactReplay": {
+        "title": "Lider bağlamı sıkıştırıldı ve uyandırma yeniden oynatıldı",
+        "description": "{{leader}} bir bağlam sınırına ulaştı, konuşmayı sıkıştırdı ve uyandırma turunu yeniden oynattı. Lider otomatik olarak kurtarıldı."
+      },
+      "mailboxDeferred": {
+        "title": "Lider posta kutusu iletileri ertelendi",
+        "description": "{{leader}} bu turda posta kutusunun yalnızca bir kısmını işledi. Eski veya fazla iletiler okunmamış olarak kalır ve bir sonraki uyandırmada teslim edilir.",
+        "delivered": "Bu turda teslim edilen: {{count}}",
+        "deferred": "Sonraki uyandırmaya ertelenen: {{count}}"
       }
     },
     "delivery": {

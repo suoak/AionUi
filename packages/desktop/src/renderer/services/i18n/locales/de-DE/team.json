@@ -179,6 +179,21 @@
       "continuationFailed": {
         "title": "Fortsetzung der Leader-Sitzung fehlgeschlagen",
         "description": "{{leader}} hat ein Kontextlimit erreicht und konnte sich nicht automatisch erholen. Die Fortsetzung wurde beendet, um eine Wiederholungsschleife zu verhindern. Prüfen Sie das Aufgabenboard und senden Sie eine kürzere Folgenachricht oder setzen Sie die Sitzung zurück."
+      },
+      "proactiveCompact": {
+        "title": "Leader-Kontext komprimiert",
+        "description": "{{leader}} hat den Kontext vor dem Aufwecken proaktiv komprimiert, um einen Überlauf zu verhindern. Der Leader arbeitet normal weiter.",
+        "usage": "Kontextnutzung vor der Komprimierung: etwa {{percent}} %."
+      },
+      "overflowCompactReplay": {
+        "title": "Leader-Kontext komprimiert und Aufwecken wiederholt",
+        "description": "{{leader}} hat ein Kontextlimit erreicht, die Unterhaltung komprimiert und den Aufweck-Turn wiederholt. Der Leader hat sich automatisch erholt."
+      },
+      "mailboxDeferred": {
+        "title": "Nachrichten im Leader-Postfach zurückgestellt",
+        "description": "{{leader}} hat in diesem Turn nur einen Teil des Postfachs verarbeitet. Ältere oder überzählige Nachrichten bleiben ungelesen und werden beim nächsten Aufwecken zugestellt.",
+        "delivered": "In diesem Turn zugestellt: {{count}}",
+        "deferred": "Auf das nächste Aufwecken zurückgestellt: {{count}}"
       }
     },
     "delivery": {

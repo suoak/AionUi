@@ -179,6 +179,21 @@
       "continuationFailed": {
         "title": "Leader 세션 이어가기에 실패했습니다",
         "description": "{{leader}}이(가) 컨텍스트 한도에 도달했으며 자동으로 복구하지 못했습니다. 재시도 반복을 막기 위해 이어가기가 중단되었습니다. 작업 보드를 확인하고 더 짧은 후속 메시지를 보내거나 세션을 재설정하세요."
+      },
+      "proactiveCompact": {
+        "title": "Leader 컨텍스트를 압축했습니다",
+        "description": "{{leader}}이(가) 오버플로를 방지하기 위해 웨이크 전에 컨텍스트를 미리 압축했습니다. Leader는 정상적으로 계속 진행합니다.",
+        "usage": "압축 전 컨텍스트 사용량: 약 {{percent}}%."
+      },
+      "overflowCompactReplay": {
+        "title": "Leader 컨텍스트를 압축하고 웨이크를 다시 실행했습니다",
+        "description": "{{leader}}이(가) 컨텍스트 한도에 도달하여 대화를 압축하고 웨이크 턴을 다시 실행했습니다. Leader가 자동으로 복구되었습니다."
+      },
+      "mailboxDeferred": {
+        "title": "Leader 메일함 메시지가 연기되었습니다",
+        "description": "{{leader}}이(가) 이번 턴에 메일함의 일부만 처리했습니다. 오래되었거나 초과된 메시지는 읽지 않은 상태로 유지되며 다음 웨이크에서 전달됩니다.",
+        "delivered": "이번 턴에 전달됨: {{count}}건",
+        "deferred": "다음 웨이크로 연기됨: {{count}}건"
       }
     },
     "delivery": {
