@@ -399,7 +399,27 @@
     "usageTooltip": "Открыть использование",
     "updateReady": "Обновление готово {{version}}",
     "commandPalette": "Палитра команд",
-    "commandPaletteWithKeys": "Поиск и команды ({{keys}})"
+    "commandPaletteWithKeys": "Поиск и команды ({{keys}})",
+    "providerAccounts": {
+      "title": "Аккаунты ИИ-провайдеров",
+      "tooltip": "Аккаунты ИИ-провайдеров и квоты",
+      "usedPercent": "Использовано {{percent}}%",
+      "activeCount": "Активных: {{count}}",
+      "active": "Активен",
+      "noActive": "Нет активного аккаунта",
+      "quotaWindow": "Окно квоты",
+      "resetsAt": "Сброс {{time}}",
+      "quotaUnavailable": "Квота недоступна",
+      "credits": "Кредиты",
+      "unlimited": "Без ограничений",
+      "switch": "Переключить",
+      "refresh": "Обновить квоты",
+      "manage": "Управление аккаунтами",
+      "switched": "Переключено на «{{label}}» (применяется к новым сеансам)",
+      "switchedRestart": "Переключено на «{{label}}». Выполняющиеся сеансы нужно перезапустить, чтобы использовать его.",
+      "switchFailed": "Не удалось переключить аккаунт",
+      "refreshFailed": "Не удалось обновить некоторые квоты"
+    }
   },
   "newMenu": {
     "more": "Другие способы начать",

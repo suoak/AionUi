@@ -14,6 +14,7 @@ import { KeyHint, StatusGlyph } from '@/renderer/components/design';
 import { useNeedsYou } from '@/renderer/hooks/system/needsYou/needsYouStore';
 import { useConversationRunCounts } from '@/renderer/pages/conversation/GroupedHistory/hooks/useConversationListSync';
 import StatusBarItem from './StatusBarItem';
+import StatusBarProviderAccountsPill from './StatusBarProviderAccountsPill';
 import { useHostSignal, useTodayTokens, useUpdateReady } from './useStatusBarSignals';
 
 const ICON_PROPS = { theme: 'outline', size: 12, fill: 'currentColor', strokeWidth: 3 } as const;
@@ -75,6 +76,7 @@ const StatusBar: React.FC = () => {
         </StatusBarItem>
       )}
       <span className='flex-1' />
+      <StatusBarProviderAccountsPill />
       <StatusBarItem
         testId='status-bar-usage'
         tooltip={t('common.statusBar.usageTooltip')}

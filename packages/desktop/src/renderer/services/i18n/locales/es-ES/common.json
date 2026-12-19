@@ -397,7 +397,27 @@
     "usageTooltip": "Ver uso",
     "updateReady": "Actualización lista {{version}}",
     "commandPalette": "Paleta de comandos",
-    "commandPaletteWithKeys": "Buscar y comandos ({{keys}})"
+    "commandPaletteWithKeys": "Buscar y comandos ({{keys}})",
+    "providerAccounts": {
+      "title": "Cuentas de proveedores de IA",
+      "tooltip": "Cuentas de proveedores de IA y cuota",
+      "usedPercent": "{{percent}} % usado",
+      "activeCount": "{{count}} activa(s)",
+      "active": "Activa",
+      "noActive": "Sin cuenta activa",
+      "quotaWindow": "Ventana de cuota",
+      "resetsAt": "Se restablece {{time}}",
+      "quotaUnavailable": "Cuota no disponible",
+      "credits": "Créditos",
+      "unlimited": "Ilimitado",
+      "switch": "Cambiar",
+      "refresh": "Actualizar cuotas",
+      "manage": "Gestionar cuentas",
+      "switched": "Se cambió a \"{{label}}\" (se aplica a sesiones nuevas)",
+      "switchedRestart": "Se cambió a \"{{label}}\". Las sesiones en curso deben reiniciarse para usarla.",
+      "switchFailed": "No se pudo cambiar la cuenta",
+      "refreshFailed": "No se pudieron actualizar algunas cuotas"
+    }
   },
   "newMenu": {
     "more": "Más formas de empezar",

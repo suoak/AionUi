@@ -397,7 +397,27 @@
     "usageTooltip": "Ver uso",
     "updateReady": "Atualização pronta {{version}}",
     "commandPalette": "Paleta de comandos",
-    "commandPaletteWithKeys": "Busca e comandos ({{keys}})"
+    "commandPaletteWithKeys": "Busca e comandos ({{keys}})",
+    "providerAccounts": {
+      "title": "Contas de provedores de IA",
+      "tooltip": "Contas de provedores de IA e cota",
+      "usedPercent": "{{percent}}% usado",
+      "activeCount": "{{count}} ativa(s)",
+      "active": "Ativa",
+      "noActive": "Nenhuma conta ativa",
+      "quotaWindow": "Janela de cota",
+      "resetsAt": "Redefine em {{time}}",
+      "quotaUnavailable": "Cota indisponível",
+      "credits": "Créditos",
+      "unlimited": "Ilimitado",
+      "switch": "Alternar",
+      "refresh": "Atualizar cotas",
+      "manage": "Gerenciar contas",
+      "switched": "Alternado para \"{{label}}\" (aplica-se a novas sessões)",
+      "switchedRestart": "Alternado para \"{{label}}\". Sessões em execução precisam ser reiniciadas para usá-la.",
+      "switchFailed": "Falha ao alternar a conta",
+      "refreshFailed": "Não foi possível atualizar algumas cotas"
+    }
   },
   "newMenu": {
     "more": "Mais formas de começar",

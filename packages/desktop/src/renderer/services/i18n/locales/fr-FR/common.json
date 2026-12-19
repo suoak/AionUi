@@ -397,7 +397,27 @@
     "usageTooltip": "Voir l’utilisation",
     "updateReady": "Mise à jour prête {{version}}",
     "commandPalette": "Palette de commandes",
-    "commandPaletteWithKeys": "Recherche et commandes ({{keys}})"
+    "commandPaletteWithKeys": "Recherche et commandes ({{keys}})",
+    "providerAccounts": {
+      "title": "Comptes de fournisseurs d’IA",
+      "tooltip": "Comptes de fournisseurs d’IA et quota",
+      "usedPercent": "{{percent}} % utilisé",
+      "activeCount": "{{count}} actif(s)",
+      "active": "Actif",
+      "noActive": "Aucun compte actif",
+      "quotaWindow": "Fenêtre de quota",
+      "resetsAt": "Réinitialisation {{time}}",
+      "quotaUnavailable": "Quota indisponible",
+      "credits": "Crédits",
+      "unlimited": "Illimité",
+      "switch": "Basculer",
+      "refresh": "Actualiser les quotas",
+      "manage": "Gérer les comptes",
+      "switched": "Basculé vers « {{label}} » (s’applique aux nouvelles sessions)",
+      "switchedRestart": "Basculé vers « {{label}} ». Les sessions en cours doivent être redémarrées pour l’utiliser.",
+      "switchFailed": "Échec du changement de compte",
+      "refreshFailed": "Certains quotas n’ont pas pu être actualisés"
+    }
   },
   "newMenu": {
     "more": "Autres façons de commencer",

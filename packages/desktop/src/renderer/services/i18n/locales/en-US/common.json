@@ -397,7 +397,27 @@
     "usageTooltip": "View usage",
     "updateReady": "Update ready {{version}}",
     "commandPalette": "Command palette",
-    "commandPaletteWithKeys": "Search and commands ({{keys}})"
+    "commandPaletteWithKeys": "Search and commands ({{keys}})",
+    "providerAccounts": {
+      "title": "AI provider accounts",
+      "tooltip": "AI provider accounts and quota",
+      "usedPercent": "{{percent}}% used",
+      "activeCount": "{{count}} active",
+      "active": "Active",
+      "noActive": "No active account",
+      "quotaWindow": "Quota window",
+      "resetsAt": "Resets {{time}}",
+      "quotaUnavailable": "Quota unavailable",
+      "credits": "Credits",
+      "unlimited": "Unlimited",
+      "switch": "Switch",
+      "refresh": "Refresh quotas",
+      "manage": "Manage accounts",
+      "switched": "Switched to \"{{label}}\" (applies to new sessions)",
+      "switchedRestart": "Switched to \"{{label}}\". Running sessions must be restarted to use it.",
+      "switchFailed": "Failed to switch account",
+      "refreshFailed": "Some quotas could not be refreshed"
+    }
   },
   "newMenu": {
     "more": "More ways to start",

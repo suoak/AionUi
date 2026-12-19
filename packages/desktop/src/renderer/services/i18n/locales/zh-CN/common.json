@@ -397,7 +397,27 @@
     "usageTooltip": "查看用量",
     "updateReady": "更新可用 {{version}}",
     "commandPalette": "命令面板",
-    "commandPaletteWithKeys": "搜索与命令（{{keys}}）"
+    "commandPaletteWithKeys": "搜索与命令（{{keys}}）",
+    "providerAccounts": {
+      "title": "AI 提供商账号",
+      "tooltip": "AI 提供商账号与额度",
+      "usedPercent": "已用 {{percent}}%",
+      "activeCount": "{{count}} 个使用中",
+      "active": "使用中",
+      "noActive": "无使用中的账号",
+      "quotaWindow": "额度窗口",
+      "resetsAt": "{{time}} 重置",
+      "quotaUnavailable": "额度不可用",
+      "credits": "积分",
+      "unlimited": "不限量",
+      "switch": "切换",
+      "refresh": "刷新额度",
+      "manage": "管理账号",
+      "switched": "已切换到“{{label}}”（对新会话生效）",
+      "switchedRestart": "已切换到“{{label}}”。运行中的会话需要重启后才会使用它。",
+      "switchFailed": "切换账号失败",
+      "refreshFailed": "部分额度刷新失败"
+    }
   },
   "newMenu": {
     "more": "更多新建选项",

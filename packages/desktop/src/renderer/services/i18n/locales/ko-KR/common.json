@@ -397,7 +397,27 @@
     "usageTooltip": "사용량 보기",
     "updateReady": "업데이트 준비됨 {{version}}",
     "commandPalette": "명령 팔레트",
-    "commandPaletteWithKeys": "검색 및 명령 ({{keys}})"
+    "commandPaletteWithKeys": "검색 및 명령 ({{keys}})",
+    "providerAccounts": {
+      "title": "AI 제공자 계정",
+      "tooltip": "AI 제공자 계정 및 할당량",
+      "usedPercent": "{{percent}}% 사용",
+      "activeCount": "{{count}}개 사용 중",
+      "active": "사용 중",
+      "noActive": "사용 중인 계정 없음",
+      "quotaWindow": "할당량 기간",
+      "resetsAt": "{{time}} 재설정",
+      "quotaUnavailable": "할당량 정보 없음",
+      "credits": "크레딧",
+      "unlimited": "무제한",
+      "switch": "전환",
+      "refresh": "할당량 새로 고침",
+      "manage": "계정 관리",
+      "switched": "\"{{label}}\"(으)로 전환했습니다(새 세션에 적용)",
+      "switchedRestart": "\"{{label}}\"(으)로 전환했습니다. 실행 중인 세션에서 사용하려면 다시 시작해야 합니다.",
+      "switchFailed": "계정 전환 실패",
+      "refreshFailed": "일부 할당량을 새로 고치지 못했습니다"
+    }
   },
   "newMenu": {
     "more": "더 많은 새로 만들기",
