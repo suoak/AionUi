@@ -158,5 +158,41 @@
     }
   },
   "interruptAndSend": "中斷並傳送",
-  "interruptAgentFailed": "中斷成員失敗，請再試一次。"
+  "interruptAgentFailed": "中斷成員失敗，請再試一次。",
+  "resilience": {
+    "showDetails": "顯示技術詳情",
+    "hideDetails": "隱藏技術詳情",
+    "leaderLabel": "Leader：{{leader}}",
+    "reasonLabel": "原因：",
+    "headerPill": "Leader 健康狀態：{{status}}",
+    "headerTitle": "最近一次 Leader 韌性提示",
+    "leader": {
+      "truncation": {
+        "title": "Leader 輸出被截斷",
+        "description": "{{leader}} 在給出回覆或工具呼叫前達到輸出 token 上限（max_tokens）。這是輸出長度限制，並非上下文溢位；Leader 仍處於健康狀態。請將請求拆分為更小的步驟或傳送後續訊息。"
+      },
+      "continuation": {
+        "title": "Leader 工作階段已續接",
+        "description": "{{leader}} 在不支援壓縮的後端上達到上下文上限，已切換到新工作階段。團隊狀態已保留並完成交接。",
+        "handoff": "已交接：{{tasks}} 個進行中的任務，{{members}} 名團隊成員。"
+      },
+      "continuationFailed": {
+        "title": "Leader 續接失敗",
+        "description": "{{leader}} 達到上下文上限且無法自動恢復。為避免重試循環，續接已停止。請檢查任務看板，並傳送更簡短的後續訊息或重設工作階段。"
+      }
+    },
+    "delivery": {
+      "titleRetry": "成員投遞失敗",
+      "titleExhausted": "成員投遞失敗，已達重試上限",
+      "member": "成員：{{member}}",
+      "reason": {
+        "turnStartFailed": "回合啟動失敗",
+        "turnFailed": "回合執行失敗"
+      },
+      "messages": "訊息：{{count}} 條",
+      "messagesWithAttempt": "訊息：{{count}} 條（第 {{attempt}}/{{max}} 次投遞）",
+      "outcomeRetry": "訊息保留未讀，將自動重試。",
+      "outcomeExhausted": "已達重試上限，訊息已丟棄，該成員已暫停，需 Leader 或使用者介入。"
+    }
+  }
 }
