@@ -118,7 +118,7 @@ type ConfirmConfig = Parameters<typeof Modal.confirm>[0];
 
 const renderDetail = async () => {
   render(<AgentCenterDetailPage />);
-  await screen.findByText('awrun-1');
+  await screen.findByTestId('agent-run-pipeline');
 };
 
 beforeEach(() => {
@@ -218,7 +218,7 @@ describe('AgentCenterDetailPage workflow refresh', () => {
     await act(async () => vi.advanceTimersByTimeAsync(3000));
 
     expect(mocks.listRuns).toHaveBeenCalledTimes(2);
-    expect(screen.getByText('awrun-1')).toBeInTheDocument();
+    expect(screen.getByTestId('agent-run-pipeline')).toBeInTheDocument();
     expect(screen.getByText('agent.agentCenter.workflowRuns.status.running')).toBeInTheDocument();
   });
 
@@ -327,7 +327,7 @@ describe('AgentCenterDetailPage tool retry safety', () => {
     expect(mocks.retryRun).toHaveBeenCalledOnce();
   });
 
-  it('keeps prior execution ids visible for side-effect auditing', async () => {
+  it('keeps prior execution ids available for side-effect auditing under raw data', async () => {
     const nodes = [...failedRun.nodes];
     nodes[2] = {
       ...nodes[2],
@@ -352,8 +352,15 @@ describe('AgentCenterDetailPage tool retry safety', () => {
     await renderDetail();
     fireEvent.click(screen.getByText('common.technical_details'));
 
-    expect(await screen.findByText('awexec-old')).toBeInTheDocument();
-    expect(screen.getByText('conversation-old')).toBeInTheDocument();
+    // Readable details come first; ids stay out of the default view.
+    expect(await screen.findByTestId('agent-run-details')).toBeInTheDocument();
+    expect(screen.getByText('request outcome unknown')).toBeInTheDocument();
+    const raw = screen.getByTestId('agent-run-raw-data') as HTMLDetailsElement;
+    expect(raw.open).toBe(false);
+    raw.open = true;
+
+    expect(await screen.findByText(/awexec-old/)).toBeInTheDocument();
+    expect(screen.getByText(/conversation-old/)).toBeInTheDocument();
     expect(screen.getByText('request outcome unknown')).toBeInTheDocument();
   });
 

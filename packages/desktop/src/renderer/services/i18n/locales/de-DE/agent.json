@@ -63,9 +63,10 @@
         "basic": "Grundlagen",
         "instructions": "Anweisungen",
         "capabilities": "Fähigkeiten",
-        "workflow": "Workflow",
+        "workflow": "Ablaufplan",
         "preview": "Vorschau",
-        "publish": "Veröffentlichen"
+        "publish": "Veröffentlichen",
+        "playbook": "Ablaufplan"
       },
       "stepProgress": "Schritt {{current}} / {{total}} · {{title}}",
       "readiness": {
@@ -73,20 +74,20 @@
         "name": "Name",
         "instructions": "Anweisungen",
         "input": "Eingabehinweise",
-        "nodes": "Workflow-Knoten",
+        "nodes": "Ablaufschritte",
         "ready": "Bereit",
         "missing": "Fehlt",
         "nameMissing": "Füge vor dem Veröffentlichen einen Namen hinzu.",
         "instructionsMissing": "Füge vor dem Veröffentlichen Anweisungen hinzu.",
         "inputMissing": "Beschreibe vor dem Veröffentlichen die erforderliche Eingabe.",
-        "nodesMissing": "Vervollständige vor dem Veröffentlichen alle konfigurierbaren Workflow-Knoten.",
+        "nodesMissing": "Vervollständigen Sie vor dem Veröffentlichen die Schritte des Ablaufplans.",
         "output": "Ausgabeschema",
-        "outputMissing": "Beheben Sie doppelte oder ung?ltige JSON-Ausgabefelder vor der Ver?ffentlichung."
+        "outputMissing": "Beheben Sie doppelte oder ungültige JSON-Ausgabefelder vor der Veröffentlichung."
       }
     },
     "templates": {
-      "title": "Mit einem Unternehmens-Workflow starten",
-      "description": "Wähle einen bewährten Ausgangspunkt und passe dann Anweisungen und Fähigkeiten an.",
+      "title": "Mit einer Ablaufplan-Vorlage beginnen",
+      "description": "Vorlagen füllen Name, Anweisungen, Gesprächseinstiege und die Ausführungsvorgaben aus. Sie können danach alles bearbeiten.",
       "applied": "Vorlage „{{name}}“ angewendet",
       "codeReview": {
         "name": "Code-Review-Agent",
@@ -160,9 +161,9 @@
       }
     },
     "workflow": {
-      "description": "Definiere einen Vertrag rund um die bestehende Agent-Laufzeit. Dieses MVP führt einen Agenten aus und bleibt erweiterbar.",
-      "executionPath": "Ausführungspfad",
-      "futureHint": "Lineare Tool-, Freigabe- und Bedingungsknoten sind verfügbar. Verzweigungen und Unter-Workflows folgen.",
+      "description": "Legen Sie fest, wie dieser Agent eine Aufgabe ausführt: welche Eingaben Nutzer bereitstellen sollen, wie die Ausgabe aussieht und ob ein Mensch das Ergebnis freigeben muss.",
+      "executionPath": "Ausführungspipeline",
+      "futureHint": "Jede Ausführung durchläuft Eingabe, Läuft, Freigabe und Abgeschlossen. Tools und Skills werden unter Fähigkeiten festgelegt; geplante Aufgaben und Stapelverarbeitung finden Sie unter Automatisierungen.",
       "nodes": {
         "start": "Start",
         "agent": "Agent",
@@ -193,18 +194,18 @@
       "defaultInput": "Textanfrage",
       "outputSchema": {
         "title": "JSON-Ausgabeschema",
-        "description": "Legen Sie die genauen Felder fest, die der Agent zur?ckgeben darf. Feldnamen d?rfen Buchstaben, Zahlen und Unterstriche enthalten.",
-        "addField": "Feld hinzuf?gen",
-        "empty": "Keine Felder definiert; jeder g?ltige JSON-Wert wird akzeptiert.",
+        "description": "Optionale Felder, die der Agent ausfüllen soll, wenn das Ausgabeformat JSON ist.",
+        "addField": "Feld hinzufügen",
+        "empty": "Noch keine Felder. Fügen Sie Felder hinzu, um die JSON-Ausgabe zu formen.",
         "namePlaceholder": "Feldname, z. B. severity",
-        "descriptionPlaceholder": "Dieses Feld f?r den Agenten beschreiben",
+        "descriptionPlaceholder": "Optionale Feldbeschreibung",
         "required": "Erforderlich",
-        "summary": "JSON-Schema: {{count}} Felder",
+        "summary": "JSON-Schema · {{count}} Felder",
         "types": {
           "string": "Zeichenfolge",
           "number": "Zahl",
           "integer": "Ganzzahl",
-          "boolean": "Boolescher Wert"
+          "boolean": "Wahrheitswert"
         }
       }
     },
@@ -237,7 +238,8 @@
         "waiting_approval": "Wartet auf Freigabe",
         "completed": "Abgeschlossen",
         "rejected": "Abgelehnt",
-        "failed": "Fehlgeschlagen"
+        "failed": "Fehlgeschlagen",
+        "cancelled": "Abgebrochen"
       },
       "nodeStatus": {
         "pending": "Ausstehend",
@@ -247,6 +249,13 @@
         "skipped": "Übersprungen",
         "rejected": "Abgelehnt",
         "failed": "Fehlgeschlagen"
+      },
+      "failedWithStatus": "Fehlgeschlagen (HTTP {{status}}): {{message}}",
+      "providerErrors": {
+        "overloaded": "Der Modellanbieter ist vorübergehend überlastet. Versuchen Sie es gleich erneut.",
+        "rateLimited": "Der Modellanbieter hat die Anfrage begrenzt. Versuchen Sie es später erneut.",
+        "invalidApiKey": "Der API-Schlüssel ist ungültig oder fehlt.",
+        "localTestFailure": "Der lokale Testanbieter hat diesen Lauf fehlschlagen lassen."
       }
     },
     "actions": {
@@ -603,6 +612,79 @@
       "skillsCountLine": " · Skills {{count}}",
       "mcpPrefix": " · MCP ",
       "mcpReviewPrefix": "MCP: "
+    },
+    "playbook": {
+      "description": "Legen Sie fest, wie dieser Agent eine Aufgabe ausführt: welche Eingaben Nutzer bereitstellen sollen, wie die Ausgabe aussieht und ob ein Mensch das Ergebnis freigeben muss.",
+      "summaryTitle": "Ablaufplan für Ausführungen",
+      "inputLabel": "Eingabehinweise",
+      "inputPlaceholder": "Sagen Sie den Nutzern, welchen Kontext oder welche Dateien sie bereitstellen sollen.",
+      "outputLabel": "Ausgabeformat",
+      "outputFormats": {
+        "markdown": "Strukturiertes Markdown",
+        "plainText": "Nur Text",
+        "json": "JSON"
+      },
+      "contractSummary": "Eingabe: {{input}} · Ausgabe: {{output}} · Freigabe: {{review}}",
+      "defaultInput": "Textanfrage",
+      "reviewOn": "Erforderlich",
+      "reviewOff": "Übersprungen",
+      "requireReview": "Freigabe durch einen Menschen verlangen",
+      "requireReviewHint": "Wenn der Agent fertig ist, wartet die Ausführung auf Freigabe oder Ablehnung, bevor sie abgeschlossen wird.",
+      "advancedWarning": "Beim Speichern werden die Tool- oder Bedingungsschritte dieses Agenten durch die einfache Pipeline ersetzt. Skills und MCP-Einstellungen unter Fähigkeiten sind nicht betroffen.",
+      "outputSchema": {
+        "title": "JSON-Ausgabeschema",
+        "description": "Optionale Felder, die der Agent ausfüllen soll, wenn das Ausgabeformat JSON ist.",
+        "addField": "Feld hinzufügen",
+        "empty": "Noch keine Felder. Fügen Sie Felder hinzu, um die JSON-Ausgabe zu formen.",
+        "namePlaceholder": "Feldname, z. B. severity",
+        "descriptionPlaceholder": "Optionale Feldbeschreibung",
+        "required": "Erforderlich",
+        "summary": "JSON-Schema · {{count}} Felder",
+        "types": {
+          "string": "Zeichenfolge",
+          "number": "Zahl",
+          "integer": "Ganzzahl",
+          "boolean": "Wahrheitswert"
+        }
+      },
+      "presets": {
+        "title": "Mit einer Ablaufplan-Vorlage beginnen",
+        "description": "Vorlagen füllen Name, Anweisungen, Gesprächseinstiege und die Ausführungsvorgaben aus. Sie können danach alles bearbeiten.",
+        "categories": {
+          "engineering": "Entwicklung & Analyse",
+          "office": "Office & Präsentationen"
+        }
+      },
+      "advancedKept": "Dieser Agent hat Tool- oder Bedingungsschritte aus dem früheren Editor. Sie bleiben beim Speichern erhalten. Beim Wechsel zur einfachen Pipeline werden sie entfernt.",
+      "replaceAdvanced": "Zur einfachen Pipeline wechseln",
+      "keepAdvanced": "Vorhandene Schritte behalten",
+      "advancedDetail": "Dieser Agent führt außerdem Tool- oder Bedingungsschritte aus dem früheren Editor aus.",
+      "approvalPrompt": "Prüfen Sie die Ausgabe des Agenten. Die Ausführung wird erst nach Ihrer Freigabe abgeschlossen."
+    },
+    "pipeline": {
+      "title": "Ausführungspipeline",
+      "hint": "Jede Ausführung durchläuft Eingabe, Läuft, Freigabe und Abgeschlossen. Tools und Skills werden unter Fähigkeiten festgelegt; geplante Aufgaben und Stapelverarbeitung finden Sie unter Automatisierungen.",
+      "reviewSkipped": "überspringen",
+      "runsTitle": "Ausführungsverlauf",
+      "runsEmpty": "Noch keine Ausführungen. Klicken Sie auf dieser Seite auf „Ausprobieren“ und senden Sie eine Aufgabe, um eine zu starten.",
+      "stages": {
+        "input": "Eingabe",
+        "running": "Läuft",
+        "review": "Freigabe",
+        "done": "Abgeschlossen"
+      },
+      "stageState": {
+        "completed": "Abgeschlossen",
+        "skipped": "Übersprungen",
+        "failed": "Fehlgeschlagen",
+        "rejected": "Abgelehnt",
+        "cancelled": "Abgebrochen"
+      },
+      "details": {
+        "noInput": "Keine Eingabe aufgezeichnet.",
+        "noOutput": "Noch keine Ausgabe.",
+        "rawData": "Rohdaten (IDs und Nutzdaten)"
+      }
     }
   },
   "skillEvolution": {

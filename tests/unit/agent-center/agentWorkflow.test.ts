@@ -1,17 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import {
   canRetryWorkflowNode,
+  createAgentPlaybook,
   createAgentWorkflow,
   createDefaultAgentWorkflow,
   createDefaultWorkflowNodes,
+  createPlaybookNodes,
   formatWorkflowNodeOutput,
   getAgentPublishReadiness,
+  getPipelineStageForRun,
+  getPlaybookSettings,
   getWorkflowNodeDurationMs,
   getWorkflowNodeIssues,
   hasValidWorkflowOutputSchema,
   hasActiveWorkflowRuns,
   insertWorkflowNode,
   moveWorkflowNode,
+  playbookRequiresReview,
   removeWorkflowNode,
   updateWorkflowNode,
 } from '@/common/types/agent/agentWorkflow';
@@ -146,5 +151,59 @@ describe('Agent workflow contract', () => {
 
     expect(removeWorkflowNode(nodes, 'tool-1').map((node) => node.id)).toEqual(['start', 'agent', 'output']);
     expect(removeWorkflowNode(nodes, 'agent')).toEqual(nodes);
+  });
+});
+
+describe('Agent playbook helpers', () => {
+  it('builds a simple pipeline without review', () => {
+    const workflow = createAgentPlaybook({
+      inputPlaceholder: 'Paste the ticket',
+      outputFormat: 'markdown',
+      outputSchema: [],
+      requireReview: false,
+    });
+    expect(workflow.nodes.map((node) => node.kind)).toEqual(['start', 'agent', 'output']);
+    expect(playbookRequiresReview(workflow.nodes)).toBe(false);
+  });
+
+  it('inserts an approval gate when review is required', () => {
+    const workflow = createAgentPlaybook({
+      inputPlaceholder: 'Paste the ticket',
+      outputFormat: 'markdown',
+      outputSchema: [],
+      requireReview: true,
+    });
+    expect(workflow.nodes.map((node) => node.kind)).toEqual(['start', 'agent', 'approval', 'output']);
+    expect(workflow.nodes.find((node) => node.kind === 'approval')?.config?.message).toBeTruthy();
+  });
+
+  it('reads playbook settings from an existing definition', () => {
+    const settings = getPlaybookSettings(
+      createAgentPlaybook({
+        inputPlaceholder: 'Context',
+        outputFormat: 'json',
+        outputSchema: [{ name: 'severity', type: 'string', required: true }],
+        requireReview: true,
+      })
+    );
+    expect(settings).toMatchObject({
+      inputPlaceholder: 'Context',
+      outputFormat: 'json',
+      requireReview: true,
+      hasAdvancedNodes: false,
+    });
+    expect(settings.outputSchema).toEqual([{ name: 'severity', type: 'string', required: true }]);
+  });
+
+  it('maps run status onto pipeline stages', () => {
+    expect(getPipelineStageForRun({ status: 'running' })).toBe('running');
+    expect(getPipelineStageForRun({ status: 'waiting_approval' })).toBe('review');
+    expect(getPipelineStageForRun({ status: 'completed' })).toBe('done');
+    expect(getPipelineStageForRun({ status: 'failed' })).toBe('done');
+  });
+
+  it('createPlaybookNodes stays publish-ready', () => {
+    const nodes = createPlaybookNodes(true);
+    expect(getWorkflowNodeIssues(nodes)).toEqual([]);
   });
 });

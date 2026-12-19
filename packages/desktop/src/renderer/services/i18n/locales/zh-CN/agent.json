@@ -63,9 +63,10 @@
         "basic": "基本信息",
         "instructions": "指令与个性",
         "capabilities": "能力配置",
-        "workflow": "工作流",
+        "workflow": "运行方式",
         "preview": "试跑预览",
-        "publish": "发布与共享"
+        "publish": "发布与共享",
+        "playbook": "运行方式"
       },
       "stepProgress": "步骤 {{current}} / {{total}} · {{title}}",
       "readiness": {
@@ -73,21 +74,21 @@
         "name": "智能体名称",
         "instructions": "核心指令",
         "input": "输入说明",
-        "nodes": "工作流节点",
+        "nodes": "执行步骤",
         "ready": "已就绪",
         "missing": "待完善",
         "nameMissing": "发布前请填写智能体名称。",
         "instructionsMissing": "发布前请填写核心指令。",
         "inputMissing": "发布前请说明用户需要提供什么输入。",
-        "nodesMissing": "发布前请完成所有可配置工作流节点。",
-        "output": "?? Schema",
-        "outputMissing": "???????????? JSON ?????"
+        "nodesMissing": "发布前请完成剧本的执行步骤。",
+        "output": "输出结构",
+        "outputMissing": "发布前请修正重复或无效的 JSON 输出字段。"
       }
     },
     "templates": {
-      "title": "从企业工作流模板开始",
-      "description": "选择成熟起点，再按业务调整指令与能力。",
-      "applied": "已应用“{{name}}”模板",
+      "title": "从剧本预设开始",
+      "description": "预设会填好名称、指令、开场提示和运行约定，之后仍可全部修改。",
+      "applied": "已套用剧本「{{name}}」",
       "codeReview": {
         "name": "代码 Review 智能体",
         "description": "审查正确性、安全性、可维护性和测试。",
@@ -160,9 +161,9 @@
       }
     },
     "workflow": {
-      "description": "在现有 Agent Runtime 外定义输入输出契约。MVP 运行单个智能体，同时保留可扩展结构。",
-      "executionPath": "执行路径",
-      "futureHint": "当前支持线性工具、审批和条件节点；下一阶段扩展分支与子工作流。",
+      "description": "定义这个智能体如何跑完一次任务：需要用户提供什么输入、输出长什么样，以及是否要人工验收。",
+      "executionPath": "运行流水线",
+      "futureHint": "每次运行依次经过输入、执行中、验收和完成。工具与技能在「能力配置」中设置，定时与批量任务在「自动化」中管理。",
       "nodes": {
         "start": "开始",
         "agent": "智能体",
@@ -192,19 +193,19 @@
       "contractSummary": "输入：{{input}} · 输出：{{output}}",
       "defaultInput": "文本请求",
       "outputSchema": {
-        "title": "JSON ?? Schema",
-        "description": "??????????????????????????????",
-        "addField": "????",
-        "empty": "??????????????? JSON ??",
-        "namePlaceholder": "?????? severity",
-        "descriptionPlaceholder": "?????????????",
-        "required": "??",
-        "summary": "JSON Schema?{{count}} ???",
+        "title": "JSON 输出结构",
+        "description": "当输出格式为 JSON 时，可选地规定智能体应填写的字段。",
+        "addField": "添加字段",
+        "empty": "还没有字段。添加字段以约束 JSON 输出。",
+        "namePlaceholder": "字段名，例如 severity",
+        "descriptionPlaceholder": "可选的字段说明",
+        "required": "必填",
+        "summary": "JSON 结构 · {{count}} 个字段",
         "types": {
-          "string": "???",
-          "number": "??",
-          "integer": "??",
-          "boolean": "???"
+          "string": "字符串",
+          "number": "数字",
+          "integer": "整数",
+          "boolean": "布尔值"
         }
       }
     },
@@ -237,7 +238,8 @@
         "waiting_approval": "等待审批",
         "completed": "已完成",
         "rejected": "已拒绝",
-        "failed": "失败"
+        "failed": "失败",
+        "cancelled": "已取消"
       },
       "nodeStatus": {
         "pending": "待执行",
@@ -247,6 +249,13 @@
         "skipped": "已跳过",
         "rejected": "已拒绝",
         "failed": "失败"
+      },
+      "failedWithStatus": "运行失败（HTTP {{status}}）：{{message}}",
+      "providerErrors": {
+        "overloaded": "模型服务暂时过载，请稍后再试。",
+        "rateLimited": "模型服务触发了限流，请稍后再试。",
+        "invalidApiKey": "API 密钥无效或未配置。",
+        "localTestFailure": "本地测试服务未能完成本次运行。"
       }
     },
     "actions": {
@@ -603,6 +612,79 @@
       "skillsCountLine": " · 技能 {{count}}",
       "mcpPrefix": " · MCP ",
       "mcpReviewPrefix": "MCP："
+    },
+    "playbook": {
+      "description": "定义这个智能体如何跑完一次任务：需要用户提供什么输入、输出长什么样，以及是否要人工验收。",
+      "summaryTitle": "运行剧本",
+      "inputLabel": "输入说明",
+      "inputPlaceholder": "告诉用户需要提供哪些上下文或文件。",
+      "outputLabel": "输出格式",
+      "outputFormats": {
+        "markdown": "结构化 Markdown",
+        "plainText": "纯文本",
+        "json": "JSON"
+      },
+      "contractSummary": "输入：{{input}} · 输出：{{output}} · 验收：{{review}}",
+      "defaultInput": "文本请求",
+      "reviewOn": "需要",
+      "reviewOff": "跳过",
+      "requireReview": "需要人工验收",
+      "requireReviewHint": "智能体完成后，运行会停在验收步骤，需批准或拒绝后才结束。",
+      "advancedWarning": "保存后会用简单流水线替换这个智能体的工具或条件步骤。「能力配置」中的技能与 MCP 不受影响。",
+      "outputSchema": {
+        "title": "JSON 输出结构",
+        "description": "当输出格式为 JSON 时，可选地规定智能体应填写的字段。",
+        "addField": "添加字段",
+        "empty": "还没有字段。添加字段以约束 JSON 输出。",
+        "namePlaceholder": "字段名，例如 severity",
+        "descriptionPlaceholder": "可选的字段说明",
+        "required": "必填",
+        "summary": "JSON 结构 · {{count}} 个字段",
+        "types": {
+          "string": "字符串",
+          "number": "数字",
+          "integer": "整数",
+          "boolean": "布尔值"
+        }
+      },
+      "presets": {
+        "title": "从剧本预设开始",
+        "description": "预设会填好名称、指令、开场提示和运行约定，之后仍可全部修改。",
+        "categories": {
+          "engineering": "研发与分析",
+          "office": "办公文档与演示"
+        }
+      },
+      "advancedKept": "这个智能体包含旧编辑器配置的工具或条件步骤，保存时会保留这些步骤。切换为简单流水线会移除它们。",
+      "replaceAdvanced": "切换为简单流水线",
+      "keepAdvanced": "保留现有步骤",
+      "advancedDetail": "这个智能体还包含旧编辑器配置的工具或条件步骤。",
+      "approvalPrompt": "请验收智能体的输出，批准后本次运行才会完成。"
+    },
+    "pipeline": {
+      "title": "运行流水线",
+      "hint": "每次运行依次经过输入、执行中、验收和完成。工具与技能在「能力配置」中设置，定时与批量任务在「自动化」中管理。",
+      "reviewSkipped": "跳过",
+      "runsTitle": "运行记录",
+      "runsEmpty": "还没有运行记录。点击本页的「试跑」并发送任务即可开始一次运行。",
+      "stages": {
+        "input": "输入",
+        "running": "执行中",
+        "review": "验收",
+        "done": "完成"
+      },
+      "stageState": {
+        "completed": "已完成",
+        "skipped": "跳过",
+        "failed": "失败",
+        "rejected": "已拒绝",
+        "cancelled": "已取消"
+      },
+      "details": {
+        "noInput": "未记录输入。",
+        "noOutput": "暂无输出。",
+        "rawData": "原始数据（ID 与原始内容）"
+      }
     }
   },
   "skillEvolution": {

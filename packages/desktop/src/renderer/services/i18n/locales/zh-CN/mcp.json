@@ -1,8 +1,6 @@
 {
   "label": "MCP",
-  "servers": "服务器",
   "tools": "工具",
-  "parametersJson": "参数 (JSON)",
   "noServersFound": "未找到符合条件的服务器",
   "searchServers": "搜索服务器...",
   "lastCheck": "最后检查",

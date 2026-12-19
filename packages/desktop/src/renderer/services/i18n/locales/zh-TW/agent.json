@@ -63,9 +63,10 @@
         "basic": "基本資訊",
         "instructions": "指令與個性",
         "capabilities": "能力配置",
-        "workflow": "工作流",
+        "workflow": "執行方式",
         "preview": "試跑預覽",
-        "publish": "釋出與共享"
+        "publish": "釋出與共享",
+        "playbook": "執行方式"
       },
       "stepProgress": "步驟 {{current}} / {{total}} · {{title}}",
       "readiness": {
@@ -73,21 +74,21 @@
         "name": "智慧體名稱",
         "instructions": "核心指令",
         "input": "輸入說明",
-        "nodes": "工作流程節點",
+        "nodes": "執行步驟",
         "ready": "已就緒",
         "missing": "待完善",
         "nameMissing": "釋出前請填寫智慧體名稱。",
         "instructionsMissing": "釋出前請填寫核心指令。",
         "inputMissing": "發布前請說明使用者需要提供什麼輸入。",
-        "nodesMissing": "發布前請完成所有可設定的工作流程節點。",
-        "output": "?? Schema",
-        "outputMissing": "???????????? JSON ?????"
+        "nodesMissing": "發布前請完成劇本的執行步驟。",
+        "output": "輸出結構",
+        "outputMissing": "發布前請修正重複或無效的 JSON 輸出欄位。"
       }
     },
     "templates": {
-      "title": "從企業工作流模板開始",
-      "description": "選擇成熟起點，再按業務調整指令與能力。",
-      "applied": "已應用“{{name}}”模板",
+      "title": "從劇本預設開始",
+      "description": "預設會填好名稱、指令、開場提示與執行約定，之後仍可全部修改。",
+      "applied": "已套用劇本「{{name}}」",
       "codeReview": {
         "name": "程式碼 Review 智慧體",
         "description": "審查正確性、安全性、可維護性和測試。",
@@ -160,9 +161,9 @@
       }
     },
     "workflow": {
-      "description": "在現有 Agent Runtime 外定義輸入輸出契約。MVP 執行單個智慧體，同時保留可擴充套件結構。",
-      "executionPath": "執行路徑",
-      "futureHint": "目前支援線性工具、審批和條件節點；下一階段擴充分支與子工作流程。",
+      "description": "定義這個智慧體如何跑完一次任務：需要使用者提供什麼輸入、輸出長什麼樣，以及是否要人工驗收。",
+      "executionPath": "執行流水線",
+      "futureHint": "每次執行依次經過輸入、執行中、驗收和完成。工具與技能在「能力配置」中設定，排程與批次任務在「自動化」中管理。",
       "nodes": {
         "start": "開始",
         "agent": "智慧體",
@@ -192,19 +193,19 @@
       "contractSummary": "輸入：{{input}} · 輸出：{{output}}",
       "defaultInput": "文字請求",
       "outputSchema": {
-        "title": "JSON ?? Schema",
-        "description": "??????????????????????????????",
-        "addField": "????",
-        "empty": "??????????????? JSON ??",
-        "namePlaceholder": "??????? severity",
-        "descriptionPlaceholder": "?????????????",
-        "required": "??",
-        "summary": "JSON Schema?{{count}} ???",
+        "title": "JSON 輸出結構",
+        "description": "當輸出格式為 JSON 時，可選擇規定智慧體應填寫的欄位。",
+        "addField": "新增欄位",
+        "empty": "還沒有欄位。新增欄位以約束 JSON 輸出。",
+        "namePlaceholder": "欄位名，例如 severity",
+        "descriptionPlaceholder": "選填的欄位說明",
+        "required": "必填",
+        "summary": "JSON 結構 · {{count}} 個欄位",
         "types": {
-          "string": "??",
-          "number": "??",
-          "integer": "??",
-          "boolean": "???"
+          "string": "字串",
+          "number": "數字",
+          "integer": "整數",
+          "boolean": "布林值"
         }
       }
     },
@@ -237,7 +238,8 @@
         "waiting_approval": "等待審批",
         "completed": "已完成",
         "rejected": "已拒絕",
-        "failed": "失敗"
+        "failed": "失敗",
+        "cancelled": "已取消"
       },
       "nodeStatus": {
         "pending": "待執行",
@@ -247,6 +249,13 @@
         "skipped": "已略過",
         "rejected": "已拒絕",
         "failed": "失敗"
+      },
+      "failedWithStatus": "執行失敗（HTTP {{status}}）：{{message}}",
+      "providerErrors": {
+        "overloaded": "模型服務暫時過載，請稍後再試。",
+        "rateLimited": "模型服務觸發了限流，請稍後再試。",
+        "invalidApiKey": "API 金鑰無效或未設定。",
+        "localTestFailure": "本地測試服務未能完成本次執行。"
       }
     },
     "actions": {
@@ -603,6 +612,79 @@
       "skillsCountLine": " · 技能 {{count}}",
       "mcpPrefix": " · MCP ",
       "mcpReviewPrefix": "MCP："
+    },
+    "playbook": {
+      "description": "定義這個智慧體如何跑完一次任務：需要使用者提供什麼輸入、輸出長什麼樣，以及是否要人工驗收。",
+      "summaryTitle": "執行劇本",
+      "inputLabel": "輸入說明",
+      "inputPlaceholder": "告訴使用者需要提供哪些上下文或檔案。",
+      "outputLabel": "輸出格式",
+      "outputFormats": {
+        "markdown": "結構化 Markdown",
+        "plainText": "純文本",
+        "json": "JSON"
+      },
+      "contractSummary": "輸入：{{input}} · 輸出：{{output}} · 驗收：{{review}}",
+      "defaultInput": "文字請求",
+      "reviewOn": "需要",
+      "reviewOff": "略過",
+      "requireReview": "需要人工驗收",
+      "requireReviewHint": "智慧體完成後，執行會停在驗收步驟，需批准或拒絕後才結束。",
+      "advancedWarning": "儲存後會用簡單流水線取代這個智慧體的工具或條件步驟。「能力配置」中的技能與 MCP 不受影響。",
+      "outputSchema": {
+        "title": "JSON 輸出結構",
+        "description": "當輸出格式為 JSON 時，可選擇規定智慧體應填寫的欄位。",
+        "addField": "新增欄位",
+        "empty": "還沒有欄位。新增欄位以約束 JSON 輸出。",
+        "namePlaceholder": "欄位名，例如 severity",
+        "descriptionPlaceholder": "選填的欄位說明",
+        "required": "必填",
+        "summary": "JSON 結構 · {{count}} 個欄位",
+        "types": {
+          "string": "字串",
+          "number": "數字",
+          "integer": "整數",
+          "boolean": "布林值"
+        }
+      },
+      "presets": {
+        "title": "從劇本預設開始",
+        "description": "預設會填好名稱、指令、開場提示與執行約定，之後仍可全部修改。",
+        "categories": {
+          "engineering": "研發與分析",
+          "office": "辦公文件與簡報"
+        }
+      },
+      "advancedKept": "這個智慧體包含舊編輯器設定的工具或條件步驟，儲存時會保留這些步驟。切換為簡單流水線會移除它們。",
+      "replaceAdvanced": "切換為簡單流水線",
+      "keepAdvanced": "保留現有步驟",
+      "advancedDetail": "這個智慧體還包含舊編輯器設定的工具或條件步驟。",
+      "approvalPrompt": "請驗收智慧體的輸出，批准後本次執行才會完成。"
+    },
+    "pipeline": {
+      "title": "執行流水線",
+      "hint": "每次執行依次經過輸入、執行中、驗收和完成。工具與技能在「能力配置」中設定，排程與批次任務在「自動化」中管理。",
+      "reviewSkipped": "略過",
+      "runsTitle": "執行紀錄",
+      "runsEmpty": "還沒有執行紀錄。點本頁的「試跑」並傳送任務即可開始一次執行。",
+      "stages": {
+        "input": "輸入",
+        "running": "執行中",
+        "review": "驗收",
+        "done": "完成"
+      },
+      "stageState": {
+        "completed": "已完成",
+        "skipped": "略過",
+        "failed": "失敗",
+        "rejected": "已拒絕",
+        "cancelled": "已取消"
+      },
+      "details": {
+        "noInput": "未記錄輸入。",
+        "noOutput": "暫無輸出。",
+        "rawData": "原始資料（ID 與原始內容）"
+      }
     }
   },
   "skillEvolution": {

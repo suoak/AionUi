@@ -733,7 +733,18 @@ const GuidPage: React.FC = () => {
   // the dev server (which has no SPA fallback) and 404.
   useEffect(() => {
     if (!resetAssistantRequested && !preselectAssistantId) return;
-    navigate(`${location.pathname}${location.search}${location.hash}`, { replace: true, state: null });
+    // Drop only the consumed one-shot fields. Agent Center passes the workflow
+    // start / retry / resume context alongside selectedAssistantId; clearing the
+    // whole state here silently turned a playbook run into a plain conversation.
+    const {
+      resetAssistant: _resetAssistant,
+      selectedAssistantId: _selectedAssistantId,
+      ...keptState
+    } = (navState ?? {}) as GuidNavigationState;
+    navigate(`${location.pathname}${location.search}${location.hash}`, {
+      replace: true,
+      state: Object.keys(keptState).length > 0 ? keptState : null,
+    });
   }, [resetAssistantRequested, preselectAssistantId, location.pathname, location.search, location.hash, navigate]);
 
   // Agents that use configured model providers instead of ACP probe-based models.

@@ -1,8 +1,6 @@
 {
   "label": "MCP",
-  "servers": "Servidores",
   "tools": "Ferramentas",
-  "parametersJson": "Parâmetros (JSON)",
   "noServersFound": "Nenhum servidor encontrado correspondente aos seus critérios",
   "searchServers": "Buscar servidores...",
   "lastCheck": "Última Verificação",

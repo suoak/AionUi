@@ -63,9 +63,10 @@
         "basic": "Basics",
         "instructions": "Instructions",
         "capabilities": "Capabilities",
-        "workflow": "Workflow",
+        "workflow": "Playbook",
         "preview": "Preview",
-        "publish": "Publish"
+        "publish": "Publish",
+        "playbook": "Playbook"
       },
       "stepProgress": "Step {{current}} / {{total}} · {{title}}",
       "readiness": {
@@ -85,8 +86,8 @@
       }
     },
     "templates": {
-      "title": "Start with an enterprise workflow",
-      "description": "Choose a proven starting point, then tailor its instructions and capabilities.",
+      "title": "Start from a playbook preset",
+      "description": "Presets fill name, instructions, starters, and the run contract. You can still edit everything.",
       "applied": "Applied “{{name}}” template",
       "codeReview": {
         "name": "Code Review Agent",
@@ -160,9 +161,9 @@
       }
     },
     "workflow": {
-      "description": "Define a contract around the existing Agent Runtime. This MVP runs one agent and remains extensible.",
-      "executionPath": "Execution path",
-      "futureHint": "Linear tool, approval, and condition nodes are available. Branching and sub-workflows come next.",
+      "description": "Define how this agent runs one job: the input people should provide, the output shape, and whether a human must accept the result.",
+      "executionPath": "Run pipeline",
+      "futureHint": "Each run goes through input, running, review and done. Tools and skills are set under Capabilities; scheduled and batch work lives under Automations.",
       "nodes": {
         "start": "Start",
         "agent": "Agent",
@@ -237,7 +238,8 @@
         "waiting_approval": "Waiting for approval",
         "completed": "Completed",
         "rejected": "Rejected",
-        "failed": "Failed"
+        "failed": "Failed",
+        "cancelled": "Cancelled"
       },
       "nodeStatus": {
         "pending": "Pending",
@@ -247,6 +249,13 @@
         "skipped": "Skipped",
         "rejected": "Rejected",
         "failed": "Failed"
+      },
+      "failedWithStatus": "Failed (HTTP {{status}}): {{message}}",
+      "providerErrors": {
+        "overloaded": "The model provider is temporarily overloaded. Try again in a moment.",
+        "rateLimited": "The model provider rate-limited this request. Try again later.",
+        "invalidApiKey": "The API key is invalid or missing.",
+        "localTestFailure": "The local test provider failed this run."
       }
     },
     "actions": {
@@ -603,6 +612,79 @@
       "skillsCountLine": " · Skills {{count}}",
       "mcpPrefix": " · MCP ",
       "mcpReviewPrefix": "MCP: "
+    },
+    "playbook": {
+      "description": "Define how this agent runs one job: the input people should provide, the output shape, and whether a human must accept the result.",
+      "summaryTitle": "Run playbook",
+      "inputLabel": "Input guidance",
+      "inputPlaceholder": "Tell people what context or files to provide.",
+      "outputLabel": "Output format",
+      "outputFormats": {
+        "markdown": "Structured Markdown",
+        "plainText": "Plain text",
+        "json": "JSON"
+      },
+      "contractSummary": "Input: {{input}} · Output: {{output}} · Review: {{review}}",
+      "defaultInput": "Text request",
+      "reviewOn": "Required",
+      "reviewOff": "Skipped",
+      "requireReview": "Require human review",
+      "requireReviewHint": "After the agent finishes, the run waits for approve or reject before it completes.",
+      "advancedWarning": "Saving will replace this agent's tool or condition steps with the simple pipeline. Skills and MCP settings under Capabilities are not affected.",
+      "outputSchema": {
+        "title": "JSON output schema",
+        "description": "Optional fields the agent should fill when output format is JSON.",
+        "addField": "Add field",
+        "empty": "No fields yet. Add fields to shape the JSON output.",
+        "namePlaceholder": "Field name, e.g. severity",
+        "descriptionPlaceholder": "Optional field description",
+        "required": "Required",
+        "summary": "JSON schema · {{count}} fields",
+        "types": {
+          "string": "String",
+          "number": "Number",
+          "integer": "Integer",
+          "boolean": "Boolean"
+        }
+      },
+      "presets": {
+        "title": "Start from a playbook preset",
+        "description": "Presets fill name, instructions, starters, and the run contract. You can still edit everything.",
+        "categories": {
+          "engineering": "Engineering & analysis",
+          "office": "Office & decks"
+        }
+      },
+      "advancedKept": "This agent has tool or condition steps from the previous editor. They are kept when you save. Switching to the simple pipeline removes them.",
+      "replaceAdvanced": "Switch to simple pipeline",
+      "keepAdvanced": "Keep existing steps",
+      "advancedDetail": "This agent also runs tool or condition steps from the previous editor.",
+      "approvalPrompt": "Review the agent output. The run completes only after you approve it."
+    },
+    "pipeline": {
+      "title": "Run pipeline",
+      "hint": "Each run goes through input, running, review and done. Tools and skills are set under Capabilities; scheduled and batch work lives under Automations.",
+      "reviewSkipped": "skip",
+      "runsTitle": "Run history",
+      "runsEmpty": "No runs yet. Click \"Try it\" on this page and send a task to start one.",
+      "stages": {
+        "input": "Input",
+        "running": "Running",
+        "review": "Review",
+        "done": "Done"
+      },
+      "stageState": {
+        "completed": "Completed",
+        "skipped": "Skipped",
+        "failed": "Failed",
+        "rejected": "Rejected",
+        "cancelled": "Cancelled"
+      },
+      "details": {
+        "noInput": "No input recorded.",
+        "noOutput": "No output yet.",
+        "rawData": "Raw data (ids and payloads)"
+      }
     }
   },
   "skillEvolution": {

@@ -63,9 +63,10 @@
         "basic": "Temel bilgiler",
         "instructions": "Talimatlar",
         "capabilities": "Yetenekler",
-        "workflow": "İş akışı",
+        "workflow": "Çalışma planı",
         "preview": "Önizleme",
-        "publish": "Yayımla"
+        "publish": "Yayımla",
+        "playbook": "Çalışma planı"
       },
       "stepProgress": "Adım {{current}} / {{total}} · {{title}}",
       "readiness": {
@@ -73,20 +74,20 @@
         "name": "Ad",
         "instructions": "Talimatlar",
         "input": "Girdi rehberi",
-        "nodes": "İş akışı düğümleri",
+        "nodes": "Çalıştırma adımları",
         "ready": "Hazır",
         "missing": "Eksik",
         "nameMissing": "Yayımlamadan önce bir ad ekleyin.",
         "instructionsMissing": "Yayımlamadan önce talimat ekleyin.",
         "inputMissing": "Yayımlamadan önce gerekli girdiyi açıklayın.",
-        "nodesMissing": "Yayımlamadan önce yapılandırılabilir tüm iş akışı düğümlerini tamamlayın.",
-        "output": "??kt? ?emas?",
-        "outputMissing": "Yay?mlamadan ?nce yinelenen veya ge?ersiz JSON ??kt? alanlar?n? d?zeltin."
+        "nodesMissing": "Yayımlamadan önce çalışma planının adımlarını tamamlayın.",
+        "output": "Çıktı şeması",
+        "outputMissing": "Yayımlamadan önce yinelenen veya geçersiz JSON çıktı alanlarını düzeltin."
       }
     },
     "templates": {
-      "title": "Kurumsal bir iş akışıyla başlayın",
-      "description": "Kanıtlanmış bir başlangıç noktası seçin, ardından talimatlarını ve yeteneklerini uyarlayın.",
+      "title": "Bir çalışma planı şablonuyla başlayın",
+      "description": "Şablonlar adı, talimatları, konuşma başlangıçlarını ve çalıştırma kurallarını doldurur. Sonrasında her şeyi düzenleyebilirsiniz.",
       "applied": "“{{name}}” şablonu uygulandı",
       "codeReview": {
         "name": "Kod İnceleme Ajanı",
@@ -160,9 +161,9 @@
       }
     },
     "workflow": {
-      "description": "Mevcut Ajan Çalışma Ortamı etrafında bir sözleşme tanımlayın. Bu MVP tek bir ajan çalıştırır ve genişletilebilir kalır.",
-      "executionPath": "Yürütme yolu",
-      "futureHint": "Doğrusal araç, onay ve koşul düğümleri kullanılabilir. Dallanma ve alt iş akışları sırada.",
+      "description": "Bu ajanın bir görevi nasıl yürüttüğünü tanımlayın: kullanıcıların hangi girdiyi sağlaması gerektiği, çıktının biçimi ve sonucun bir kişi tarafından onaylanıp onaylanmayacağı.",
+      "executionPath": "Çalıştırma hattı",
+      "futureHint": "Her çalıştırma sırasıyla girdi, çalışıyor, inceleme ve tamamlandı aşamalarından geçer. Araçlar ve beceriler Yetenekler altında ayarlanır; zamanlanmış ve toplu işler Otomasyonlar altında yönetilir.",
       "nodes": {
         "start": "Başlangıç",
         "agent": "Ajan",
@@ -192,19 +193,19 @@
       "contractSummary": "Girdi: {{input}} · Çıktı: {{output}}",
       "defaultInput": "Metin isteği",
       "outputSchema": {
-        "title": "JSON ??kt? ?emas?",
-        "description": "Arac?n?n d?nd?rebilece?i alanlar? tan?mlay?n. Alan adlar?nda harf, rakam ve alt ?izgi kullan?labilir.",
+        "title": "JSON çıktı şeması",
+        "description": "Çıktı biçimi JSON olduğunda ajanın doldurması gereken isteğe bağlı alanlar.",
         "addField": "Alan ekle",
-        "empty": "Alan tan?mlanmad?; t?m ge?erli JSON de?erleri kabul edilir.",
-        "namePlaceholder": "Alan ad?, ?rne?in severity",
-        "descriptionPlaceholder": "Bu alan? arac? i?in a??klay?n",
+        "empty": "Henüz alan yok. JSON çıktısını şekillendirmek için alan ekleyin.",
+        "namePlaceholder": "Alan adı, ör. severity",
+        "descriptionPlaceholder": "İsteğe bağlı alan açıklaması",
         "required": "Zorunlu",
-        "summary": "JSON ?emas?: {{count}} alan",
+        "summary": "JSON şeması · {{count}} alan",
         "types": {
           "string": "Metin",
-          "number": "Say?",
-          "integer": "Tam say?",
-          "boolean": "Boole"
+          "number": "Sayı",
+          "integer": "Tam sayı",
+          "boolean": "Mantıksal"
         }
       }
     },
@@ -237,7 +238,8 @@
         "waiting_approval": "Onay bekliyor",
         "completed": "Tamamlandı",
         "rejected": "Reddedildi",
-        "failed": "Başarısız"
+        "failed": "Başarısız",
+        "cancelled": "İptal edildi"
       },
       "nodeStatus": {
         "pending": "Bekliyor",
@@ -247,6 +249,13 @@
         "skipped": "Atlandı",
         "rejected": "Reddedildi",
         "failed": "Başarısız"
+      },
+      "failedWithStatus": "Başarısız (HTTP {{status}}): {{message}}",
+      "providerErrors": {
+        "overloaded": "Model sağlayıcısı geçici olarak aşırı yüklü. Biraz sonra yeniden deneyin.",
+        "rateLimited": "Model sağlayıcısı bu isteği sınırladı. Daha sonra yeniden deneyin.",
+        "invalidApiKey": "API anahtarı geçersiz veya eksik.",
+        "localTestFailure": "Yerel test sağlayıcısı bu çalıştırmayı başarısız kıldı."
       }
     },
     "actions": {
@@ -603,6 +612,79 @@
       "skillsCountLine": " · Beceriler {{count}}",
       "mcpPrefix": " · MCP ",
       "mcpReviewPrefix": "MCP: "
+    },
+    "playbook": {
+      "description": "Bu ajanın bir görevi nasıl yürüttüğünü tanımlayın: kullanıcıların hangi girdiyi sağlaması gerektiği, çıktının biçimi ve sonucun bir kişi tarafından onaylanıp onaylanmayacağı.",
+      "summaryTitle": "Çalıştırma planı",
+      "inputLabel": "Girdi açıklaması",
+      "inputPlaceholder": "Kullanıcılara hangi bağlamı veya dosyaları sağlamaları gerektiğini söyleyin.",
+      "outputLabel": "Çıktı biçimi",
+      "outputFormats": {
+        "markdown": "Yapılandırılmış Markdown",
+        "plainText": "Düz metin",
+        "json": "JSON"
+      },
+      "contractSummary": "Girdi: {{input}} · Çıktı: {{output}} · İnceleme: {{review}}",
+      "defaultInput": "Metin isteği",
+      "reviewOn": "Gerekli",
+      "reviewOff": "Atlandı",
+      "requireReview": "İnsan incelemesi gereksin",
+      "requireReviewHint": "Ajan işini bitirdiğinde, çalıştırma onaylanana veya reddedilene kadar bekler ve ancak sonra tamamlanır.",
+      "advancedWarning": "Kaydettiğinizde bu ajanın araç veya koşul adımları basit işlem hattıyla değiştirilir. Yetenekler altındaki beceriler ve MCP ayarları etkilenmez.",
+      "outputSchema": {
+        "title": "JSON çıktı şeması",
+        "description": "Çıktı biçimi JSON olduğunda ajanın doldurması gereken isteğe bağlı alanlar.",
+        "addField": "Alan ekle",
+        "empty": "Henüz alan yok. JSON çıktısını şekillendirmek için alan ekleyin.",
+        "namePlaceholder": "Alan adı, ör. severity",
+        "descriptionPlaceholder": "İsteğe bağlı alan açıklaması",
+        "required": "Zorunlu",
+        "summary": "JSON şeması · {{count}} alan",
+        "types": {
+          "string": "Metin",
+          "number": "Sayı",
+          "integer": "Tam sayı",
+          "boolean": "Mantıksal"
+        }
+      },
+      "presets": {
+        "title": "Bir çalışma planı şablonuyla başlayın",
+        "description": "Şablonlar adı, talimatları, konuşma başlangıçlarını ve çalıştırma kurallarını doldurur. Sonrasında her şeyi düzenleyebilirsiniz.",
+        "categories": {
+          "engineering": "Mühendislik ve analiz",
+          "office": "Office belgeleri ve sunumlar"
+        }
+      },
+      "advancedKept": "Bu ajanda önceki düzenleyiciden kalan araç veya koşul adımları var. Kaydettiğinizde bunlar korunur. Basit işlem hattına geçmek bunları kaldırır.",
+      "replaceAdvanced": "Basit işlem hattına geç",
+      "keepAdvanced": "Mevcut adımları koru",
+      "advancedDetail": "Bu ajan önceki düzenleyiciden kalan araç veya koşul adımlarını da çalıştırır.",
+      "approvalPrompt": "Ajanın çıktısını inceleyin. Çalıştırma yalnızca siz onayladıktan sonra tamamlanır."
+    },
+    "pipeline": {
+      "title": "Çalıştırma hattı",
+      "hint": "Her çalıştırma sırasıyla girdi, çalışıyor, inceleme ve tamamlandı aşamalarından geçer. Araçlar ve beceriler Yetenekler altında ayarlanır; zamanlanmış ve toplu işler Otomasyonlar altında yönetilir.",
+      "reviewSkipped": "atla",
+      "runsTitle": "Çalıştırma geçmişi",
+      "runsEmpty": "Henüz çalıştırma yok. Bir çalıştırma başlatmak için bu sayfadaki \"Dene\" düğmesine tıklayıp bir görev gönderin.",
+      "stages": {
+        "input": "Girdi",
+        "running": "Çalışıyor",
+        "review": "İnceleme",
+        "done": "Tamamlandı"
+      },
+      "stageState": {
+        "completed": "Tamamlandı",
+        "skipped": "Atlandı",
+        "failed": "Başarısız",
+        "rejected": "Reddedildi",
+        "cancelled": "İptal edildi"
+      },
+      "details": {
+        "noInput": "Kaydedilmiş girdi yok.",
+        "noOutput": "Henüz çıktı yok.",
+        "rawData": "Ham veri (kimlikler ve içerik)"
+      }
     }
   },
   "skillEvolution": {

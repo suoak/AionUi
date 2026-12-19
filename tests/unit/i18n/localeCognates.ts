@@ -15,7 +15,6 @@
 export const LOCALE_COGNATES: Record<string, readonly string[]> = {
   'de-DE': [
     'agent.agentCenter.builder.readiness.name',
-    'agent.agentCenter.builder.steps.workflow',
     'agent.agentCenter.list.visibility.team',
     'agent.agentCenter.preflight.check.version',
     'agent.agentCenter.squad.entry',
@@ -143,7 +142,6 @@ export const LOCALE_COGNATES: Record<string, readonly string[]> = {
   'fr-FR': [
     'agent.agentCenter.builder.readiness.instructions',
     'agent.agentCenter.builder.steps.instructions',
-    'agent.agentCenter.builder.steps.workflow',
     'agent.agentCenter.preflight.check.version',
     'agent.agentCenter.squad.fields.description',
     'agent.agentCenter.wizard.auto',

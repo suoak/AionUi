@@ -63,9 +63,10 @@
         "basic": "기본 정보",
         "instructions": "지침",
         "capabilities": "기능",
-        "workflow": "워크플로",
+        "workflow": "플레이북",
         "preview": "미리보기",
-        "publish": "게시"
+        "publish": "게시",
+        "playbook": "플레이북"
       },
       "stepProgress": "{{current}} / {{total}}단계 · {{title}}",
       "readiness": {
@@ -73,20 +74,20 @@
         "name": "이름",
         "instructions": "지침",
         "input": "입력 안내",
-        "nodes": "워크플로 노드",
+        "nodes": "실행 단계",
         "ready": "준비됨",
         "missing": "누락됨",
         "nameMissing": "게시하기 전에 이름을 추가하세요.",
         "instructionsMissing": "게시하기 전에 지침을 추가하세요.",
         "inputMissing": "게시하기 전에 필요한 입력을 설명하세요.",
-        "nodesMissing": "게시하기 전에 구성 가능한 모든 워크플로 노드를 완료하세요.",
-        "output": "?? ???",
-        "outputMissing": "???? ?? ????? ??? JSON ?? ??? ?????."
+        "nodesMissing": "게시하기 전에 플레이북의 실행 단계를 완료하세요.",
+        "output": "출력 스키마",
+        "outputMissing": "게시하기 전에 중복되거나 잘못된 JSON 출력 필드를 수정하세요."
       }
     },
     "templates": {
-      "title": "엔터프라이즈 워크플로로 시작하기",
-      "description": "검증된 출발점을 선택한 다음 지침과 기능을 조정하세요.",
+      "title": "플레이북 프리셋으로 시작",
+      "description": "프리셋은 이름, 지침, 대화 시작 문구, 실행 조건을 채웁니다. 이후에도 모두 수정할 수 있습니다.",
       "applied": "\"{{name}}\" 템플릿을 적용했습니다",
       "codeReview": {
         "name": "코드 리뷰 에이전트",
@@ -160,9 +161,9 @@
       }
     },
     "workflow": {
-      "description": "기존 에이전트 런타임을 중심으로 계약을 정의합니다. 이 MVP는 에이전트 하나를 실행하며 확장할 수 있습니다.",
-      "executionPath": "실행 경로",
-      "futureHint": "도구, 승인, 조건 노드를 순서대로 사용할 수 있습니다. 분기와 하위 워크플로는 다음에 지원됩니다.",
+      "description": "이 에이전트가 작업 하나를 어떻게 실행하는지 정의합니다. 사용자가 제공할 입력, 출력 형식, 결과에 사람의 승인이 필요한지를 정합니다.",
+      "executionPath": "실행 파이프라인",
+      "futureHint": "각 실행은 입력, 실행 중, 승인, 완료 순서로 진행됩니다. 도구와 스킬은 「기능」에서 설정하고, 예약 및 일괄 작업은 「자동화」에서 관리합니다.",
       "nodes": {
         "start": "시작",
         "agent": "에이전트",
@@ -192,19 +193,19 @@
       "contractSummary": "입력: {{input}} · 출력: {{output}}",
       "defaultInput": "텍스트 요청",
       "outputSchema": {
-        "title": "JSON ?? ???",
-        "description": "????? ??? ? ?? ??? ?????. ?? ???? ???, ??, ??? ??? ? ????.",
-        "addField": "?? ??",
-        "empty": "??? ??? ?? ?? ??? JSON ?? ?????.",
-        "namePlaceholder": "?? ??(?: severity)",
-        "descriptionPlaceholder": "?????? ? ??? ?????",
-        "required": "??",
-        "summary": "JSON ???: {{count}}? ??",
+        "title": "JSON 출력 스키마",
+        "description": "출력 형식이 JSON일 때 에이전트가 채워야 할 필드를 선택적으로 지정합니다.",
+        "addField": "필드 추가",
+        "empty": "아직 필드가 없습니다. 필드를 추가해 JSON 출력 형식을 정하세요.",
+        "namePlaceholder": "필드 이름(예: severity)",
+        "descriptionPlaceholder": "필드 설명(선택)",
+        "required": "필수",
+        "summary": "JSON 스키마 · 필드 {{count}}개",
         "types": {
-          "string": "???",
-          "number": "??",
-          "integer": "??",
-          "boolean": "???"
+          "string": "문자열",
+          "number": "숫자",
+          "integer": "정수",
+          "boolean": "불리언"
         }
       }
     },
@@ -237,7 +238,8 @@
         "waiting_approval": "승인 대기 중",
         "completed": "완료",
         "rejected": "거부됨",
-        "failed": "실패"
+        "failed": "실패",
+        "cancelled": "취소됨"
       },
       "nodeStatus": {
         "pending": "대기 중",
@@ -247,6 +249,13 @@
         "skipped": "건너뜀",
         "rejected": "거부됨",
         "failed": "실패"
+      },
+      "failedWithStatus": "실패(HTTP {{status}}): {{message}}",
+      "providerErrors": {
+        "overloaded": "모델 제공자가 일시적으로 과부하 상태입니다. 잠시 후 다시 시도하세요.",
+        "rateLimited": "모델 제공자가 요청을 제한했습니다. 나중에 다시 시도하세요.",
+        "invalidApiKey": "API 키가 잘못되었거나 없습니다.",
+        "localTestFailure": "로컬 테스트 제공자가 이 실행에 실패했습니다."
       }
     },
     "actions": {
@@ -603,6 +612,79 @@
       "skillsCountLine": " · 스킬 {{count}}",
       "mcpPrefix": " · MCP ",
       "mcpReviewPrefix": "MCP: "
+    },
+    "playbook": {
+      "description": "이 에이전트가 작업 하나를 어떻게 실행하는지 정의합니다. 사용자가 제공할 입력, 출력 형식, 결과에 사람의 승인이 필요한지를 정합니다.",
+      "summaryTitle": "실행 플레이북",
+      "inputLabel": "입력 안내",
+      "inputPlaceholder": "사용자가 제공해야 할 맥락이나 파일을 알려 주세요.",
+      "outputLabel": "출력 형식",
+      "outputFormats": {
+        "markdown": "구조화된 Markdown",
+        "plainText": "일반 텍스트",
+        "json": "JSON"
+      },
+      "contractSummary": "입력: {{input}} · 출력: {{output}} · 승인: {{review}}",
+      "defaultInput": "텍스트 요청",
+      "reviewOn": "필요",
+      "reviewOff": "건너뜀",
+      "requireReview": "사람의 승인 필요",
+      "requireReviewHint": "에이전트가 작업을 마치면 승인 또는 거부가 있을 때까지 실행이 완료되지 않습니다.",
+      "advancedWarning": "저장하면 이 에이전트의 도구 또는 조건 단계가 간단한 파이프라인으로 바뀝니다. 「기능」의 스킬과 MCP 설정은 영향을 받지 않습니다.",
+      "outputSchema": {
+        "title": "JSON 출력 스키마",
+        "description": "출력 형식이 JSON일 때 에이전트가 채워야 할 필드를 선택적으로 지정합니다.",
+        "addField": "필드 추가",
+        "empty": "아직 필드가 없습니다. 필드를 추가해 JSON 출력 형식을 정하세요.",
+        "namePlaceholder": "필드 이름(예: severity)",
+        "descriptionPlaceholder": "필드 설명(선택)",
+        "required": "필수",
+        "summary": "JSON 스키마 · 필드 {{count}}개",
+        "types": {
+          "string": "문자열",
+          "number": "숫자",
+          "integer": "정수",
+          "boolean": "불리언"
+        }
+      },
+      "presets": {
+        "title": "플레이북 프리셋으로 시작",
+        "description": "프리셋은 이름, 지침, 대화 시작 문구, 실행 조건을 채웁니다. 이후에도 모두 수정할 수 있습니다.",
+        "categories": {
+          "engineering": "개발 및 분석",
+          "office": "Office 문서 및 프레젠테이션"
+        }
+      },
+      "advancedKept": "이 에이전트에는 이전 편집기에서 설정한 도구 또는 조건 단계가 있습니다. 저장해도 유지됩니다. 간단한 파이프라인으로 전환하면 삭제됩니다.",
+      "replaceAdvanced": "간단한 파이프라인으로 전환",
+      "keepAdvanced": "기존 단계 유지",
+      "advancedDetail": "이 에이전트는 이전 편집기의 도구 또는 조건 단계도 실행합니다.",
+      "approvalPrompt": "에이전트 출력을 검토하세요. 승인해야 이번 실행이 완료됩니다."
+    },
+    "pipeline": {
+      "title": "실행 파이프라인",
+      "hint": "각 실행은 입력, 실행 중, 승인, 완료 순서로 진행됩니다. 도구와 스킬은 「기능」에서 설정하고, 예약 및 일괄 작업은 「자동화」에서 관리합니다.",
+      "reviewSkipped": "건너뜀",
+      "runsTitle": "실행 기록",
+      "runsEmpty": "아직 실행 기록이 없습니다. 이 페이지의 「시험 실행」을 누르고 작업을 보내면 실행이 시작됩니다.",
+      "stages": {
+        "input": "입력",
+        "running": "실행 중",
+        "review": "승인",
+        "done": "완료"
+      },
+      "stageState": {
+        "completed": "완료",
+        "skipped": "건너뜀",
+        "failed": "실패",
+        "rejected": "거부됨",
+        "cancelled": "취소됨"
+      },
+      "details": {
+        "noInput": "기록된 입력이 없습니다.",
+        "noOutput": "아직 출력이 없습니다.",
+        "rawData": "원본 데이터(ID 및 페이로드)"
+      }
     }
   },
   "skillEvolution": {

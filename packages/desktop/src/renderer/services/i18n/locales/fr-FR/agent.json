@@ -63,9 +63,10 @@
         "basic": "Informations de base",
         "instructions": "Instructions",
         "capabilities": "Capacités",
-        "workflow": "Workflow",
+        "workflow": "Plan d’exécution",
         "preview": "Aperçu",
-        "publish": "Publier"
+        "publish": "Publier",
+        "playbook": "Plan d’exécution"
       },
       "stepProgress": "Étape {{current}} / {{total}} · {{title}}",
       "readiness": {
@@ -73,20 +74,20 @@
         "name": "Nom",
         "instructions": "Instructions",
         "input": "Consignes de saisie",
-        "nodes": "Nœuds du workflow",
+        "nodes": "Étapes d’exécution",
         "ready": "Prêt",
         "missing": "Manquant",
         "nameMissing": "Ajoutez un nom avant de publier.",
         "instructionsMissing": "Ajoutez des instructions avant de publier.",
         "inputMissing": "Décrivez l’entrée requise avant de publier.",
-        "nodesMissing": "Complétez tous les nœuds configurables du workflow avant de publier.",
-        "output": "Sch?ma de sortie",
-        "outputMissing": "Corrigez les champs de sortie JSON dupliqu?s ou non valides avant la publication."
+        "nodesMissing": "Complétez les étapes du plan d’exécution avant de publier.",
+        "output": "Schéma de sortie",
+        "outputMissing": "Corrigez les champs de sortie JSON dupliqués ou non valides avant la publication."
       }
     },
     "templates": {
-      "title": "Commencer avec un workflow d’entreprise",
-      "description": "Choisissez un point de départ éprouvé, puis adaptez ses instructions et ses capacités.",
+      "title": "Partir d’un modèle de plan d’exécution",
+      "description": "Les modèles remplissent le nom, les instructions, les amorces et les règles d’exécution. Vous pouvez ensuite tout modifier.",
       "applied": "Modèle « {{name}} » appliqué",
       "codeReview": {
         "name": "Agent de revue de code",
@@ -160,9 +161,9 @@
       }
     },
     "workflow": {
-      "description": "Définissez un contrat autour du runtime d’agent existant. Ce MVP exécute un seul agent et reste extensible.",
-      "executionPath": "Chemin d’exécution",
-      "futureHint": "Des nœuds linéaires d’outil, d’approbation et de condition sont disponibles. Les branchements et sous-workflows arrivent ensuite.",
+      "description": "Définissez comment cet agent exécute une tâche : les entrées que les utilisateurs doivent fournir, la forme de la sortie et si une personne doit valider le résultat.",
+      "executionPath": "Pipeline d’exécution",
+      "futureHint": "Chaque exécution passe par les étapes entrée, en cours, validation et terminé. Les outils et skills se règlent sous Capacités ; les tâches planifiées et par lot se gèrent sous Automatisations.",
       "nodes": {
         "start": "Début",
         "agent": "Agent",
@@ -192,19 +193,19 @@
       "contractSummary": "Entrée : {{input}} · Sortie : {{output}}",
       "defaultInput": "Demande textuelle",
       "outputSchema": {
-        "title": "Sch?ma de sortie JSON",
-        "description": "D?clarez les champs exacts que l?agent peut renvoyer. Les noms acceptent lettres, chiffres et traits de soulignement.",
+        "title": "Schéma de sortie JSON",
+        "description": "Champs facultatifs que l’agent doit remplir lorsque le format de sortie est JSON.",
         "addField": "Ajouter un champ",
-        "empty": "Aucun champ d?clar? ; toute valeur JSON valide est accept?e.",
-        "namePlaceholder": "Nom du champ, par exemple severity",
-        "descriptionPlaceholder": "D?crivez ce champ pour l?agent",
+        "empty": "Aucun champ pour l’instant. Ajoutez des champs pour structurer la sortie JSON.",
+        "namePlaceholder": "Nom du champ, p. ex. severity",
+        "descriptionPlaceholder": "Description facultative du champ",
         "required": "Obligatoire",
-        "summary": "Sch?ma JSON : {{count}} champs",
+        "summary": "Schéma JSON · {{count}} champs",
         "types": {
-          "string": "Cha?ne",
+          "string": "Chaîne",
           "number": "Nombre",
           "integer": "Entier",
-          "boolean": "Bool?en"
+          "boolean": "Booléen"
         }
       }
     },
@@ -237,7 +238,8 @@
         "waiting_approval": "En attente d’approbation",
         "completed": "Terminé",
         "rejected": "Refusé",
-        "failed": "Échec"
+        "failed": "Échec",
+        "cancelled": "Annulée"
       },
       "nodeStatus": {
         "pending": "En attente",
@@ -247,6 +249,13 @@
         "skipped": "Ignoré",
         "rejected": "Refusé",
         "failed": "Échec"
+      },
+      "failedWithStatus": "Échec (HTTP {{status}}) : {{message}}",
+      "providerErrors": {
+        "overloaded": "Le fournisseur de modèle est temporairement surchargé. Réessayez dans un instant.",
+        "rateLimited": "Le fournisseur de modèle a limité cette requête. Réessayez plus tard.",
+        "invalidApiKey": "La clé API est invalide ou manquante.",
+        "localTestFailure": "Le fournisseur de test local a fait échouer cette exécution."
       }
     },
     "actions": {
@@ -603,6 +612,79 @@
       "skillsCountLine": " · Compétences {{count}}",
       "mcpPrefix": " · MCP ",
       "mcpReviewPrefix": "MCP : "
+    },
+    "playbook": {
+      "description": "Définissez comment cet agent exécute une tâche : les entrées que les utilisateurs doivent fournir, la forme de la sortie et si une personne doit valider le résultat.",
+      "summaryTitle": "Plan d’exécution",
+      "inputLabel": "Consignes d’entrée",
+      "inputPlaceholder": "Indiquez aux utilisateurs quel contexte ou quels fichiers fournir.",
+      "outputLabel": "Format de sortie",
+      "outputFormats": {
+        "markdown": "Markdown structuré",
+        "plainText": "Texte brut",
+        "json": "JSON"
+      },
+      "contractSummary": "Entrée : {{input}} · Sortie : {{output}} · Validation : {{review}}",
+      "defaultInput": "Demande textuelle",
+      "reviewOn": "Requise",
+      "reviewOff": "Ignorée",
+      "requireReview": "Exiger une validation humaine",
+      "requireReviewHint": "Une fois l’agent terminé, l’exécution attend une approbation ou un refus avant de se terminer.",
+      "advancedWarning": "L’enregistrement remplacera les étapes outil ou condition de cet agent par le pipeline simple. Les skills et les réglages MCP sous Capacités ne sont pas affectés.",
+      "outputSchema": {
+        "title": "Schéma de sortie JSON",
+        "description": "Champs facultatifs que l’agent doit remplir lorsque le format de sortie est JSON.",
+        "addField": "Ajouter un champ",
+        "empty": "Aucun champ pour l’instant. Ajoutez des champs pour structurer la sortie JSON.",
+        "namePlaceholder": "Nom du champ, p. ex. severity",
+        "descriptionPlaceholder": "Description facultative du champ",
+        "required": "Obligatoire",
+        "summary": "Schéma JSON · {{count}} champs",
+        "types": {
+          "string": "Chaîne",
+          "number": "Nombre",
+          "integer": "Entier",
+          "boolean": "Booléen"
+        }
+      },
+      "presets": {
+        "title": "Partir d’un modèle de plan d’exécution",
+        "description": "Les modèles remplissent le nom, les instructions, les amorces et les règles d’exécution. Vous pouvez ensuite tout modifier.",
+        "categories": {
+          "engineering": "Ingénierie et analyse",
+          "office": "Office et présentations"
+        }
+      },
+      "advancedKept": "Cet agent comporte des étapes outil ou condition issues de l’ancien éditeur. Elles sont conservées lors de l’enregistrement. Passer au pipeline simple les supprime.",
+      "replaceAdvanced": "Passer au pipeline simple",
+      "keepAdvanced": "Conserver les étapes existantes",
+      "advancedDetail": "Cet agent exécute aussi des étapes outil ou condition issues de l’ancien éditeur.",
+      "approvalPrompt": "Vérifiez la sortie de l’agent. L’exécution ne se termine qu’après votre approbation."
+    },
+    "pipeline": {
+      "title": "Pipeline d’exécution",
+      "hint": "Chaque exécution passe par les étapes entrée, en cours, validation et terminé. Les outils et skills se règlent sous Capacités ; les tâches planifiées et par lot se gèrent sous Automatisations.",
+      "reviewSkipped": "ignorée",
+      "runsTitle": "Historique des exécutions",
+      "runsEmpty": "Aucune exécution pour l’instant. Cliquez sur « Essayer » sur cette page et envoyez une tâche pour en démarrer une.",
+      "stages": {
+        "input": "Entrée",
+        "running": "En cours",
+        "review": "Validation",
+        "done": "Terminé"
+      },
+      "stageState": {
+        "completed": "Terminé",
+        "skipped": "Ignorée",
+        "failed": "Échec",
+        "rejected": "Refusée",
+        "cancelled": "Annulée"
+      },
+      "details": {
+        "noInput": "Aucune entrée enregistrée.",
+        "noOutput": "Pas encore de sortie.",
+        "rawData": "Données brutes (identifiants et charges utiles)"
+      }
     }
   },
   "skillEvolution": {

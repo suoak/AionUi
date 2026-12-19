@@ -1,8 +1,6 @@
 {
   "label": "PCM",
-  "servers": "Serveurs",
   "tools": "Outils",
-  "parametersJson": "Paramètres (JSON)",
   "noServersFound": "Aucun serveur trouvé correspondant à vos critères",
   "searchServers": "Rechercher des serveurs...",
   "lastCheck": "Dernière vérification",
