@@ -322,7 +322,12 @@
         "generic": "Algo salió mal. Inténtalo de nuevo.",
         "squad_instantiate_unavailable": "Ahora no se pueden crear equipos desde Squads",
         "squad_spawn_forbidden": "Los equipos Squad tienen una plantilla fija; no se permite añadir agentes",
-        "squad_leader_backend_unenforceable": "El backend del Leader no puede imponer las restricciones de solo reparto"
+        "squad_leader_backend_unenforceable": "El backend del Leader no puede imponer las restricciones de solo reparto",
+        "squad_blueprint_not_found": "No se encontró el plano de flujo de trabajo.",
+        "squad_blueprint_invalid_objective": "El objetivo debe tener entre 1 y 4000 caracteres.",
+        "squad_blueprint_insufficient_assistants": "No hay suficientes asistentes elegibles para este plano.",
+        "squad_work_item_provision_failed": "No se pudo crear el elemento del tablero de tareas.",
+        "squad_work_item_provision_unavailable": "El aprovisionamiento de elementos del tablero no está disponible."
       },
       "previewAction": "Vista previa y crear equipo",
       "preview": {
@@ -351,6 +356,58 @@
           "member": "El backend {{backend}} no puede quitar las herramientas nativas de subagentes de este miembro; la prohibición de generar depende solo del prompt."
         },
         "leaderUnenforceableNamed": "{{name}} se ejecuta en {{backend}}, que no puede imponer las restricciones del Leader de solo reparto"
+      },
+      "savedTemplatesTitle": "Plantillas Squad guardadas",
+      "blueprints": {
+        "title": "Planos de flujo de trabajo empresarial",
+        "description": "Preajustes multiagente ejecutables verificados en vivo con tus asistentes disponibles.",
+        "loading": "Cargando planos de flujo…",
+        "empty": "No hay planos en esta categoría.",
+        "unavailableTitle": "Planos de flujo no disponibles",
+        "unavailableDescription": "La versión conectada de Core aún no expone la API de planos.",
+        "categories": {
+          "all": "Todos",
+          "engineering": "Ingeniería",
+          "quality": "Calidad",
+          "operations": "Operaciones",
+          "release": "Lanzamiento"
+        },
+        "readiness": {
+          "ready": "Listo",
+          "fallback": "Modo alternativo",
+          "missing": "Faltan {{count}} asistente(s)"
+        },
+        "fallbackDetail": "No hay un backend route_only estricto disponible; se iniciará en modo route_and_work.",
+        "rolesHeading": "Roles ({{count}})",
+        "leaderRole": "Líder",
+        "unassigned": "Sin asignar",
+        "tasksHeading": "DAG de tareas iniciales ({{count}})",
+        "moreTasks": "+{{count}} tarea(s) más…",
+        "dependsOn": "Depende de: {{deps}}",
+        "summaryCounts": "{{roles}} roles · {{tasks}} tareas iniciales",
+        "launchAction": "Iniciar flujo",
+        "saveTemplateAction": "Guardar como plantilla",
+        "savedAsTemplate": "Guardado como plantilla Squad «{{name}}»",
+        "viewDetails": "Detalles",
+        "detailTitle": "Detalles del plano",
+        "missingTooltip": "Se necesitan {{count}} asistente(s) elegible(s) más para iniciar",
+        "launch": {
+          "title": "Iniciar flujo · {{name}}",
+          "confirm": "Iniciar ahora",
+          "goalLabel": "Objetivo del flujo",
+          "goalPlaceholder": "Describe el objetivo concreto, alcance y criterios de aceptación…",
+          "runTitleLabel": "Título (opcional)",
+          "runTitlePlaceholder": "Por defecto: «{{name}}: <objetivo>»",
+          "workspaceLabel": "Ruta de trabajo (opcional)",
+          "workspacePlaceholder": "Introduce o selecciona un directorio compartido",
+          "workspaceDefaultHint": "Rellenado con tu espacio de trabajo actual.",
+          "browse": "Explorar",
+          "notesLabel": "Notas adicionales (opcional)",
+          "notesPlaceholder": "Restricciones, rama objetivo o enlaces de referencia…",
+          "provisionHint": "Crea un equipo, vincula una tarjeta de tablero y siembra {{count}} tarea(s).",
+          "launched": "Equipo «{{team}}» iniciado con {{tasks}} tarea(s)",
+          "launchedWithWorkItem": "Equipo «{{team}}» iniciado, tarjeta vinculada y {{tasks}} tarea(s) creada(s)"
+        }
       }
     },
     "empty": {
