@@ -18,6 +18,10 @@ const bridge = vi.hoisted(() => ({
     create: { invoke: vi.fn() },
     update: { invoke: vi.fn() },
     remove: { invoke: vi.fn() },
+    listBlueprints: { invoke: vi.fn() },
+    getBlueprint: { invoke: vi.fn() },
+    createFromBlueprint: { invoke: vi.fn() },
+    launchBlueprint: { invoke: vi.fn() },
   },
   assistants: { list: { invoke: vi.fn() } },
 }));
@@ -79,6 +83,7 @@ describe('SquadListPage', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     bridge.assistants.list.invoke.mockResolvedValue([assistant('lead'), assistant('a1'), assistant('a2', false)]);
+    bridge.squads.listBlueprints.invoke.mockResolvedValue([]);
   });
 
   it('renders cards with leader, member count and missing refs', async () => {

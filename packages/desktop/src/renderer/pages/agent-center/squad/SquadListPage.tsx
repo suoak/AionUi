@@ -12,6 +12,7 @@ import useSWR from 'swr';
 import { Button, Message, Modal, Tag, Typography } from '@arco-design/web-react';
 import { ipcBridge } from '@/common';
 import type { SquadTemplate } from '@/common/types/agent/squad';
+import SquadBlueprintsSection from './SquadBlueprintsSection';
 import SquadEditorDrawer from './SquadEditorDrawer';
 import SquadPreviewDrawer from './SquadPreviewDrawer';
 import { missingSquadRefs, squadErrorKey, squadErrorReason, squadInUseTeamIds } from './squadModel';
@@ -73,7 +74,12 @@ const SquadListPage: React.FC = () => {
 
         <AgentLibrarySectionTabs active='squads' />
 
+        <SquadBlueprintsSection assistants={assistants} onTemplateCreated={() => void mutate()} />
+
         <div className='flex flex-col gap-12px'>
+          <Title heading={5} className='!mb-0'>
+            {t('agent.agentCenter.squad.savedTemplatesTitle')}
+          </Title>
           {isLoading ? <Text type='secondary'>{t('agent.agentCenter.squad.loading')}</Text> : null}
           {error ? (
             <div className='flex items-center justify-between gap-12px rounded-8px border border-[var(--color-danger-light-3)] p-12px'>
@@ -96,7 +102,7 @@ const SquadListPage: React.FC = () => {
                 className='rounded-8px border border-[var(--color-border-2)] p-16px flex flex-wrap items-center justify-between gap-12px'
                 data-testid='squad-card'
               >
-                <div className='min-w-0'>
+                <div className='min-w-0 flex-1'>
                   <div className='font-medium truncate'>{squad.name}</div>
                   <Text type='secondary' className='text-12px'>
                     {t('agent.agentCenter.squad.leaderLabel', {
@@ -118,7 +124,7 @@ const SquadListPage: React.FC = () => {
                     <div className='text-13px mt-4px text-[var(--color-text-2)] line-clamp-2'>{squad.description}</div>
                   ) : null}
                 </div>
-                <div className='flex gap-8px shrink-0'>
+                <div className='flex gap-8px shrink-0 flex-wrap'>
                   <Button
                     size='small'
                     type='primary'
