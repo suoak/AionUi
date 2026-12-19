@@ -17,6 +17,7 @@ const bridge = vi.hoisted(() => ({
 vi.mock('@/common', () => ({ ipcBridge: bridge }));
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 
+import { MemoryRouter } from 'react-router-dom';
 import TaskSquadPicker from '@/renderer/pages/tasks/TaskSquadPicker';
 import type { TaskBoardItem } from '@/common/types/agent/taskSession';
 
@@ -25,9 +26,11 @@ const item = (assignee: TaskBoardItem['assignee']) =>
 
 const renderPicker = (assignee: TaskBoardItem['assignee'], onUpdated = vi.fn()) =>
   render(
-    <SWRConfig value={{ provider: () => new Map(), dedupingInterval: 0 }}>
-      <TaskSquadPicker item={item(assignee)} onUpdated={onUpdated} />
-    </SWRConfig>
+    <MemoryRouter>
+      <SWRConfig value={{ provider: () => new Map(), dedupingInterval: 0 }}>
+        <TaskSquadPicker item={item(assignee)} onUpdated={onUpdated} />
+      </SWRConfig>
+    </MemoryRouter>
   );
 
 describe('TaskSquadPicker (3.0 U8)', () => {
@@ -56,6 +59,9 @@ describe('TaskSquadPicker (3.0 U8)', () => {
     renderPicker(null);
     expect(await screen.findByTestId('task-squad-none')).toBeTruthy();
     expect(screen.queryByTestId('task-board-assignee-id')).toBeNull();
+    // The hint points at a page that exists: Settings → Agent library → Squad templates.
+    expect(screen.getByTestId('task-squad-none').textContent).toContain('conversation.taskBoard.advanced.noSquads');
+    expect(screen.getByTestId('task-squad-manage').textContent).toBe('conversation.taskBoard.advanced.manageSquads');
   });
 
   it('treats a missing Squad route like no Squads', async () => {

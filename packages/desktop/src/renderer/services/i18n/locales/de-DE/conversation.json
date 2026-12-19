@@ -1521,7 +1521,8 @@
       "squadPlaceholder": "Squad-Vorlage wählen",
       "assign": "Übergeben",
       "unassign": "Zurücknehmen",
-      "noSquads": "Noch keine Squad-Vorlagen. Erstellen Sie eine unter Agenten › Erweitert › Squads."
+      "noSquads": "Noch keine Squad-Vorlagen. Erstellen Sie eine unter Einstellungen › Agentenbibliothek › Squad-Vorlagen.",
+      "manageSquads": "Squad-Vorlagen verwalten"
     }
   },
   "squadRouteOnly": {

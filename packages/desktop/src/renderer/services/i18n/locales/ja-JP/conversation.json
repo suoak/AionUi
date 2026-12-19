@@ -1521,7 +1521,8 @@
       "squadPlaceholder": "Squad テンプレートを選択",
       "assign": "引き渡す",
       "unassign": "取り戻す",
-      "noSquads": "Squad テンプレートはまだありません。エージェント › 詳細設定 › Squad で作成できます。"
+      "noSquads": "Squad テンプレートはまだありません。設定 › エージェントライブラリ › Squad テンプレートで作成できます。",
+      "manageSquads": "Squad テンプレートを管理"
     }
   },
   "squadRouteOnly": {

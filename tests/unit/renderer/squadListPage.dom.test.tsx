@@ -29,13 +29,19 @@ const arco = vi.hoisted(() => ({ error: vi.fn(), success: vi.fn(), warning: vi.f
 const navigate = vi.hoisted(() => vi.fn());
 
 vi.mock('@/common', () => ({ ipcBridge: bridge }));
+vi.mock('@/renderer/pages/settings/components/SettingsPageWrapper', () => ({
+  default: ({ children }: { children: React.ReactNode }) => children,
+}));
 vi.mock('@renderer/hooks/context/AuthContext', () => ({ useAuth: () => ({ user: { id: 'u1' } }) }));
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key: string, opts?: Record<string, unknown>) => (opts ? `${key}:${JSON.stringify(opts)}` : key),
   }),
 }));
-vi.mock('react-router-dom', () => ({ useNavigate: () => navigate }));
+vi.mock('react-router-dom', () => ({
+  useNavigate: () => navigate,
+  useLocation: () => ({ pathname: '/settings/agent-library/squads' }),
+}));
 vi.mock('@arco-design/web-react', async (orig) => {
   const actual = await orig<typeof import('@arco-design/web-react')>();
   return {
@@ -88,6 +94,16 @@ describe('SquadListPage', () => {
     expect(card.textContent).toContain('agent.agentCenter.squad.leaderLabel:{"name":"Name lead"}');
     expect(card.textContent).toContain('agent.agentCenter.squad.memberCount:{"count":1}');
     expect(within(card).getByTestId('squad-missing')).toBeTruthy();
+  });
+
+  it('is a section of the settings Agent library, reachable by tab', async () => {
+    bridge.squads.list.invoke.mockResolvedValue([]);
+    renderPage();
+    await screen.findByTestId('squad-empty');
+    const tabs = screen.getByTestId('agent-library-sections');
+    expect(within(tabs).getByTestId('agent-library-section-squads').getAttribute('aria-selected')).toBe('true');
+    fireEvent.click(within(tabs).getByTestId('agent-library-section-library'));
+    expect(navigate).toHaveBeenCalledWith('/settings/agent-library');
   });
 
   it('shows the empty state', async () => {

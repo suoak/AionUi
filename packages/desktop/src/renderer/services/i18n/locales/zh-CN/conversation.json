@@ -1521,7 +1521,8 @@
       "squadPlaceholder": "选择 Squad 模板",
       "assign": "交给 Squad",
       "unassign": "收回",
-      "noSquads": "还没有 Squad 模板。可在 智能体 › 高级 › Squad 中创建。"
+      "noSquads": "还没有 Squad 模板。可在 设置 › 智能体库 › Squad 模板 中创建。",
+      "manageSquads": "管理 Squad 模板"
     }
   },
   "squadRouteOnly": {

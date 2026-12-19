@@ -1521,7 +1521,8 @@
       "squadPlaceholder": "یک قالب Squad انتخاب کنید",
       "assign": "سپردن",
       "unassign": "پس گرفتن",
-      "noSquads": "هنوز قالب Squad وجود ندارد. از عامل‌ها › پیشرفته › Squads یکی بسازید."
+      "noSquads": "هنوز قالب Squad وجود ندارد. از تنظیمات › کتابخانه عامل‌ها › قالب‌های Squad یکی بسازید.",
+      "manageSquads": "مدیریت قالب‌های Squad"
     }
   },
   "squadRouteOnly": {

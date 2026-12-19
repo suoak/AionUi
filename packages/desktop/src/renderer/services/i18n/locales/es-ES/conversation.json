@@ -1521,7 +1521,8 @@
       "squadPlaceholder": "Elige una plantilla de Squad",
       "assign": "Pasar",
       "unassign": "Recuperar",
-      "noSquads": "Aún no hay plantillas de Squad. Crea una en Agentes › Avanzado › Squads."
+      "noSquads": "Aún no hay plantillas de Squad. Crea una en Ajustes › Biblioteca de agentes › Plantillas de Squad.",
+      "manageSquads": "Gestionar plantillas de Squad"
     }
   },
   "squadRouteOnly": {

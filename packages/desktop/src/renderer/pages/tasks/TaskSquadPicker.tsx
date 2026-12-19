@@ -6,6 +6,8 @@
 
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router-dom';
+import { agentLibraryPath } from '@/renderer/pages/agent-center/agentLibraryRoutes';
 import useSWR from 'swr';
 import { Button, Message, Select, Typography } from '@arco-design/web-react';
 import { ipcBridge } from '@/common';
@@ -26,6 +28,7 @@ type TaskSquadPickerProps = {
  */
 const TaskSquadPicker: React.FC<TaskSquadPickerProps> = ({ item, onUpdated, onStale }) => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const assignedSquad = item.assignee?.kind === 'squad' ? item.assignee.id : '';
   const [squadId, setSquadId] = useState(assignedSquad);
   const [pending, setPending] = useState(false);
@@ -52,9 +55,14 @@ const TaskSquadPicker: React.FC<TaskSquadPickerProps> = ({ item, onUpdated, onSt
 
   if (!squads || squads.length === 0) {
     return assignedSquad ? null : (
-      <Typography.Text type='secondary' className='text-12px' data-testid='task-squad-none'>
-        {t('conversation.taskBoard.advanced.noSquads')}
-      </Typography.Text>
+      <div className='flex flex-col items-start gap-6px' data-testid='task-squad-none'>
+        <Typography.Text type='secondary' className='text-12px'>
+          {t('conversation.taskBoard.advanced.noSquads')}
+        </Typography.Text>
+        <Button size='small' onClick={() => navigate(agentLibraryPath.squads)} data-testid='task-squad-manage'>
+          {t('conversation.taskBoard.advanced.manageSquads')}
+        </Button>
+      </div>
     );
   }
 

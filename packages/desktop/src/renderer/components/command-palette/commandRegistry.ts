@@ -156,6 +156,15 @@ export const STATIC_PALETTE_COMMANDS: readonly PaletteCommand[] = [
     keywords: ['assistant', 'preset', 'presets'],
   },
   {
+    // Squad templates (Leader + members) are a section of the settings Agent library.
+    id: 'nav.agent-library.squads',
+    title: 'Squad templates',
+    titleKey: 'agent.agentCenter.squad.title',
+    group: 'agents',
+    path: agentLibraryPath.squads,
+    keywords: ['squad', 'squads', 'team template', 'leader', '团队模板', '小队'],
+  },
+  {
     id: 'nav.settings',
     title: 'Settings',
     titleKey: 'common.commandPalette.commands.settings',

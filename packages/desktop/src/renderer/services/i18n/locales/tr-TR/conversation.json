@@ -1521,7 +1521,8 @@
       "squadPlaceholder": "Bir Squad şablonu seçin",
       "assign": "Devret",
       "unassign": "Geri al",
-      "noSquads": "Henüz Squad şablonu yok. Ajanlar › Gelişmiş › Squads altında oluşturun."
+      "noSquads": "Henüz Squad şablonu yok. Ayarlar › Ajan kitaplığı › Squad şablonları altında oluşturun.",
+      "manageSquads": "Squad şablonlarını yönet"
     }
   },
   "squadRouteOnly": {
