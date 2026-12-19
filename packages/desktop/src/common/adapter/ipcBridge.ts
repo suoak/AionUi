@@ -207,7 +207,9 @@ import type {
 import type {
   CreateProviderAccountRequest,
   DeleteProviderAccountParams,
+  ActivateProviderAccountResponse,
   ProviderAccountLoginResponse,
+  ProviderAccountPolicyView,
   ProviderAccountsListResponse,
   ProviderAccountView,
   TestProviderAccountResponse,
@@ -2283,7 +2285,7 @@ export const providerAccounts = {
     (p) => `/api/provider-accounts/${encodeURIComponent(p.id)}/refresh`,
     () => undefined
   ),
-  activate: httpPost<ProviderAccountView, { id: string }>(
+  activate: httpPost<ActivateProviderAccountResponse, { id: string }>(
     (p) => `/api/provider-accounts/${encodeURIComponent(p.id)}/activate`,
     () => undefined
   ),
@@ -2302,6 +2304,12 @@ export const providerAccounts = {
   test: httpPost<TestProviderAccountResponse, { id: string; model?: string }>(
     (p) => `/api/provider-accounts/${encodeURIComponent(p.id)}/test`,
     (p) => (p.model ? { model: p.model } : {})
+  ),
+  // Core #337 policy endpoint; older Core builds answer 404/405/501.
+  updatePolicy: httpPatch<ProviderAccountPolicyView, { provider: string; auto_switch_on_quota_exhausted: boolean }>(
+    (p) => `/api/provider-accounts/providers/${encodeURIComponent(p.provider)}/policy`,
+    (p) => ({ auto_switch_on_quota_exhausted: p.auto_switch_on_quota_exhausted }),
+    { silentStatuses: [404, 405, 501] }
   ),
 };
 

@@ -416,7 +416,8 @@
       "switched": "Basculé vers « {{label}} » (s’applique aux nouvelles sessions)",
       "switchedRestart": "Basculé vers « {{label}} ». Les sessions en cours doivent être redémarrées pour l’utiliser.",
       "switchFailed": "Échec du changement de compte",
-      "refreshFailed": "Certains quotas n’ont pas pu être actualisés"
+      "refreshFailed": "Certains quotas n’ont pas pu être actualisés",
+      "switchedRestartCount": "Basculé vers « {{label}} ». {{count}} session(s) en cours doivent être redémarrées pour l’utiliser."
     }
   },
   "newMenu": {

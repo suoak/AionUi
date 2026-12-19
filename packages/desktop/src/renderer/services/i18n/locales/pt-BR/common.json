@@ -416,7 +416,8 @@
       "switched": "Alternado para \"{{label}}\" (aplica-se a novas sessões)",
       "switchedRestart": "Alternado para \"{{label}}\". Sessões em execução precisam ser reiniciadas para usá-la.",
       "switchFailed": "Falha ao alternar a conta",
-      "refreshFailed": "Não foi possível atualizar algumas cotas"
+      "refreshFailed": "Não foi possível atualizar algumas cotas",
+      "switchedRestartCount": "Alternado para \"{{label}}\". {{count}} sessão(ões) em execução precisam ser reiniciadas para usá-la."
     }
   },
   "newMenu": {

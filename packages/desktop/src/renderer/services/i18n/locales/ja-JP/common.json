@@ -416,7 +416,8 @@
       "switched": "「{{label}}」に切り替えました（新しいセッションに適用）",
       "switchedRestart": "「{{label}}」に切り替えました。実行中のセッションで使用するには再起動が必要です。",
       "switchFailed": "アカウントの切り替えに失敗しました",
-      "refreshFailed": "一部のクォータを更新できませんでした"
+      "refreshFailed": "一部のクォータを更新できませんでした",
+      "switchedRestartCount": "「{{label}}」に切り替えました。実行中の {{count}} 件のセッションは、これを使うために再起動が必要です。"
     }
   },
   "newMenu": {

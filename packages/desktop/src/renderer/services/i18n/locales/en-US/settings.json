@@ -1731,7 +1731,8 @@
     },
     "notices": {
       "newSessionsOnly": "Switching the active account applies to newly started sessions only; running sessions keep their existing credentials.",
-      "claudeCcSwitch": "Claude: selecting a managed account takes precedence over cc-switch; selecting System default preserves cc-switch."
+      "claudeCcSwitch": "Claude: selecting a managed account takes precedence over cc-switch; selecting System default preserves cc-switch.",
+      "restartRequiredSessions": "\"{{label}}\" is now active for new sessions, but {{count}} running session(s) on this backend still use the previous account. Restart them to pick up the switched account."
     },
     "loginSession": {
       "title": "Complete official sign-in with the details below",
@@ -1781,9 +1782,18 @@
       "created": "Created account \"{{label}}\"",
       "renamed": "Account renamed",
       "deleted": "Account deleted",
-      "actionFailed": "Action failed, please try again"
+      "actionFailed": "Action failed, please try again",
+      "activatedRestartRequired": "Switched to \"{{label}}\" for new sessions. {{count}} running session(s) on this backend must be restarted to use the switched account."
     },
     "searchKeywords": "account provider",
-    "latencyValue": "{{value}} ms"
+    "latencyValue": "{{value}} ms",
+    "failover": {
+      "label": "Auto-switch when quota reaches 100%",
+      "description": "When enabled, new sessions switch to the next healthy signed-in account of this provider if the active account's quota is confirmed at 100%. Running sessions are not affected.",
+      "enabled": "Enabled quota auto-switch for {{provider}}",
+      "disabled": "Disabled quota auto-switch for {{provider}}",
+      "updateFailed": "Failed to update the quota auto-switch setting",
+      "unsupported": "This backend version does not support quota auto-switch settings."
+    }
   }
 }
