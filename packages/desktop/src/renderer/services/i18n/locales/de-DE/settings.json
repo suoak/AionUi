@@ -1673,5 +1673,115 @@
   "appBadgeEnabledDesc": "Eine Zahl am Dock- oder Starter-Symbol: Freigaben, blockierte Aufgaben und wartende Unterhaltungen.",
   "unifiedComposer": "Neues Eingabefeld (Vorschau)",
   "unifiedComposerDesc": "Ein Eingabefeld für alle Agenten: Modell, Aufwand und Berechtigung hinter einer Schaltfläche, während der Arbeit einreihen oder sofort senden, darunter der Ausführungsort. Team-Gespräche und Telefone behalten das aktuelle Feld.",
-  "extensionTag": "Erweiterung"
+  "extensionTag": "Erweiterung",
+  "providerAccounts": {
+    "navLabel": "KI-Anbieterkonten",
+    "title": "KI-Anbieterkonten",
+    "description": "CLI-Abo-Anmeldungen und API-Schlüssel-Konten für KI-Anbieter wie ChatGPT/Codex, Claude, Grok und Antigravity zentral verwalten.",
+    "manageAllLink": "Alle KI-Anbieterkonten verwalten",
+    "activeBadge": "Aktiv",
+    "activeSummary": "Aktiv: {{label}}",
+    "accountCount": "{{count}} Konten",
+    "planLabel": "Tarif",
+    "modelsCount": "{{count}} Modelle",
+    "emptyGroup": "Für diesen Anbieter gibt es noch keine Konten.",
+    "emptyState": "Keine Kontogruppen von KI-Anbietern verfügbar.",
+    "copied": "{{item}} kopiert",
+    "copyFailed": "Kopieren fehlgeschlagen, bitte manuell kopieren",
+    "kind": {
+      "cliSystem": "Systemstandard",
+      "cliManaged": "Abo-Anmeldung",
+      "apiKey": "API-Schlüssel"
+    },
+    "authState": {
+      "signedIn": "Angemeldet",
+      "signedOut": "Nicht angemeldet",
+      "authenticating": "Anmeldung läuft",
+      "configured": "Konfiguriert",
+      "cliNotInstalled": "CLI nicht installiert",
+      "unknown": "Unbekannt",
+      "error": "Fehler"
+    },
+    "mode": {
+      "isolatedHome": "Getrennte Verzeichnisse pro Konto",
+      "singleMachine": "Eine Anmeldung pro Gerät",
+      "multipleKeys": "Mehrere API-Schlüssel"
+    },
+    "quota": {
+      "defaultWindow": "Kontingentzeitraum",
+      "resetsAt": "Zurücksetzung {{time}}",
+      "creditsLabel": "Guthaben",
+      "unlimited": "Unbegrenzt",
+      "unavailable": "Kontingent nicht verfügbar"
+    },
+    "actions": {
+      "refreshAll": "Alle aktualisieren",
+      "addAccount": "Konto hinzufügen",
+      "setActive": "Als aktiv festlegen",
+      "refresh": "Aktualisieren",
+      "test": "Verbindung testen",
+      "login": "Anmelden",
+      "cancelLogin": "Anmeldung abbrechen",
+      "logout": "Abmelden",
+      "rename": "Umbenennen",
+      "delete": "Löschen",
+      "more": "Weitere Aktionen"
+    },
+    "notices": {
+      "newSessionsOnly": "Das Wechseln des aktiven Kontos gilt nur für neu gestartete Sitzungen; laufende Sitzungen behalten ihre bisherigen Anmeldedaten.",
+      "claudeCcSwitch": "Claude: Ein ausgewähltes verwaltetes Konto hat Vorrang vor cc-switch; „Systemstandard“ behält die bestehende cc-switch-Konfiguration bei."
+    },
+    "loginSession": {
+      "title": "Schließen Sie die offizielle Anmeldung mit den folgenden Angaben ab",
+      "authUrlLabel": "Autorisierungs-Link",
+      "deviceCodeLabel": "Gerätecode"
+    },
+    "testResult": {
+      "ok": "Verbunden",
+      "failed": "Verbindung fehlgeschlagen"
+    },
+    "addModal": {
+      "title": "{{provider}}-Konto hinzufügen",
+      "typeLabel": "Kontotyp",
+      "labelField": "Kontoname",
+      "labelPlaceholder": "z. B. Arbeitskonto, Privates Plus",
+      "labelRequired": "Bitte geben Sie einen Kontonamen ein",
+      "managedHint": "Erstellt ein eigenes, isoliertes Verzeichnis für die CLI-Anmeldedaten dieses Kontos, ohne die Systemstandard-Anmeldung zu überschreiben.",
+      "startLoginAfterCreate": "Offizielle Anmeldung direkt nach dem Erstellen starten",
+      "apiKeyField": "API-Schlüssel",
+      "apiKeyPlaceholder": "API-Schlüssel eingeben (wird verschlüsselt gespeichert; angezeigt wird nur der maskierte Wert)",
+      "apiKeyRequired": "Bitte geben Sie einen API-Schlüssel ein",
+      "baseUrlField": "Basis-URL",
+      "baseUrlRequired": "Bitte geben Sie eine Basis-URL ein",
+      "modelsField": "Modelle (optional)",
+      "modelsPlaceholder": "Mehrere Modelle durch Komma oder Zeilenumbruch trennen; leer lassen, um sie später abzurufen",
+      "submit": "Konto erstellen",
+      "createFailed": "Konto konnte nicht erstellt werden"
+    },
+    "renameModal": {
+      "title": "Konto umbenennen",
+      "failed": "Konto konnte nicht umbenannt werden"
+    },
+    "deleteModal": {
+      "title": "Konto löschen",
+      "description": "Möchten Sie das Konto „{{label}}“ wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
+      "alsoDeleteProvider": "Auch die zugrunde liegende Modell-Anbieterkonfiguration löschen",
+      "failed": "Konto konnte nicht gelöscht werden"
+    },
+    "messages": {
+      "activated": "„{{label}}“ als aktives Konto festgelegt (gilt für neue Sitzungen)",
+      "refreshed": "„{{label}}“ aktualisiert",
+      "testOk": "Verbindungstest für „{{label}}“ erfolgreich",
+      "testFailed": "Verbindungstest fehlgeschlagen",
+      "loginStarted": "Anmeldung für „{{label}}“ gestartet",
+      "loginCancelled": "Anmeldung abgebrochen",
+      "loggedOut": "Von „{{label}}“ abgemeldet",
+      "created": "Konto „{{label}}“ erstellt",
+      "renamed": "Konto umbenannt",
+      "deleted": "Konto gelöscht",
+      "actionFailed": "Aktion fehlgeschlagen, bitte erneut versuchen"
+    },
+    "searchKeywords": "konto anbieter",
+    "latencyValue": "{{value}} Millisekunden"
+  }
 }

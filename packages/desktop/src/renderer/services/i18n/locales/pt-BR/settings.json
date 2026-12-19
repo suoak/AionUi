@@ -1673,5 +1673,115 @@
   "appBadgeEnabledDesc": "Um número no ícone do Dock ou do lançador: aprovações, tarefas bloqueadas e conversas aguardando você.",
   "unifiedComposer": "Nova caixa de entrada (prévia)",
   "unifiedComposerDesc": "Uma caixa para todos os agentes: modelo, esforço e permissão em um botão, enfileirar ou enviar agora durante a execução e onde a conversa roda abaixo da caixa. Conversas de equipe e celulares mantêm a caixa atual.",
-  "extensionTag": "Extensão"
+  "extensionTag": "Extensão",
+  "providerAccounts": {
+    "navLabel": "Contas de provedores de IA",
+    "title": "Contas de provedores de IA",
+    "description": "Gerencie de forma centralizada os logins por assinatura da CLI e as contas com chave de API de provedores de IA como ChatGPT/Codex, Claude, Grok e Antigravity.",
+    "manageAllLink": "Gerenciar todas as contas de provedores de IA",
+    "activeBadge": "Ativa",
+    "activeSummary": "Ativa: {{label}}",
+    "accountCount": "{{count}} contas",
+    "planLabel": "Plano",
+    "modelsCount": "{{count}} modelos",
+    "emptyGroup": "Este provedor ainda não tem contas.",
+    "emptyState": "Nenhum grupo de contas de provedores de IA disponível.",
+    "copied": "{{item}} copiado",
+    "copyFailed": "Falha ao copiar; copie manualmente",
+    "kind": {
+      "cliSystem": "Padrão do sistema",
+      "cliManaged": "Login por assinatura",
+      "apiKey": "Chave de API"
+    },
+    "authState": {
+      "signedIn": "Conectado",
+      "signedOut": "Não conectado",
+      "authenticating": "Entrando",
+      "configured": "Configurado",
+      "cliNotInstalled": "CLI não instalada",
+      "unknown": "Desconhecido",
+      "error": "Erro"
+    },
+    "mode": {
+      "isolatedHome": "Diretórios isolados por conta",
+      "singleMachine": "Um login por máquina",
+      "multipleKeys": "Várias chaves de API"
+    },
+    "quota": {
+      "defaultWindow": "Período de cota",
+      "resetsAt": "Redefine em {{time}}",
+      "creditsLabel": "Créditos",
+      "unlimited": "Ilimitado",
+      "unavailable": "Cota indisponível"
+    },
+    "actions": {
+      "refreshAll": "Atualizar tudo",
+      "addAccount": "Adicionar conta",
+      "setActive": "Definir como ativa",
+      "refresh": "Atualizar",
+      "test": "Testar conexão",
+      "login": "Entrar",
+      "cancelLogin": "Cancelar login",
+      "logout": "Sair",
+      "rename": "Renomear",
+      "delete": "Excluir",
+      "more": "Mais ações"
+    },
+    "notices": {
+      "newSessionsOnly": "A troca da conta ativa vale apenas para sessões iniciadas depois da troca; sessões em execução mantêm as credenciais atuais.",
+      "claudeCcSwitch": "Claude: uma conta gerenciada selecionada tem prioridade sobre o cc-switch; “Padrão do sistema” mantém a configuração existente do cc-switch."
+    },
+    "loginSession": {
+      "title": "Conclua o login oficial com as informações abaixo",
+      "authUrlLabel": "Link de autorização",
+      "deviceCodeLabel": "Código do dispositivo"
+    },
+    "testResult": {
+      "ok": "Conectado",
+      "failed": "Falha na conexão"
+    },
+    "addModal": {
+      "title": "Adicionar conta do {{provider}}",
+      "typeLabel": "Tipo de conta",
+      "labelField": "Nome da conta",
+      "labelPlaceholder": "ex.: Conta de trabalho, Plus pessoal",
+      "labelRequired": "Digite um nome para a conta",
+      "managedHint": "Cria um diretório isolado próprio para armazenar as credenciais de login da CLI desta conta, sem sobrescrever o login padrão do sistema.",
+      "startLoginAfterCreate": "Iniciar o login oficial logo após criar",
+      "apiKeyField": "Chave de API",
+      "apiKeyPlaceholder": "Digite a chave de API (armazenada criptografada; apenas o valor mascarado é exibido)",
+      "apiKeyRequired": "Digite uma chave de API",
+      "baseUrlField": "URL base",
+      "baseUrlRequired": "Digite uma URL base",
+      "modelsField": "Modelos (opcional)",
+      "modelsPlaceholder": "Separe vários modelos por vírgula ou quebra de linha; deixe em branco para buscá-los depois",
+      "submit": "Criar conta",
+      "createFailed": "Falha ao criar a conta"
+    },
+    "renameModal": {
+      "title": "Renomear conta",
+      "failed": "Falha ao renomear a conta"
+    },
+    "deleteModal": {
+      "title": "Excluir conta",
+      "description": "Tem certeza de que deseja excluir a conta “{{label}}”? Esta ação não pode ser desfeita.",
+      "alsoDeleteProvider": "Excluir também a configuração do provedor de modelos subjacente",
+      "failed": "Falha ao excluir a conta"
+    },
+    "messages": {
+      "activated": "“{{label}}” definida como conta ativa (vale para novas sessões)",
+      "refreshed": "“{{label}}” atualizada",
+      "testOk": "Teste de conexão bem-sucedido para “{{label}}”",
+      "testFailed": "O teste de conexão falhou",
+      "loginStarted": "Login iniciado para “{{label}}”",
+      "loginCancelled": "Login cancelado",
+      "loggedOut": "Sessão encerrada em “{{label}}”",
+      "created": "Conta “{{label}}” criada",
+      "renamed": "Conta renomeada",
+      "deleted": "Conta excluída",
+      "actionFailed": "A ação falhou; tente novamente"
+    },
+    "searchKeywords": "conta provedor",
+    "latencyValue": "{{value}} milissegundos"
+  }
 }

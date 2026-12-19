@@ -20,6 +20,8 @@ import {
 } from '@/renderer/pages/settings/components/SettingsSider';
 
 type Item = { id: string; label: string };
+// Localized aliases come from i18n (settings.providerAccounts.searchKeywords), as SettingsSider passes them.
+const zhKeywords = (tabId: string) => (tabId === 'provider-accounts' ? ['账号', '反重力'] : []);
 
 const builtin = (id: string): Item => ({ id, label: id });
 const ext = (id: string, position?: IExtensionSettingsTab['position']): IExtensionSettingsTab =>
@@ -51,6 +53,8 @@ describe('settingsNav (3.0 V7)', () => {
     expect(settingsGroupOfTab('remote-host')).toBe('workspace');
     expect(settingsGroupOfTab('notifications')).toBe('general');
     expect(settingsGroupOfTab('shortcuts')).toBe('general');
+    expect(settingsGroupOfTab('provider-accounts')).toBe('runtime');
+    expect(SETTINGS_TAB_ORDER.indexOf('provider-accounts')).toBe(SETTINGS_TAB_ORDER.indexOf('model') + 1);
   });
 
   it('orders builtins by group and hides tabs that are not visible', () => {
@@ -104,5 +108,13 @@ describe('settingsNav (3.0 V7)', () => {
     expect(ids('allgemein')).toEqual(['appearance']);
     expect(ids('pair phone')).toEqual(['devices']);
     expect(ids('nothing-like-this')).toEqual([]);
+  });
+
+  it('matches provider-accounts search keywords across Chinese and English terms', () => {
+    const arranged = arrangeSettingsNav(['model', 'provider-accounts', 'agent'].map(builtin), [], toItem);
+    for (const term of ['chatgpt', 'grok', '反重力', 'claude', '账号', 'antigravity']) {
+      const hits = filterSettingsNav(arranged, term, (g) => g, zhKeywords);
+      expect(hits.map((h) => h.item.id)).toContain('provider-accounts');
+    }
   });
 });

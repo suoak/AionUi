@@ -34,6 +34,7 @@ const ROUTE_MODULE_MAP: ReadonlyArray<readonly [prefix: string, tag: FeedbackMod
   ['/agent-center', 'assistant-preset'],
   ['/settings/agent', 'agent-detection'],
   ['/settings/model', 'model-auth'],
+  ['/settings/provider-accounts', 'model-auth'],
   ['/settings/skills', 'skills-plugin'],
   ['/settings/tools', 'mcp-tools'],
   ['/settings/appearance', 'display-desktop'],

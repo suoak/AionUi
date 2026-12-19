@@ -1673,5 +1673,115 @@
   "appBadgeEnabledDesc": "Un nombre sur l’icône du Dock ou du lanceur : validations, tâches bloquées et discussions en attente.",
   "unifiedComposer": "Nouvelle zone de saisie (aperçu)",
   "unifiedComposerDesc": "Une seule zone de saisie pour tous les agents : modèle, effort et autorisation derrière un bouton, mise en file ou envoi immédiat pendant le travail, et le lieu d’exécution sous la zone. Les conversations d’équipe et les téléphones gardent la zone actuelle.",
-  "extensionTag": "Extension"
+  "extensionTag": "Extension",
+  "providerAccounts": {
+    "navLabel": "Comptes des fournisseurs d’IA",
+    "title": "Comptes des fournisseurs d’IA",
+    "description": "Gérez de façon centralisée les connexions par abonnement CLI et les comptes à clé API des fournisseurs d’IA tels que ChatGPT/Codex, Claude, Grok et Antigravity.",
+    "manageAllLink": "Gérer tous les comptes des fournisseurs d’IA",
+    "activeBadge": "Actif",
+    "activeSummary": "Actif : {{label}}",
+    "accountCount": "{{count}} comptes",
+    "planLabel": "Forfait",
+    "modelsCount": "{{count}} modèles",
+    "emptyGroup": "Aucun compte pour ce fournisseur pour le moment.",
+    "emptyState": "Aucun groupe de comptes de fournisseur d’IA disponible.",
+    "copied": "{{item}} copié",
+    "copyFailed": "Échec de la copie, veuillez copier manuellement",
+    "kind": {
+      "cliSystem": "Valeur par défaut du système",
+      "cliManaged": "Connexion par abonnement",
+      "apiKey": "Clé API"
+    },
+    "authState": {
+      "signedIn": "Connecté",
+      "signedOut": "Non connecté",
+      "authenticating": "Connexion en cours",
+      "configured": "Configuré",
+      "cliNotInstalled": "CLI non installée",
+      "unknown": "Inconnu",
+      "error": "Erreur"
+    },
+    "mode": {
+      "isolatedHome": "Répertoires isolés par compte",
+      "singleMachine": "Une seule connexion par machine",
+      "multipleKeys": "Plusieurs clés API"
+    },
+    "quota": {
+      "defaultWindow": "Période de quota",
+      "resetsAt": "Réinitialisation {{time}}",
+      "creditsLabel": "Crédits",
+      "unlimited": "Illimité",
+      "unavailable": "Quota indisponible"
+    },
+    "actions": {
+      "refreshAll": "Tout actualiser",
+      "addAccount": "Ajouter un compte",
+      "setActive": "Définir comme actif",
+      "refresh": "Actualiser",
+      "test": "Tester la connexion",
+      "login": "Se connecter",
+      "cancelLogin": "Annuler la connexion",
+      "logout": "Se déconnecter",
+      "rename": "Renommer",
+      "delete": "Supprimer",
+      "more": "Plus d’actions"
+    },
+    "notices": {
+      "newSessionsOnly": "Le changement de compte actif ne s’applique qu’aux sessions nouvellement démarrées ; les sessions en cours conservent leurs identifiants existants.",
+      "claudeCcSwitch": "Claude : un compte géré sélectionné est prioritaire sur cc-switch ; « Valeur par défaut du système » conserve la configuration cc-switch existante."
+    },
+    "loginSession": {
+      "title": "Terminez la connexion officielle avec les informations ci-dessous",
+      "authUrlLabel": "Lien d’autorisation",
+      "deviceCodeLabel": "Code d’appareil"
+    },
+    "testResult": {
+      "ok": "Connecté",
+      "failed": "Échec de la connexion"
+    },
+    "addModal": {
+      "title": "Ajouter un compte {{provider}}",
+      "typeLabel": "Type de compte",
+      "labelField": "Nom du compte",
+      "labelPlaceholder": "ex. Compte professionnel, Plus personnel",
+      "labelRequired": "Veuillez saisir un nom de compte",
+      "managedHint": "Crée un répertoire isolé dédié pour stocker les identifiants de connexion CLI de ce compte, sans écraser la connexion par défaut du système.",
+      "startLoginAfterCreate": "Lancer la connexion officielle juste après la création",
+      "apiKeyField": "Clé API",
+      "apiKeyPlaceholder": "Saisissez la clé API (stockée chiffrée ; seule la valeur masquée est affichée)",
+      "apiKeyRequired": "Veuillez saisir une clé API",
+      "baseUrlField": "URL de base",
+      "baseUrlRequired": "Veuillez saisir une URL de base",
+      "modelsField": "Modèles (facultatif)",
+      "modelsPlaceholder": "Séparez plusieurs modèles par des virgules ou des retours à la ligne ; laissez vide pour les récupérer plus tard",
+      "submit": "Créer le compte",
+      "createFailed": "Échec de la création du compte"
+    },
+    "renameModal": {
+      "title": "Renommer le compte",
+      "failed": "Échec du renommage du compte"
+    },
+    "deleteModal": {
+      "title": "Supprimer le compte",
+      "description": "Voulez-vous vraiment supprimer le compte « {{label}} » ? Cette action est irréversible.",
+      "alsoDeleteProvider": "Supprimer aussi la configuration du fournisseur de modèles sous-jacent",
+      "failed": "Échec de la suppression du compte"
+    },
+    "messages": {
+      "activated": "« {{label}} » défini comme compte actif (s’applique aux nouvelles sessions)",
+      "refreshed": "« {{label}} » actualisé",
+      "testOk": "Test de connexion réussi pour « {{label}} »",
+      "testFailed": "Échec du test de connexion",
+      "loginStarted": "Connexion démarrée pour « {{label}} »",
+      "loginCancelled": "Connexion annulée",
+      "loggedOut": "Déconnecté de « {{label}} »",
+      "created": "Compte « {{label}} » créé",
+      "renamed": "Compte renommé",
+      "deleted": "Compte supprimé",
+      "actionFailed": "Échec de l’action, veuillez réessayer"
+    },
+    "searchKeywords": "compte fournisseur",
+    "latencyValue": "{{value}} millisecondes"
+  }
 }

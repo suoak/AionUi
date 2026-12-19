@@ -1673,5 +1673,115 @@
   "appBadgeEnabledDesc": "在程序坞或启动器图标上显示数量：待批准、受阻的任务和等待你确认的会话。",
   "unifiedComposer": "新输入框（预览）",
   "unifiedComposerDesc": "所有智能体共用一个输入框：模型、档位、权限一个按钮改完；运行中可排队或立即插话；框下显示会话运行位置。团队会话和手机端仍用现有输入框。",
-  "extensionTag": "扩展"
+  "extensionTag": "扩展",
+  "providerAccounts": {
+    "navLabel": "AI 提供商账号",
+    "title": "AI 提供商账号",
+    "description": "统一管理 ChatGPT/Codex、Claude、Grok、Antigravity 等 AI 提供商的 CLI 订阅登录与 API Key 账号。",
+    "manageAllLink": "管理全部 AI 提供商账号",
+    "activeBadge": "当前使用",
+    "activeSummary": "当前使用：{{label}}",
+    "accountCount": "{{count}} 个账号",
+    "planLabel": "方案",
+    "modelsCount": "{{count}} 个模型",
+    "emptyGroup": "该提供商下暂无账号。",
+    "emptyState": "暂未检测到可用的 AI 提供商账号分组。",
+    "copied": "已复制{{item}}",
+    "copyFailed": "复制失败，请手动复制",
+    "kind": {
+      "cliSystem": "系统默认",
+      "cliManaged": "订阅登录",
+      "apiKey": "API 密钥"
+    },
+    "authState": {
+      "signedIn": "已登录",
+      "signedOut": "未登录",
+      "authenticating": "登录中",
+      "configured": "已配置",
+      "cliNotInstalled": "CLI 未安装",
+      "unknown": "未知",
+      "error": "异常"
+    },
+    "mode": {
+      "isolatedHome": "多账号隔离目录",
+      "singleMachine": "单机单账号登录",
+      "multipleKeys": "多个 API 密钥"
+    },
+    "quota": {
+      "defaultWindow": "周期额度",
+      "resetsAt": "重置于 {{time}}",
+      "creditsLabel": "剩余额度",
+      "unlimited": "不限额",
+      "unavailable": "额度不可用"
+    },
+    "actions": {
+      "refreshAll": "刷新全部",
+      "addAccount": "添加账号",
+      "setActive": "设为当前",
+      "refresh": "刷新",
+      "test": "测试连接",
+      "login": "登录",
+      "cancelLogin": "取消登录",
+      "logout": "退出登录",
+      "rename": "重命名",
+      "delete": "删除",
+      "more": "更多操作"
+    },
+    "notices": {
+      "newSessionsOnly": "切换当前账号仅对新启动的会话生效，已在运行中的会话会继续使用原有凭据。",
+      "claudeCcSwitch": "Claude：选择托管账号时会优先于 cc-switch 生效；选择「系统默认」时保留原有 cc-switch 配置。"
+    },
+    "loginSession": {
+      "title": "请按以下信息完成官方登录",
+      "authUrlLabel": "授权链接",
+      "deviceCodeLabel": "设备码"
+    },
+    "testResult": {
+      "ok": "连接正常",
+      "failed": "连接失败"
+    },
+    "addModal": {
+      "title": "添加 {{provider}} 账号",
+      "typeLabel": "账号类型",
+      "labelField": "账号名称",
+      "labelPlaceholder": "例如：工作账号、个人 Plus",
+      "labelRequired": "请输入账号名称",
+      "managedHint": "将为该账号创建独立的隔离目录以存放 CLI 登录凭据，不覆盖本机系统默认登录。",
+      "startLoginAfterCreate": "创建后立即启动官方登录",
+      "apiKeyField": "API 密钥",
+      "apiKeyPlaceholder": "请输入 API Key（仅加密保存，界面仅展示脱敏值）",
+      "apiKeyRequired": "请输入 API Key",
+      "baseUrlField": "基础 URL",
+      "baseUrlRequired": "请输入 Base URL",
+      "modelsField": "模型列表（可选）",
+      "modelsPlaceholder": "多个模型用逗号或换行分隔，留空则后续自动拉取",
+      "submit": "创建账号",
+      "createFailed": "创建账号失败"
+    },
+    "renameModal": {
+      "title": "重命名账号",
+      "failed": "重命名账号失败"
+    },
+    "deleteModal": {
+      "title": "删除账号",
+      "description": "确认删除账号「{{label}}」吗？此操作无法撤销。",
+      "alsoDeleteProvider": "同时删除底层模型提供商配置",
+      "failed": "删除账号失败"
+    },
+    "messages": {
+      "activated": "已将「{{label}}」设为当前账号（对新会话生效）",
+      "refreshed": "已刷新「{{label}}」状态",
+      "testOk": "「{{label}}」连接测试通过",
+      "testFailed": "连接测试未通过",
+      "loginStarted": "已为「{{label}}」启动登录流程",
+      "loginCancelled": "已取消登录",
+      "loggedOut": "已退出「{{label}}」登录",
+      "created": "已创建账号「{{label}}」",
+      "renamed": "账号已重命名",
+      "deleted": "账号已删除",
+      "actionFailed": "操作失败，请重试"
+    },
+    "searchKeywords": "账号 反重力",
+    "latencyValue": "{{value}} 毫秒"
+  }
 }

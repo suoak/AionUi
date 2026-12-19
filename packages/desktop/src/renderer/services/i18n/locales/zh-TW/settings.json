@@ -1673,5 +1673,115 @@
   "appBadgeEnabledDesc": "在 Dock 或啟動器圖示上顯示數量：待核准、受阻的任務和等待你確認的對話。",
   "unifiedComposer": "新輸入框（預覽）",
   "unifiedComposerDesc": "所有智慧體共用一個輸入框：模型、檔位、權限一個按鈕改完；執行中可排隊或立即插話；框下顯示對話執行位置。團隊對話和手機端仍用現有輸入框。",
-  "extensionTag": "擴充功能"
+  "extensionTag": "擴充功能",
+  "providerAccounts": {
+    "navLabel": "AI 提供商帳號",
+    "title": "AI 提供商帳號",
+    "description": "統一管理 ChatGPT/Codex、Claude、Grok、Antigravity 等 AI 提供商的 CLI 訂閱登入與 API Key 帳號。",
+    "manageAllLink": "管理全部 AI 提供商帳號",
+    "activeBadge": "目前使用",
+    "activeSummary": "目前使用：{{label}}",
+    "accountCount": "{{count}} 個帳號",
+    "planLabel": "方案",
+    "modelsCount": "{{count}} 個模型",
+    "emptyGroup": "此提供商下尚無帳號。",
+    "emptyState": "尚未偵測到可用的 AI 提供商帳號分組。",
+    "copied": "已複製{{item}}",
+    "copyFailed": "複製失敗，請手動複製",
+    "kind": {
+      "cliSystem": "系統預設",
+      "cliManaged": "訂閱登入",
+      "apiKey": "API 金鑰"
+    },
+    "authState": {
+      "signedIn": "已登入",
+      "signedOut": "未登入",
+      "authenticating": "登入中",
+      "configured": "已設定",
+      "cliNotInstalled": "CLI 未安裝",
+      "unknown": "未知",
+      "error": "異常"
+    },
+    "mode": {
+      "isolatedHome": "多帳號隔離目錄",
+      "singleMachine": "單機單帳號登入",
+      "multipleKeys": "多組 API 金鑰"
+    },
+    "quota": {
+      "defaultWindow": "週期額度",
+      "resetsAt": "重置於 {{time}}",
+      "creditsLabel": "剩餘額度",
+      "unlimited": "不限額",
+      "unavailable": "額度不可用"
+    },
+    "actions": {
+      "refreshAll": "重新整理全部",
+      "addAccount": "新增帳號",
+      "setActive": "設為目前",
+      "refresh": "重新整理",
+      "test": "測試連線",
+      "login": "登入",
+      "cancelLogin": "取消登入",
+      "logout": "登出",
+      "rename": "重新命名",
+      "delete": "刪除",
+      "more": "更多操作"
+    },
+    "notices": {
+      "newSessionsOnly": "切換目前帳號僅對新啟動的工作階段生效，已在執行中的工作階段會繼續使用原有憑證。",
+      "claudeCcSwitch": "Claude：選擇託管帳號時會優先於 cc-switch 生效；選擇「系統預設」時保留原有 cc-switch 設定。"
+    },
+    "loginSession": {
+      "title": "請依以下資訊完成官方登入",
+      "authUrlLabel": "授權連結",
+      "deviceCodeLabel": "裝置碼"
+    },
+    "testResult": {
+      "ok": "連線正常",
+      "failed": "連線失敗"
+    },
+    "addModal": {
+      "title": "新增 {{provider}} 帳號",
+      "typeLabel": "帳號類型",
+      "labelField": "帳號名稱",
+      "labelPlaceholder": "例如：工作帳號、個人 Plus",
+      "labelRequired": "請輸入帳號名稱",
+      "managedHint": "將為此帳號建立獨立的隔離目錄以存放 CLI 登入憑證，不覆蓋本機系統預設登入。",
+      "startLoginAfterCreate": "建立後立即啟動官方登入",
+      "apiKeyField": "API 金鑰",
+      "apiKeyPlaceholder": "請輸入 API Key（僅加密保存，介面僅顯示遮罩值）",
+      "apiKeyRequired": "請輸入 API Key",
+      "baseUrlField": "基底 URL",
+      "baseUrlRequired": "請輸入 Base URL",
+      "modelsField": "模型清單（選填）",
+      "modelsPlaceholder": "多個模型以逗號或換行分隔，留空則後續自動取得",
+      "submit": "建立帳號",
+      "createFailed": "建立帳號失敗"
+    },
+    "renameModal": {
+      "title": "重新命名帳號",
+      "failed": "重新命名帳號失敗"
+    },
+    "deleteModal": {
+      "title": "刪除帳號",
+      "description": "確認刪除帳號「{{label}}」嗎？此操作無法復原。",
+      "alsoDeleteProvider": "同時刪除底層模型提供商設定",
+      "failed": "刪除帳號失敗"
+    },
+    "messages": {
+      "activated": "已將「{{label}}」設為目前帳號（對新工作階段生效）",
+      "refreshed": "已重新整理「{{label}}」狀態",
+      "testOk": "「{{label}}」連線測試通過",
+      "testFailed": "連線測試未通過",
+      "loginStarted": "已為「{{label}}」啟動登入流程",
+      "loginCancelled": "已取消登入",
+      "loggedOut": "已登出「{{label}}」",
+      "created": "已建立帳號「{{label}}」",
+      "renamed": "帳號已重新命名",
+      "deleted": "帳號已刪除",
+      "actionFailed": "操作失敗，請重試"
+    },
+    "searchKeywords": "帳號 賬號 反重力",
+    "latencyValue": "{{value}} 毫秒"
+  }
 }

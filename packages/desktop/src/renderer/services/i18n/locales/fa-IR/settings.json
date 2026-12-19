@@ -1673,5 +1673,115 @@
   "appBadgeEnabledDesc": "عددی روی نماد Dock یا اجراکننده: تأییدها، کارهای مسدود و گفتگوهای منتظر شما.",
   "unifiedComposer": "کادر ورودی جدید (پیش‌نمایش)",
   "unifiedComposerDesc": "یک کادر ورودی برای همهٔ عامل‌ها: مدل، سطح و مجوز با یک دکمه، صف یا ارسال فوری هنگام کار، و محل اجرا زیر کادر. گفتگوهای تیمی و تلفن‌ها کادر فعلی را نگه می‌دارند.",
-  "extensionTag": "افزونه"
+  "extensionTag": "افزونه",
+  "providerAccounts": {
+    "navLabel": "حساب‌های ارائه‌دهندگان هوش مصنوعی",
+    "title": "حساب‌های ارائه‌دهندگان هوش مصنوعی",
+    "description": "مدیریت یکپارچهٔ ورود با اشتراک از طریق CLI و حساب‌های کلید API برای ارائه‌دهندگان هوش مصنوعی مانند ChatGPT/Codex، Claude، Grok و Antigravity.",
+    "manageAllLink": "مدیریت همهٔ حساب‌های ارائه‌دهندگان هوش مصنوعی",
+    "activeBadge": "در حال استفاده",
+    "activeSummary": "در حال استفاده: {{label}}",
+    "accountCount": "{{count}} حساب",
+    "planLabel": "طرح",
+    "modelsCount": "{{count}} مدل",
+    "emptyGroup": "این ارائه‌دهنده هنوز حسابی ندارد.",
+    "emptyState": "هیچ گروه حسابی از ارائه‌دهندگان هوش مصنوعی در دسترس نیست.",
+    "copied": "{{item}} کپی شد",
+    "copyFailed": "کپی ناموفق بود؛ لطفاً دستی کپی کنید",
+    "kind": {
+      "cliSystem": "پیش‌فرض سیستم",
+      "cliManaged": "ورود با اشتراک",
+      "apiKey": "کلید API"
+    },
+    "authState": {
+      "signedIn": "وارد شده",
+      "signedOut": "وارد نشده",
+      "authenticating": "در حال ورود",
+      "configured": "پیکربندی‌شده",
+      "cliNotInstalled": "CLI نصب نشده",
+      "unknown": "نامشخص",
+      "error": "خطا"
+    },
+    "mode": {
+      "isolatedHome": "پوشهٔ مجزا برای هر حساب",
+      "singleMachine": "یک ورود برای هر دستگاه",
+      "multipleKeys": "چند کلید API"
+    },
+    "quota": {
+      "defaultWindow": "بازهٔ سهمیه",
+      "resetsAt": "بازنشانی در {{time}}",
+      "creditsLabel": "اعتبار",
+      "unlimited": "نامحدود",
+      "unavailable": "سهمیه در دسترس نیست"
+    },
+    "actions": {
+      "refreshAll": "بازخوانی همه",
+      "addAccount": "افزودن حساب",
+      "setActive": "تنظیم به‌عنوان حساب فعال",
+      "refresh": "بازخوانی",
+      "test": "آزمایش اتصال",
+      "login": "ورود",
+      "cancelLogin": "لغو ورود",
+      "logout": "خروج",
+      "rename": "تغییر نام",
+      "delete": "حذف",
+      "more": "کنش‌های بیشتر"
+    },
+    "notices": {
+      "newSessionsOnly": "تغییر حساب فعال فقط روی نشست‌هایی اعمال می‌شود که پس از آن آغاز شوند؛ نشست‌های در حال اجرا با همان اعتبارنامه‌های قبلی ادامه می‌یابند.",
+      "claudeCcSwitch": "Claude: انتخاب یک حساب مدیریت‌شده بر cc-switch اولویت دارد؛ انتخاب «پیش‌فرض سیستم» پیکربندی فعلی cc-switch را حفظ می‌کند."
+    },
+    "loginSession": {
+      "title": "با اطلاعات زیر ورود رسمی را کامل کنید",
+      "authUrlLabel": "پیوند مجوزدهی",
+      "deviceCodeLabel": "کد دستگاه"
+    },
+    "testResult": {
+      "ok": "متصل شد",
+      "failed": "اتصال ناموفق بود"
+    },
+    "addModal": {
+      "title": "افزودن حساب {{provider}}",
+      "typeLabel": "نوع حساب",
+      "labelField": "نام حساب",
+      "labelPlaceholder": "مثلاً حساب کاری، Plus شخصی",
+      "labelRequired": "لطفاً نام حساب را وارد کنید",
+      "managedHint": "برای نگهداری اعتبارنامه‌های ورود CLI این حساب یک پوشهٔ مجزای مستقل می‌سازد و ورود پیش‌فرض سیستم را بازنویسی نمی‌کند.",
+      "startLoginAfterCreate": "بلافاصله پس از ساخت، ورود رسمی آغاز شود",
+      "apiKeyField": "کلید API",
+      "apiKeyPlaceholder": "کلید API را وارد کنید (به‌صورت رمزنگاری‌شده ذخیره می‌شود و فقط مقدار پوشانده‌شده نمایش داده می‌شود)",
+      "apiKeyRequired": "لطفاً کلید API را وارد کنید",
+      "baseUrlField": "نشانی پایه",
+      "baseUrlRequired": "لطفاً نشانی پایه را وارد کنید",
+      "modelsField": "مدل‌ها (اختیاری)",
+      "modelsPlaceholder": "چند مدل را با ویرگول یا خط جدید جدا کنید؛ برای دریافت بعدی خالی بگذارید",
+      "submit": "ساخت حساب",
+      "createFailed": "ساخت حساب ناموفق بود"
+    },
+    "renameModal": {
+      "title": "تغییر نام حساب",
+      "failed": "تغییر نام حساب ناموفق بود"
+    },
+    "deleteModal": {
+      "title": "حذف حساب",
+      "description": "آیا از حذف حساب «{{label}}» مطمئن هستید؟ این کار قابل بازگشت نیست.",
+      "alsoDeleteProvider": "پیکربندی ارائه‌دهندهٔ مدل زیربنایی نیز حذف شود",
+      "failed": "حذف حساب ناموفق بود"
+    },
+    "messages": {
+      "activated": "«{{label}}» به‌عنوان حساب فعال تنظیم شد (برای نشست‌های جدید اعمال می‌شود)",
+      "refreshed": "وضعیت «{{label}}» بازخوانی شد",
+      "testOk": "آزمایش اتصال «{{label}}» موفق بود",
+      "testFailed": "آزمایش اتصال ناموفق بود",
+      "loginStarted": "ورود برای «{{label}}» آغاز شد",
+      "loginCancelled": "ورود لغو شد",
+      "loggedOut": "از «{{label}}» خارج شدید",
+      "created": "حساب «{{label}}» ساخته شد",
+      "renamed": "نام حساب تغییر کرد",
+      "deleted": "حساب حذف شد",
+      "actionFailed": "کنش ناموفق بود؛ لطفاً دوباره تلاش کنید"
+    },
+    "searchKeywords": "حساب ضدجاذبه آنتی‌گرویتی",
+    "latencyValue": "{{value}} میلی‌ثانیه"
+  }
 }
