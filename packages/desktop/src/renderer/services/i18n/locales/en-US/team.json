@@ -158,5 +158,41 @@
     }
   },
   "interruptAndSend": "Interrupt & send",
-  "interruptAgentFailed": "Failed to interrupt this agent. Please try again."
+  "interruptAgentFailed": "Failed to interrupt this agent. Please try again.",
+  "resilience": {
+    "showDetails": "Show technical details",
+    "hideDetails": "Hide technical details",
+    "leaderLabel": "Leader: {{leader}}",
+    "reasonLabel": "Reason: ",
+    "headerPill": "Leader health: {{status}}",
+    "headerTitle": "Latest leader resilience notice",
+    "leader": {
+      "truncation": {
+        "title": "Leader output truncated",
+        "description": "{{leader}} hit the output token limit (max_tokens) before producing a reply or tool call. This is an output-length cap, not a context overflow; the leader is still healthy. Break the request into smaller steps or send a follow-up."
+      },
+      "continuation": {
+        "title": "Leader session continued",
+        "description": "{{leader}} hit a context limit on a backend without compaction and rolled over to a fresh session. Team state was preserved and handed off.",
+        "handoff": "Handed off: {{tasks}} active task(s), {{members}} team member(s)."
+      },
+      "continuationFailed": {
+        "title": "Leader continuation failed",
+        "description": "{{leader}} hit a context limit and could not recover automatically. Continuation stopped to prevent a retry loop. Review the task board and send a shorter follow-up or reset the session."
+      }
+    },
+    "delivery": {
+      "titleRetry": "Teammate delivery failed",
+      "titleExhausted": "Teammate delivery failed, retries exhausted",
+      "member": "Member: {{member}}",
+      "reason": {
+        "turnStartFailed": "Turn failed to start",
+        "turnFailed": "Turn failed"
+      },
+      "messages": "Messages: {{count}}",
+      "messagesWithAttempt": "Messages: {{count}} (delivery attempt {{attempt}}/{{max}})",
+      "outcomeRetry": "Messages stay unread and will be retried automatically.",
+      "outcomeExhausted": "Retry limit reached. The messages were dropped and the member is paused; the leader or you need to intervene."
+    }
+  }
 }

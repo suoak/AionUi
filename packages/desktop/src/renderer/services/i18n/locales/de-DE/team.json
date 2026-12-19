@@ -158,5 +158,41 @@
     }
   },
   "interruptAndSend": "Unterbrechen & senden",
-  "interruptAgentFailed": "Der Agent konnte nicht unterbrochen werden. Bitte erneut versuchen."
+  "interruptAgentFailed": "Der Agent konnte nicht unterbrochen werden. Bitte erneut versuchen.",
+  "resilience": {
+    "showDetails": "Technische Details anzeigen",
+    "hideDetails": "Technische Details ausblenden",
+    "leaderLabel": "Teamleiter: {{leader}}",
+    "reasonLabel": "Grund: ",
+    "headerPill": "Leader-Status: {{status}}",
+    "headerTitle": "Letzter Hinweis zur Leader-Wiederherstellung",
+    "leader": {
+      "truncation": {
+        "title": "Leader-Ausgabe abgeschnitten",
+        "description": "{{leader}} hat das Limit für Ausgabe-Token (max_tokens) erreicht, bevor eine Antwort oder ein Tool-Aufruf erzeugt wurde. Dies ist eine Begrenzung der Ausgabelänge, kein Kontextüberlauf; der Leader ist weiterhin funktionsfähig. Teilen Sie die Anfrage in kleinere Schritte auf oder senden Sie eine Folgenachricht."
+      },
+      "continuation": {
+        "title": "Leader-Sitzung fortgesetzt",
+        "description": "{{leader}} hat auf einem Backend ohne Komprimierung ein Kontextlimit erreicht und wurde in einer neuen Sitzung fortgesetzt. Der Teamzustand wurde erhalten und übergeben.",
+        "handoff": "Übergeben: {{tasks}} aktive Aufgabe(n), {{members}} Teammitglied(er)."
+      },
+      "continuationFailed": {
+        "title": "Fortsetzung der Leader-Sitzung fehlgeschlagen",
+        "description": "{{leader}} hat ein Kontextlimit erreicht und konnte sich nicht automatisch erholen. Die Fortsetzung wurde beendet, um eine Wiederholungsschleife zu verhindern. Prüfen Sie das Aufgabenboard und senden Sie eine kürzere Folgenachricht oder setzen Sie die Sitzung zurück."
+      }
+    },
+    "delivery": {
+      "titleRetry": "Zustellung an Teammitglied fehlgeschlagen",
+      "titleExhausted": "Zustellung an Teammitglied fehlgeschlagen, Wiederholungen erschöpft",
+      "member": "Mitglied: {{member}}",
+      "reason": {
+        "turnStartFailed": "Durchlauf konnte nicht gestartet werden",
+        "turnFailed": "Durchlauf fehlgeschlagen"
+      },
+      "messages": "Nachrichten: {{count}}",
+      "messagesWithAttempt": "Nachrichten: {{count}} (Zustellversuch {{attempt}}/{{max}})",
+      "outcomeRetry": "Die Nachrichten bleiben ungelesen und werden automatisch erneut zugestellt.",
+      "outcomeExhausted": "Wiederholungslimit erreicht. Die Nachrichten wurden verworfen und das Mitglied ist pausiert; der Leader oder Sie müssen eingreifen."
+    }
+  }
 }

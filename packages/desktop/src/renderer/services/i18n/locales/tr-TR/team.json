@@ -158,5 +158,41 @@
     }
   },
   "interruptAndSend": "Kes ve gönder",
-  "interruptAgentFailed": "Aracı kesme başarısız oldu. Lütfen tekrar deneyin."
+  "interruptAgentFailed": "Aracı kesme başarısız oldu. Lütfen tekrar deneyin.",
+  "resilience": {
+    "showDetails": "Teknik ayrıntıları göster",
+    "hideDetails": "Teknik ayrıntıları gizle",
+    "leaderLabel": "Lider: {{leader}}",
+    "reasonLabel": "Neden: ",
+    "headerPill": "Lider durumu: {{status}}",
+    "headerTitle": "Son lider kurtarma bildirimi",
+    "leader": {
+      "truncation": {
+        "title": "Lider çıktısı kesildi",
+        "description": "{{leader}}, bir yanıt veya araç çağrısı üretmeden önce çıktı token sınırına (max_tokens) ulaştı. Bu bir çıktı uzunluğu sınırıdır, bağlam taşması değildir; lider hâlâ sağlıklıdır. İsteği daha küçük adımlara bölün veya bir takip mesajı gönderin."
+      },
+      "continuation": {
+        "title": "Lider oturumu sürdürüldü",
+        "description": "{{leader}}, sıkıştırmayı desteklemeyen bir arka uçta bağlam sınırına ulaştı ve yeni bir oturuma geçti. Ekip durumu korundu ve devredildi.",
+        "handoff": "Devredildi: {{tasks}} etkin görev, {{members}} ekip üyesi."
+      },
+      "continuationFailed": {
+        "title": "Lider oturumu sürdürülemedi",
+        "description": "{{leader}} bir bağlam sınırına ulaştı ve otomatik olarak kurtarılamadı. Yeniden deneme döngüsünü önlemek için sürdürme durduruldu. Görev panosunu inceleyin ve daha kısa bir takip mesajı gönderin ya da oturumu sıfırlayın."
+      }
+    },
+    "delivery": {
+      "titleRetry": "Ekip üyesine teslim başarısız oldu",
+      "titleExhausted": "Ekip üyesine teslim başarısız oldu, denemeler tükendi",
+      "member": "Üye: {{member}}",
+      "reason": {
+        "turnStartFailed": "Tur başlatılamadı",
+        "turnFailed": "Tur başarısız oldu"
+      },
+      "messages": "Mesaj: {{count}}",
+      "messagesWithAttempt": "Mesaj: {{count}} (teslim denemesi {{attempt}}/{{max}})",
+      "outcomeRetry": "Mesajlar okunmamış olarak kalır ve otomatik olarak yeniden denenir.",
+      "outcomeExhausted": "Yeniden deneme sınırına ulaşıldı. Mesajlar bırakıldı ve üye duraklatıldı; liderin veya sizin müdahale etmeniz gerekiyor."
+    }
+  }
 }

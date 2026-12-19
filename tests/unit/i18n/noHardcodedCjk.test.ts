@@ -36,6 +36,10 @@ const ALLOWLIST: Record<string, { max: number; reason: string }> = {
   },
   'pages/conversation/Messages/components/reviewMarker.ts': { max: 2, reason: 'matches agent review markers' },
   'pages/tasks/workItemWorktreeModel.ts': { max: 1, reason: 'matches agent evaluation comments' },
+  'pages/team/resilience/teamResilienceSignals.ts': {
+    max: 7,
+    reason: 'matches Core teammate delivery failure timeline comments',
+  },
   'utils/model/agentLogo.ts': { max: 1, reason: 'matches Chinese model labels' },
   'theme/builtinThemes.ts': { max: 1, reason: 'third-party theme name' },
 };

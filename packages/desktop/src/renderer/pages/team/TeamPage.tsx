@@ -1,4 +1,5 @@
 import { Button, Dropdown, Menu, Message, Modal, Spin, Tooltip } from '@arco-design/web-react';
+import TeamLeaderHealthPill from './resilience/TeamLeaderHealthPill';
 import { FullScreen, Left, MoreOne, OffScreen, Peoples, Right } from '@icon-park/react';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -448,7 +449,8 @@ const AssistantChatSlot: React.FC<{
           nameClassName='text-13px font-600'
           nameStyle={{ color }}
         />
-        <div className='flex items-center gap-8px shrink-0'>
+        <div className='flex items-center gap-8px shrink-0 min-w-0'>
+          {isLeader && assistant.conversation_id && <TeamLeaderHealthPill conversationId={assistant.conversation_id} />}
           {conversation && <CronJobManager conversation_id={conversation.id} cron_job_id={cronJobId} />}
           {!isMobile && assistant.conversation_id && !isAionrs && isAcpLike && (
             <div className='min-w-0 max-w-140px [&_button]:max-w-full [&_button_span]:truncate'>

@@ -59,6 +59,8 @@ import MessageCronBadge from './MessageCronBadge';
 import { resolveAgentLogo, useAgentLogos } from '@/renderer/utils/model/agentLogo';
 import TeammateMessageAvatar from './TeammateMessageAvatar';
 import { useTeammateColor } from '@/renderer/pages/team/identity/TeamIdentityContext';
+import { LeaderResilienceNoticeCard } from '@/renderer/pages/team/resilience/TeamResilienceCards';
+import { parseLeaderResilienceNotice } from '@/renderer/pages/team/resilience/teamResilienceSignals';
 
 const CODE_STYLE = { marginTop: 4, marginBlock: 4 };
 
@@ -167,6 +169,11 @@ const MessageText: React.FC<{
   );
   const contextResetNotice = useMemo(
     () => (isTeammateMessage && senderName === 'team_system' ? parseTeamContextResetNotice(text) : null),
+    [isTeammateMessage, senderName, text]
+  );
+  // Core #336 leader resilience notices are plain-text team system bubbles; show them as status cards.
+  const leaderResilienceNotice = useMemo(
+    () => (isTeammateMessage && senderName === 'team_system' ? parseLeaderResilienceNotice(text) : null),
     [isTeammateMessage, senderName, text]
   );
   const renderedText = contextResetNotice
@@ -361,7 +368,9 @@ const MessageText: React.FC<{
           }}
         >
           {/* JSON 内容使用折叠组件 Use CollapsibleContent for JSON content */}
-          {reviewBlock ? (
+          {leaderResilienceNotice ? (
+            <LeaderResilienceNoticeCard notice={leaderResilienceNotice} testId='leader-resilience-message-card' />
+          ) : reviewBlock ? (
             <ReviewBatchCard block={reviewBlock} />
           ) : shouldRenderPlainText ? (
             <div className='whitespace-pre-wrap [overflow-wrap:anywhere]' data-testid='message-text-content'>

@@ -20,6 +20,14 @@ import {
   type InterruptedRunConversation,
 } from './boardModel';
 import { isLeaderEvalComment, isWorktreeKeptComment } from './workItemWorktreeModel';
+import {
+  LeaderResilienceNoticeCard,
+  MemberDeliveryFailureCard,
+} from '@/renderer/pages/team/resilience/TeamResilienceCards';
+import {
+  parseLeaderResilienceNotice,
+  parseMemberDeliveryFailure,
+} from '@/renderer/pages/team/resilience/teamResilienceSignals';
 
 type TaskBoardTimelineProps = {
   taskId: string;
@@ -215,6 +223,16 @@ const TaskBoardTimeline: React.FC<TaskBoardTimelineProps> = ({ taskId, refreshKe
       .finally(() => setSavingEdit(false));
   };
 
+  // Core #330 / #336 write teammate delivery failures and leader resilience notices as agent comments.
+  const resilienceOf = (entry: TaskComment): React.ReactNode => {
+    if (entry.kind !== 'comment' || entry.author_kind !== 'agent') return null;
+    const failure = parseMemberDeliveryFailure(entry.body);
+    if (failure) return <MemberDeliveryFailureCard failure={failure} testId={'member-delivery-failure-' + entry.id} />;
+    const notice = parseLeaderResilienceNotice(entry.body);
+    if (notice) return <LeaderResilienceNoticeCard notice={notice} compact testId={'leader-resilience-' + entry.id} />;
+    return null;
+  };
+
   const describeComment = (entry: TaskComment): string => {
     const event = parseTimelineEntry(entry);
     switch (event.kind) {
@@ -291,6 +309,13 @@ const TaskBoardTimeline: React.FC<TaskBoardTimelineProps> = ({ taskId, refreshKe
                 data-testid={`task-board-timeline-entry-${row.comment.id}`}
                 data-kind={row.comment.kind}
                 data-leader-eval={isLeaderEvalComment(row.comment) ? 'true' : undefined}
+                data-delivery-failure={
+                  row.comment.kind === 'comment' &&
+                  row.comment.author_kind === 'agent' &&
+                  parseMemberDeliveryFailure(row.comment.body)
+                    ? 'true'
+                    : undefined
+                }
                 data-worktree-note={isWorktreeKeptComment(row.comment) ? 'true' : undefined}
                 className={
                   row.comment.kind === 'comment'
@@ -322,7 +347,9 @@ const TaskBoardTimeline: React.FC<TaskBoardTimelineProps> = ({ taskId, refreshKe
                     </Button>
                   ) : null}
                 </div>
-                {editing?.id === row.comment.id ? (
+                {editing?.id !== row.comment.id && resilienceOf(row.comment) ? (
+                  resilienceOf(row.comment)
+                ) : editing?.id === row.comment.id ? (
                   <div className='flex flex-col gap-6px'>
                     <Input.TextArea
                       value={editing.body}

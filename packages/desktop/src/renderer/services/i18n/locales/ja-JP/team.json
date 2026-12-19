@@ -158,5 +158,41 @@
     }
   },
   "interruptAndSend": "中断して送信",
-  "interruptAgentFailed": "エージェントの中断に失敗しました。もう一度お試しください。"
+  "interruptAgentFailed": "エージェントの中断に失敗しました。もう一度お試しください。",
+  "resilience": {
+    "showDetails": "技術的な詳細を表示",
+    "hideDetails": "技術的な詳細を非表示",
+    "leaderLabel": "リーダー: {{leader}}",
+    "reasonLabel": "原因: ",
+    "headerPill": "Leader の状態: {{status}}",
+    "headerTitle": "最新の Leader 復旧通知",
+    "leader": {
+      "truncation": {
+        "title": "Leader の出力が切り詰められました",
+        "description": "{{leader}} は返信やツール呼び出しを生成する前に出力トークン上限（max_tokens）に達しました。これは出力長の制限であり、コンテキストのオーバーフローではありません。Leader は正常な状態です。依頼をより小さなステップに分けるか、フォローアップを送信してください。"
+      },
+      "continuation": {
+        "title": "Leader セッションを引き継ぎました",
+        "description": "{{leader}} は圧縮に対応していないバックエンドでコンテキスト上限に達し、新しいセッションに切り替わりました。チームの状態は保持され、引き継がれました。",
+        "handoff": "引き継ぎ内容: 進行中のタスク {{tasks}} 件、チームメンバー {{members}} 名。"
+      },
+      "continuationFailed": {
+        "title": "Leader セッションの引き継ぎに失敗しました",
+        "description": "{{leader}} はコンテキスト上限に達し、自動的に復旧できませんでした。再試行ループを防ぐため引き継ぎは停止されました。タスクボードを確認し、より短いフォローアップを送信するかセッションをリセットしてください。"
+      }
+    },
+    "delivery": {
+      "titleRetry": "メンバーへの配信に失敗しました",
+      "titleExhausted": "メンバーへの配信に失敗し、再試行上限に達しました",
+      "member": "メンバー: {{member}}",
+      "reason": {
+        "turnStartFailed": "ターンの開始に失敗",
+        "turnFailed": "ターンの実行に失敗"
+      },
+      "messages": "メッセージ: {{count}} 件",
+      "messagesWithAttempt": "メッセージ: {{count}} 件（配信 {{attempt}}/{{max}} 回目）",
+      "outcomeRetry": "メッセージは未読のまま保持され、自動的に再試行されます。",
+      "outcomeExhausted": "再試行上限に達しました。メッセージは破棄され、メンバーは一時停止中です。Leader またはユーザーの対応が必要です。"
+    }
+  }
 }

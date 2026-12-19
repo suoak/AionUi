@@ -158,5 +158,41 @@
     }
   },
   "interruptAndSend": "Interrumpir y enviar",
-  "interruptAgentFailed": "No se pudo interrumpir al agente. Inténtalo de nuevo."
+  "interruptAgentFailed": "No se pudo interrumpir al agente. Inténtalo de nuevo.",
+  "resilience": {
+    "showDetails": "Mostrar detalles técnicos",
+    "hideDetails": "Ocultar detalles técnicos",
+    "leaderLabel": "Líder: {{leader}}",
+    "reasonLabel": "Motivo: ",
+    "headerPill": "Estado del líder: {{status}}",
+    "headerTitle": "Último aviso de recuperación del líder",
+    "leader": {
+      "truncation": {
+        "title": "Salida del líder truncada",
+        "description": "{{leader}} alcanzó el límite de tokens de salida (max_tokens) antes de generar una respuesta o una llamada a herramienta. Es un límite de longitud de salida, no un desbordamiento de contexto; el líder sigue en buen estado. Divide la solicitud en pasos más pequeños o envía un mensaje de seguimiento."
+      },
+      "continuation": {
+        "title": "Sesión del líder continuada",
+        "description": "{{leader}} alcanzó un límite de contexto en un backend sin compactación y pasó a una sesión nueva. El estado del equipo se conservó y se transfirió.",
+        "handoff": "Transferido: {{tasks}} tarea(s) activa(s), {{members}} miembro(s) del equipo."
+      },
+      "continuationFailed": {
+        "title": "Falló la continuación de la sesión del líder",
+        "description": "{{leader}} alcanzó un límite de contexto y no pudo recuperarse automáticamente. La continuación se detuvo para evitar un bucle de reintentos. Revisa el tablero de tareas y envía un seguimiento más corto o reinicia la sesión."
+      }
+    },
+    "delivery": {
+      "titleRetry": "Falló la entrega a un miembro",
+      "titleExhausted": "Falló la entrega a un miembro y se agotaron los reintentos",
+      "member": "Miembro: {{member}}",
+      "reason": {
+        "turnStartFailed": "No se pudo iniciar el turno",
+        "turnFailed": "El turno falló"
+      },
+      "messages": "Mensajes: {{count}}",
+      "messagesWithAttempt": "Mensajes: {{count}} (intento de entrega {{attempt}}/{{max}})",
+      "outcomeRetry": "Los mensajes siguen sin leer y se reintentarán automáticamente.",
+      "outcomeExhausted": "Se alcanzó el límite de reintentos. Los mensajes se descartaron y el miembro está en pausa; el líder o tú debéis intervenir."
+    }
+  }
 }

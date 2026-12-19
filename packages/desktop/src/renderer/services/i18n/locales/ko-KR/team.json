@@ -158,5 +158,41 @@
     }
   },
   "interruptAndSend": "중단하고 보내기",
-  "interruptAgentFailed": "에이전트를 중단하지 못했습니다. 다시 시도하세요."
+  "interruptAgentFailed": "에이전트를 중단하지 못했습니다. 다시 시도하세요.",
+  "resilience": {
+    "showDetails": "기술 세부 정보 표시",
+    "hideDetails": "기술 세부 정보 숨기기",
+    "leaderLabel": "리더: {{leader}}",
+    "reasonLabel": "원인: ",
+    "headerPill": "Leader 상태: {{status}}",
+    "headerTitle": "최근 Leader 복구 알림",
+    "leader": {
+      "truncation": {
+        "title": "Leader 출력이 잘렸습니다",
+        "description": "{{leader}}이(가) 응답이나 도구 호출을 생성하기 전에 출력 토큰 한도(max_tokens)에 도달했습니다. 이는 출력 길이 제한이며 컨텍스트 오버플로가 아닙니다. Leader는 정상 상태입니다. 요청을 더 작은 단계로 나누거나 후속 메시지를 보내세요."
+      },
+      "continuation": {
+        "title": "Leader 세션이 이어졌습니다",
+        "description": "{{leader}}이(가) 압축을 지원하지 않는 백엔드에서 컨텍스트 한도에 도달하여 새 세션으로 전환했습니다. 팀 상태는 보존되어 인계되었습니다.",
+        "handoff": "인계됨: 진행 중인 작업 {{tasks}}개, 팀 구성원 {{members}}명."
+      },
+      "continuationFailed": {
+        "title": "Leader 세션 이어가기에 실패했습니다",
+        "description": "{{leader}}이(가) 컨텍스트 한도에 도달했으며 자동으로 복구하지 못했습니다. 재시도 반복을 막기 위해 이어가기가 중단되었습니다. 작업 보드를 확인하고 더 짧은 후속 메시지를 보내거나 세션을 재설정하세요."
+      }
+    },
+    "delivery": {
+      "titleRetry": "팀원에게 전달하지 못했습니다",
+      "titleExhausted": "팀원에게 전달하지 못했고 재시도 한도에 도달했습니다",
+      "member": "구성원: {{member}}",
+      "reason": {
+        "turnStartFailed": "턴 시작 실패",
+        "turnFailed": "턴 실행 실패"
+      },
+      "messages": "메시지: {{count}}개",
+      "messagesWithAttempt": "메시지: {{count}}개(전달 시도 {{attempt}}/{{max}})",
+      "outcomeRetry": "메시지는 읽지 않은 상태로 유지되며 자동으로 다시 시도됩니다.",
+      "outcomeExhausted": "재시도 한도에 도달했습니다. 메시지가 삭제되었고 해당 구성원은 일시 중지되었습니다. Leader 또는 사용자의 조치가 필요합니다."
+    }
+  }
 }

@@ -158,5 +158,41 @@
     }
   },
   "interruptAndSend": "Interrompre et envoyer",
-  "interruptAgentFailed": "Impossible d’interrompre l’agent. Veuillez réessayer."
+  "interruptAgentFailed": "Impossible d’interrompre l’agent. Veuillez réessayer.",
+  "resilience": {
+    "showDetails": "Afficher les détails techniques",
+    "hideDetails": "Masquer les détails techniques",
+    "leaderLabel": "Leader : {{leader}}",
+    "reasonLabel": "Motif : ",
+    "headerPill": "État du leader : {{status}}",
+    "headerTitle": "Dernier avis de reprise du leader",
+    "leader": {
+      "truncation": {
+        "title": "Sortie du leader tronquée",
+        "description": "{{leader}} a atteint la limite de tokens de sortie (max_tokens) avant de produire une réponse ou un appel d'outil. Il s'agit d'une limite de longueur de sortie, pas d'un dépassement de contexte ; le leader reste opérationnel. Découpez la demande en étapes plus petites ou envoyez un message de suivi."
+      },
+      "continuation": {
+        "title": "Session du leader poursuivie",
+        "description": "{{leader}} a atteint une limite de contexte sur un backend sans compaction et a basculé vers une nouvelle session. L'état de l'équipe a été conservé et transmis.",
+        "handoff": "Transmis : {{tasks}} tâche(s) active(s), {{members}} membre(s) de l'équipe."
+      },
+      "continuationFailed": {
+        "title": "Échec de la poursuite de la session du leader",
+        "description": "{{leader}} a atteint une limite de contexte et n'a pas pu se rétablir automatiquement. La poursuite a été arrêtée pour éviter une boucle de nouvelles tentatives. Consultez le tableau des tâches et envoyez un suivi plus court ou réinitialisez la session."
+      }
+    },
+    "delivery": {
+      "titleRetry": "Échec de la remise à un membre",
+      "titleExhausted": "Échec de la remise à un membre, tentatives épuisées",
+      "member": "Membre : {{member}}",
+      "reason": {
+        "turnStartFailed": "Le tour n'a pas pu démarrer",
+        "turnFailed": "Le tour a échoué"
+      },
+      "messages": "Messages : {{count}}",
+      "messagesWithAttempt": "Messages : {{count}} (tentative de remise {{attempt}}/{{max}})",
+      "outcomeRetry": "Les messages restent non lus et seront renvoyés automatiquement.",
+      "outcomeExhausted": "Limite de tentatives atteinte. Les messages ont été abandonnés et le membre est en pause ; le leader ou vous devez intervenir."
+    }
+  }
 }
