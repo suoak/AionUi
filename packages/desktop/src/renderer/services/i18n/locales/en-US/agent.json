@@ -322,7 +322,12 @@
         "generic": "Something went wrong. Please try again.",
         "squad_instantiate_unavailable": "Creating teams from Squads is not available right now",
         "squad_spawn_forbidden": "Squad teams have a fixed roster; adding agents is not allowed",
-        "squad_leader_backend_unenforceable": "The Leader's backend cannot enforce route-only restrictions"
+        "squad_leader_backend_unenforceable": "The Leader's backend cannot enforce route-only restrictions",
+        "squad_blueprint_not_found": "Workflow blueprint not found.",
+        "squad_blueprint_invalid_objective": "Workflow objective must be between 1 and 4000 characters.",
+        "squad_blueprint_insufficient_assistants": "Not enough eligible assistants to instantiate this blueprint.",
+        "squad_work_item_provision_failed": "Failed to create a task-board work item. Please try again.",
+        "squad_work_item_provision_unavailable": "Task-board work item provisioning is unavailable on this Core."
       },
       "previewAction": "Preview & create team",
       "preview": {
@@ -351,6 +356,58 @@
           "member": "The {{backend}} backend cannot strip this member's native sub-agent tools; the no-spawn rule relies on the prompt only."
         },
         "leaderUnenforceableNamed": "{{name}} runs on {{backend}}, which cannot enforce the route-only Leader restrictions"
+      },
+      "savedTemplatesTitle": "Saved Squad Templates",
+      "blueprints": {
+        "title": "Enterprise Workflow Blueprints",
+        "description": "Built-in runnable multi-agent workflow presets checked live against your available assistants.",
+        "loading": "Loading workflow blueprints…",
+        "empty": "No workflow blueprints match this category.",
+        "unavailableTitle": "Enterprise workflow blueprints are unavailable",
+        "unavailableDescription": "The connected Core version does not expose the workflow blueprints API yet.",
+        "categories": {
+          "all": "All",
+          "engineering": "Engineering",
+          "quality": "Quality",
+          "operations": "Operations",
+          "release": "Release"
+        },
+        "readiness": {
+          "ready": "Ready",
+          "fallback": "Fallback Mode",
+          "missing": "Missing {{count}} assistant(s)"
+        },
+        "fallbackDetail": "No enforceable route-only Leader backend is available; this run will use route-and-work mode.",
+        "rolesHeading": "Role Roster ({{count}})",
+        "leaderRole": "Leader",
+        "unassigned": "Unassigned",
+        "tasksHeading": "Starter Task DAG ({{count}})",
+        "moreTasks": "+{{count}} more task stage(s)…",
+        "dependsOn": "Depends on: {{deps}}",
+        "summaryCounts": "{{roles}} roles · {{tasks}} starter tasks",
+        "launchAction": "Launch Workflow",
+        "saveTemplateAction": "Save as Squad Template",
+        "savedAsTemplate": "Saved as Squad template “{{name}}”",
+        "viewDetails": "Details",
+        "detailTitle": "Blueprint Details",
+        "missingTooltip": "Need {{count}} more eligible team assistant(s) to launch this blueprint",
+        "launch": {
+          "title": "Launch Workflow · {{name}}",
+          "confirm": "Launch Now",
+          "goalLabel": "Workflow Objective",
+          "goalPlaceholder": "Describe the concrete goal, scope, and acceptance criteria for this run…",
+          "runTitleLabel": "Run Title (optional)",
+          "runTitlePlaceholder": "Defaults to “{{name}}: <objective>”",
+          "workspaceLabel": "Workspace Path (optional)",
+          "workspacePlaceholder": "Enter or browse a shared workspace directory",
+          "workspaceDefaultHint": "Pre-filled from your current workspace; edit if needed.",
+          "browse": "Browse",
+          "notesLabel": "Additional Notes (optional)",
+          "notesPlaceholder": "Optional constraints, target branch, or reference links…",
+          "provisionHint": "Launches a Team, links a task-board work item, and seeds {{count}} starter task stage(s).",
+          "launched": "Launched team “{{team}}” with {{tasks}} seeded task(s)",
+          "launchedWithWorkItem": "Launched team “{{team}}”, linked board work item, and seeded {{tasks}} task(s)"
+        }
       }
     },
     "empty": {

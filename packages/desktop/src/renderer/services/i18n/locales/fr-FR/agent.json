@@ -322,7 +322,12 @@
         "generic": "Une erreur s’est produite. Veuillez réessayer.",
         "squad_instantiate_unavailable": "Impossible de créer une équipe depuis un Squad pour le moment",
         "squad_spawn_forbidden": "Les équipes Squad ont une composition fixe ; l'ajout d'agents est interdit",
-        "squad_leader_backend_unenforceable": "Le backend du Leader ne peut pas appliquer les restrictions de répartition uniquement"
+        "squad_leader_backend_unenforceable": "Le backend du Leader ne peut pas appliquer les restrictions de répartition uniquement",
+        "squad_blueprint_not_found": "Plan de workflow introuvable.",
+        "squad_blueprint_invalid_objective": "L’objectif doit contenir entre 1 et 4000 caractères.",
+        "squad_blueprint_insufficient_assistants": "Pas assez d’assistants éligibles pour ce plan.",
+        "squad_work_item_provision_failed": "Échec de la création de l’élément du tableau des tâches.",
+        "squad_work_item_provision_unavailable": "La création d’éléments de tableau n’est pas disponible sur ce Core."
       },
       "previewAction": "Aperçu et créer l'équipe",
       "preview": {
@@ -351,6 +356,58 @@
           "member": "Le backend {{backend}} ne peut pas retirer les outils natifs de sous-agents de ce membre ; l'interdiction de créer des agents repose uniquement sur le prompt."
         },
         "leaderUnenforceableNamed": "{{name}} s'exécute sur {{backend}}, qui ne peut pas appliquer les restrictions du Leader en mode répartition uniquement"
+      },
+      "savedTemplatesTitle": "Modèles Squad enregistrés",
+      "blueprints": {
+        "title": "Plans de workflow d’entreprise",
+        "description": "Préréglages multi-agents exécutables vérifiés en direct avec vos assistants.",
+        "loading": "Chargement des plans de workflow…",
+        "empty": "Aucun plan dans cette catégorie.",
+        "unavailableTitle": "Plans de workflow indisponibles",
+        "unavailableDescription": "La version de Core connectée ne fournit pas encore l’API des plans.",
+        "categories": {
+          "all": "Tous",
+          "engineering": "Ingénierie",
+          "quality": "Qualité",
+          "operations": "Opérations",
+          "release": "Livraison"
+        },
+        "readiness": {
+          "ready": "Prêt",
+          "fallback": "Mode repli",
+          "missing": "{{count}} assistant(s) manquant(s)"
+        },
+        "fallbackDetail": "Aucun backend route_only strict disponible ; démarrage en mode route_and_work.",
+        "rolesHeading": "Rôles ({{count}})",
+        "leaderRole": "Chef d’équipe",
+        "unassigned": "Non assigné",
+        "tasksHeading": "DAG de tâches initiales ({{count}})",
+        "moreTasks": "+{{count}} autre(s) tâche(s)…",
+        "dependsOn": "Dépend de : {{deps}}",
+        "summaryCounts": "{{roles}} rôles · {{tasks}} tâches initiales",
+        "launchAction": "Lancer le workflow",
+        "saveTemplateAction": "Enregistrer comme modèle",
+        "savedAsTemplate": "Enregistré comme modèle Squad « {{name}} »",
+        "viewDetails": "Détails",
+        "detailTitle": "Détails du plan",
+        "missingTooltip": "{{count}} assistant(s) éligible(s) supplémentaire(s) requis",
+        "launch": {
+          "title": "Lancer le workflow · {{name}}",
+          "confirm": "Lancer maintenant",
+          "goalLabel": "Objectif du workflow",
+          "goalPlaceholder": "Décrivez l’objectif concret, la portée et les critères d’acceptation…",
+          "runTitleLabel": "Titre (facultatif)",
+          "runTitlePlaceholder": "Par défaut : « {{name}} : <objectif> »",
+          "workspaceLabel": "Espace de travail (facultatif)",
+          "workspacePlaceholder": "Saisir ou parcourir un dossier partagé",
+          "workspaceDefaultHint": "Pré-rempli avec votre espace de travail actuel.",
+          "browse": "Parcourir",
+          "notesLabel": "Notes supplémentaires (facultatif)",
+          "notesPlaceholder": "Contraintes, branche cible ou références…",
+          "provisionHint": "Crée une équipe, lie une carte de tableau et ajoute {{count}} tâche(s) initiale(s).",
+          "launched": "Équipe « {{team}} » lancée avec {{tasks}} tâche(s)",
+          "launchedWithWorkItem": "Équipe « {{team}} » lancée, carte liée et {{tasks}} tâche(s) créée(s)"
+        }
       }
     },
     "empty": {
