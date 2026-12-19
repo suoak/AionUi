@@ -132,6 +132,8 @@ export type SquadInstantiateInput = {
    * item's project folder.
    */
   repo_path?: string;
+  /** Optional ordered starter workflow tasks to seed into the spawned team's task board. */
+  initial_tasks?: SquadSeedTaskInput[];
 };
 
 /** M8 Q12: the managed worktree every Squad instance of one work item shares. */
@@ -142,4 +144,88 @@ export type SquadWorkItemWorktree = {
   source_repo_path: string;
   /** `true` when an earlier instance of the work item created it. */
   reused: boolean;
+};
+
+// ---------------------------------------------------------------------------
+// Enterprise Squad workflow blueprints (/api/squads/blueprints*, aioncore #332)
+// ---------------------------------------------------------------------------
+
+export const SQUAD_BLUEPRINT_OBJECTIVE_MAX = 4000;
+
+/** One starter workflow task seeded into a spawned Squad team's task board. */
+export type SquadSeedTaskInput = {
+  subject: string;
+  description?: string;
+  owner_role?: string;
+  depends_on?: number[];
+};
+
+export type SquadBlueprintCategory = 'engineering' | 'quality' | 'operations' | 'release';
+
+export type SquadBlueprintRole = {
+  role_title: string;
+  role_description: string;
+  max_parallel: number;
+  /** Suggested eligible assistant from the current user's live catalog, if any. */
+  suggested_assistant_id?: string | null;
+};
+
+export type SquadBlueprintStarterTask = {
+  subject: string;
+  description: string;
+  owner_role: string;
+  depends_on: number[];
+};
+
+/** Built-in runnable enterprise Squad workflow blueprint enriched with live readiness. */
+export type SquadBlueprint = {
+  id: string;
+  name: string;
+  description: string;
+  category: SquadBlueprintCategory;
+  recommended_leader_mode: SquadLeaderMode;
+  /** Effective leader mode suggested for the current catalog (may fall back to route_and_work). */
+  suggested_leader_mode: SquadLeaderMode;
+  suggested_leader_assistant_id?: string | null;
+  roles: SquadBlueprintRole[];
+  starter_tasks: SquadBlueprintStarterTask[];
+  /** true when the user's catalog has enough distinct eligible assistants to launch immediately. */
+  ready: boolean;
+  /** Additional distinct team-selectable assistants needed when ready is false. */
+  missing_assistants: number;
+};
+
+export type SquadBlueprintRoleAssignment = {
+  role_title: string;
+  assistant_id: string;
+};
+
+/** POST /api/squads/blueprints/{id}/create body (all optional). */
+export type SquadBlueprintCreateInput = {
+  name?: string;
+  description?: string;
+  leader_assistant_id?: string;
+  leader_mode?: SquadLeaderMode;
+  member_assignments?: SquadBlueprintRoleAssignment[];
+  visibility?: SquadVisibility;
+};
+
+/** POST /api/squads/blueprints/{id}/launch body. */
+export type SquadBlueprintLaunchInput = {
+  /** Concrete goal/brief for this workflow run (1..=4000 chars). */
+  objective: string;
+  /** Work item and team title; defaults to "{blueprint.name}: {objective}". */
+  title?: string;
+  squad_template_id?: string;
+  squad_name?: string;
+  project_id?: string;
+  workspace?: string;
+  repo_path?: string;
+  leader_assistant_id?: string;
+  leader_mode?: SquadLeaderMode;
+  member_assignments?: SquadBlueprintRoleAssignment[];
+  /** Defaults to true: create an E6 task-board work item assigned to the Squad. */
+  create_work_item?: boolean;
+  /** Defaults to true: seed the blueprint's starter task DAG into team_tasks. */
+  seed_starter_tasks?: boolean;
 };
