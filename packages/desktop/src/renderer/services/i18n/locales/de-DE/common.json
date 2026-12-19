@@ -397,7 +397,27 @@
     "usageTooltip": "Nutzung anzeigen",
     "updateReady": "Update bereit {{version}}",
     "commandPalette": "Befehlspalette",
-    "commandPaletteWithKeys": "Suche und Befehle ({{keys}})"
+    "commandPaletteWithKeys": "Suche und Befehle ({{keys}})",
+    "providerAccounts": {
+      "title": "KI-Anbieterkonten",
+      "tooltip": "KI-Anbieterkonten und Kontingent",
+      "usedPercent": "{{percent}} % genutzt",
+      "activeCount": "{{count}} aktiv",
+      "active": "Aktiv",
+      "noActive": "Kein aktives Konto",
+      "quotaWindow": "Kontingentfenster",
+      "resetsAt": "Zurücksetzung {{time}}",
+      "quotaUnavailable": "Kontingent nicht verfügbar",
+      "credits": "Guthaben",
+      "unlimited": "Unbegrenzt",
+      "switch": "Wechseln",
+      "refresh": "Kontingente aktualisieren",
+      "manage": "Konten verwalten",
+      "switched": "Zu \"{{label}}\" gewechselt (gilt für neue Sitzungen)",
+      "switchedRestart": "Zu \"{{label}}\" gewechselt. Laufende Sitzungen müssen neu gestartet werden, um es zu nutzen.",
+      "switchFailed": "Konto konnte nicht gewechselt werden",
+      "refreshFailed": "Einige Kontingente konnten nicht aktualisiert werden"
+    }
   },
   "newMenu": {
     "more": "Weitere Optionen zum Starten",

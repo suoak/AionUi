@@ -399,7 +399,27 @@
     "usageTooltip": "Переглянути використання",
     "updateReady": "Оновлення готове {{version}}",
     "commandPalette": "Палітра команд",
-    "commandPaletteWithKeys": "Пошук і команди ({{keys}})"
+    "commandPaletteWithKeys": "Пошук і команди ({{keys}})",
+    "providerAccounts": {
+      "title": "Облікові записи ШІ-провайдерів",
+      "tooltip": "Облікові записи ШІ-провайдерів і квоти",
+      "usedPercent": "Використано {{percent}}%",
+      "activeCount": "Активних: {{count}}",
+      "active": "Активний",
+      "noActive": "Немає активного облікового запису",
+      "quotaWindow": "Вікно квоти",
+      "resetsAt": "Скидання {{time}}",
+      "quotaUnavailable": "Квота недоступна",
+      "credits": "Кредити",
+      "unlimited": "Без обмежень",
+      "switch": "Перемкнути",
+      "refresh": "Оновити квоти",
+      "manage": "Керування обліковими записами",
+      "switched": "Перемкнено на «{{label}}» (застосовується до нових сеансів)",
+      "switchedRestart": "Перемкнено на «{{label}}». Запущені сеанси потрібно перезапустити, щоб використовувати його.",
+      "switchFailed": "Не вдалося перемкнути обліковий запис",
+      "refreshFailed": "Не вдалося оновити деякі квоти"
+    }
   },
   "newMenu": {
     "more": "Інші способи почати",

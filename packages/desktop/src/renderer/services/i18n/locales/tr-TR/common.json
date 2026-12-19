@@ -397,7 +397,27 @@
     "usageTooltip": "Kullanımı görüntüle",
     "updateReady": "Güncelleme hazır {{version}}",
     "commandPalette": "Komut paleti",
-    "commandPaletteWithKeys": "Arama ve komutlar ({{keys}})"
+    "commandPaletteWithKeys": "Arama ve komutlar ({{keys}})",
+    "providerAccounts": {
+      "title": "Yapay zekâ sağlayıcı hesapları",
+      "tooltip": "Yapay zekâ sağlayıcı hesapları ve kota",
+      "usedPercent": "%{{percent}} kullanıldı",
+      "activeCount": "{{count}} etkin",
+      "active": "Etkin",
+      "noActive": "Etkin hesap yok",
+      "quotaWindow": "Kota penceresi",
+      "resetsAt": "{{time}} sıfırlanır",
+      "quotaUnavailable": "Kota kullanılamıyor",
+      "credits": "Kredi",
+      "unlimited": "Sınırsız",
+      "switch": "Geçiş yap",
+      "refresh": "Kotaları yenile",
+      "manage": "Hesapları yönet",
+      "switched": "\"{{label}}\" hesabına geçildi (yeni oturumlar için geçerli)",
+      "switchedRestart": "\"{{label}}\" hesabına geçildi. Çalışan oturumların bunu kullanması için yeniden başlatılması gerekir.",
+      "switchFailed": "Hesap değiştirilemedi",
+      "refreshFailed": "Bazı kotalar yenilenemedi"
+    }
   },
   "newMenu": {
     "more": "Başlamanın diğer yolları",

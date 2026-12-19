@@ -397,7 +397,27 @@
     "usageTooltip": "使用量を表示",
     "updateReady": "アップデート可能 {{version}}",
     "commandPalette": "コマンドパレット",
-    "commandPaletteWithKeys": "検索とコマンド（{{keys}}）"
+    "commandPaletteWithKeys": "検索とコマンド（{{keys}}）",
+    "providerAccounts": {
+      "title": "AI プロバイダーアカウント",
+      "tooltip": "AI プロバイダーのアカウントとクォータ",
+      "usedPercent": "{{percent}}% 使用",
+      "activeCount": "{{count}} 件使用中",
+      "active": "使用中",
+      "noActive": "使用中のアカウントなし",
+      "quotaWindow": "クォータ期間",
+      "resetsAt": "{{time}} にリセット",
+      "quotaUnavailable": "クォータ情報なし",
+      "credits": "クレジット",
+      "unlimited": "無制限",
+      "switch": "切り替え",
+      "refresh": "クォータを更新",
+      "manage": "アカウントを管理",
+      "switched": "「{{label}}」に切り替えました（新しいセッションに適用）",
+      "switchedRestart": "「{{label}}」に切り替えました。実行中のセッションで使用するには再起動が必要です。",
+      "switchFailed": "アカウントの切り替えに失敗しました",
+      "refreshFailed": "一部のクォータを更新できませんでした"
+    }
   },
   "newMenu": {
     "more": "その他の新規作成",

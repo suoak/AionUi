@@ -2267,7 +2267,10 @@ export const mode = {
 // ---------------------------------------------------------------------------
 
 export const providerAccounts = {
-  list: httpGet<ProviderAccountsListResponse, void>('/api/provider-accounts'),
+  // Older Core builds answer 404/405/501; callers hide the feature, so keep the console quiet.
+  list: httpGet<ProviderAccountsListResponse, void>('/api/provider-accounts', {
+    silentStatuses: [404, 405, 501],
+  }),
   create: httpPost<ProviderAccountView, CreateProviderAccountRequest>('/api/provider-accounts'),
   update: httpPatch<ProviderAccountView, { id: string } & UpdateProviderAccountRequest>(
     (p) => `/api/provider-accounts/${encodeURIComponent(p.id)}`,

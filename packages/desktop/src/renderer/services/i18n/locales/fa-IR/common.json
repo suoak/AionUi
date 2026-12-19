@@ -397,7 +397,27 @@
     "usageTooltip": "مشاهده مصرف",
     "updateReady": "به‌روزرسانی آماده است {{version}}",
     "commandPalette": "پالت فرمان",
-    "commandPaletteWithKeys": "جستجو و فرمان‌ها ({{keys}})"
+    "commandPaletteWithKeys": "جستجو و فرمان‌ها ({{keys}})",
+    "providerAccounts": {
+      "title": "حساب‌های ارائه‌دهنده هوش مصنوعی",
+      "tooltip": "حساب‌ها و سهمیه ارائه‌دهندگان هوش مصنوعی",
+      "usedPercent": "{{percent}}٪ استفاده‌شده",
+      "activeCount": "{{count}} فعال",
+      "active": "فعال",
+      "noActive": "حساب فعالی وجود ندارد",
+      "quotaWindow": "بازه سهمیه",
+      "resetsAt": "بازنشانی {{time}}",
+      "quotaUnavailable": "سهمیه در دسترس نیست",
+      "credits": "اعتبار",
+      "unlimited": "نامحدود",
+      "switch": "تغییر",
+      "refresh": "به‌روزرسانی سهمیه‌ها",
+      "manage": "مدیریت حساب‌ها",
+      "switched": "به «{{label}}» تغییر کرد (برای نشست‌های جدید اعمال می‌شود)",
+      "switchedRestart": "به «{{label}}» تغییر کرد. نشست‌های در حال اجرا برای استفاده از آن باید دوباره راه‌اندازی شوند.",
+      "switchFailed": "تغییر حساب ناموفق بود",
+      "refreshFailed": "به‌روزرسانی برخی سهمیه‌ها ناموفق بود"
+    }
   },
   "newMenu": {
     "more": "راه‌های دیگر برای شروع",
