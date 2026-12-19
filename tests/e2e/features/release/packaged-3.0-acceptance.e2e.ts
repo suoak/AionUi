@@ -27,7 +27,7 @@ const EXPECT_BUILTINS = process.env.E2E_EXPECT_BUILTIN_PACKS === '1';
 /** Sider labels in either shipped locale (en-US / zh-CN). */
 const PRIMARY_LABELS: Record<string, RegExp> = {
   tasks: /^(Tasks|任务)$/,
-  skills: /^(Skills|技能)$/,
+  skills: /^(Skills|Skill library|Skill-Bibliothek|技能库|技能庫|スキルライブラリ|스킬 라이브러리)$/,
   automations: /^(Automations|自动化)$/,
 };
 

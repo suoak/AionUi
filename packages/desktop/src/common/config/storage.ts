@@ -49,6 +49,8 @@ export interface IConfigStorageRefer {
   'theme.userThemes': Theme[];
   /** The one-time 3.0 "new look" notice (Ember / Dusk, restore classic) was shown */
   'theme.refreshNoticeShown'?: boolean;
+  /** The one-time move of the Ember / Dusk default selections to the classic default was done */
+  'theme.classicDefaultMigrated'?: boolean | undefined;
   /** 3.0 V6: the first-run guide (new users) or "What's new" (upgraders) was shown */
   'onboarding.v3Shown'?: boolean;
   // 是否在粘贴文件到工作区时询问确认（true = 不再询问）

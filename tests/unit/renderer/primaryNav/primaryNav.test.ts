@@ -19,7 +19,7 @@ describe('primaryNav — 3.0 IA four entries (agent center cut)', () => {
   it('maps keys to canonical routes', () => {
     expect(primaryNavEntryByKey('sessions').path).toBe('/sessions');
     expect(primaryNavEntryByKey('tasks').path).toBe('/tasks');
-    expect(primaryNavEntryByKey('skills').path).toBe('/skills');
+    expect(primaryNavEntryByKey('skills').path).toBe('/settings/skills');
     expect(primaryNavEntryByKey('automations').path).toBe('/automations');
   });
 
