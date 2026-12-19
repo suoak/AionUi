@@ -1802,5 +1802,10 @@
     },
     "compare": "Comparar agentes",
     "remoteRunsInFolder": "Un host remoto se ejecuta en la carpeta del proyecto, así que no hay copia de trabajo separada."
+  },
+  "workflowRun": {
+    "label": "Flujo de trabajo",
+    "title": "Ejecución del flujo de trabajo",
+    "openRuns": "Ver historial de ejecuciones"
   }
 }

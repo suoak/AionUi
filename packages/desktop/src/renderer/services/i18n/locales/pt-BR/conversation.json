@@ -1802,5 +1802,10 @@
     },
     "compare": "Comparar agentes",
     "remoteRunsInFolder": "Um host remoto roda na pasta do projeto, então não há cópia de trabalho separada."
+  },
+  "workflowRun": {
+    "label": "Fluxo de trabalho",
+    "title": "Execução do fluxo de trabalho",
+    "openRuns": "Ver histórico de execuções"
   }
 }

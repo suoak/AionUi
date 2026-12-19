@@ -1802,5 +1802,10 @@
     },
     "compare": "Agenten vergleichen",
     "remoteRunsInFolder": "Ein Remote-Host arbeitet im Projektordner, daher gibt es keine separate Arbeitskopie."
+  },
+  "workflowRun": {
+    "label": "Arbeitsablauf",
+    "title": "Workflow-Lauf",
+    "openRuns": "Laufverlauf anzeigen"
   }
 }
