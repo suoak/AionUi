@@ -1673,5 +1673,113 @@
   "appBadgeEnabledDesc": "Dock 또는 런처 아이콘에 승인 대기, 막힌 작업, 확인을 기다리는 대화 수를 표시합니다.",
   "unifiedComposer": "새 입력창(미리 보기)",
   "unifiedComposerDesc": "모든 에이전트에 하나의 입력창: 모델·추론 수준·권한을 한 버튼으로 변경, 실행 중 대기열 추가 또는 지금 보내기, 입력창 아래에 실행 위치 표시. 팀 대화와 휴대폰은 기존 입력창을 사용합니다.",
-  "extensionTag": "확장"
+  "extensionTag": "확장",
+  "providerAccounts": {
+    "navLabel": "AI Provider Accounts",
+    "title": "AI Provider Accounts",
+    "description": "Manage CLI subscription logins and API key accounts across ChatGPT/Codex, Claude, Grok, Antigravity, and other AI providers.",
+    "manageAllLink": "Manage all AI provider accounts",
+    "activeBadge": "Active",
+    "activeSummary": "Active: {{label}}",
+    "accountCount": "{{count}} accounts",
+    "planLabel": "Plan",
+    "modelsCount": "{{count}} models",
+    "emptyGroup": "No accounts in this provider group yet.",
+    "emptyState": "No AI provider account groups available.",
+    "copied": "Copied {{item}}",
+    "copyFailed": "Failed to copy, please copy manually",
+    "kind": {
+      "cliSystem": "System default",
+      "cliManaged": "Subscription login",
+      "apiKey": "API Key"
+    },
+    "authState": {
+      "signedIn": "Signed in",
+      "signedOut": "Signed out",
+      "authenticating": "Signing in",
+      "configured": "Configured",
+      "cliNotInstalled": "CLI not installed",
+      "unknown": "Unknown",
+      "error": "Error"
+    },
+    "mode": {
+      "isolatedHome": "Isolated multi-account",
+      "singleMachine": "Single machine login",
+      "multipleKeys": "Multiple API keys"
+    },
+    "quota": {
+      "defaultWindow": "Quota window",
+      "resetsAt": "Resets {{time}}",
+      "creditsLabel": "Credits",
+      "unlimited": "Unlimited",
+      "unavailable": "Quota unavailable"
+    },
+    "actions": {
+      "refreshAll": "Refresh all",
+      "addAccount": "Add account",
+      "setActive": "Set active",
+      "refresh": "Refresh",
+      "test": "Test connection",
+      "login": "Sign in",
+      "cancelLogin": "Cancel sign-in",
+      "logout": "Sign out",
+      "rename": "Rename",
+      "delete": "Delete",
+      "more": "More actions"
+    },
+    "notices": {
+      "newSessionsOnly": "Switching the active account applies to newly started sessions only; running sessions keep their existing credentials.",
+      "claudeCcSwitch": "Claude: selecting a managed account takes precedence over cc-switch; selecting System default preserves cc-switch."
+    },
+    "loginSession": {
+      "title": "Complete official sign-in with the details below",
+      "authUrlLabel": "Authorization URL",
+      "deviceCodeLabel": "Device code"
+    },
+    "testResult": {
+      "ok": "Connected",
+      "failed": "Connection failed"
+    },
+    "addModal": {
+      "title": "Add {{provider}} account",
+      "typeLabel": "Account type",
+      "labelField": "Account label",
+      "labelPlaceholder": "e.g. Work account, Personal Plus",
+      "labelRequired": "Please enter an account label",
+      "managedHint": "Creates an isolated directory for CLI login credentials without overwriting your system default login.",
+      "startLoginAfterCreate": "Start official sign-in immediately after creating",
+      "apiKeyField": "API Key",
+      "apiKeyPlaceholder": "Enter API key (stored encrypted; only masked value is shown)",
+      "apiKeyRequired": "Please enter an API key",
+      "baseUrlField": "Base URL",
+      "baseUrlRequired": "Please enter a Base URL",
+      "modelsField": "Models (optional)",
+      "modelsPlaceholder": "Comma or newline separated; leave blank to fetch later",
+      "submit": "Create account",
+      "createFailed": "Failed to create account"
+    },
+    "renameModal": {
+      "title": "Rename account",
+      "failed": "Failed to rename account"
+    },
+    "deleteModal": {
+      "title": "Delete account",
+      "description": "Are you sure you want to delete account \"{{label}}\"? This action cannot be undone.",
+      "alsoDeleteProvider": "Also delete the underlying model provider configuration",
+      "failed": "Failed to delete account"
+    },
+    "messages": {
+      "activated": "Set \"{{label}}\" as active (applies to new sessions)",
+      "refreshed": "Refreshed \"{{label}}\"",
+      "testOk": "Connection test succeeded for \"{{label}}\"",
+      "testFailed": "Connection test failed",
+      "loginStarted": "Started sign-in for \"{{label}}\"",
+      "loginCancelled": "Sign-in cancelled",
+      "loggedOut": "Signed out of \"{{label}}\"",
+      "created": "Created account \"{{label}}\"",
+      "renamed": "Account renamed",
+      "deleted": "Account deleted",
+      "actionFailed": "Action failed, please try again"
+    }
+  }
 }

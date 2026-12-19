@@ -7,6 +7,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, Button, Input, Message, Tag, Typography } from '@arco-design/web-react';
 import { useTranslation } from 'react-i18next';
+import { useSettingsTabNavigate } from '@/renderer/components/settings/SettingsModal/settingsViewContext';
 import { acpConversation } from '@/common/adapter/ipcBridge';
 import {
   formatManagedAgentDiagnosticMessage,
@@ -105,6 +106,7 @@ const showSaveAndTestResult = (t: ReturnType<typeof useTranslation>['t'], result
 
 const AgentRepairPanel: React.FC<AgentRepairPanelProps> = ({ agent, onSaved }) => {
   const { t } = useTranslation();
+  const navigateToSettingsTab = useSettingsTabNavigate();
   const [commandOverride, setCommandOverride] = useState('');
   const [envRows, setEnvRows] = useState<EnvVarRow[]>([]);
   const [isSaving, setIsSaving] = useState(false);
@@ -428,6 +430,20 @@ const AgentRepairPanel: React.FC<AgentRepairPanelProps> = ({ agent, onSaved }) =
           onClick={() => void runCodexAction('refresh')}
         >
           {t('codex.account.refreshAction')}
+        </Button>
+        <Button
+          type='text'
+          size='small'
+          data-testid='codex-manage-provider-accounts-link'
+          onClick={() => {
+            if (navigateToSettingsTab) {
+              navigateToSettingsTab('provider-accounts');
+            } else {
+              window.location.hash = '#/settings/provider-accounts';
+            }
+          }}
+        >
+          {t('settings.providerAccounts.manageAllLink', { defaultValue: 'Manage all AI provider accounts' })}
         </Button>
       </div>
     </section>

@@ -205,6 +205,15 @@ import type {
   UpdateProviderRequest,
 } from '../types/provider/providerApi';
 import type {
+  CreateProviderAccountRequest,
+  DeleteProviderAccountParams,
+  ProviderAccountLoginResponse,
+  ProviderAccountsListResponse,
+  ProviderAccountView,
+  TestProviderAccountResponse,
+  UpdateProviderAccountRequest,
+} from '../types/provider/providerAccountApi';
+import type {
   ITeamAgentRemovedEvent,
   ITeamAgentRenamedEvent,
   ITeamAgentRuntimeStatusEvent,
@@ -2248,6 +2257,46 @@ export const mode = {
    */
   fetchModelList: httpPost<FetchModelsResponse, FetchModelsAnonymousRequest>('/api/providers/fetch-models'),
   detectProtocol: httpPost<ProtocolDetectionResponse, ProtocolDetectionRequest>('/api/providers/detect-protocol'),
+};
+
+// ---------------------------------------------------------------------------
+// Unified AI Provider Accounts — routed to /api/provider-accounts/*
+// ---------------------------------------------------------------------------
+
+export const providerAccounts = {
+  list: httpGet<ProviderAccountsListResponse, void>('/api/provider-accounts'),
+  create: httpPost<ProviderAccountView, CreateProviderAccountRequest>('/api/provider-accounts'),
+  update: httpPatch<ProviderAccountView, { id: string } & UpdateProviderAccountRequest>(
+    (p) => `/api/provider-accounts/${encodeURIComponent(p.id)}`,
+    (p) => ({ label: p.label })
+  ),
+  remove: httpDelete<void, DeleteProviderAccountParams>(
+    (p) => `/api/provider-accounts/${encodeURIComponent(p.id)}${p.delete_provider ? '?delete_provider=true' : ''}`
+  ),
+  refresh: httpPost<ProviderAccountView, { id: string }>(
+    (p) => `/api/provider-accounts/${encodeURIComponent(p.id)}/refresh`,
+    () => undefined
+  ),
+  activate: httpPost<ProviderAccountView, { id: string }>(
+    (p) => `/api/provider-accounts/${encodeURIComponent(p.id)}/activate`,
+    () => undefined
+  ),
+  login: httpPost<ProviderAccountLoginResponse, { id: string }>(
+    (p) => `/api/provider-accounts/${encodeURIComponent(p.id)}/login`,
+    () => undefined
+  ),
+  cancelLogin: httpPost<ProviderAccountView, { id: string }>(
+    (p) => `/api/provider-accounts/${encodeURIComponent(p.id)}/login/cancel`,
+    () => undefined
+  ),
+  logout: httpPost<ProviderAccountView, { id: string }>(
+    (p) => `/api/provider-accounts/${encodeURIComponent(p.id)}/logout`,
+    () => undefined
+  ),
+  test: httpPost<TestProviderAccountResponse, { id: string; model?: string }>(
+    (p) => `/api/provider-accounts/${encodeURIComponent(p.id)}/test`,
+    (p) => (p.model ? { model: p.model } : {})
+  ),
 };
 
 // ---------------------------------------------------------------------------

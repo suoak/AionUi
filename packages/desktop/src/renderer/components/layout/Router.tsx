@@ -27,6 +27,7 @@ const OfficialOnlineSkillDetail = React.lazy(
 const ToolsSettings = React.lazy(() => import('@renderer/pages/settings/ToolsSettings'));
 const AppearanceSettings = React.lazy(() => import('@renderer/pages/settings/AppearanceSettings'));
 const ModeSettings = React.lazy(() => import('@renderer/pages/settings/ModeSettings'));
+const ProviderAccountsSettings = React.lazy(() => import('@renderer/pages/settings/ProviderAccountsSettings'));
 const SystemSettings = React.lazy(() => import('@renderer/pages/settings/SystemSettings'));
 const UsageSettings = React.lazy(() => import('@renderer/pages/settings/SystemSettings/UsagePage'));
 const WebuiSettings = React.lazy(() => import('@renderer/pages/settings/WebuiSettings'));
@@ -125,6 +126,7 @@ const PanelRoute: React.FC<{ layout: React.ReactElement }> = ({ layout }) => {
             element={TEAM_MODE_ENABLED ? withRouteFallback(TeamIndex) : <Navigate to='/guid' replace />}
           />
           <Route path='/settings/model' element={withRouteFallback(ModeSettings)} />
+          <Route path='/settings/provider-accounts' element={withRouteFallback(ProviderAccountsSettings)} />
           <Route path='/assistants' element={<Navigate to='/agents/assistants' replace />} />
           <Route path='/agents/assistants' element={withRouteFallback(AssistantSettings)} />
           <Route path='/agents' element={withRouteFallback(AgentCenterListPage)} />
