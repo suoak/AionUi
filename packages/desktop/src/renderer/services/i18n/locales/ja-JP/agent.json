@@ -331,7 +331,12 @@
         "generic": "エラーが発生しました。もう一度お試しください。",
         "squad_instantiate_unavailable": "現在 Squad からチームを作成できません",
         "squad_spawn_forbidden": "Squad チームの構成は固定のため、エージェントを追加できません",
-        "squad_leader_backend_unenforceable": "Leader のバックエンドは割り振り専用の制限を強制できません"
+        "squad_leader_backend_unenforceable": "Leader のバックエンドは割り振り専用の制限を強制できません",
+        "squad_blueprint_not_found": "ワークフローブループリントが見つかりません。",
+        "squad_blueprint_invalid_objective": "ワークフロー目標は 1〜4000 文字で入力してください。",
+        "squad_blueprint_insufficient_assistants": "利用可能なチームアシスタントが不足しているため作成できません。",
+        "squad_work_item_provision_failed": "タスクボードの作業項目作成に失敗しました。",
+        "squad_work_item_provision_unavailable": "この Core ではタスクボード作業項目の自動作成が利用できません。"
       },
       "previewAction": "プレビューしてチームを作成",
       "preview": {
@@ -360,6 +365,58 @@
           "member": "{{backend}} バックエンドはこのメンバーのネイティブなサブエージェントツールを除外できません。生成禁止はプロンプトのみで担保されます。"
         },
         "leaderUnenforceableNamed": "{{name}} は {{backend}} で動作しており、割り振り専用 Leader の制限を強制できません"
+      },
+      "savedTemplatesTitle": "保存済みの Squad テンプレート",
+      "blueprints": {
+        "title": "エンタープライズワークフロー設計図",
+        "description": "利用可能なアシスタントとリアルタイムで照合される実行可能なプリセットです。",
+        "loading": "ワークフロー設計図を読み込み中…",
+        "empty": "このカテゴリに該当する設計図はありません。",
+        "unavailableTitle": "ワークフロー設計図は利用できません",
+        "unavailableDescription": "接続中の Core バージョンではワークフロー設計図 API がまだ提供されていません。",
+        "categories": {
+          "all": "すべて",
+          "engineering": "エンジニアリング",
+          "quality": "品質保証",
+          "operations": "運用対応",
+          "release": "リリース"
+        },
+        "readiness": {
+          "ready": "準備完了",
+          "fallback": "フォールバック",
+          "missing": "アシスタント {{count}} 件不足"
+        },
+        "fallbackDetail": "厳格な route_only に対応した Leader バックエンドがないため、route_and_work で起動します。",
+        "rolesHeading": "ロール構成 ({{count}})",
+        "leaderRole": "リーダー",
+        "unassigned": "未割当",
+        "tasksHeading": "初期タスク DAG ({{count}})",
+        "moreTasks": "他 {{count}} 件のタスク…",
+        "dependsOn": "依存: {{deps}}",
+        "summaryCounts": "{{roles}} ロール · {{tasks}} 初期タスク",
+        "launchAction": "ワークフローを起動",
+        "saveTemplateAction": "テンプレートとして保存",
+        "savedAsTemplate": "Squad テンプレート「{{name}}」を保存しました",
+        "viewDetails": "詳細",
+        "detailTitle": "設計図の詳細",
+        "missingTooltip": "起動にはあと {{count}} 件の利用可能なアシスタントが必要です",
+        "launch": {
+          "title": "ワークフローを起動 · {{name}}",
+          "confirm": "今すぐ起動",
+          "goalLabel": "ワークフロー目標",
+          "goalPlaceholder": "今回の具体的な目標、範囲、完了条件を入力…",
+          "runTitleLabel": "実行タイトル（任意）",
+          "runTitlePlaceholder": "既定値: 「{{name}}: 目標」",
+          "workspaceLabel": "ワークスペースパス（任意）",
+          "workspacePlaceholder": "共有ワークスペースのディレクトリを入力または選択",
+          "workspaceDefaultHint": "現在のワークスペースが初期設定されています。",
+          "browse": "選択",
+          "notesLabel": "補足メモ（任意）",
+          "notesPlaceholder": "制約事項や対象ブランチなどを記入…",
+          "provisionHint": "チームを作成し、タスクボード作業項目を紐付け、{{count}} 件の初期タスクを投入します。",
+          "launched": "チーム「{{team}}」を起動し、{{tasks}} 件のタスクを作成しました",
+          "launchedWithWorkItem": "チーム「{{team}}」を起動し、作業項目を紐付け、{{tasks}} 件のタスクを作成しました"
+        }
       }
     },
     "empty": {
