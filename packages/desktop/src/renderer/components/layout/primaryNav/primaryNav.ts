@@ -44,9 +44,9 @@ export const PRIMARY_NAV_ENTRIES: readonly PrimaryNavEntry[] = [
   {
     key: 'skills',
     labelKey: 'common.primaryNav.skills',
-    path: '/skills',
-    activePrefixes: ['/skills', '/skill-evolution', '/settings/skills'],
-    keywords: ['skill', 'evolution', '技能'],
+    path: '/settings/skills',
+    activePrefixes: ['/settings/skills', '/skills', '/skill-evolution'],
+    keywords: ['skill', 'library', 'evolution', '技能', '技能库'],
   },
   {
     key: 'automations',

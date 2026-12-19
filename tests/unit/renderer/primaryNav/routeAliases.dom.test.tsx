@@ -43,7 +43,7 @@ describe('3.0 IA route aliases (U1)', () => {
     ['/agent-center/abc', '/settings/agent-library/abc'],
     ['/agent-center/abc/edit', '/settings/agent-library/abc/edit'],
     ['/automations', '/scheduled'],
-    ['/skills', '/skill-evolution'],
+    ['/skills', '/settings/skills'],
     ['/skills/new', '/skill-evolution/new'],
   ])('redirects %s → %s', (from, to) => {
     renderAt(from);

@@ -1675,5 +1675,115 @@
   "appBadgeEnabledDesc": "Dock veya başlatıcı simgesinde bir sayı: onaylar, engellenen görevler ve sizi bekleyen sohbetler.",
   "unifiedComposer": "Yeni giriş kutusu (önizleme)",
   "unifiedComposerDesc": "Tüm ajanlar için tek giriş kutusu: model, efor ve izin tek düğmede, çalışırken sıraya alma veya hemen gönderme, kutunun altında çalıştığı yer. Ekip sohbetleri ve telefonlar mevcut kutuyu kullanır.",
-  "extensionTag": "Uzantı"
+  "extensionTag": "Uzantı",
+  "providerAccounts": {
+    "navLabel": "Yapay zekâ sağlayıcı hesapları",
+    "title": "Yapay zekâ sağlayıcı hesapları",
+    "description": "ChatGPT/Codex, Claude, Grok ve Antigravity gibi yapay zekâ sağlayıcılarının CLI abonelik oturumlarını ve API anahtarı hesaplarını tek yerden yönetin.",
+    "manageAllLink": "Tüm yapay zekâ sağlayıcı hesaplarını yönet",
+    "activeBadge": "Etkin",
+    "activeSummary": "Etkin: {{label}}",
+    "accountCount": "{{count}} hesap",
+    "planLabel": "Paket",
+    "modelsCount": "{{count}} model",
+    "emptyGroup": "Bu sağlayıcıda henüz hesap yok.",
+    "emptyState": "Kullanılabilir yapay zekâ sağlayıcı hesap grubu yok.",
+    "copied": "{{item}} kopyalandı",
+    "copyFailed": "Kopyalanamadı, lütfen elle kopyalayın",
+    "kind": {
+      "cliSystem": "Sistem varsayılanı",
+      "cliManaged": "Abonelik oturumu",
+      "apiKey": "API anahtarı"
+    },
+    "authState": {
+      "signedIn": "Oturum açık",
+      "signedOut": "Oturum kapalı",
+      "authenticating": "Oturum açılıyor",
+      "configured": "Yapılandırıldı",
+      "cliNotInstalled": "CLI yüklü değil",
+      "unknown": "Bilinmiyor",
+      "error": "Hata"
+    },
+    "mode": {
+      "isolatedHome": "Hesap başına yalıtılmış dizin",
+      "singleMachine": "Makine başına tek oturum",
+      "multipleKeys": "Birden çok API anahtarı"
+    },
+    "quota": {
+      "defaultWindow": "Kota dönemi",
+      "resetsAt": "Sıfırlanma: {{time}}",
+      "creditsLabel": "Kredi",
+      "unlimited": "Sınırsız",
+      "unavailable": "Kota bilgisi yok"
+    },
+    "actions": {
+      "refreshAll": "Tümünü yenile",
+      "addAccount": "Hesap ekle",
+      "setActive": "Etkin yap",
+      "refresh": "Yenile",
+      "test": "Bağlantıyı sına",
+      "login": "Oturum aç",
+      "cancelLogin": "Oturum açmayı iptal et",
+      "logout": "Oturumu kapat",
+      "rename": "Yeniden adlandır",
+      "delete": "Sil",
+      "more": "Diğer işlemler"
+    },
+    "notices": {
+      "newSessionsOnly": "Etkin hesabı değiştirmek yalnızca yeni başlatılan oturumlara uygulanır; çalışan oturumlar mevcut kimlik bilgilerini kullanmaya devam eder.",
+      "claudeCcSwitch": "Claude: seçilen yönetilen hesap cc-switch’e göre önceliklidir; “Sistem varsayılanı” seçildiğinde mevcut cc-switch yapılandırması korunur."
+    },
+    "loginSession": {
+      "title": "Aşağıdaki bilgilerle resmî oturum açmayı tamamlayın",
+      "authUrlLabel": "Yetkilendirme bağlantısı",
+      "deviceCodeLabel": "Cihaz kodu"
+    },
+    "testResult": {
+      "ok": "Bağlandı",
+      "failed": "Bağlantı başarısız"
+    },
+    "addModal": {
+      "title": "{{provider}} hesabı ekle",
+      "typeLabel": "Hesap türü",
+      "labelField": "Hesap adı",
+      "labelPlaceholder": "örn. İş hesabı, Kişisel Plus",
+      "labelRequired": "Lütfen bir hesap adı girin",
+      "managedHint": "Bu hesabın CLI oturum kimlik bilgilerini saklamak için ayrı ve yalıtılmış bir dizin oluşturur; makinenin sistem varsayılan oturumunun üzerine yazmaz.",
+      "startLoginAfterCreate": "Oluşturduktan hemen sonra resmî oturum açmayı başlat",
+      "apiKeyField": "API anahtarı",
+      "apiKeyPlaceholder": "API anahtarını girin (şifrelenerek saklanır; ekranda yalnızca maskelenmiş değer gösterilir)",
+      "apiKeyRequired": "Lütfen bir API anahtarı girin",
+      "baseUrlField": "Temel URL",
+      "baseUrlRequired": "Lütfen bir temel URL girin",
+      "modelsField": "Modeller (isteğe bağlı)",
+      "modelsPlaceholder": "Birden çok modeli virgül veya satır sonuyla ayırın; daha sonra almak için boş bırakın",
+      "submit": "Hesap oluştur",
+      "createFailed": "Hesap oluşturulamadı"
+    },
+    "renameModal": {
+      "title": "Hesabı yeniden adlandır",
+      "failed": "Hesap yeniden adlandırılamadı"
+    },
+    "deleteModal": {
+      "title": "Hesabı sil",
+      "description": "“{{label}}” hesabını silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
+      "alsoDeleteProvider": "Temel model sağlayıcı yapılandırmasını da sil",
+      "failed": "Hesap silinemedi"
+    },
+    "messages": {
+      "activated": "“{{label}}” etkin hesap olarak ayarlandı (yeni oturumlara uygulanır)",
+      "refreshed": "“{{label}}” yenilendi",
+      "testOk": "“{{label}}” için bağlantı sınaması başarılı",
+      "testFailed": "Bağlantı sınaması başarısız",
+      "loginStarted": "“{{label}}” için oturum açma başlatıldı",
+      "loginCancelled": "Oturum açma iptal edildi",
+      "loggedOut": "“{{label}}” oturumu kapatıldı",
+      "created": "“{{label}}” hesabı oluşturuldu",
+      "renamed": "Hesap yeniden adlandırıldı",
+      "deleted": "Hesap silindi",
+      "actionFailed": "İşlem başarısız, lütfen yeniden deneyin"
+    },
+    "searchKeywords": "hesap sağlayıcı",
+    "latencyValue": "{{value}} milisaniye"
+  }
 }

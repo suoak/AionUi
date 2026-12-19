@@ -25,7 +25,7 @@ export const IA_ROUTE_ALIASES: readonly { from: string; to: string }[] = [
   // Squads stay hidden (empty page) — send old links to the library home.
   { from: '/agent-center/squads', to: AGENT_LIBRARY_BASE },
   { from: '/automations', to: '/scheduled' },
-  { from: '/skills', to: '/skill-evolution' },
+  { from: '/skills', to: '/settings/skills' },
   { from: '/skills/new', to: '/skill-evolution/new' },
 ];
 

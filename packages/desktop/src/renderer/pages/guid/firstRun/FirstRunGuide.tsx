@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { DARK_THEME_ID, LIGHT_THEME_ID, SYSTEM_THEME_ID } from '@/common/theme/constants';
+import { CLASSIC_DARK_THEME_ID, CLASSIC_LIGHT_THEME_ID, CLASSIC_SYSTEM_THEME_ID } from '@/common/theme/constants';
 import { WorkMateModal } from '@/renderer/components/base';
 import WmIcon from '@/renderer/components/design/WmIcon';
 import LanguageSwitcher from '@/renderer/components/settings/LanguageSwitcher';
@@ -21,9 +21,9 @@ import { useNavigate } from 'react-router-dom';
 import { anyAgentReady } from './firstRunModel';
 
 const THEME_CHOICES: Array<{ id: string; icon: Icon; labelKey: string }> = [
-  { id: SYSTEM_THEME_ID, icon: System, labelKey: 'settings.cssTheme.followSystem' },
-  { id: LIGHT_THEME_ID, icon: Sun, labelKey: 'settings.cssTheme.builtinNames.ember' },
-  { id: DARK_THEME_ID, icon: Moon, labelKey: 'settings.cssTheme.builtinNames.dusk' },
+  { id: CLASSIC_SYSTEM_THEME_ID, icon: System, labelKey: 'settings.cssTheme.classicFollowSystem' },
+  { id: CLASSIC_LIGHT_THEME_ID, icon: Sun, labelKey: 'settings.cssTheme.builtinNames.classicLight' },
+  { id: CLASSIC_DARK_THEME_ID, icon: Moon, labelKey: 'settings.cssTheme.builtinNames.classicDark' },
 ];
 
 const STEPS = 3;

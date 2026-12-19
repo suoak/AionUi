@@ -17,6 +17,7 @@ import {
   Earth,
   Inbox,
   Iphone,
+  Key,
   Keyboard,
   Lightning,
   Protect,
@@ -49,6 +50,12 @@ type TranslateFn = (key: string, options?: { defaultValue?: string }) => string;
 export function getBuiltinSettingsNavItems(isDesktop: boolean, t: TranslateFn): NavItem[] {
   const builtinMap: Record<string, NavItem> = {
     model: { id: 'model', label: t('settings.model'), icon: <LinkCloud theme='outline' size='16' />, path: 'model' },
+    'provider-accounts': {
+      id: 'provider-accounts',
+      label: t('settings.providerAccounts.navLabel', { defaultValue: 'Provider accounts' }),
+      icon: <Key theme='outline' size='16' />,
+      path: 'provider-accounts',
+    },
     agent: {
       id: 'agent',
       label: t('settings.agents', { defaultValue: 'Agent runtimes' }),

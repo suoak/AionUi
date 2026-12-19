@@ -13,7 +13,7 @@ import { anyAgentReady, decideFirstRunMode } from '@/renderer/pages/guid/firstRu
 const mocks = vi.hoisted(() => ({
   navigate: vi.fn(),
   selectTheme: vi.fn(() => Promise.resolve()),
-  activeId: 'light' as string | null,
+  activeId: 'classic-light' as string | null,
   preflight: {
     byAgentId: new Map<string, AgentPreflight>(),
     reload: vi.fn(),
@@ -53,7 +53,7 @@ const agent = (id: string, ready: boolean): AgentPreflight => ({
 
 beforeEach(() => {
   vi.clearAllMocks();
-  mocks.activeId = 'light';
+  mocks.activeId = 'classic-light';
   mocks.preflight.byAgentId = new Map();
   mocks.preflight.loaded = true;
 });
@@ -88,9 +88,9 @@ describe('FirstRunGuide', () => {
   it('step 1 sets language and applies the chosen theme right away', () => {
     renderGuide();
     expect(screen.getByTestId('language-switcher')).toBeInTheDocument();
-    expect(screen.getByTestId('first-run-theme-light')).toHaveAttribute('aria-pressed', 'true');
-    fireEvent.click(screen.getByTestId('first-run-theme-system'));
-    expect(mocks.selectTheme).toHaveBeenCalledWith('system');
+    expect(screen.getByTestId('first-run-theme-classic-light')).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByTestId('first-run-theme-system-classic'));
+    expect(mocks.selectTheme).toHaveBeenCalledWith('system-classic');
   });
 
   it('step 2 lists real preflight rows, rechecks, and offers "later" when none is ready', () => {
@@ -161,6 +161,7 @@ describe('WhatsNewDialog', () => {
 
   it('offers the classic palette on the last screen for new-default themes', () => {
     const onFinish = vi.fn();
+    mocks.activeId = 'light';
     render(<WhatsNewDialog visible onFinish={onFinish} />);
     fireEvent.click(screen.getByTestId('whats-new-next'));
     expect(screen.getByTestId('whats-new')).toHaveAttribute('data-screen', 'agents');

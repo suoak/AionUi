@@ -278,6 +278,14 @@ const SkillEvolutionListPage: React.FC = () => {
   return (
     <div className='h-full overflow-auto p-24px'>
       {messageContext}
+      <Button
+        type='text'
+        className='!px-0 mb-8px'
+        data-testid='skill-evolution-back-to-library'
+        onClick={() => navigate('/settings/skills')}
+      >
+        ← {t('settings.skills', { defaultValue: 'Skill library' })}
+      </Button>
       <div className='flex items-center justify-between mb-16px gap-12px flex-wrap'>
         <div>
           <Title heading={4} className='!mb-4px'>

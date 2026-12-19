@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   appearanceToggleTargetId,
+  classicDefaultMigrationTarget,
   classicThemeIdFor,
   isClassicThemeId,
   resolveActiveTheme,
@@ -100,11 +101,45 @@ describe('classic themes (3.0 opt-out)', () => {
 
   it('keeps the quick light/dark toggle inside the chosen family', () => {
     expect(appearanceToggleTargetId(LIGHT_THEME_ID, 'dark')).toBe(DARK_THEME_ID);
-    expect(appearanceToggleTargetId(null, 'light')).toBe(LIGHT_THEME_ID);
+    expect(appearanceToggleTargetId(null, 'light')).toBe(CLASSIC_LIGHT_THEME_ID);
     expect(appearanceToggleTargetId('u1', 'dark')).toBe(DARK_THEME_ID);
     expect(appearanceToggleTargetId(CLASSIC_LIGHT_THEME_ID, 'dark')).toBe(CLASSIC_DARK_THEME_ID);
     expect(appearanceToggleTargetId(CLASSIC_SYSTEM_THEME_ID, 'light')).toBe(CLASSIC_LIGHT_THEME_ID);
     expect(isClassicThemeId(CLASSIC_SYSTEM_THEME_ID)).toBe(true);
     expect(isClassicThemeId(SYSTEM_THEME_ID)).toBe(false);
+  });
+});
+
+describe('classic default', () => {
+  const classicLight = mk(CLASSIC_LIGHT_THEME_ID);
+  const classicDark = mk(CLASSIC_DARK_THEME_ID, 'dark');
+  const all = [classicLight, classicDark, light, dark, userTheme];
+
+  it('moves no selection and the Ember / Dusk defaults to the matching classic selection', () => {
+    expect(classicDefaultMigrationTarget(undefined)).toBe(CLASSIC_LIGHT_THEME_ID);
+    expect(classicDefaultMigrationTarget('')).toBe(CLASSIC_LIGHT_THEME_ID);
+    expect(classicDefaultMigrationTarget(LIGHT_THEME_ID)).toBe(CLASSIC_LIGHT_THEME_ID);
+    expect(classicDefaultMigrationTarget(DARK_THEME_ID)).toBe(CLASSIC_DARK_THEME_ID);
+    expect(classicDefaultMigrationTarget(SYSTEM_THEME_ID)).toBe(CLASSIC_SYSTEM_THEME_ID);
+  });
+
+  it('keeps classic, decorative and custom selections', () => {
+    expect(classicDefaultMigrationTarget(CLASSIC_DARK_THEME_ID)).toBe(CLASSIC_DARK_THEME_ID);
+    expect(classicDefaultMigrationTarget(CLASSIC_SYSTEM_THEME_ID)).toBe(CLASSIC_SYSTEM_THEME_ID);
+    expect(classicDefaultMigrationTarget('hello-kitty')).toBe('hello-kitty');
+    expect(classicDefaultMigrationTarget('u1')).toBe('u1');
+  });
+
+  it('falls back to Classic Light for unknown ids', () => {
+    expect(resolveActiveTheme('nope', all).id).toBe(CLASSIC_LIGHT_THEME_ID);
+  });
+
+  it('quick toggle with no stored selection stays classic', () => {
+    expect(appearanceToggleTargetId(null, 'dark')).toBe(CLASSIC_DARK_THEME_ID);
+  });
+
+  it('Ember / Dusk still resolve to themselves when chosen explicitly', () => {
+    expect(resolveActiveTheme(LIGHT_THEME_ID, all).id).toBe(LIGHT_THEME_ID);
+    expect(resolveActiveTheme(SYSTEM_THEME_ID, all, true).id).toBe(DARK_THEME_ID);
   });
 });
