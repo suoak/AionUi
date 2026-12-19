@@ -20,6 +20,8 @@ import {
 } from '@/renderer/pages/settings/components/SettingsSider';
 
 type Item = { id: string; label: string };
+// Localized aliases come from i18n (settings.providerAccounts.searchKeywords), as SettingsSider passes them.
+const zhKeywords = (tabId: string) => (tabId === 'provider-accounts' ? ['账号', '反重力'] : []);
 
 const builtin = (id: string): Item => ({ id, label: id });
 const ext = (id: string, position?: IExtensionSettingsTab['position']): IExtensionSettingsTab =>
@@ -111,7 +113,7 @@ describe('settingsNav (3.0 V7)', () => {
   it('matches provider-accounts search keywords across Chinese and English terms', () => {
     const arranged = arrangeSettingsNav(['model', 'provider-accounts', 'agent'].map(builtin), [], toItem);
     for (const term of ['chatgpt', 'grok', '反重力', 'claude', '账号', 'antigravity']) {
-      const hits = filterSettingsNav(arranged, term, (g) => g);
+      const hits = filterSettingsNav(arranged, term, (g) => g, zhKeywords);
       expect(hits.map((h) => h.item.id)).toContain('provider-accounts');
     }
   });

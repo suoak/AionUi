@@ -1675,111 +1675,113 @@
   "unifiedComposerDesc": "모든 에이전트에 하나의 입력창: 모델·추론 수준·권한을 한 버튼으로 변경, 실행 중 대기열 추가 또는 지금 보내기, 입력창 아래에 실행 위치 표시. 팀 대화와 휴대폰은 기존 입력창을 사용합니다.",
   "extensionTag": "확장",
   "providerAccounts": {
-    "navLabel": "AI Provider Accounts",
-    "title": "AI Provider Accounts",
-    "description": "Manage CLI subscription logins and API key accounts across ChatGPT/Codex, Claude, Grok, Antigravity, and other AI providers.",
-    "manageAllLink": "Manage all AI provider accounts",
-    "activeBadge": "Active",
-    "activeSummary": "Active: {{label}}",
-    "accountCount": "{{count}} accounts",
-    "planLabel": "Plan",
-    "modelsCount": "{{count}} models",
-    "emptyGroup": "No accounts in this provider group yet.",
-    "emptyState": "No AI provider account groups available.",
-    "copied": "Copied {{item}}",
-    "copyFailed": "Failed to copy, please copy manually",
+    "navLabel": "AI 제공자 계정",
+    "title": "AI 제공자 계정",
+    "description": "ChatGPT/Codex, Claude, Grok, Antigravity 등 AI 제공자의 CLI 구독 로그인과 API 키 계정을 통합 관리합니다.",
+    "manageAllLink": "모든 AI 제공자 계정 관리",
+    "activeBadge": "현재 사용 중",
+    "activeSummary": "현재 사용 중: {{label}}",
+    "accountCount": "계정 {{count}}개",
+    "planLabel": "요금제",
+    "modelsCount": "모델 {{count}}개",
+    "emptyGroup": "이 제공자에 아직 계정이 없습니다.",
+    "emptyState": "사용 가능한 AI 제공자 계정 그룹이 없습니다.",
+    "copied": "{{item}} 복사됨",
+    "copyFailed": "복사하지 못했습니다. 직접 복사해 주세요",
     "kind": {
-      "cliSystem": "System default",
-      "cliManaged": "Subscription login",
-      "apiKey": "API Key"
+      "cliSystem": "시스템 기본값",
+      "cliManaged": "구독 로그인",
+      "apiKey": "API 키"
     },
     "authState": {
-      "signedIn": "Signed in",
-      "signedOut": "Signed out",
-      "authenticating": "Signing in",
-      "configured": "Configured",
-      "cliNotInstalled": "CLI not installed",
-      "unknown": "Unknown",
-      "error": "Error"
+      "signedIn": "로그인됨",
+      "signedOut": "로그인 안 됨",
+      "authenticating": "로그인 중",
+      "configured": "구성됨",
+      "cliNotInstalled": "CLI 미설치",
+      "unknown": "알 수 없음",
+      "error": "오류"
     },
     "mode": {
-      "isolatedHome": "Isolated multi-account",
-      "singleMachine": "Single machine login",
-      "multipleKeys": "Multiple API keys"
+      "isolatedHome": "계정별 격리 디렉터리",
+      "singleMachine": "기기당 단일 로그인",
+      "multipleKeys": "다중 API 키"
     },
     "quota": {
-      "defaultWindow": "Quota window",
-      "resetsAt": "Resets {{time}}",
-      "creditsLabel": "Credits",
-      "unlimited": "Unlimited",
-      "unavailable": "Quota unavailable"
+      "defaultWindow": "사용량 한도 기간",
+      "resetsAt": "{{time}}에 초기화",
+      "creditsLabel": "크레딧",
+      "unlimited": "무제한",
+      "unavailable": "사용량 정보를 사용할 수 없음"
     },
     "actions": {
-      "refreshAll": "Refresh all",
-      "addAccount": "Add account",
-      "setActive": "Set active",
-      "refresh": "Refresh",
-      "test": "Test connection",
-      "login": "Sign in",
-      "cancelLogin": "Cancel sign-in",
-      "logout": "Sign out",
-      "rename": "Rename",
-      "delete": "Delete",
-      "more": "More actions"
+      "refreshAll": "모두 새로 고침",
+      "addAccount": "계정 추가",
+      "setActive": "현재 계정으로 설정",
+      "refresh": "새로 고침",
+      "test": "연결 테스트",
+      "login": "로그인",
+      "cancelLogin": "로그인 취소",
+      "logout": "로그아웃",
+      "rename": "이름 바꾸기",
+      "delete": "삭제",
+      "more": "추가 작업"
     },
     "notices": {
-      "newSessionsOnly": "Switching the active account applies to newly started sessions only; running sessions keep their existing credentials.",
-      "claudeCcSwitch": "Claude: selecting a managed account takes precedence over cc-switch; selecting System default preserves cc-switch."
+      "newSessionsOnly": "현재 계정 전환은 새로 시작하는 세션에만 적용되며, 실행 중인 세션은 기존 자격 증명을 계속 사용합니다.",
+      "claudeCcSwitch": "Claude: 관리형 계정을 선택하면 cc-switch보다 우선 적용됩니다. ‘시스템 기본값’을 선택하면 기존 cc-switch 설정이 유지됩니다."
     },
     "loginSession": {
-      "title": "Complete official sign-in with the details below",
-      "authUrlLabel": "Authorization URL",
-      "deviceCodeLabel": "Device code"
+      "title": "아래 정보로 공식 로그인을 완료하세요",
+      "authUrlLabel": "인증 링크",
+      "deviceCodeLabel": "기기 코드"
     },
     "testResult": {
-      "ok": "Connected",
-      "failed": "Connection failed"
+      "ok": "연결 정상",
+      "failed": "연결 실패"
     },
     "addModal": {
-      "title": "Add {{provider}} account",
-      "typeLabel": "Account type",
-      "labelField": "Account label",
-      "labelPlaceholder": "e.g. Work account, Personal Plus",
-      "labelRequired": "Please enter an account label",
-      "managedHint": "Creates an isolated directory for CLI login credentials without overwriting your system default login.",
-      "startLoginAfterCreate": "Start official sign-in immediately after creating",
-      "apiKeyField": "API Key",
-      "apiKeyPlaceholder": "Enter API key (stored encrypted; only masked value is shown)",
-      "apiKeyRequired": "Please enter an API key",
-      "baseUrlField": "Base URL",
-      "baseUrlRequired": "Please enter a Base URL",
-      "modelsField": "Models (optional)",
-      "modelsPlaceholder": "Comma or newline separated; leave blank to fetch later",
-      "submit": "Create account",
-      "createFailed": "Failed to create account"
+      "title": "{{provider}} 계정 추가",
+      "typeLabel": "계정 유형",
+      "labelField": "계정 이름",
+      "labelPlaceholder": "예: 업무용 계정, 개인용 Plus",
+      "labelRequired": "계정 이름을 입력하세요",
+      "managedHint": "이 계정의 CLI 로그인 자격 증명을 저장할 독립 격리 디렉터리를 만들며, 기기의 시스템 기본 로그인은 덮어쓰지 않습니다.",
+      "startLoginAfterCreate": "만든 직후 공식 로그인 시작",
+      "apiKeyField": "API 키",
+      "apiKeyPlaceholder": "API 키를 입력하세요(암호화되어 저장되며 화면에는 마스킹된 값만 표시됩니다)",
+      "apiKeyRequired": "API 키를 입력하세요",
+      "baseUrlField": "기본 URL",
+      "baseUrlRequired": "기본 URL을 입력하세요",
+      "modelsField": "모델 목록(선택 사항)",
+      "modelsPlaceholder": "여러 모델은 쉼표나 줄바꿈으로 구분합니다. 비워 두면 나중에 자동으로 가져옵니다",
+      "submit": "계정 만들기",
+      "createFailed": "계정을 만들지 못했습니다"
     },
     "renameModal": {
-      "title": "Rename account",
-      "failed": "Failed to rename account"
+      "title": "계정 이름 바꾸기",
+      "failed": "계정 이름을 바꾸지 못했습니다"
     },
     "deleteModal": {
-      "title": "Delete account",
-      "description": "Are you sure you want to delete account \"{{label}}\"? This action cannot be undone.",
-      "alsoDeleteProvider": "Also delete the underlying model provider configuration",
-      "failed": "Failed to delete account"
+      "title": "계정 삭제",
+      "description": "계정 ‘{{label}}’을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
+      "alsoDeleteProvider": "기본 모델 제공자 설정도 함께 삭제",
+      "failed": "계정을 삭제하지 못했습니다"
     },
     "messages": {
-      "activated": "Set \"{{label}}\" as active (applies to new sessions)",
-      "refreshed": "Refreshed \"{{label}}\"",
-      "testOk": "Connection test succeeded for \"{{label}}\"",
-      "testFailed": "Connection test failed",
-      "loginStarted": "Started sign-in for \"{{label}}\"",
-      "loginCancelled": "Sign-in cancelled",
-      "loggedOut": "Signed out of \"{{label}}\"",
-      "created": "Created account \"{{label}}\"",
-      "renamed": "Account renamed",
-      "deleted": "Account deleted",
-      "actionFailed": "Action failed, please try again"
-    }
+      "activated": "‘{{label}}’을(를) 현재 계정으로 설정했습니다(새 세션에 적용)",
+      "refreshed": "‘{{label}}’ 상태를 새로 고쳤습니다",
+      "testOk": "‘{{label}}’ 연결 테스트를 통과했습니다",
+      "testFailed": "연결 테스트에 실패했습니다",
+      "loginStarted": "‘{{label}}’ 로그인을 시작했습니다",
+      "loginCancelled": "로그인을 취소했습니다",
+      "loggedOut": "‘{{label}}’에서 로그아웃했습니다",
+      "created": "계정 ‘{{label}}’을(를) 만들었습니다",
+      "renamed": "계정 이름을 바꿨습니다",
+      "deleted": "계정을 삭제했습니다",
+      "actionFailed": "작업에 실패했습니다. 다시 시도해 주세요"
+    },
+    "searchKeywords": "계정 안티그래비티",
+    "latencyValue": "{{value}}밀리초"
   }
 }

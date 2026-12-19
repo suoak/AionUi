@@ -208,7 +208,6 @@ const AddAccountModal: React.FC<AddAccountModalProps> = ({ group, visible, onCan
               <Input
                 id='pa-add-baseurl'
                 data-testid='add-account-baseurl-input'
-                placeholder='https://api.openai.com/v1'
                 value={baseUrl}
                 onChange={setBaseUrl}
               />

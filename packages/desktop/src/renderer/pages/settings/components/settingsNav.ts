@@ -83,10 +83,8 @@ export const SETTINGS_TAB_KEYWORDS: Readonly<Record<string, readonly string[]>> 
     'xai',
     'antigravity',
     'agy',
-    '反重力',
     'claude',
     'anthropic',
-    '账号',
     'account',
     'provider',
   ],
@@ -166,13 +164,21 @@ const normalize = (value: string): string => value.normalize('NFKC').toLocaleLow
 export function filterSettingsNav<T extends { id: string; label: string }>(
   items: readonly ArrangedSettingsItem<T>[],
   query: string,
-  groupLabel: (group: SettingsGroupId) => string
+  groupLabel: (group: SettingsGroupId) => string,
+  /** Optional localized search words per tab id (e.g. from i18n). */
+  localizedKeywords?: (tabId: string) => readonly string[]
 ): ArrangedSettingsItem<T>[] {
   const terms = normalize(query).split(/\s+/).filter(Boolean);
   if (terms.length === 0) return [...items];
   return items.filter(({ item, group }) => {
     const haystack = normalize(
-      [item.label, item.id, groupLabel(group), ...(SETTINGS_TAB_KEYWORDS[item.id] ?? [])].join(' ')
+      [
+        item.label,
+        item.id,
+        groupLabel(group),
+        ...(SETTINGS_TAB_KEYWORDS[item.id] ?? []),
+        ...(localizedKeywords?.(item.id) ?? []),
+      ].join(' ')
     );
     return terms.every((term) => haystack.includes(term));
   });

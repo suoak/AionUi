@@ -213,7 +213,7 @@ const AccountRow: React.FC<AccountRowProps> = ({
             ) : null}
             {account.cli_version ? (
               <span>
-                CLI <span className='font-mono'>{account.cli_version}</span>
+                {t('settings.assistantSourceCli')} <span className='font-mono'>{account.cli_version}</span>
               </span>
             ) : null}
             {account.base_url ? (
@@ -431,7 +431,9 @@ const AccountRow: React.FC<AccountRowProps> = ({
           </Tag>
           <span className='break-words'>{testResult.message}</span>
           {testResult.latency_ms !== undefined ? (
-            <span className='font-mono text-t-secondary'>{testResult.latency_ms} ms</span>
+            <span className='font-mono text-t-secondary'>
+              {t('settings.providerAccounts.latencyValue', { value: testResult.latency_ms })}
+            </span>
           ) : null}
           {testResult.model ? <span className='font-mono text-t-secondary'>{testResult.model}</span> : null}
         </div>
@@ -439,7 +441,9 @@ const AccountRow: React.FC<AccountRowProps> = ({
         <div className='mt-6px flex flex-wrap items-center gap-6px text-12px text-t-secondary'>
           <span>{account.health.message}</span>
           {account.health.latency_ms !== undefined ? (
-            <span className='font-mono'>{account.health.latency_ms} ms</span>
+            <span className='font-mono'>
+              {t('settings.providerAccounts.latencyValue', { value: account.health.latency_ms })}
+            </span>
           ) : null}
         </div>
       ) : null}

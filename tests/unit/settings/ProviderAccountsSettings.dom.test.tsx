@@ -242,7 +242,9 @@ describe('ProviderAccountsSettingsContent', () => {
     await user.click(screen.getByTestId('action-test-apikey-openai-1'));
     await waitFor(() => {
       expect(providerAccounts.test.invoke).toHaveBeenCalledWith({ id: 'apikey-openai-1', model: undefined });
-      expect(screen.getByTestId('test-result-apikey-openai-1')).toHaveTextContent('145 ms');
+      expect(screen.getByTestId('test-result-apikey-openai-1')).toHaveTextContent(
+        'settings.providerAccounts.latencyValue'
+      );
       expect(screen.getByTestId('test-result-apikey-openai-1')).toHaveTextContent('Reachable');
     });
   });

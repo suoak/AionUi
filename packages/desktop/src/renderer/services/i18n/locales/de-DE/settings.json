@@ -1675,111 +1675,113 @@
   "unifiedComposerDesc": "Ein Eingabefeld für alle Agenten: Modell, Aufwand und Berechtigung hinter einer Schaltfläche, während der Arbeit einreihen oder sofort senden, darunter der Ausführungsort. Team-Gespräche und Telefone behalten das aktuelle Feld.",
   "extensionTag": "Erweiterung",
   "providerAccounts": {
-    "navLabel": "AI Provider Accounts",
-    "title": "AI Provider Accounts",
-    "description": "Manage CLI subscription logins and API key accounts across ChatGPT/Codex, Claude, Grok, Antigravity, and other AI providers.",
-    "manageAllLink": "Manage all AI provider accounts",
-    "activeBadge": "Active",
-    "activeSummary": "Active: {{label}}",
-    "accountCount": "{{count}} accounts",
-    "planLabel": "Plan",
-    "modelsCount": "{{count}} models",
-    "emptyGroup": "No accounts in this provider group yet.",
-    "emptyState": "No AI provider account groups available.",
-    "copied": "Copied {{item}}",
-    "copyFailed": "Failed to copy, please copy manually",
+    "navLabel": "KI-Anbieterkonten",
+    "title": "KI-Anbieterkonten",
+    "description": "CLI-Abo-Anmeldungen und API-Schlüssel-Konten für KI-Anbieter wie ChatGPT/Codex, Claude, Grok und Antigravity zentral verwalten.",
+    "manageAllLink": "Alle KI-Anbieterkonten verwalten",
+    "activeBadge": "Aktiv",
+    "activeSummary": "Aktiv: {{label}}",
+    "accountCount": "{{count}} Konten",
+    "planLabel": "Tarif",
+    "modelsCount": "{{count}} Modelle",
+    "emptyGroup": "Für diesen Anbieter gibt es noch keine Konten.",
+    "emptyState": "Keine Kontogruppen von KI-Anbietern verfügbar.",
+    "copied": "{{item}} kopiert",
+    "copyFailed": "Kopieren fehlgeschlagen, bitte manuell kopieren",
     "kind": {
-      "cliSystem": "System default",
-      "cliManaged": "Subscription login",
-      "apiKey": "API Key"
+      "cliSystem": "Systemstandard",
+      "cliManaged": "Abo-Anmeldung",
+      "apiKey": "API-Schlüssel"
     },
     "authState": {
-      "signedIn": "Signed in",
-      "signedOut": "Signed out",
-      "authenticating": "Signing in",
-      "configured": "Configured",
-      "cliNotInstalled": "CLI not installed",
-      "unknown": "Unknown",
-      "error": "Error"
+      "signedIn": "Angemeldet",
+      "signedOut": "Nicht angemeldet",
+      "authenticating": "Anmeldung läuft",
+      "configured": "Konfiguriert",
+      "cliNotInstalled": "CLI nicht installiert",
+      "unknown": "Unbekannt",
+      "error": "Fehler"
     },
     "mode": {
-      "isolatedHome": "Isolated multi-account",
-      "singleMachine": "Single machine login",
-      "multipleKeys": "Multiple API keys"
+      "isolatedHome": "Getrennte Verzeichnisse pro Konto",
+      "singleMachine": "Eine Anmeldung pro Gerät",
+      "multipleKeys": "Mehrere API-Schlüssel"
     },
     "quota": {
-      "defaultWindow": "Quota window",
-      "resetsAt": "Resets {{time}}",
-      "creditsLabel": "Credits",
-      "unlimited": "Unlimited",
-      "unavailable": "Quota unavailable"
+      "defaultWindow": "Kontingentzeitraum",
+      "resetsAt": "Zurücksetzung {{time}}",
+      "creditsLabel": "Guthaben",
+      "unlimited": "Unbegrenzt",
+      "unavailable": "Kontingent nicht verfügbar"
     },
     "actions": {
-      "refreshAll": "Refresh all",
-      "addAccount": "Add account",
-      "setActive": "Set active",
-      "refresh": "Refresh",
-      "test": "Test connection",
-      "login": "Sign in",
-      "cancelLogin": "Cancel sign-in",
-      "logout": "Sign out",
-      "rename": "Rename",
-      "delete": "Delete",
-      "more": "More actions"
+      "refreshAll": "Alle aktualisieren",
+      "addAccount": "Konto hinzufügen",
+      "setActive": "Als aktiv festlegen",
+      "refresh": "Aktualisieren",
+      "test": "Verbindung testen",
+      "login": "Anmelden",
+      "cancelLogin": "Anmeldung abbrechen",
+      "logout": "Abmelden",
+      "rename": "Umbenennen",
+      "delete": "Löschen",
+      "more": "Weitere Aktionen"
     },
     "notices": {
-      "newSessionsOnly": "Switching the active account applies to newly started sessions only; running sessions keep their existing credentials.",
-      "claudeCcSwitch": "Claude: selecting a managed account takes precedence over cc-switch; selecting System default preserves cc-switch."
+      "newSessionsOnly": "Das Wechseln des aktiven Kontos gilt nur für neu gestartete Sitzungen; laufende Sitzungen behalten ihre bisherigen Anmeldedaten.",
+      "claudeCcSwitch": "Claude: Ein ausgewähltes verwaltetes Konto hat Vorrang vor cc-switch; „Systemstandard“ behält die bestehende cc-switch-Konfiguration bei."
     },
     "loginSession": {
-      "title": "Complete official sign-in with the details below",
-      "authUrlLabel": "Authorization URL",
-      "deviceCodeLabel": "Device code"
+      "title": "Schließen Sie die offizielle Anmeldung mit den folgenden Angaben ab",
+      "authUrlLabel": "Autorisierungs-Link",
+      "deviceCodeLabel": "Gerätecode"
     },
     "testResult": {
-      "ok": "Connected",
-      "failed": "Connection failed"
+      "ok": "Verbunden",
+      "failed": "Verbindung fehlgeschlagen"
     },
     "addModal": {
-      "title": "Add {{provider}} account",
-      "typeLabel": "Account type",
-      "labelField": "Account label",
-      "labelPlaceholder": "e.g. Work account, Personal Plus",
-      "labelRequired": "Please enter an account label",
-      "managedHint": "Creates an isolated directory for CLI login credentials without overwriting your system default login.",
-      "startLoginAfterCreate": "Start official sign-in immediately after creating",
-      "apiKeyField": "API Key",
-      "apiKeyPlaceholder": "Enter API key (stored encrypted; only masked value is shown)",
-      "apiKeyRequired": "Please enter an API key",
-      "baseUrlField": "Base URL",
-      "baseUrlRequired": "Please enter a Base URL",
-      "modelsField": "Models (optional)",
-      "modelsPlaceholder": "Comma or newline separated; leave blank to fetch later",
-      "submit": "Create account",
-      "createFailed": "Failed to create account"
+      "title": "{{provider}}-Konto hinzufügen",
+      "typeLabel": "Kontotyp",
+      "labelField": "Kontoname",
+      "labelPlaceholder": "z. B. Arbeitskonto, Privates Plus",
+      "labelRequired": "Bitte geben Sie einen Kontonamen ein",
+      "managedHint": "Erstellt ein eigenes, isoliertes Verzeichnis für die CLI-Anmeldedaten dieses Kontos, ohne die Systemstandard-Anmeldung zu überschreiben.",
+      "startLoginAfterCreate": "Offizielle Anmeldung direkt nach dem Erstellen starten",
+      "apiKeyField": "API-Schlüssel",
+      "apiKeyPlaceholder": "API-Schlüssel eingeben (wird verschlüsselt gespeichert; angezeigt wird nur der maskierte Wert)",
+      "apiKeyRequired": "Bitte geben Sie einen API-Schlüssel ein",
+      "baseUrlField": "Basis-URL",
+      "baseUrlRequired": "Bitte geben Sie eine Basis-URL ein",
+      "modelsField": "Modelle (optional)",
+      "modelsPlaceholder": "Mehrere Modelle durch Komma oder Zeilenumbruch trennen; leer lassen, um sie später abzurufen",
+      "submit": "Konto erstellen",
+      "createFailed": "Konto konnte nicht erstellt werden"
     },
     "renameModal": {
-      "title": "Rename account",
-      "failed": "Failed to rename account"
+      "title": "Konto umbenennen",
+      "failed": "Konto konnte nicht umbenannt werden"
     },
     "deleteModal": {
-      "title": "Delete account",
-      "description": "Are you sure you want to delete account \"{{label}}\"? This action cannot be undone.",
-      "alsoDeleteProvider": "Also delete the underlying model provider configuration",
-      "failed": "Failed to delete account"
+      "title": "Konto löschen",
+      "description": "Möchten Sie das Konto „{{label}}“ wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.",
+      "alsoDeleteProvider": "Auch die zugrunde liegende Modell-Anbieterkonfiguration löschen",
+      "failed": "Konto konnte nicht gelöscht werden"
     },
     "messages": {
-      "activated": "Set \"{{label}}\" as active (applies to new sessions)",
-      "refreshed": "Refreshed \"{{label}}\"",
-      "testOk": "Connection test succeeded for \"{{label}}\"",
-      "testFailed": "Connection test failed",
-      "loginStarted": "Started sign-in for \"{{label}}\"",
-      "loginCancelled": "Sign-in cancelled",
-      "loggedOut": "Signed out of \"{{label}}\"",
-      "created": "Created account \"{{label}}\"",
-      "renamed": "Account renamed",
-      "deleted": "Account deleted",
-      "actionFailed": "Action failed, please try again"
-    }
+      "activated": "„{{label}}“ als aktives Konto festgelegt (gilt für neue Sitzungen)",
+      "refreshed": "„{{label}}“ aktualisiert",
+      "testOk": "Verbindungstest für „{{label}}“ erfolgreich",
+      "testFailed": "Verbindungstest fehlgeschlagen",
+      "loginStarted": "Anmeldung für „{{label}}“ gestartet",
+      "loginCancelled": "Anmeldung abgebrochen",
+      "loggedOut": "Von „{{label}}“ abgemeldet",
+      "created": "Konto „{{label}}“ erstellt",
+      "renamed": "Konto umbenannt",
+      "deleted": "Konto gelöscht",
+      "actionFailed": "Aktion fehlgeschlagen, bitte erneut versuchen"
+    },
+    "searchKeywords": "konto anbieter",
+    "latencyValue": "{{value}} Millisekunden"
   }
 }

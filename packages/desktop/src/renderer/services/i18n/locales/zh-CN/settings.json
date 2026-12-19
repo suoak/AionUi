@@ -1691,7 +1691,7 @@
     "kind": {
       "cliSystem": "系统默认",
       "cliManaged": "订阅登录",
-      "apiKey": "API Key"
+      "apiKey": "API 密钥"
     },
     "authState": {
       "signedIn": "已登录",
@@ -1705,7 +1705,7 @@
     "mode": {
       "isolatedHome": "多账号隔离目录",
       "singleMachine": "单机单账号登录",
-      "multipleKeys": "多 API Key"
+      "multipleKeys": "多个 API 密钥"
     },
     "quota": {
       "defaultWindow": "周期额度",
@@ -1748,10 +1748,10 @@
       "labelRequired": "请输入账号名称",
       "managedHint": "将为该账号创建独立的隔离目录以存放 CLI 登录凭据，不覆盖本机系统默认登录。",
       "startLoginAfterCreate": "创建后立即启动官方登录",
-      "apiKeyField": "API Key",
+      "apiKeyField": "API 密钥",
       "apiKeyPlaceholder": "请输入 API Key（仅加密保存，界面仅展示脱敏值）",
       "apiKeyRequired": "请输入 API Key",
-      "baseUrlField": "Base URL",
+      "baseUrlField": "基础 URL",
       "baseUrlRequired": "请输入 Base URL",
       "modelsField": "模型列表（可选）",
       "modelsPlaceholder": "多个模型用逗号或换行分隔，留空则后续自动拉取",
@@ -1780,6 +1780,8 @@
       "renamed": "账号已重命名",
       "deleted": "账号已删除",
       "actionFailed": "操作失败，请重试"
-    }
+    },
+    "searchKeywords": "账号 反重力",
+    "latencyValue": "{{value}} 毫秒"
   }
 }

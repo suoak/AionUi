@@ -208,10 +208,17 @@ const SettingsSider: React.FC<{ collapsed?: boolean; tooltipEnabled?: boolean }>
     (group: SettingsGroupId) => t(SETTINGS_GROUPS.find((g) => g.id === group)!.labelKey),
     [t]
   );
+  const localizedKeywords = useCallback(
+    (tabId: string) =>
+      tabId === 'provider-accounts'
+        ? t('settings.providerAccounts.searchKeywords', { defaultValue: '' }).split(/\s+/).filter(Boolean)
+        : [],
+    [t]
+  );
   const searching = !collapsed && query.trim().length > 0;
   const visible = useMemo(
-    () => (searching ? filterSettingsNav(arranged, query, groupLabel) : arranged),
-    [arranged, groupLabel, query, searching]
+    () => (searching ? filterSettingsNav(arranged, query, groupLabel, localizedKeywords) : arranged),
+    [arranged, groupLabel, localizedKeywords, query, searching]
   );
 
   const siderTooltipProps = getSiderTooltipProps(tooltipEnabled);

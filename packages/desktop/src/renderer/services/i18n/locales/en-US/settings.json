@@ -1780,6 +1780,8 @@
       "renamed": "Account renamed",
       "deleted": "Account deleted",
       "actionFailed": "Action failed, please try again"
-    }
+    },
+    "searchKeywords": "account provider",
+    "latencyValue": "{{value}} ms"
   }
 }

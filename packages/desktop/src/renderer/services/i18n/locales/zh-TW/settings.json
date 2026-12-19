@@ -1691,7 +1691,7 @@
     "kind": {
       "cliSystem": "系統預設",
       "cliManaged": "訂閱登入",
-      "apiKey": "API Key"
+      "apiKey": "API 金鑰"
     },
     "authState": {
       "signedIn": "已登入",
@@ -1705,7 +1705,7 @@
     "mode": {
       "isolatedHome": "多帳號隔離目錄",
       "singleMachine": "單機單帳號登入",
-      "multipleKeys": "多 API Key"
+      "multipleKeys": "多組 API 金鑰"
     },
     "quota": {
       "defaultWindow": "週期額度",
@@ -1748,10 +1748,10 @@
       "labelRequired": "請輸入帳號名稱",
       "managedHint": "將為此帳號建立獨立的隔離目錄以存放 CLI 登入憑證，不覆蓋本機系統預設登入。",
       "startLoginAfterCreate": "建立後立即啟動官方登入",
-      "apiKeyField": "API Key",
+      "apiKeyField": "API 金鑰",
       "apiKeyPlaceholder": "請輸入 API Key（僅加密保存，介面僅顯示遮罩值）",
       "apiKeyRequired": "請輸入 API Key",
-      "baseUrlField": "Base URL",
+      "baseUrlField": "基底 URL",
       "baseUrlRequired": "請輸入 Base URL",
       "modelsField": "模型清單（選填）",
       "modelsPlaceholder": "多個模型以逗號或換行分隔，留空則後續自動取得",
@@ -1780,6 +1780,8 @@
       "renamed": "帳號已重新命名",
       "deleted": "帳號已刪除",
       "actionFailed": "操作失敗，請重試"
-    }
+    },
+    "searchKeywords": "帳號 賬號 反重力",
+    "latencyValue": "{{value}} 毫秒"
   }
 }

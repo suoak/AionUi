@@ -1675,111 +1675,113 @@
   "unifiedComposerDesc": "Tüm ajanlar için tek giriş kutusu: model, efor ve izin tek düğmede, çalışırken sıraya alma veya hemen gönderme, kutunun altında çalıştığı yer. Ekip sohbetleri ve telefonlar mevcut kutuyu kullanır.",
   "extensionTag": "Uzantı",
   "providerAccounts": {
-    "navLabel": "AI Provider Accounts",
-    "title": "AI Provider Accounts",
-    "description": "Manage CLI subscription logins and API key accounts across ChatGPT/Codex, Claude, Grok, Antigravity, and other AI providers.",
-    "manageAllLink": "Manage all AI provider accounts",
-    "activeBadge": "Active",
-    "activeSummary": "Active: {{label}}",
-    "accountCount": "{{count}} accounts",
-    "planLabel": "Plan",
-    "modelsCount": "{{count}} models",
-    "emptyGroup": "No accounts in this provider group yet.",
-    "emptyState": "No AI provider account groups available.",
-    "copied": "Copied {{item}}",
-    "copyFailed": "Failed to copy, please copy manually",
+    "navLabel": "Yapay zekâ sağlayıcı hesapları",
+    "title": "Yapay zekâ sağlayıcı hesapları",
+    "description": "ChatGPT/Codex, Claude, Grok ve Antigravity gibi yapay zekâ sağlayıcılarının CLI abonelik oturumlarını ve API anahtarı hesaplarını tek yerden yönetin.",
+    "manageAllLink": "Tüm yapay zekâ sağlayıcı hesaplarını yönet",
+    "activeBadge": "Etkin",
+    "activeSummary": "Etkin: {{label}}",
+    "accountCount": "{{count}} hesap",
+    "planLabel": "Paket",
+    "modelsCount": "{{count}} model",
+    "emptyGroup": "Bu sağlayıcıda henüz hesap yok.",
+    "emptyState": "Kullanılabilir yapay zekâ sağlayıcı hesap grubu yok.",
+    "copied": "{{item}} kopyalandı",
+    "copyFailed": "Kopyalanamadı, lütfen elle kopyalayın",
     "kind": {
-      "cliSystem": "System default",
-      "cliManaged": "Subscription login",
-      "apiKey": "API Key"
+      "cliSystem": "Sistem varsayılanı",
+      "cliManaged": "Abonelik oturumu",
+      "apiKey": "API anahtarı"
     },
     "authState": {
-      "signedIn": "Signed in",
-      "signedOut": "Signed out",
-      "authenticating": "Signing in",
-      "configured": "Configured",
-      "cliNotInstalled": "CLI not installed",
-      "unknown": "Unknown",
-      "error": "Error"
+      "signedIn": "Oturum açık",
+      "signedOut": "Oturum kapalı",
+      "authenticating": "Oturum açılıyor",
+      "configured": "Yapılandırıldı",
+      "cliNotInstalled": "CLI yüklü değil",
+      "unknown": "Bilinmiyor",
+      "error": "Hata"
     },
     "mode": {
-      "isolatedHome": "Isolated multi-account",
-      "singleMachine": "Single machine login",
-      "multipleKeys": "Multiple API keys"
+      "isolatedHome": "Hesap başına yalıtılmış dizin",
+      "singleMachine": "Makine başına tek oturum",
+      "multipleKeys": "Birden çok API anahtarı"
     },
     "quota": {
-      "defaultWindow": "Quota window",
-      "resetsAt": "Resets {{time}}",
-      "creditsLabel": "Credits",
-      "unlimited": "Unlimited",
-      "unavailable": "Quota unavailable"
+      "defaultWindow": "Kota dönemi",
+      "resetsAt": "Sıfırlanma: {{time}}",
+      "creditsLabel": "Kredi",
+      "unlimited": "Sınırsız",
+      "unavailable": "Kota bilgisi yok"
     },
     "actions": {
-      "refreshAll": "Refresh all",
-      "addAccount": "Add account",
-      "setActive": "Set active",
-      "refresh": "Refresh",
-      "test": "Test connection",
-      "login": "Sign in",
-      "cancelLogin": "Cancel sign-in",
-      "logout": "Sign out",
-      "rename": "Rename",
-      "delete": "Delete",
-      "more": "More actions"
+      "refreshAll": "Tümünü yenile",
+      "addAccount": "Hesap ekle",
+      "setActive": "Etkin yap",
+      "refresh": "Yenile",
+      "test": "Bağlantıyı sına",
+      "login": "Oturum aç",
+      "cancelLogin": "Oturum açmayı iptal et",
+      "logout": "Oturumu kapat",
+      "rename": "Yeniden adlandır",
+      "delete": "Sil",
+      "more": "Diğer işlemler"
     },
     "notices": {
-      "newSessionsOnly": "Switching the active account applies to newly started sessions only; running sessions keep their existing credentials.",
-      "claudeCcSwitch": "Claude: selecting a managed account takes precedence over cc-switch; selecting System default preserves cc-switch."
+      "newSessionsOnly": "Etkin hesabı değiştirmek yalnızca yeni başlatılan oturumlara uygulanır; çalışan oturumlar mevcut kimlik bilgilerini kullanmaya devam eder.",
+      "claudeCcSwitch": "Claude: seçilen yönetilen hesap cc-switch’e göre önceliklidir; “Sistem varsayılanı” seçildiğinde mevcut cc-switch yapılandırması korunur."
     },
     "loginSession": {
-      "title": "Complete official sign-in with the details below",
-      "authUrlLabel": "Authorization URL",
-      "deviceCodeLabel": "Device code"
+      "title": "Aşağıdaki bilgilerle resmî oturum açmayı tamamlayın",
+      "authUrlLabel": "Yetkilendirme bağlantısı",
+      "deviceCodeLabel": "Cihaz kodu"
     },
     "testResult": {
-      "ok": "Connected",
-      "failed": "Connection failed"
+      "ok": "Bağlandı",
+      "failed": "Bağlantı başarısız"
     },
     "addModal": {
-      "title": "Add {{provider}} account",
-      "typeLabel": "Account type",
-      "labelField": "Account label",
-      "labelPlaceholder": "e.g. Work account, Personal Plus",
-      "labelRequired": "Please enter an account label",
-      "managedHint": "Creates an isolated directory for CLI login credentials without overwriting your system default login.",
-      "startLoginAfterCreate": "Start official sign-in immediately after creating",
-      "apiKeyField": "API Key",
-      "apiKeyPlaceholder": "Enter API key (stored encrypted; only masked value is shown)",
-      "apiKeyRequired": "Please enter an API key",
-      "baseUrlField": "Base URL",
-      "baseUrlRequired": "Please enter a Base URL",
-      "modelsField": "Models (optional)",
-      "modelsPlaceholder": "Comma or newline separated; leave blank to fetch later",
-      "submit": "Create account",
-      "createFailed": "Failed to create account"
+      "title": "{{provider}} hesabı ekle",
+      "typeLabel": "Hesap türü",
+      "labelField": "Hesap adı",
+      "labelPlaceholder": "örn. İş hesabı, Kişisel Plus",
+      "labelRequired": "Lütfen bir hesap adı girin",
+      "managedHint": "Bu hesabın CLI oturum kimlik bilgilerini saklamak için ayrı ve yalıtılmış bir dizin oluşturur; makinenin sistem varsayılan oturumunun üzerine yazmaz.",
+      "startLoginAfterCreate": "Oluşturduktan hemen sonra resmî oturum açmayı başlat",
+      "apiKeyField": "API anahtarı",
+      "apiKeyPlaceholder": "API anahtarını girin (şifrelenerek saklanır; ekranda yalnızca maskelenmiş değer gösterilir)",
+      "apiKeyRequired": "Lütfen bir API anahtarı girin",
+      "baseUrlField": "Temel URL",
+      "baseUrlRequired": "Lütfen bir temel URL girin",
+      "modelsField": "Modeller (isteğe bağlı)",
+      "modelsPlaceholder": "Birden çok modeli virgül veya satır sonuyla ayırın; daha sonra almak için boş bırakın",
+      "submit": "Hesap oluştur",
+      "createFailed": "Hesap oluşturulamadı"
     },
     "renameModal": {
-      "title": "Rename account",
-      "failed": "Failed to rename account"
+      "title": "Hesabı yeniden adlandır",
+      "failed": "Hesap yeniden adlandırılamadı"
     },
     "deleteModal": {
-      "title": "Delete account",
-      "description": "Are you sure you want to delete account \"{{label}}\"? This action cannot be undone.",
-      "alsoDeleteProvider": "Also delete the underlying model provider configuration",
-      "failed": "Failed to delete account"
+      "title": "Hesabı sil",
+      "description": "“{{label}}” hesabını silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
+      "alsoDeleteProvider": "Temel model sağlayıcı yapılandırmasını da sil",
+      "failed": "Hesap silinemedi"
     },
     "messages": {
-      "activated": "Set \"{{label}}\" as active (applies to new sessions)",
-      "refreshed": "Refreshed \"{{label}}\"",
-      "testOk": "Connection test succeeded for \"{{label}}\"",
-      "testFailed": "Connection test failed",
-      "loginStarted": "Started sign-in for \"{{label}}\"",
-      "loginCancelled": "Sign-in cancelled",
-      "loggedOut": "Signed out of \"{{label}}\"",
-      "created": "Created account \"{{label}}\"",
-      "renamed": "Account renamed",
-      "deleted": "Account deleted",
-      "actionFailed": "Action failed, please try again"
-    }
+      "activated": "“{{label}}” etkin hesap olarak ayarlandı (yeni oturumlara uygulanır)",
+      "refreshed": "“{{label}}” yenilendi",
+      "testOk": "“{{label}}” için bağlantı sınaması başarılı",
+      "testFailed": "Bağlantı sınaması başarısız",
+      "loginStarted": "“{{label}}” için oturum açma başlatıldı",
+      "loginCancelled": "Oturum açma iptal edildi",
+      "loggedOut": "“{{label}}” oturumu kapatıldı",
+      "created": "“{{label}}” hesabı oluşturuldu",
+      "renamed": "Hesap yeniden adlandırıldı",
+      "deleted": "Hesap silindi",
+      "actionFailed": "İşlem başarısız, lütfen yeniden deneyin"
+    },
+    "searchKeywords": "hesap sağlayıcı",
+    "latencyValue": "{{value}} milisaniye"
   }
 }

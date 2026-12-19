@@ -1675,111 +1675,113 @@
   "unifiedComposerDesc": "Uma caixa para todos os agentes: modelo, esforço e permissão em um botão, enfileirar ou enviar agora durante a execução e onde a conversa roda abaixo da caixa. Conversas de equipe e celulares mantêm a caixa atual.",
   "extensionTag": "Extensão",
   "providerAccounts": {
-    "navLabel": "AI Provider Accounts",
-    "title": "AI Provider Accounts",
-    "description": "Manage CLI subscription logins and API key accounts across ChatGPT/Codex, Claude, Grok, Antigravity, and other AI providers.",
-    "manageAllLink": "Manage all AI provider accounts",
-    "activeBadge": "Active",
-    "activeSummary": "Active: {{label}}",
-    "accountCount": "{{count}} accounts",
-    "planLabel": "Plan",
-    "modelsCount": "{{count}} models",
-    "emptyGroup": "No accounts in this provider group yet.",
-    "emptyState": "No AI provider account groups available.",
-    "copied": "Copied {{item}}",
-    "copyFailed": "Failed to copy, please copy manually",
+    "navLabel": "Contas de provedores de IA",
+    "title": "Contas de provedores de IA",
+    "description": "Gerencie de forma centralizada os logins por assinatura da CLI e as contas com chave de API de provedores de IA como ChatGPT/Codex, Claude, Grok e Antigravity.",
+    "manageAllLink": "Gerenciar todas as contas de provedores de IA",
+    "activeBadge": "Ativa",
+    "activeSummary": "Ativa: {{label}}",
+    "accountCount": "{{count}} contas",
+    "planLabel": "Plano",
+    "modelsCount": "{{count}} modelos",
+    "emptyGroup": "Este provedor ainda não tem contas.",
+    "emptyState": "Nenhum grupo de contas de provedores de IA disponível.",
+    "copied": "{{item}} copiado",
+    "copyFailed": "Falha ao copiar; copie manualmente",
     "kind": {
-      "cliSystem": "System default",
-      "cliManaged": "Subscription login",
-      "apiKey": "API Key"
+      "cliSystem": "Padrão do sistema",
+      "cliManaged": "Login por assinatura",
+      "apiKey": "Chave de API"
     },
     "authState": {
-      "signedIn": "Signed in",
-      "signedOut": "Signed out",
-      "authenticating": "Signing in",
-      "configured": "Configured",
-      "cliNotInstalled": "CLI not installed",
-      "unknown": "Unknown",
-      "error": "Error"
+      "signedIn": "Conectado",
+      "signedOut": "Não conectado",
+      "authenticating": "Entrando",
+      "configured": "Configurado",
+      "cliNotInstalled": "CLI não instalada",
+      "unknown": "Desconhecido",
+      "error": "Erro"
     },
     "mode": {
-      "isolatedHome": "Isolated multi-account",
-      "singleMachine": "Single machine login",
-      "multipleKeys": "Multiple API keys"
+      "isolatedHome": "Diretórios isolados por conta",
+      "singleMachine": "Um login por máquina",
+      "multipleKeys": "Várias chaves de API"
     },
     "quota": {
-      "defaultWindow": "Quota window",
-      "resetsAt": "Resets {{time}}",
-      "creditsLabel": "Credits",
-      "unlimited": "Unlimited",
-      "unavailable": "Quota unavailable"
+      "defaultWindow": "Período de cota",
+      "resetsAt": "Redefine em {{time}}",
+      "creditsLabel": "Créditos",
+      "unlimited": "Ilimitado",
+      "unavailable": "Cota indisponível"
     },
     "actions": {
-      "refreshAll": "Refresh all",
-      "addAccount": "Add account",
-      "setActive": "Set active",
-      "refresh": "Refresh",
-      "test": "Test connection",
-      "login": "Sign in",
-      "cancelLogin": "Cancel sign-in",
-      "logout": "Sign out",
-      "rename": "Rename",
-      "delete": "Delete",
-      "more": "More actions"
+      "refreshAll": "Atualizar tudo",
+      "addAccount": "Adicionar conta",
+      "setActive": "Definir como ativa",
+      "refresh": "Atualizar",
+      "test": "Testar conexão",
+      "login": "Entrar",
+      "cancelLogin": "Cancelar login",
+      "logout": "Sair",
+      "rename": "Renomear",
+      "delete": "Excluir",
+      "more": "Mais ações"
     },
     "notices": {
-      "newSessionsOnly": "Switching the active account applies to newly started sessions only; running sessions keep their existing credentials.",
-      "claudeCcSwitch": "Claude: selecting a managed account takes precedence over cc-switch; selecting System default preserves cc-switch."
+      "newSessionsOnly": "A troca da conta ativa vale apenas para sessões iniciadas depois da troca; sessões em execução mantêm as credenciais atuais.",
+      "claudeCcSwitch": "Claude: uma conta gerenciada selecionada tem prioridade sobre o cc-switch; “Padrão do sistema” mantém a configuração existente do cc-switch."
     },
     "loginSession": {
-      "title": "Complete official sign-in with the details below",
-      "authUrlLabel": "Authorization URL",
-      "deviceCodeLabel": "Device code"
+      "title": "Conclua o login oficial com as informações abaixo",
+      "authUrlLabel": "Link de autorização",
+      "deviceCodeLabel": "Código do dispositivo"
     },
     "testResult": {
-      "ok": "Connected",
-      "failed": "Connection failed"
+      "ok": "Conectado",
+      "failed": "Falha na conexão"
     },
     "addModal": {
-      "title": "Add {{provider}} account",
-      "typeLabel": "Account type",
-      "labelField": "Account label",
-      "labelPlaceholder": "e.g. Work account, Personal Plus",
-      "labelRequired": "Please enter an account label",
-      "managedHint": "Creates an isolated directory for CLI login credentials without overwriting your system default login.",
-      "startLoginAfterCreate": "Start official sign-in immediately after creating",
-      "apiKeyField": "API Key",
-      "apiKeyPlaceholder": "Enter API key (stored encrypted; only masked value is shown)",
-      "apiKeyRequired": "Please enter an API key",
-      "baseUrlField": "Base URL",
-      "baseUrlRequired": "Please enter a Base URL",
-      "modelsField": "Models (optional)",
-      "modelsPlaceholder": "Comma or newline separated; leave blank to fetch later",
-      "submit": "Create account",
-      "createFailed": "Failed to create account"
+      "title": "Adicionar conta do {{provider}}",
+      "typeLabel": "Tipo de conta",
+      "labelField": "Nome da conta",
+      "labelPlaceholder": "ex.: Conta de trabalho, Plus pessoal",
+      "labelRequired": "Digite um nome para a conta",
+      "managedHint": "Cria um diretório isolado próprio para armazenar as credenciais de login da CLI desta conta, sem sobrescrever o login padrão do sistema.",
+      "startLoginAfterCreate": "Iniciar o login oficial logo após criar",
+      "apiKeyField": "Chave de API",
+      "apiKeyPlaceholder": "Digite a chave de API (armazenada criptografada; apenas o valor mascarado é exibido)",
+      "apiKeyRequired": "Digite uma chave de API",
+      "baseUrlField": "URL base",
+      "baseUrlRequired": "Digite uma URL base",
+      "modelsField": "Modelos (opcional)",
+      "modelsPlaceholder": "Separe vários modelos por vírgula ou quebra de linha; deixe em branco para buscá-los depois",
+      "submit": "Criar conta",
+      "createFailed": "Falha ao criar a conta"
     },
     "renameModal": {
-      "title": "Rename account",
-      "failed": "Failed to rename account"
+      "title": "Renomear conta",
+      "failed": "Falha ao renomear a conta"
     },
     "deleteModal": {
-      "title": "Delete account",
-      "description": "Are you sure you want to delete account \"{{label}}\"? This action cannot be undone.",
-      "alsoDeleteProvider": "Also delete the underlying model provider configuration",
-      "failed": "Failed to delete account"
+      "title": "Excluir conta",
+      "description": "Tem certeza de que deseja excluir a conta “{{label}}”? Esta ação não pode ser desfeita.",
+      "alsoDeleteProvider": "Excluir também a configuração do provedor de modelos subjacente",
+      "failed": "Falha ao excluir a conta"
     },
     "messages": {
-      "activated": "Set \"{{label}}\" as active (applies to new sessions)",
-      "refreshed": "Refreshed \"{{label}}\"",
-      "testOk": "Connection test succeeded for \"{{label}}\"",
-      "testFailed": "Connection test failed",
-      "loginStarted": "Started sign-in for \"{{label}}\"",
-      "loginCancelled": "Sign-in cancelled",
-      "loggedOut": "Signed out of \"{{label}}\"",
-      "created": "Created account \"{{label}}\"",
-      "renamed": "Account renamed",
-      "deleted": "Account deleted",
-      "actionFailed": "Action failed, please try again"
-    }
+      "activated": "“{{label}}” definida como conta ativa (vale para novas sessões)",
+      "refreshed": "“{{label}}” atualizada",
+      "testOk": "Teste de conexão bem-sucedido para “{{label}}”",
+      "testFailed": "O teste de conexão falhou",
+      "loginStarted": "Login iniciado para “{{label}}”",
+      "loginCancelled": "Login cancelado",
+      "loggedOut": "Sessão encerrada em “{{label}}”",
+      "created": "Conta “{{label}}” criada",
+      "renamed": "Conta renomeada",
+      "deleted": "Conta excluída",
+      "actionFailed": "A ação falhou; tente novamente"
+    },
+    "searchKeywords": "conta provedor",
+    "latencyValue": "{{value}} milissegundos"
   }
 }
