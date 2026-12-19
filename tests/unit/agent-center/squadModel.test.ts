@@ -167,3 +167,86 @@ describe('E7-4 unenforceable Leader', () => {
     expect(squadUnenforceableLeader(err(400, { success: false, error: 'x', code: 'squad_invalid_body' }))).toBeNull();
   });
 });
+
+import type { SquadBlueprint } from '@/common/types/agent/squad';
+import {
+  composeBlueprintObjective,
+  isSquadBlueprintsUnavailable,
+  isValidBlueprintObjective,
+  resolveAssistantLabel,
+  squadBlueprintReadiness,
+} from '@/renderer/pages/agent-center/squad/squadModel';
+
+const makeBlueprint = (over: Partial<SquadBlueprint> = {}): SquadBlueprint => ({
+  id: 'feature-delivery',
+  name: 'Feature Delivery',
+  description: 'End-to-end feature delivery workflow',
+  category: 'engineering',
+  recommended_leader_mode: 'route_only',
+  suggested_leader_mode: 'route_only',
+  suggested_leader_assistant_id: 'lead',
+  roles: [{ role_title: 'Builder', role_description: 'Implements', max_parallel: 1, suggested_assistant_id: 'a1' }],
+  starter_tasks: [{ subject: 'Design', description: 'Spec', owner_role: 'Leader', depends_on: [] }],
+  ready: true,
+  missing_assistants: 0,
+  ...over,
+});
+
+describe('squadBlueprint helpers', () => {
+  it('treats 404 and 501 as graceful unavailable state', () => {
+    expect(
+      isSquadBlueprintsUnavailable(
+        new BackendHttpError({ method: 'GET', path: '/api/squads/blueprints', status: 404, body: {} })
+      )
+    ).toBe(true);
+    expect(
+      isSquadBlueprintsUnavailable(
+        new BackendHttpError({ method: 'GET', path: '/api/squads/blueprints', status: 501, body: {} })
+      )
+    ).toBe(true);
+    expect(
+      isSquadBlueprintsUnavailable(
+        new BackendHttpError({ method: 'GET', path: '/api/squads/blueprints', status: 500, body: {} })
+      )
+    ).toBe(false);
+    expect(isSquadBlueprintsUnavailable(new Error('network'))).toBe(false);
+  });
+
+  it('derives ready, fallback, and missing readiness accurately', () => {
+    expect(squadBlueprintReadiness(makeBlueprint())).toBe('ready');
+    expect(
+      squadBlueprintReadiness(
+        makeBlueprint({ recommended_leader_mode: 'route_only', suggested_leader_mode: 'route_and_work' })
+      )
+    ).toBe('fallback');
+    expect(squadBlueprintReadiness(makeBlueprint({ ready: false, missing_assistants: 2 }))).toBe('missing');
+  });
+
+  it('composes and validates workflow objectives', () => {
+    expect(composeBlueprintObjective('  Ship OAuth  ', '')).toBe('Ship OAuth');
+    expect(composeBlueprintObjective('Ship OAuth', 'Keep backwards compat')).toBe(
+      'Ship OAuth\n\nKeep backwards compat'
+    );
+    expect(composeBlueprintObjective('   ', 'notes')).toBe('');
+    expect(isValidBlueprintObjective('Ship OAuth')).toBe(true);
+    expect(isValidBlueprintObjective('   ')).toBe(false);
+    expect(isValidBlueprintObjective('x'.repeat(4001))).toBe(false);
+  });
+
+  it('resolves assistant labels and maps blueprint error codes', () => {
+    const names = new Map([['a1', 'Claude Builder']]);
+    expect(resolveAssistantLabel('a1', names)).toBe('Claude Builder');
+    expect(resolveAssistantLabel('a2', names)).toBe('a2');
+    expect(resolveAssistantLabel(null, names)).toBeNull();
+    expect(
+      squadErrorKey(
+        new BackendHttpError({
+          method: 'POST',
+          path: '/api/squads/blueprints/x/launch',
+          status: 400,
+          body: { success: false, code: 'squad_blueprint_invalid_objective', error: 'bad objective' },
+        })
+      )
+    ).toBe('agent.agentCenter.squad.errors.squad_blueprint_invalid_objective');
+  });
+});

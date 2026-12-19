@@ -331,7 +331,12 @@
         "generic": "發生錯誤，請重試。",
         "squad_instantiate_unavailable": "暫時無法從 Squad 建立團隊",
         "squad_spawn_forbidden": "Squad 團隊名冊固定，不允許新增智慧體",
-        "squad_leader_backend_unenforceable": "Leader 所用後端無法強制只派工限制"
+        "squad_leader_backend_unenforceable": "Leader 所用後端無法強制只派工限制",
+        "squad_blueprint_not_found": "找不到該企業工作流藍圖。",
+        "squad_blueprint_invalid_objective": "工作流目標不可為空，且不可超過 4000 個字元。",
+        "squad_blueprint_insufficient_assistants": "可用的團隊助手數量不足，無法實例化該藍圖。",
+        "squad_work_item_provision_failed": "建立任務看板工作項目失敗，請稍後再試。",
+        "squad_work_item_provision_unavailable": "目前後端未啟用任務看板工作項目自動建立服務。"
       },
       "previewAction": "預覽並建立團隊",
       "preview": {
@@ -360,6 +365,58 @@
           "member": "{{backend}} 後端無法移除此成員的原生子智慧體工具，禁止衍生只能依靠提示詞約束。"
         },
         "leaderUnenforceableNamed": "{{name}} 執行於 {{backend}}，無法強制只派工 Leader 的限制"
+      },
+      "savedTemplatesTitle": "我的 Squad 範本",
+      "blueprints": {
+        "title": "企業工作流藍圖",
+        "description": "內建可執行的多智能體協作藍圖，依據目前可用助手即時檢查就緒狀態。",
+        "loading": "正在載入工作流藍圖…",
+        "empty": "目前分類下尚無可用的工作流藍圖。",
+        "unavailableTitle": "企業工作流藍圖暫不可用",
+        "unavailableDescription": "目前連線的 Core 版本尚未提供工作流藍圖介面，升級 Core 後即可使用。",
+        "categories": {
+          "all": "全部",
+          "engineering": "研發工程",
+          "quality": "品質保證",
+          "operations": "維運應變",
+          "release": "發佈交付"
+        },
+        "readiness": {
+          "ready": "就緒",
+          "fallback": "降級模式",
+          "missing": "缺少 {{count}} 個助手"
+        },
+        "fallbackDetail": "目前無支援嚴格只派單限制的 Leader 執行環境，將以派單並執行模式（route_and_work）啟動。",
+        "rolesHeading": "角色配置（{{count}}）",
+        "leaderRole": "負責人",
+        "unassigned": "未匹配",
+        "tasksHeading": "初始任務 DAG（{{count}}）",
+        "moreTasks": "另有 {{count}} 個任務階段…",
+        "dependsOn": "前置相依：{{deps}}",
+        "summaryCounts": "{{roles}} 個角色 · {{tasks}} 個初始任務",
+        "launchAction": "一鍵啟動工作流",
+        "saveTemplateAction": "儲存為團隊範本",
+        "savedAsTemplate": "已儲存為 Squad 範本「{{name}}」",
+        "viewDetails": "檢視詳情",
+        "detailTitle": "藍圖詳情",
+        "missingTooltip": "還需要 {{count}} 個可用的團隊助手才能啟動此藍圖",
+        "launch": {
+          "title": "啟動工作流 · {{name}}",
+          "confirm": "立即啟動",
+          "goalLabel": "工作流目標",
+          "goalPlaceholder": "描述本次協作要完成的具體目標、範圍與驗收標準…",
+          "runTitleLabel": "執行標題（選填）",
+          "runTitlePlaceholder": "預設使用「{{name}}：目標摘要」",
+          "workspaceLabel": "工作目錄（選填）",
+          "workspacePlaceholder": "輸入或選擇共用工作目錄路徑",
+          "workspaceDefaultHint": "已預設填入目前工作目錄，可依需求修改。",
+          "browse": "選擇目錄",
+          "notesLabel": "補充說明（選填）",
+          "notesPlaceholder": "可補充限制條件、相關分支或參考文件…",
+          "provisionHint": "啟動後將自動建立團隊、關聯任務看板工作項目，並寫入 {{count}} 個初始任務階段。",
+          "launched": "已啟動團隊「{{team}}」，並建立 {{tasks}} 個初始任務",
+          "launchedWithWorkItem": "已啟動團隊「{{team}}」、關聯看板工作項目並建立 {{tasks}} 個初始任務"
+        }
       }
     },
     "empty": {

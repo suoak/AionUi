@@ -331,7 +331,12 @@
         "generic": "Bir sorun oluştu. Lütfen tekrar deneyin.",
         "squad_instantiate_unavailable": "Şu anda Squad'dan ekip oluşturulamıyor",
         "squad_spawn_forbidden": "Squad ekiplerinin kadrosu sabittir; ajan eklenemez",
-        "squad_leader_backend_unenforceable": "Leader'ın arka ucu yalnızca dağıtım kısıtlamalarını zorunlu kılamıyor"
+        "squad_leader_backend_unenforceable": "Leader'ın arka ucu yalnızca dağıtım kısıtlamalarını zorunlu kılamıyor",
+        "squad_blueprint_not_found": "İş akışı taslağı bulunamadı.",
+        "squad_blueprint_invalid_objective": "İş akışı hedefi 1 ile 4000 karakter arasında olmalıdır.",
+        "squad_blueprint_insufficient_assistants": "Bu taslak için yeterli uygun asistan yok.",
+        "squad_work_item_provision_failed": "Görev panosu iş öğesi oluşturulamadı.",
+        "squad_work_item_provision_unavailable": "Bu Core sürümünde pano iş öğesi oluşturma kullanılamıyor."
       },
       "previewAction": "Önizle ve ekip oluştur",
       "preview": {
@@ -360,6 +365,58 @@
           "member": "{{backend}} arka ucu bu üyenin yerel alt ajan araçlarını kaldıramaz; ajan oluşturma yasağı yalnızca isteme dayanır."
         },
         "leaderUnenforceableNamed": "{{name}}, yalnızca dağıtım Leader kısıtlamalarını zorunlu kılamayan {{backend}} üzerinde çalışıyor"
+      },
+      "savedTemplatesTitle": "Kayıtlı Squad Şablonları",
+      "blueprints": {
+        "title": "Kurumsal İş Akışı Taslakları",
+        "description": "Mevcut asistanlarınıza göre canlı hazırlık durumu kontrol edilen çalıştırılabilir şablonlar.",
+        "loading": "İş akışı taslakları yükleniyor…",
+        "empty": "Bu kategoride taslak bulunmuyor.",
+        "unavailableTitle": "İş akışı taslakları kullanılamıyor",
+        "unavailableDescription": "Bağlı Core sürümü henüz iş akışı taslakları API'sini sunmuyor.",
+        "categories": {
+          "all": "Tümü",
+          "engineering": "Mühendislik",
+          "quality": "Kalite",
+          "operations": "Operasyon",
+          "release": "Sürüm"
+        },
+        "readiness": {
+          "ready": "Hazır",
+          "fallback": "Yedek Mod",
+          "missing": "{{count}} asistan eksik"
+        },
+        "fallbackDetail": "Sıkı route_only destekleyen Leader arka ucu yok; route_and_work modunda başlatılacak.",
+        "rolesHeading": "Roller ({{count}})",
+        "leaderRole": "Lider",
+        "unassigned": "Atanmadı",
+        "tasksHeading": "Başlangıç Görev DAG ({{count}})",
+        "moreTasks": "+{{count}} görev daha…",
+        "dependsOn": "Bağımlılık: {{deps}}",
+        "summaryCounts": "{{roles}} rol · {{tasks}} başlangıç görevi",
+        "launchAction": "İş Akışını Başlat",
+        "saveTemplateAction": "Şablon Olarak Kaydet",
+        "savedAsTemplate": "Squad şablonu “{{name}}” olarak kaydedildi",
+        "viewDetails": "Detaylar",
+        "detailTitle": "Taslak Detayları",
+        "missingTooltip": "Başlatmak için {{count}} uygun ekip asistanı daha gerekiyor",
+        "launch": {
+          "title": "İş Akışını Başlat · {{name}}",
+          "confirm": "Şimdi Başlat",
+          "goalLabel": "İş Akışı Hedefi",
+          "goalPlaceholder": "Bu çalıştırmanın hedefini, kapsamını ve kabul kriterlerini açıklayın…",
+          "runTitleLabel": "Çalıştırma Başlığı (isteğe bağlı)",
+          "runTitlePlaceholder": "Varsayılan: “{{name}}: <hedef>”",
+          "workspaceLabel": "Çalışma Dizini (isteğe bağlı)",
+          "workspacePlaceholder": "Paylaşılan çalışma dizinini girin veya seçin",
+          "workspaceDefaultHint": "Mevcut çalışma dizininizle dolduruldu.",
+          "browse": "Gözat",
+          "notesLabel": "Ek Notlar (isteğe bağlı)",
+          "notesPlaceholder": "Kısıtlar, hedef dal veya referanslar…",
+          "provisionHint": "Ekip oluşturur, pano iş öğesini bağlar ve {{count}} başlangıç görevi ekler.",
+          "launched": "“{{team}}” ekibi {{tasks}} görev ile başlatıldı",
+          "launchedWithWorkItem": "“{{team}}” ekibi başlatıldı, pano öğesi bağlandı ve {{tasks}} görev eklendi"
+        }
       }
     },
     "empty": {

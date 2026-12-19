@@ -331,7 +331,12 @@
         "generic": "مشکلی پیش آمد. لطفاً دوباره تلاش کنید.",
         "squad_instantiate_unavailable": "اکنون امکان ساخت تیم از Squad وجود ندارد",
         "squad_spawn_forbidden": "ترکیب تیم‌های Squad ثابت است؛ افزودن عامل مجاز نیست",
-        "squad_leader_backend_unenforceable": "بک‌اند Leader نمی‌تواند محدودیت‌های فقط‌تقسیم را اعمال کند"
+        "squad_leader_backend_unenforceable": "بک‌اند Leader نمی‌تواند محدودیت‌های فقط‌تقسیم را اعمال کند",
+        "squad_blueprint_not_found": "طرح گردش کار یافت نشد.",
+        "squad_blueprint_invalid_objective": "هدف گردش کار باید بین ۱ تا ۴۰۰۰ کاراکتر باشد.",
+        "squad_blueprint_insufficient_assistants": "تعداد دستیارهای واجد شرایط برای این طرح کافی نیست.",
+        "squad_work_item_provision_failed": "ایجاد آیتم تابلو وظایف ناموفق بود.",
+        "squad_work_item_provision_unavailable": "سرویس ایجاد خودکار آیتم تابلو در این نسخه Core در دسترس نیست."
       },
       "previewAction": "پیش‌نمایش و ساخت تیم",
       "preview": {
@@ -360,6 +365,58 @@
           "member": "بک‌اند {{backend}} نمی‌تواند ابزارهای بومی زیرعامل این عضو را حذف کند؛ منع ساخت عامل فقط به پرامپت متکی است."
         },
         "leaderUnenforceableNamed": "{{name}} روی {{backend}} اجرا می‌شود که نمی‌تواند محدودیت‌های Leader فقط‌تقسیم را اعمال کند"
+      },
+      "savedTemplatesTitle": "قالب‌های ذخیره شده Squad",
+      "blueprints": {
+        "title": "طرح‌های گردش کار سازمانی",
+        "description": "الگوهای آماده چندعاملی که وضعیت آمادگی آن‌ها به‌صورت زنده بررسی می‌شود.",
+        "loading": "در حال بارگذاری طرح‌های گردش کار…",
+        "empty": "هیچ طرحی در این دسته وجود ندارد.",
+        "unavailableTitle": "طرح‌های گردش کار در دسترس نیستند",
+        "unavailableDescription": "نسخه متصل Core هنوز رابط برنامه‌نویسی طرح‌های گردش کار را ارائه نمی‌دهد.",
+        "categories": {
+          "all": "همه",
+          "engineering": "مهندسی",
+          "quality": "کیفیت",
+          "operations": "عملیات",
+          "release": "انتشار"
+        },
+        "readiness": {
+          "ready": "آماده",
+          "fallback": "حالت جایگزین",
+          "missing": "کمبود {{count}} دستیار"
+        },
+        "fallbackDetail": "بک‌اند route_only در دسترس نیست؛ اجرا در حالت route_and_work انجام می‌شود.",
+        "rolesHeading": "نقش‌ها ({{count}})",
+        "leaderRole": "سرپرست",
+        "unassigned": "تخصیص‌نیافته",
+        "tasksHeading": "گراف وظایف اولیه ({{count}})",
+        "moreTasks": "{{count}} مرحله دیگر…",
+        "dependsOn": "وابسته به: {{deps}}",
+        "summaryCounts": "{{roles}} نقش · {{tasks}} وظیفه اولیه",
+        "launchAction": "اجرای گردش کار",
+        "saveTemplateAction": "ذخیره به‌عنوان قالب تیم",
+        "savedAsTemplate": "به‌عنوان قالب Squad «{{name}}» ذخیره شد",
+        "viewDetails": "جزئیات",
+        "detailTitle": "جزئیات طرح",
+        "missingTooltip": "برای اجرا به {{count}} دستیار تیمی دیگر نیاز است",
+        "launch": {
+          "title": "اجرای گردش کار · {{name}}",
+          "confirm": "اجرا",
+          "goalLabel": "هدف گردش کار",
+          "goalPlaceholder": "هدف، دامنه و معیارهای پذیرش این اجرا را شرح دهید…",
+          "runTitleLabel": "عنوان اجرا (اختیاری)",
+          "runTitlePlaceholder": "پیش‌فرض: «{{name}}: <هدف>»",
+          "workspaceLabel": "مسیر فضای کاری (اختیاری)",
+          "workspacePlaceholder": "مسیر پوشه کاری مشترک را وارد یا انتخاب کنید",
+          "workspaceDefaultHint": "با فضای کاری فعلی شما پر شده است.",
+          "browse": "انتخاب",
+          "notesLabel": "یادداشت‌های تکمیلی (اختیاری)",
+          "notesPlaceholder": "محدودیت‌ها، شاخه هدف یا لینک‌های مرجع…",
+          "provisionHint": "تیم ایجاد می‌کند، آیتم تابلو را متصل کرده و {{count}} وظیفه اولیه می‌سازد.",
+          "launched": "تیم «{{team}}» با {{tasks}} وظیفه اولیه راه‌اندازی شد",
+          "launchedWithWorkItem": "تیم «{{team}}» راه‌اندازی شد، آیتم تابلو متصل و {{tasks}} وظیفه ایجاد شد"
+        }
       }
     },
     "empty": {
