@@ -20,7 +20,7 @@ export const IA_ROUTE_ALIASES: readonly { from: string; to: string }[] = [
   { from: '/agent-center/new', to: '/agents/new' },
   { from: '/agent-center/squads', to: '/agents/squads' },
   { from: '/automations', to: '/scheduled' },
-  { from: '/skills', to: '/skill-evolution' },
+  { from: '/skills', to: '/settings/skills' },
   { from: '/skills/new', to: '/skill-evolution/new' },
 ];
 

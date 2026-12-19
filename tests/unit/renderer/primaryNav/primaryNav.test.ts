@@ -20,7 +20,7 @@ describe('primaryNav — 3.0 IA five entries (U1)', () => {
     expect(primaryNavEntryByKey('sessions').path).toBe('/sessions');
     expect(primaryNavEntryByKey('tasks').path).toBe('/tasks');
     expect(primaryNavEntryByKey('agents').path).toBe('/agents');
-    expect(primaryNavEntryByKey('skills').path).toBe('/skills');
+    expect(primaryNavEntryByKey('skills').path).toBe('/settings/skills');
     expect(primaryNavEntryByKey('automations').path).toBe('/automations');
   });
 
