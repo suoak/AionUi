@@ -1,4 +1,6 @@
 import { Button, Input, Message, Select, Typography } from '@arco-design/web-react';
+import AppPageShell from '@/renderer/components/layout/AppPageShell';
+import SettingsPageHeader from '@/renderer/pages/settings/components/SettingsPageHeader';
 import { ipcBridge } from '@/common';
 import type { TChatConversation } from '@/common/config/storage';
 import type { ExperienceVisibility, SkillEvolutionTrajectoryOverview } from '@/common/types/agent/skillEvolutionTypes';
@@ -6,7 +8,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 const TextArea = Input.TextArea;
 
 const SkillEvolutionCreatePage: React.FC = () => {
@@ -162,160 +164,162 @@ const SkillEvolutionCreatePage: React.FC = () => {
   };
 
   return (
-    <div className='h-full overflow-auto p-24px max-w-880px'>
+    <AppPageShell data-testid='skill-evolution-create'>
       {messageContext}
-      <Button type='text' className='!px-0 mb-8px' onClick={() => navigate('/skill-evolution')}>
-        {t('agent.skillEvolution.create.back')}
-      </Button>
-      <Title heading={4} className='!mb-4px'>
-        {t('agent.skillEvolution.page.distill')}
-      </Title>
-      <Text type='secondary' className='block mb-16px'>
-        {t('agent.skillEvolution.create.intro')}
-      </Text>
+      <div className='flex flex-col gap-16px'>
+        <SettingsPageHeader
+          sticky={false}
+          data-testid='skill-evolution-create-header'
+          onBack={() => navigate('/skill-evolution')}
+          backLabel={t('agent.skillEvolution.create.back')}
+          backTestId='skill-evolution-create-back'
+          title={t('agent.skillEvolution.page.distill')}
+          description={t('agent.skillEvolution.create.intro')}
+        />
 
-      <div className='flex flex-col gap-12px'>
-        <div>
-          <Text className='text-12px'>{t('agent.skillEvolution.create.pickConversation')}</Text>
-          <Select
-            className='mt-4px w-full'
-            allowClear
-            showSearch
-            placeholder={t('agent.skillEvolution.create.pickPlaceholder')}
-            options={conversationOptions}
-            value={conversationId || undefined}
-            onChange={(v) => setConversationId((v as string) ?? '')}
-          />
-          {!conversationOptions.length ? (
-            <Text type='secondary' className='text-12px mt-4px block'>
-              {t('agent.skillEvolution.create.pasteHint')}
-            </Text>
-          ) : null}
-          <Input
-            className='mt-8px'
-            value={conversationId}
-            onChange={setConversationId}
-            placeholder={t('agent.skillEvolution.create.pastePlaceholder')}
-          />
-        </div>
-
-        {overview ? (
-          <div className='rounded-8px border border-[var(--color-border-2)] p-12px bg-[var(--color-fill-1)]'>
-            <Text className='text-12px font-medium'>{t('agent.skillEvolution.create.overview')}</Text>
-            <Text type='secondary' className='text-12px block mt-4px'>
-              {overview.conversation_name ? `${overview.conversation_name} · ` : ''}
-              {t('agent.skillEvolution.create.overviewLine', {
-                turns: overview.turns,
-                steps: overview.steps,
-                tools: overview.tools,
-                errors: overview.errors,
-              })}
-              {overview.record_count
-                ? t('agent.skillEvolution.create.recordsSuffix', { count: overview.record_count })
-                : ''}
-            </Text>
-            {modelUsed ? (
-              <Text type='secondary' className='text-12px block mt-4px'>
-                {t('agent.skillEvolution.create.lastModel', { model: modelUsed })}
+        <div className='w-full max-w-880px flex flex-col gap-12px'>
+          <div>
+            <Text className='text-12px'>{t('agent.skillEvolution.create.pickConversation')}</Text>
+            <Select
+              className='mt-4px w-full'
+              allowClear
+              showSearch
+              placeholder={t('agent.skillEvolution.create.pickPlaceholder')}
+              options={conversationOptions}
+              value={conversationId || undefined}
+              onChange={(v) => setConversationId((v as string) ?? '')}
+            />
+            {!conversationOptions.length ? (
+              <Text type='secondary' className='text-12px mt-4px block'>
+                {t('agent.skillEvolution.create.pasteHint')}
               </Text>
             ) : null}
-          </div>
-        ) : null}
-
-        <div className='flex gap-8px flex-wrap'>
-          <Button
-            type='primary'
-            loading={evolving}
-            disabled={!conversationId.trim()}
-            onClick={() => void handleEvolve()}
-          >
-            {t('agent.skillEvolution.create.evolve')}
-          </Button>
-          <Text type='secondary' className='text-12px self-center'>
-            {t('agent.skillEvolution.create.evolveHint')}
-          </Text>
-        </div>
-
-        <div>
-          <Text className='text-12px'>{t('agent.skillEvolution.create.titleLabel')}</Text>
-          <Input
-            className='mt-4px'
-            value={title}
-            onChange={setTitle}
-            placeholder={t('agent.skillEvolution.create.titlePlaceholder')}
-          />
-        </div>
-        <div>
-          <Text className='text-12px'>{t('agent.skillEvolution.create.assistantLabel')}</Text>
-          <Input
-            className='mt-4px'
-            value={assistantId}
-            onChange={setAssistantId}
-            placeholder={t('agent.skillEvolution.create.assistantPlaceholder')}
-          />
-        </div>
-        <div>
-          <Text className='text-12px'>{t('agent.skillEvolution.create.visibilityLabel')}</Text>
-          <Select
-            className='mt-4px w-full'
-            value={visibility}
-            onChange={(v) => setVisibility(v as ExperienceVisibility)}
-            options={[
-              { value: 'private', label: t('agent.skillEvolution.create.visibilityPrivate') },
-              { value: 'team', label: t('agent.skillEvolution.create.visibilityTeam') },
-              { value: 'owner_editors', label: t('agent.skillEvolution.visibility.owner_editors') },
-            ]}
-          />
-        </div>
-        {visibility === 'team' ? (
-          <div>
-            <Text className='text-12px'>{t('agent.skillEvolution.create.teamId')}</Text>
             <Input
-              className='mt-4px'
-              value={teamId}
-              onChange={setTeamId}
-              placeholder={t('agent.skillEvolution.create.teamIdPlaceholder')}
+              className='mt-8px'
+              value={conversationId}
+              onChange={setConversationId}
+              placeholder={t('agent.skillEvolution.create.pastePlaceholder')}
             />
           </div>
-        ) : null}
-        <div>
-          <Text className='text-12px'>{t('agent.skillEvolution.create.skillKey')}</Text>
-          <Input className='mt-4px' value={skillKey} onChange={setSkillKey} placeholder='workmate-weekly-report' />
-        </div>
-        <div>
-          <Text className='text-12px'>{t('agent.skillEvolution.create.summaryLabel')}</Text>
-          <TextArea
-            className='mt-4px'
-            value={summary}
-            onChange={setSummary}
-            placeholder={t('agent.skillEvolution.create.summaryPlaceholder')}
-            autoSize={{ minRows: 4, maxRows: 10 }}
-          />
-        </div>
-        <div>
-          <Text className='text-12px'>{t('agent.skillEvolution.create.draftLabel')}</Text>
-          <TextArea
-            className='mt-4px font-mono text-12px'
-            value={draftMd}
-            onChange={setDraftMd}
-            placeholder={t('agent.skillEvolution.create.draftPlaceholder')}
-            autoSize={{ minRows: 6, maxRows: 16 }}
-          />
-        </div>
-        <label className='flex items-center gap-8px text-13px'>
-          <input type='checkbox' checked={submitNow} onChange={(e) => setSubmitNow(e.target.checked)} />
-          {t('agent.skillEvolution.create.submitNow')}
-        </label>
-        <div className='flex gap-8px'>
-          <Button type='outline' loading={busy} onClick={() => void handleCreate()}>
-            {t('agent.skillEvolution.create.create')}
-          </Button>
-          <Button disabled={busy || evolving} onClick={() => navigate('/skill-evolution')}>
-            {t('agent.skillEvolution.create.cancel')}
-          </Button>
+
+          {overview ? (
+            <div className='rounded-8px border border-[var(--color-border-2)] p-12px bg-[var(--color-fill-1)]'>
+              <Text className='text-12px font-medium'>{t('agent.skillEvolution.create.overview')}</Text>
+              <Text type='secondary' className='text-12px block mt-4px'>
+                {overview.conversation_name ? `${overview.conversation_name} · ` : ''}
+                {t('agent.skillEvolution.create.overviewLine', {
+                  turns: overview.turns,
+                  steps: overview.steps,
+                  tools: overview.tools,
+                  errors: overview.errors,
+                })}
+                {overview.record_count
+                  ? t('agent.skillEvolution.create.recordsSuffix', { count: overview.record_count })
+                  : ''}
+              </Text>
+              {modelUsed ? (
+                <Text type='secondary' className='text-12px block mt-4px'>
+                  {t('agent.skillEvolution.create.lastModel', { model: modelUsed })}
+                </Text>
+              ) : null}
+            </div>
+          ) : null}
+
+          <div className='flex gap-8px flex-wrap'>
+            <Button
+              type='primary'
+              loading={evolving}
+              disabled={!conversationId.trim()}
+              onClick={() => void handleEvolve()}
+            >
+              {t('agent.skillEvolution.create.evolve')}
+            </Button>
+            <Text type='secondary' className='text-12px self-center'>
+              {t('agent.skillEvolution.create.evolveHint')}
+            </Text>
+          </div>
+
+          <div>
+            <Text className='text-12px'>{t('agent.skillEvolution.create.titleLabel')}</Text>
+            <Input
+              className='mt-4px'
+              value={title}
+              onChange={setTitle}
+              placeholder={t('agent.skillEvolution.create.titlePlaceholder')}
+            />
+          </div>
+          <div>
+            <Text className='text-12px'>{t('agent.skillEvolution.create.assistantLabel')}</Text>
+            <Input
+              className='mt-4px'
+              value={assistantId}
+              onChange={setAssistantId}
+              placeholder={t('agent.skillEvolution.create.assistantPlaceholder')}
+            />
+          </div>
+          <div>
+            <Text className='text-12px'>{t('agent.skillEvolution.create.visibilityLabel')}</Text>
+            <Select
+              className='mt-4px w-full'
+              value={visibility}
+              onChange={(v) => setVisibility(v as ExperienceVisibility)}
+              options={[
+                { value: 'private', label: t('agent.skillEvolution.create.visibilityPrivate') },
+                { value: 'team', label: t('agent.skillEvolution.create.visibilityTeam') },
+                { value: 'owner_editors', label: t('agent.skillEvolution.visibility.owner_editors') },
+              ]}
+            />
+          </div>
+          {visibility === 'team' ? (
+            <div>
+              <Text className='text-12px'>{t('agent.skillEvolution.create.teamId')}</Text>
+              <Input
+                className='mt-4px'
+                value={teamId}
+                onChange={setTeamId}
+                placeholder={t('agent.skillEvolution.create.teamIdPlaceholder')}
+              />
+            </div>
+          ) : null}
+          <div>
+            <Text className='text-12px'>{t('agent.skillEvolution.create.skillKey')}</Text>
+            <Input className='mt-4px' value={skillKey} onChange={setSkillKey} placeholder='workmate-weekly-report' />
+          </div>
+          <div>
+            <Text className='text-12px'>{t('agent.skillEvolution.create.summaryLabel')}</Text>
+            <TextArea
+              className='mt-4px'
+              value={summary}
+              onChange={setSummary}
+              placeholder={t('agent.skillEvolution.create.summaryPlaceholder')}
+              autoSize={{ minRows: 4, maxRows: 10 }}
+            />
+          </div>
+          <div>
+            <Text className='text-12px'>{t('agent.skillEvolution.create.draftLabel')}</Text>
+            <TextArea
+              className='mt-4px font-mono text-12px'
+              value={draftMd}
+              onChange={setDraftMd}
+              placeholder={t('agent.skillEvolution.create.draftPlaceholder')}
+              autoSize={{ minRows: 6, maxRows: 16 }}
+            />
+          </div>
+          <label className='flex items-center gap-8px text-13px'>
+            <input type='checkbox' checked={submitNow} onChange={(e) => setSubmitNow(e.target.checked)} />
+            {t('agent.skillEvolution.create.submitNow')}
+          </label>
+          <div className='flex gap-8px'>
+            <Button type='outline' loading={busy} onClick={() => void handleCreate()}>
+              {t('agent.skillEvolution.create.create')}
+            </Button>
+            <Button disabled={busy || evolving} onClick={() => navigate('/skill-evolution')}>
+              {t('agent.skillEvolution.create.cancel')}
+            </Button>
+          </div>
         </div>
       </div>
-    </div>
+    </AppPageShell>
   );
 };
 

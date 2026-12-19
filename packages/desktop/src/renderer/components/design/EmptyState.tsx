@@ -45,8 +45,8 @@ const EmptyState: React.FC<EmptyStateProps> = ({
     <div
       data-testid={testId ?? 'wm-empty-state'}
       className={[
-        'flex flex-col items-center justify-center text-center',
-        compact ? 'gap-6px py-24px px-16px' : 'gap-8px py-48px px-24px',
+        'flex flex-col items-center justify-center text-center w-full min-w-0',
+        compact ? 'gap-6px py-24px px-8px' : 'gap-8px py-48px px-24px',
         className,
       ]
         .filter(Boolean)
@@ -62,10 +62,25 @@ const EmptyState: React.FC<EmptyStateProps> = ({
           <WmIcon icon={icon} size={compact ? 16 : 20} />
         </span>
       )}
-      <div className={compact ? 'text-13px font-medium text-t-primary' : 'text-16px font-medium text-t-primary'}>
+      <div
+        className={
+          compact
+            ? 'text-13px font-medium text-t-primary break-words max-w-full'
+            : 'text-16px font-medium text-t-primary break-words'
+        }
+      >
         {title}
       </div>
-      {description && <div className='max-w-360px text-13px leading-20px text-t-secondary'>{description}</div>}
+      {description && (
+        <div
+          className={[
+            compact ? 'max-w-full' : 'max-w-360px',
+            'w-full text-13px leading-20px text-t-secondary break-words',
+          ].join(' ')}
+        >
+          {description}
+        </div>
+      )}
       {action && (
         <div className={compact ? 'mt-4px' : 'mt-8px'}>
           {isAction(action) ? (

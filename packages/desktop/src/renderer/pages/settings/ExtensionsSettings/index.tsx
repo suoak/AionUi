@@ -30,6 +30,7 @@ import {
   type PermissionsView,
 } from './extensionsModel';
 import { rejectHiddenBuiltinExtensions } from '@/renderer/hooks/system/hiddenBuiltinExtensions';
+import { useExtI18n } from '@/renderer/hooks/system/useExtI18n';
 
 const RISK_COLOR: Record<string, string> = { safe: 'green', moderate: 'orange', dangerous: 'red' };
 
@@ -43,9 +44,11 @@ const ExtensionCard: React.FC<{
   onToggle: (ext: IExtensionInfo, next: boolean) => void;
 }> = ({ ext, counts, busy, error, onToggle }) => {
   const { t } = useTranslation();
+  const { resolveExtDisplayName, resolveExtDescription } = useExtI18n();
   const [open, setOpen] = useState(false);
   const [perm, setPerm] = useState<PermissionsState>({ loading: false });
-  const name = ext.display_name || ext.name;
+  const name = resolveExtDisplayName(ext.name, ext.display_name || ext.name);
+  const description = resolveExtDescription(ext.name, ext.description);
 
   const loadPermissions = useCallback(async () => {
     setPerm({ loading: true });
@@ -78,21 +81,28 @@ const ExtensionCard: React.FC<{
             <Tag size='small' bordered>
               <bdi>{t('settings.extensionsPage.version', { version: ext.version })}</bdi>
             </Tag>
-            <Tag size='small' color='arcoblue' data-testid='extension-source'>
-              {isKnownSource(ext.source)
-                ? t(`settings.extensionsPage.source.${ext.source}`)
-                : t('settings.extensionsPage.source.other', { source: ext.source })}
-            </Tag>
+            {ext.source !== 'builtin' ? (
+              <Tag size='small' color='arcoblue' data-testid='extension-source'>
+                {isKnownSource(ext.source)
+                  ? t(`settings.extensionsPage.source.${ext.source}`)
+                  : t('settings.extensionsPage.source.other', { source: ext.source })}
+              </Tag>
+            ) : null}
             {perm.view?.riskLevel ? (
               <Tag size='small' color={RISK_COLOR[perm.view.riskLevel]} data-testid='extension-risk'>
                 {t(`settings.extensionsPage.risk.${perm.view.riskLevel}`)}
               </Tag>
             ) : null}
           </div>
-          <div className='mt-2px text-12px text-t-tertiary font-mono truncate' dir='ltr'>
-            {ext.name}
-          </div>
-          {ext.description ? <div className='mt-6px text-13px text-t-secondary'>{ext.description}</div> : null}
+          {description ? (
+            <div className='mt-6px text-13px text-t-secondary' title={ext.name} data-testid='extension-description'>
+              {description}
+            </div>
+          ) : (
+            <div className='mt-2px text-12px text-t-tertiary truncate' title={ext.name} dir='ltr'>
+              {ext.name}
+            </div>
+          )}
         </div>
         <Switch
           checked={ext.enabled}
@@ -103,15 +113,15 @@ const ExtensionCard: React.FC<{
         />
       </div>
 
-      <div className='text-12px text-t-secondary' data-testid='extension-contributions'>
-        {!ext.enabled
-          ? t('settings.extensionsPage.contributions.hiddenWhileOff')
-          : listed.length === 0
-            ? t('settings.extensionsPage.contributions.none')
+      {!ext.enabled || listed.length > 0 ? (
+        <div className='text-12px text-t-secondary' data-testid='extension-contributions'>
+          {!ext.enabled
+            ? t('settings.extensionsPage.contributions.hiddenWhileOff')
             : listed
                 .map((kind) => t(`settings.extensionsPage.contributions.${kind}`, { count: counts?.[kind] ?? 0 }))
                 .join(t('settings.extensionsPage.contributions.separator'))}
-      </div>
+        </div>
+      ) : null}
 
       {error ? (
         <Alert
@@ -130,7 +140,13 @@ const ExtensionCard: React.FC<{
       ) : null}
 
       <div>
-        <Button size='mini' type='text' onClick={togglePermissions} data-testid='extension-permissions-toggle'>
+        <Button
+          size='mini'
+          type='text'
+          className='!text-t-secondary hover:!text-t-primary'
+          onClick={togglePermissions}
+          data-testid='extension-permissions-toggle'
+        >
           {open ? t('settings.extensionsPage.permissions.hide') : t('settings.extensionsPage.permissions.show')}
         </Button>
         {open ? (

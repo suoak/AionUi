@@ -404,6 +404,21 @@ describe('TaskDetailPage', () => {
     });
     expect(removeJobInvokeMock).not.toHaveBeenCalled();
   });
+
+  it('uses the shared detail-page header with a back control that returns to Scheduled', async () => {
+    render(
+      <MemoryRouter initialEntries={['/scheduled/job-1']}>
+        <Routes>
+          <Route path='/scheduled/:job_id' element={<TaskDetailPage />} />
+        </Routes>
+      </MemoryRouter>
+    );
+    const header = await screen.findByTestId('task-detail-header');
+    expect(header.querySelector('h1')).toBeTruthy();
+    expect(await screen.findByText('cron.detail.runNow')).toBeTruthy();
+    fireEvent.click(screen.getByTestId('task-detail-back'));
+    expect(navigateMock).toHaveBeenCalledWith('/scheduled');
+  });
 });
 
 function conversation(overrides?: Partial<TChatConversation>): TChatConversation {

@@ -23,12 +23,13 @@ import { resolveLocaleKey } from '@/common/utils';
 import { useTalkToButler } from '@/renderer/hooks/assistant/useTalkToButler';
 import AssistantAvatar from '@/renderer/pages/settings/AssistantSettings/AssistantAvatar';
 import { Button, Dropdown, Menu, Message, Spin, Typography } from '@arco-design/web-react';
-import { ApplicationOne, ArrowLeft, Close, MessageOne, NewLark, Permissions, Plus, Right } from '@icon-park/react';
+import { ApplicationOne, Close, MessageOne, NewLark, Permissions, Plus, Right } from '@icon-park/react';
 import React, { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import useSWR, { mutate as swrMutate } from 'swr';
 import SettingsPageWrapper from '../components/SettingsPageWrapper';
+import SettingsPageHeader from '../components/SettingsPageHeader';
 import SkillFileBrowser from './SkillFileBrowser';
 import SkillSourceSection from './SkillSourceSection';
 import { getAssistantsUsingSkill } from './SkillUsedByStack';
@@ -238,17 +239,14 @@ const SkillDetailPage: React.FC = () => {
   return (
     <SettingsPageWrapper>
       <div data-testid='skill-detail-page' className='flex flex-col gap-16px'>
-        <div className='flex items-center gap-10px'>
-          <Button
-            type='text'
-            icon={<ArrowLeft size={16} />}
-            onClick={goBack}
-            data-testid='btn-back-skill-detail'
-            className='!flex !items-center !gap-4px !rounded-8px !px-6px !text-t-primary'
-          >
-            {t('settings.skillsHub.detailBackToList', { defaultValue: 'All skills' })}
-          </Button>
-        </div>
+        <SettingsPageHeader
+          sticky={false}
+          data-testid='skill-detail-header'
+          onBack={goBack}
+          backLabel={t('settings.skillsHub.detailBackToList', { defaultValue: 'All skills' })}
+          backTestId='btn-back-skill-detail'
+          title={t('settings.skills', { defaultValue: 'Skill library' })}
+        />
 
         {loading ? (
           <div className='flex items-center justify-center py-64px'>
