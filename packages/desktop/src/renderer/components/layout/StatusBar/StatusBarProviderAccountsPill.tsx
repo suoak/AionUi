@@ -278,7 +278,12 @@ const StatusBarProviderAccountsPill: React.FC = () => {
         await load();
         const restart = readRestartRequirement(result);
         const text = restart.required
-          ? t('common.statusBar.providerAccounts.switchedRestart', { label: account.label })
+          ? restart.sessionCount !== null && restart.sessionCount > 0
+            ? t('common.statusBar.providerAccounts.switchedRestartCount', {
+                label: account.label,
+                count: restart.sessionCount,
+              })
+            : t('common.statusBar.providerAccounts.switchedRestart', { label: account.label })
           : t('common.statusBar.providerAccounts.switched', { label: account.label });
         if (mounted.current) setFeedback({ tone: 'success', text });
         if (restart.required) Message.warning(text);

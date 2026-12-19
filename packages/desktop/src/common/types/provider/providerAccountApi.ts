@@ -103,6 +103,12 @@ export interface ProviderGroupView {
   display_name: string;
   accounts: ProviderAccountView[];
   capabilities: ProviderCapabilitiesView;
+  /**
+   * Opt-in policy: when true, confirmed 100% quota exhaustion on the active account
+   * fails new sessions over to the next healthy logged-in account (Core #337).
+   * Omitted by older Core builds, in which case the UI hides the policy toggle.
+   */
+  auto_switch_on_quota_exhausted?: boolean;
 }
 
 export interface ProviderAccountsListResponse {
@@ -122,6 +128,31 @@ export interface CreateProviderAccountRequest {
 
 export interface UpdateProviderAccountRequest {
   label: string;
+}
+
+/** Request for `PATCH /api/provider-accounts/providers/{provider}/policy`. */
+export interface UpdateProviderAccountPolicyRequest {
+  auto_switch_on_quota_exhausted: boolean;
+}
+
+/** Response for `PATCH /api/provider-accounts/providers/{provider}/policy`. */
+export interface ProviderAccountPolicyView {
+  provider: string;
+  auto_switch_on_quota_exhausted: boolean;
+  updated_at?: number;
+}
+
+/**
+ * Response for `POST /api/provider-accounts/{id}/activate` (Core #337).
+ *
+ * Core flattens `ProviderAccountView` into the response, so existing clients keep
+ * reading account fields directly, while newer clients can inspect the running
+ * sessions on that backend that must be restarted to pick up the switched account.
+ * Older Core builds omit the restart fields.
+ */
+export interface ActivateProviderAccountResponse extends ProviderAccountView {
+  restart_required_session_ids?: string[];
+  restart_required_session_count?: number;
 }
 
 export interface DeleteProviderAccountParams {

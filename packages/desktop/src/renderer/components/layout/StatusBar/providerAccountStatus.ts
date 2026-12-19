@@ -72,6 +72,16 @@ export function summarizeForPill(data: ProviderAccountsListResponse | null): Pil
 export function readRestartRequirement(result: unknown): { required: boolean; sessionCount: number | null } {
   if (!result || typeof result !== 'object') return { required: false, sessionCount: null };
   const obj = result as Record<string, unknown>;
+  // Core #337: flattened account plus restart_required_session_ids / restart_required_session_count.
+  const coreCount = obj.restart_required_session_count;
+  if (typeof coreCount === 'number' && Number.isFinite(coreCount)) {
+    const count = Math.max(0, Math.floor(coreCount));
+    return { required: count > 0, sessionCount: count };
+  }
+  const coreIds = obj.restart_required_session_ids;
+  if (Array.isArray(coreIds)) {
+    return { required: coreIds.length > 0, sessionCount: coreIds.length };
+  }
   const flags = [obj.restart_required, obj.requires_restart, obj.restartRequired];
   const lists = [obj.sessions_requiring_restart, obj.restart_required_sessions, obj.affected_sessions];
   for (const list of lists) {

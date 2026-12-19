@@ -416,7 +416,8 @@
       "switched": "Switched to \"{{label}}\" (applies to new sessions)",
       "switchedRestart": "Switched to \"{{label}}\". Running sessions must be restarted to use it.",
       "switchFailed": "Failed to switch account",
-      "refreshFailed": "Some quotas could not be refreshed"
+      "refreshFailed": "Some quotas could not be refreshed",
+      "switchedRestartCount": "Switched to \"{{label}}\". {{count}} running session(s) must be restarted to use it."
     }
   },
   "newMenu": {

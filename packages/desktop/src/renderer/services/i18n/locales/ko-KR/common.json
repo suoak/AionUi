@@ -416,7 +416,8 @@
       "switched": "\"{{label}}\"(으)로 전환했습니다(새 세션에 적용)",
       "switchedRestart": "\"{{label}}\"(으)로 전환했습니다. 실행 중인 세션에서 사용하려면 다시 시작해야 합니다.",
       "switchFailed": "계정 전환 실패",
-      "refreshFailed": "일부 할당량을 새로 고치지 못했습니다"
+      "refreshFailed": "일부 할당량을 새로 고치지 못했습니다",
+      "switchedRestartCount": "\"{{label}}\"(으)로 전환했습니다. 실행 중인 세션 {{count}}개를 다시 시작해야 이를 사용합니다."
     }
   },
   "newMenu": {

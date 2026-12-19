@@ -17,6 +17,8 @@ import type {
   TestProviderAccountResponse,
 } from '@/common/types/provider/providerAccountApi';
 import AccountRow from './AccountRow';
+import ProviderFailoverToggle from './ProviderFailoverToggle';
+import { supportsQuotaAutoFailover } from './providerFailoverHelpers';
 import type { AccountBusyAction } from './useProviderAccounts';
 import { getProviderVisual } from './providerAccountHelpers';
 
@@ -34,6 +36,10 @@ export interface ProviderGroupCardProps {
   onLogout: (account: ProviderAccountView) => void;
   onRename: (account: ProviderAccountView) => void;
   onDelete: (account: ProviderAccountView) => void;
+  policyBusy?: boolean;
+  /** Hide the failover toggle when Core reported the policy endpoint as unsupported. */
+  policyUnsupported?: boolean;
+  onFailoverPolicyChange?: (group: ProviderGroupView, enabled: boolean) => void;
 }
 
 const MODE_LABEL_KEY: Record<ProviderMultiAccountMode, string> = {
@@ -56,6 +62,9 @@ const ProviderGroupCard: React.FC<ProviderGroupCardProps> = ({
   onLogout,
   onRename,
   onDelete,
+  policyBusy = false,
+  policyUnsupported = false,
+  onFailoverPolicyChange,
 }) => {
   const { t } = useTranslation();
   const [collapsed, setCollapsed] = useState(false);
@@ -63,6 +72,7 @@ const ProviderGroupCard: React.FC<ProviderGroupCardProps> = ({
   const visual = getProviderVisual(group.provider);
   const canAddAny = group.capabilities.can_add_managed || group.capabilities.can_add_api_key;
   const activeAccount = group.accounts.find((a) => a.is_active);
+  const showFailoverPolicy = Boolean(onFailoverPolicyChange) && !policyUnsupported && supportsQuotaAutoFailover(group);
 
   return (
     <section
@@ -121,6 +131,9 @@ const ProviderGroupCard: React.FC<ProviderGroupCardProps> = ({
 
       {!collapsed ? (
         <div className='flex flex-col gap-10px p-12px'>
+          {showFailoverPolicy && onFailoverPolicyChange ? (
+            <ProviderFailoverToggle group={group} busy={policyBusy} onChange={onFailoverPolicyChange} />
+          ) : null}
           {group.accounts.length === 0 ? (
             <div className='rounded-8px border border-dashed border-border-2 px-14px py-16px text-center text-13px text-t-secondary'>
               {t('settings.providerAccounts.emptyGroup')}

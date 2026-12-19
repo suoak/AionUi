@@ -416,7 +416,8 @@
       "switched": "已切换到“{{label}}”（对新会话生效）",
       "switchedRestart": "已切换到“{{label}}”。运行中的会话需要重启后才会使用它。",
       "switchFailed": "切换账号失败",
-      "refreshFailed": "部分额度刷新失败"
+      "refreshFailed": "部分额度刷新失败",
+      "switchedRestartCount": "已切换到“{{label}}”。有 {{count}} 个正在运行的会话需要重启后才会使用它。"
     }
   },
   "newMenu": {

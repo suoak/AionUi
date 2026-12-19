@@ -416,7 +416,8 @@
       "switched": "Se cambió a \"{{label}}\" (se aplica a sesiones nuevas)",
       "switchedRestart": "Se cambió a \"{{label}}\". Las sesiones en curso deben reiniciarse para usarla.",
       "switchFailed": "No se pudo cambiar la cuenta",
-      "refreshFailed": "No se pudieron actualizar algunas cuotas"
+      "refreshFailed": "No se pudieron actualizar algunas cuotas",
+      "switchedRestartCount": "Se cambió a «{{label}}». {{count}} sesión(es) en ejecución deben reiniciarse para usarla."
     }
   },
   "newMenu": {

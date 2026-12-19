@@ -1731,7 +1731,8 @@
     },
     "notices": {
       "newSessionsOnly": "Das Wechseln des aktiven Kontos gilt nur für neu gestartete Sitzungen; laufende Sitzungen behalten ihre bisherigen Anmeldedaten.",
-      "claudeCcSwitch": "Claude: Ein ausgewähltes verwaltetes Konto hat Vorrang vor cc-switch; „Systemstandard“ behält die bestehende cc-switch-Konfiguration bei."
+      "claudeCcSwitch": "Claude: Ein ausgewähltes verwaltetes Konto hat Vorrang vor cc-switch; „Systemstandard“ behält die bestehende cc-switch-Konfiguration bei.",
+      "restartRequiredSessions": "„{{label}}“ ist jetzt für neue Sitzungen aktiv, aber {{count}} laufende Sitzung(en) dieses Backends verwenden weiterhin das vorherige Konto. Starten Sie sie neu, um das gewechselte Konto zu übernehmen."
     },
     "loginSession": {
       "title": "Schließen Sie die offizielle Anmeldung mit den folgenden Angaben ab",
@@ -1781,9 +1782,18 @@
       "created": "Konto „{{label}}“ erstellt",
       "renamed": "Konto umbenannt",
       "deleted": "Konto gelöscht",
-      "actionFailed": "Aktion fehlgeschlagen, bitte erneut versuchen"
+      "actionFailed": "Aktion fehlgeschlagen, bitte erneut versuchen",
+      "activatedRestartRequired": "Neue Sitzungen wurden auf „{{label}}“ umgestellt. {{count}} laufende Sitzung(en) dieses Backends müssen neu gestartet werden, um das gewechselte Konto zu verwenden."
     },
     "searchKeywords": "konto anbieter",
-    "latencyValue": "{{value}} Millisekunden"
+    "latencyValue": "{{value}} Millisekunden",
+    "failover": {
+      "label": "Automatisch wechseln, wenn das Kontingent 100 % erreicht",
+      "description": "Wenn aktiviert, wechseln neue Sitzungen zum nächsten fehlerfreien, angemeldeten Konto dieses Anbieters, sobald bestätigt ist, dass das Kontingent des aktiven Kontos zu 100 % ausgeschöpft ist. Laufende Sitzungen sind nicht betroffen.",
+      "enabled": "Automatischer Kontingentwechsel für {{provider}} aktiviert",
+      "disabled": "Automatischer Kontingentwechsel für {{provider}} deaktiviert",
+      "updateFailed": "Einstellung für den automatischen Kontingentwechsel konnte nicht aktualisiert werden",
+      "unsupported": "Diese Backend-Version unterstützt keine Einstellungen für den automatischen Kontingentwechsel."
+    }
   }
 }
