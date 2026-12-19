@@ -103,7 +103,7 @@ describe('classic palette tertiary text', () => {
 });
 
 describe('built-in theme list', () => {
-  it('makes Ember / Dusk the default ids and keeps the classic pair and seven decorative presets', async () => {
+  it('lists the classic pair (the default) first, keeps Ember / Dusk selectable, and seven decorative presets', async () => {
     const { BUILTIN_THEMES, DECORATIVE_THEME_IDS, PRIMARY_BUILTIN_THEME_IDS } =
       await import('@renderer/theme/builtinThemes');
     const byId = new Map(BUILTIN_THEMES.map((t) => [t.id, t]));
@@ -115,6 +115,12 @@ describe('built-in theme list', () => {
     expect(byId.get(CLASSIC_LIGHT_THEME_ID)?.css).toBeUndefined();
     expect(byId.get(CLASSIC_DARK_THEME_ID)?.appearance).toBe('dark');
     expect(PRIMARY_BUILTIN_THEME_IDS.size).toBe(4);
+    expect(BUILTIN_THEMES.slice(0, 4).map((t) => t.id)).toEqual([
+      CLASSIC_LIGHT_THEME_ID,
+      CLASSIC_DARK_THEME_ID,
+      LIGHT_THEME_ID,
+      DARK_THEME_ID,
+    ]);
     expect(DECORATIVE_THEME_IDS.size).toBe(7);
     for (const id of PRIMARY_BUILTIN_THEME_IDS) expect(DECORATIVE_THEME_IDS.has(id)).toBe(false);
   });
