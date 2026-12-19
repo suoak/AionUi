@@ -35,7 +35,6 @@ export const LOCALE_COGNATES: Record<string, readonly string[]> = {
     'common.commandPalette.commands.governance',
     'common.commandPalette.groups.navigation',
     'common.extensionReasonCodes.supportCode',
-    'common.primaryNav.skills',
     'common.status',
     'common.statusBar.hostRemote',
     'conversation.agentError.ownership.aionui',

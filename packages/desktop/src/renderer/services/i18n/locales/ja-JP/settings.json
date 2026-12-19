@@ -1675,5 +1675,115 @@
   "appBadgeEnabledDesc": "Dock やランチャーのアイコンに件数を表示します：承認待ち、ブロック中のタスク、確認待ちの会話。",
   "unifiedComposer": "新しい入力欄（プレビュー）",
   "unifiedComposerDesc": "すべてのエージェントで共通の入力欄：モデル・推論レベル・権限を1つのボタンで変更、実行中はキュー追加か今すぐ送信、欄の下に実行場所を表示。チーム会話とスマートフォンは現在の入力欄のままです。",
-  "extensionTag": "拡張機能"
+  "extensionTag": "拡張機能",
+  "providerAccounts": {
+    "navLabel": "AI プロバイダーのアカウント",
+    "title": "AI プロバイダーのアカウント",
+    "description": "ChatGPT/Codex、Claude、Grok、Antigravity などの AI プロバイダーについて、CLI のサブスクリプションログインと API キーのアカウントを一元管理します。",
+    "manageAllLink": "すべての AI プロバイダーアカウントを管理",
+    "activeBadge": "使用中",
+    "activeSummary": "使用中：{{label}}",
+    "accountCount": "{{count}} 件のアカウント",
+    "planLabel": "プラン",
+    "modelsCount": "{{count}} 個のモデル",
+    "emptyGroup": "このプロバイダーにはまだアカウントがありません。",
+    "emptyState": "利用可能な AI プロバイダーのアカウントグループが見つかりません。",
+    "copied": "{{item}}をコピーしました",
+    "copyFailed": "コピーに失敗しました。手動でコピーしてください",
+    "kind": {
+      "cliSystem": "システム既定",
+      "cliManaged": "サブスクリプションログイン",
+      "apiKey": "API キー"
+    },
+    "authState": {
+      "signedIn": "ログイン済み",
+      "signedOut": "未ログイン",
+      "authenticating": "ログイン中",
+      "configured": "設定済み",
+      "cliNotInstalled": "CLI 未インストール",
+      "unknown": "不明",
+      "error": "エラー"
+    },
+    "mode": {
+      "isolatedHome": "アカウントごとに分離",
+      "singleMachine": "端末ごとに単一ログイン",
+      "multipleKeys": "複数の API キー"
+    },
+    "quota": {
+      "defaultWindow": "利用枠",
+      "resetsAt": "{{time}} にリセット",
+      "creditsLabel": "クレジット",
+      "unlimited": "無制限",
+      "unavailable": "利用枠は取得できません"
+    },
+    "actions": {
+      "refreshAll": "すべて更新",
+      "addAccount": "アカウントを追加",
+      "setActive": "使用中にする",
+      "refresh": "更新",
+      "test": "接続テスト",
+      "login": "ログイン",
+      "cancelLogin": "ログインをキャンセル",
+      "logout": "ログアウト",
+      "rename": "名前を変更",
+      "delete": "削除",
+      "more": "その他の操作"
+    },
+    "notices": {
+      "newSessionsOnly": "使用中のアカウントの切り替えは、新しく開始するセッションにのみ適用されます。実行中のセッションは既存の認証情報を使い続けます。",
+      "claudeCcSwitch": "Claude：管理対象アカウントを選ぶと cc-switch より優先されます。「システム既定」を選ぶと cc-switch の設定がそのまま使われます。"
+    },
+    "loginSession": {
+      "title": "以下の情報で公式ログインを完了してください",
+      "authUrlLabel": "認証リンク",
+      "deviceCodeLabel": "デバイスコード"
+    },
+    "testResult": {
+      "ok": "接続成功",
+      "failed": "接続失敗"
+    },
+    "addModal": {
+      "title": "{{provider}} のアカウントを追加",
+      "typeLabel": "アカウントの種類",
+      "labelField": "アカウント名",
+      "labelPlaceholder": "例：業務用アカウント、個人用 Plus",
+      "labelRequired": "アカウント名を入力してください",
+      "managedHint": "このアカウント用に CLI ログイン情報を保存する独立した分離ディレクトリを作成し、端末のシステム既定ログインは上書きしません。",
+      "startLoginAfterCreate": "作成後すぐに公式ログインを開始する",
+      "apiKeyField": "API キー",
+      "apiKeyPlaceholder": "API キーを入力してください（暗号化して保存され、画面にはマスクした値のみ表示されます）",
+      "apiKeyRequired": "API キーを入力してください",
+      "baseUrlField": "ベース URL",
+      "baseUrlRequired": "ベース URL を入力してください",
+      "modelsField": "モデル一覧（任意）",
+      "modelsPlaceholder": "複数のモデルはカンマまたは改行で区切ります。空欄の場合は後で自動取得します",
+      "submit": "アカウントを作成",
+      "createFailed": "アカウントの作成に失敗しました"
+    },
+    "renameModal": {
+      "title": "アカウント名を変更",
+      "failed": "アカウント名の変更に失敗しました"
+    },
+    "deleteModal": {
+      "title": "アカウントを削除",
+      "description": "アカウント「{{label}}」を削除しますか？この操作は元に戻せません。",
+      "alsoDeleteProvider": "基盤となるモデルプロバイダーの設定も削除する",
+      "failed": "アカウントの削除に失敗しました"
+    },
+    "messages": {
+      "activated": "「{{label}}」を使用中のアカウントに設定しました（新しいセッションに適用）",
+      "refreshed": "「{{label}}」の状態を更新しました",
+      "testOk": "「{{label}}」の接続テストに成功しました",
+      "testFailed": "接続テストに失敗しました",
+      "loginStarted": "「{{label}}」のログインを開始しました",
+      "loginCancelled": "ログインをキャンセルしました",
+      "loggedOut": "「{{label}}」からログアウトしました",
+      "created": "アカウント「{{label}}」を作成しました",
+      "renamed": "アカウント名を変更しました",
+      "deleted": "アカウントを削除しました",
+      "actionFailed": "操作に失敗しました。もう一度お試しください"
+    },
+    "searchKeywords": "アカウント 反重力",
+    "latencyValue": "{{value}} ミリ秒"
+  }
 }

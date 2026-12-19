@@ -459,7 +459,7 @@ const CssThemeSettings: React.FC = () => {
 
             // 如果删除的是当前激活主题，回退到 Light / If deleting active theme, fall back to Light
             if (activeThemeId === themeId) {
-              await selectTheme(LIGHT_THEME_ID);
+              await selectTheme(DEFAULT_THEME_ID);
             }
 
             setThemes(updatedThemes);

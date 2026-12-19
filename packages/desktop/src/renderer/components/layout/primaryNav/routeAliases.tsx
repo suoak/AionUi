@@ -25,7 +25,7 @@ export const IA_ROUTE_ALIASES: readonly { from: string; to: string }[] = [
   // Squad templates live as a section of the Agent library.
   { from: '/agent-center/squads', to: `${AGENT_LIBRARY_BASE}/squads` },
   { from: '/automations', to: '/scheduled' },
-  { from: '/skills', to: '/skill-evolution' },
+  { from: '/skills', to: '/settings/skills' },
   { from: '/skills/new', to: '/skill-evolution/new' },
 ];
 

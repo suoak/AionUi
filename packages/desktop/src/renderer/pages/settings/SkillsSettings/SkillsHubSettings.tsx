@@ -1066,6 +1066,17 @@ const SkillsHubSettings: React.FC<SkillsHubSettingsProps> = ({ withWrapper = tru
             <Button
               type='text'
               size='small'
+              data-testid='btn-open-skill-evolution'
+              className='!text-t-secondary hover:!text-t-primary !px-8px'
+              onClick={() => {
+                void navigate('/skill-evolution');
+              }}
+            >
+              {t('agent.skillEvolution.page.title', { defaultValue: 'Skill Evolution' })}
+            </Button>
+            <Button
+              type='text'
+              size='small'
               data-testid='btn-open-import-history'
               className='!text-t-secondary hover:!text-t-primary !px-8px'
               onClick={showImportHistory}

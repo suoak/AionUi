@@ -138,6 +138,6 @@ describe('Sider 3.0 IA navigation (agent center cut)', () => {
     fireEvent.click(screen.getByTestId('sider-tasks'));
     fireEvent.click(screen.getByTestId('sider-skills'));
     fireEvent.click(screen.getByTestId('sider-automations'));
-    expect(mocks.navigate.mock.calls.map((c) => c[0])).toEqual(['/tasks', '/skills', '/automations']);
+    expect(mocks.navigate.mock.calls.map((c) => c[0])).toEqual(['/tasks', '/settings/skills', '/automations']);
   });
 });

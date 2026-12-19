@@ -32,7 +32,11 @@ export const SETTINGS_GROUPS: readonly SettingsGroup[] = [
     labelKey: 'settings.groups.general',
     tabs: ['appearance', 'system', 'notifications', 'shortcuts', 'pet'],
   },
-  { id: 'runtime', labelKey: 'settings.groups.runtime', tabs: ['model', 'agent', 'agent-library', 'tools', 'skills'] },
+  {
+    id: 'runtime',
+    labelKey: 'settings.groups.runtime',
+    tabs: ['model', 'provider-accounts', 'agent', 'agent-library', 'tools', 'skills'],
+  },
   { id: 'workspace', labelKey: 'settings.groups.workspace', tabs: ['webui', 'remote-host'] },
   { id: 'extensions', labelKey: 'settings.groups.extensions', tabs: ['extensions'] },
   { id: 'team', labelKey: 'settings.groups.team', tabs: ['usage', 'archived'] },
@@ -71,6 +75,19 @@ export const SETTINGS_TAB_KEYWORDS: Readonly<Record<string, readonly string[]>> 
   shortcuts: ['keyboard', 'shortcut', 'hotkey', 'keybinding', 'keys'],
   pet: ['desktop pet'],
   model: ['provider', 'api key', 'llm', 'openai', 'anthropic', 'gemini'],
+  'provider-accounts': [
+    'chatgpt',
+    'openai',
+    'codex',
+    'grok',
+    'xai',
+    'antigravity',
+    'agy',
+    'claude',
+    'anthropic',
+    'account',
+    'provider',
+  ],
   agent: ['acp', 'cli', 'claude', 'codex', 'preflight', 'runtime'],
   'agent-library': ['assistant', 'playbook', 'publish', 'identity', 'agent library'],
   tools: ['mcp', 'server', 'tool'],
@@ -148,13 +165,21 @@ const normalize = (value: string): string => value.normalize('NFKC').toLocaleLow
 export function filterSettingsNav<T extends { id: string; label: string }>(
   items: readonly ArrangedSettingsItem<T>[],
   query: string,
-  groupLabel: (group: SettingsGroupId) => string
+  groupLabel: (group: SettingsGroupId) => string,
+  /** Optional localized search words per tab id (e.g. from i18n). */
+  localizedKeywords?: (tabId: string) => readonly string[]
 ): ArrangedSettingsItem<T>[] {
   const terms = normalize(query).split(/\s+/).filter(Boolean);
   if (terms.length === 0) return [...items];
   return items.filter(({ item, group }) => {
     const haystack = normalize(
-      [item.label, item.id, groupLabel(group), ...(SETTINGS_TAB_KEYWORDS[item.id] ?? [])].join(' ')
+      [
+        item.label,
+        item.id,
+        groupLabel(group),
+        ...(SETTINGS_TAB_KEYWORDS[item.id] ?? []),
+        ...(localizedKeywords?.(item.id) ?? []),
+      ].join(' ')
     );
     return terms.every((term) => haystack.includes(term));
   });

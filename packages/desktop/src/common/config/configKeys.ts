@@ -27,6 +27,8 @@ export type ConfigKeyMap = {
   'theme.activeId': string;
   'theme.userThemes': Theme[];
   'theme.refreshNoticeShown': boolean | undefined;
+  /** The one-time move of the Ember / Dusk default selections to the classic default was done */
+  'theme.classicDefaultMigrated': boolean | undefined;
   /** 3.0 V6: the first-run guide (new users) or "What's new" (upgraders) was shown. */
   'onboarding.v3Shown': boolean | undefined;
   'workspace.pasteConfirm': boolean | undefined;
