@@ -258,6 +258,37 @@ describe('StatusBarProviderAccountsPill', () => {
     );
   });
 
+  it('reads Core #337 restart_required_session_count and reports the session count', async () => {
+    mocks.list.mockResolvedValue(fixture());
+    mocks.activate.mockResolvedValue({
+      ...fixture().groups[0].accounts[1],
+      restart_required_session_ids: ['conv-a', 'conv-b'],
+      restart_required_session_count: 2,
+    });
+    render(<StatusBarProviderAccountsPill />);
+    const popover = await openPopover();
+    fireEvent.click(within(popover).getByTestId('status-bar-provider-switch-oa-personal'));
+    await waitFor(() =>
+      expect(mocks.warning).toHaveBeenCalledWith('common.statusBar.providerAccounts.switchedRestartCount:Personal,2')
+    );
+  });
+
+  it('treats a Core #337 zero restart count as a normal switch', async () => {
+    mocks.list.mockResolvedValue(fixture());
+    mocks.activate.mockResolvedValue({
+      ...fixture().groups[0].accounts[1],
+      restart_required_session_ids: [],
+      restart_required_session_count: 0,
+    });
+    render(<StatusBarProviderAccountsPill />);
+    const popover = await openPopover();
+    fireEvent.click(within(popover).getByTestId('status-bar-provider-switch-oa-personal'));
+    await waitFor(() =>
+      expect(mocks.success).toHaveBeenCalledWith('common.statusBar.providerAccounts.switched:Personal')
+    );
+    expect(mocks.warning).not.toHaveBeenCalled();
+  });
+
   it('shows an honest error when activate fails', async () => {
     mocks.list.mockResolvedValue(fixture());
     mocks.activate.mockRejectedValue(Object.assign(new Error('switch rejected'), { status: 409 }));
@@ -356,5 +387,15 @@ describe('providerAccountStatus helpers', () => {
       sessionCount: 2,
     });
     expect(readRestartRequirement(null)).toEqual({ required: false, sessionCount: null });
+    expect(
+      readRestartRequirement({ id: 'x', restart_required_session_ids: ['c1', 'c2'], restart_required_session_count: 2 })
+    ).toEqual({ required: true, sessionCount: 2 });
+    expect(
+      readRestartRequirement({ id: 'x', restart_required_session_ids: [], restart_required_session_count: 0 })
+    ).toEqual({ required: false, sessionCount: 0 });
+    expect(readRestartRequirement({ id: 'x', restart_required_session_ids: ['c1'] })).toEqual({
+      required: true,
+      sessionCount: 1,
+    });
   });
 });

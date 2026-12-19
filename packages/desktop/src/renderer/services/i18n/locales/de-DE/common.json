@@ -416,7 +416,8 @@
       "switched": "Zu \"{{label}}\" gewechselt (gilt für neue Sitzungen)",
       "switchedRestart": "Zu \"{{label}}\" gewechselt. Laufende Sitzungen müssen neu gestartet werden, um es zu nutzen.",
       "switchFailed": "Konto konnte nicht gewechselt werden",
-      "refreshFailed": "Einige Kontingente konnten nicht aktualisiert werden"
+      "refreshFailed": "Einige Kontingente konnten nicht aktualisiert werden",
+      "switchedRestartCount": "Zu „{{label}}“ gewechselt. {{count}} laufende Sitzung(en) müssen neu gestartet werden, um es zu verwenden."
     }
   },
   "newMenu": {

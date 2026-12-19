@@ -1731,7 +1731,8 @@
     },
     "notices": {
       "newSessionsOnly": "Cambiar la cuenta activa solo se aplica a las sesiones que se inicien a partir de ahora; las sesiones en curso mantienen sus credenciales actuales.",
-      "claudeCcSwitch": "Claude: una cuenta gestionada seleccionada tiene prioridad sobre cc-switch; «Predeterminada del sistema» conserva la configuración de cc-switch existente."
+      "claudeCcSwitch": "Claude: una cuenta gestionada seleccionada tiene prioridad sobre cc-switch; «Predeterminada del sistema» conserva la configuración de cc-switch existente.",
+      "restartRequiredSessions": "«{{label}}» ya está activa para las sesiones nuevas, pero {{count}} sesión(es) en ejecución de este backend siguen usando la cuenta anterior. Reinícialas para aplicar la cuenta cambiada."
     },
     "loginSession": {
       "title": "Completa el inicio de sesión oficial con los datos siguientes",
@@ -1781,9 +1782,18 @@
       "created": "Cuenta «{{label}}» creada",
       "renamed": "Nombre de la cuenta cambiado",
       "deleted": "Cuenta eliminada",
-      "actionFailed": "La acción falló; inténtalo de nuevo"
+      "actionFailed": "La acción falló; inténtalo de nuevo",
+      "activatedRestartRequired": "Las sesiones nuevas usarán «{{label}}». {{count}} sesión(es) en ejecución de este backend deben reiniciarse para usar la cuenta cambiada."
     },
     "searchKeywords": "cuenta proveedor",
-    "latencyValue": "{{value}} milisegundos"
+    "latencyValue": "{{value}} milisegundos",
+    "failover": {
+      "label": "Cambiar automáticamente cuando la cuota llegue al 100 %",
+      "description": "Si está activado, las sesiones nuevas cambian a la siguiente cuenta sana con sesión iniciada de este proveedor cuando se confirma que la cuota de la cuenta activa está al 100 %. Las sesiones en ejecución no se ven afectadas.",
+      "enabled": "Cambio automático por cuota activado para {{provider}}",
+      "disabled": "Cambio automático por cuota desactivado para {{provider}}",
+      "updateFailed": "No se pudo actualizar el ajuste de cambio automático por cuota",
+      "unsupported": "Esta versión del backend no admite el ajuste de cambio automático por cuota."
+    }
   }
 }

@@ -1731,7 +1731,8 @@
     },
     "notices": {
       "newSessionsOnly": "Le changement de compte actif ne s’applique qu’aux sessions nouvellement démarrées ; les sessions en cours conservent leurs identifiants existants.",
-      "claudeCcSwitch": "Claude : un compte géré sélectionné est prioritaire sur cc-switch ; « Valeur par défaut du système » conserve la configuration cc-switch existante."
+      "claudeCcSwitch": "Claude : un compte géré sélectionné est prioritaire sur cc-switch ; « Valeur par défaut du système » conserve la configuration cc-switch existante.",
+      "restartRequiredSessions": "« {{label}} » est désormais actif pour les nouvelles sessions, mais {{count}} session(s) en cours sur ce backend utilisent toujours le compte précédent. Redémarrez-les pour appliquer le compte sélectionné."
     },
     "loginSession": {
       "title": "Terminez la connexion officielle avec les informations ci-dessous",
@@ -1781,9 +1782,18 @@
       "created": "Compte « {{label}} » créé",
       "renamed": "Compte renommé",
       "deleted": "Compte supprimé",
-      "actionFailed": "Échec de l’action, veuillez réessayer"
+      "actionFailed": "Échec de l’action, veuillez réessayer",
+      "activatedRestartRequired": "Les nouvelles sessions utilisent désormais « {{label}} ». {{count}} session(s) en cours sur ce backend doivent être redémarrées pour utiliser le compte sélectionné."
     },
     "searchKeywords": "compte fournisseur",
-    "latencyValue": "{{value}} millisecondes"
+    "latencyValue": "{{value}} millisecondes",
+    "failover": {
+      "label": "Basculer automatiquement lorsque le quota atteint 100 %",
+      "description": "Lorsque cette option est activée, les nouvelles sessions basculent vers le prochain compte sain et connecté de ce fournisseur si le quota du compte actif est confirmé à 100 %. Les sessions en cours ne sont pas affectées.",
+      "enabled": "Basculement automatique du quota activé pour {{provider}}",
+      "disabled": "Basculement automatique du quota désactivé pour {{provider}}",
+      "updateFailed": "Échec de la mise à jour du paramètre de basculement automatique du quota",
+      "unsupported": "Cette version du backend ne prend pas en charge le paramètre de basculement automatique du quota."
+    }
   }
 }

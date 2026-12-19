@@ -1731,7 +1731,8 @@
     },
     "notices": {
       "newSessionsOnly": "A troca da conta ativa vale apenas para sessões iniciadas depois da troca; sessões em execução mantêm as credenciais atuais.",
-      "claudeCcSwitch": "Claude: uma conta gerenciada selecionada tem prioridade sobre o cc-switch; “Padrão do sistema” mantém a configuração existente do cc-switch."
+      "claudeCcSwitch": "Claude: uma conta gerenciada selecionada tem prioridade sobre o cc-switch; “Padrão do sistema” mantém a configuração existente do cc-switch.",
+      "restartRequiredSessions": "\"{{label}}\" agora está ativa para novas sessões, mas {{count}} sessão(ões) em execução neste backend ainda usam a conta anterior. Reinicie-as para aplicar a conta alternada."
     },
     "loginSession": {
       "title": "Conclua o login oficial com as informações abaixo",
@@ -1781,9 +1782,18 @@
       "created": "Conta “{{label}}” criada",
       "renamed": "Conta renomeada",
       "deleted": "Conta excluída",
-      "actionFailed": "A ação falhou; tente novamente"
+      "actionFailed": "A ação falhou; tente novamente",
+      "activatedRestartRequired": "Novas sessões usarão \"{{label}}\". {{count}} sessão(ões) em execução neste backend precisam ser reiniciadas para usar a conta alternada."
     },
     "searchKeywords": "conta provedor",
-    "latencyValue": "{{value}} milissegundos"
+    "latencyValue": "{{value}} milissegundos",
+    "failover": {
+      "label": "Alternar automaticamente quando a cota atingir 100%",
+      "description": "Quando ativado, novas sessões alternam para a próxima conta saudável e conectada deste provedor se for confirmado que a cota da conta ativa chegou a 100%. Sessões em execução não são afetadas.",
+      "enabled": "Alternância automática por cota ativada para {{provider}}",
+      "disabled": "Alternância automática por cota desativada para {{provider}}",
+      "updateFailed": "Falha ao atualizar a configuração de alternância automática por cota",
+      "unsupported": "Esta versão do backend não oferece suporte à configuração de alternância automática por cota."
+    }
   }
 }

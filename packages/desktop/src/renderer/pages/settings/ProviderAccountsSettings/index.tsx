@@ -20,6 +20,7 @@ import DeleteAccountModal from './DeleteAccountModal';
 import ProviderGroupCard from './ProviderGroupCard';
 import RenameAccountModal from './RenameAccountModal';
 import { extractErrorMessage, orderProviderGroups } from './providerAccountHelpers';
+import { isPolicyUnsupportedError, restartRequiredSessionCount } from './providerFailoverHelpers';
 import { useProviderAccounts } from './useProviderAccounts';
 
 export const ProviderAccountsSettingsContent: React.FC = () => {
@@ -38,6 +39,9 @@ export const ProviderAccountsSettingsContent: React.FC = () => {
     deleteAccount,
     refreshAccount,
     activateAccount,
+    policyBusyProviders,
+    policyUnsupportedProviders,
+    updateFailoverPolicy,
     startLogin,
     cancelLogin,
     logoutAccount,
@@ -47,16 +51,46 @@ export const ProviderAccountsSettingsContent: React.FC = () => {
   const [addingGroup, setAddingGroup] = useState<ProviderGroupView | null>(null);
   const [renamingAccount, setRenamingAccount] = useState<ProviderAccountView | null>(null);
   const [deletingAccount, setDeletingAccount] = useState<ProviderAccountView | null>(null);
+  const [restartNotice, setRestartNotice] = useState<{ label: string; count: number } | null>(null);
 
   const orderedGroups = useMemo(() => orderProviderGroups(data?.groups ?? []), [data?.groups]);
   const priorityNotes = data?.priority_notes ?? [];
 
   const handleActivate = async (account: ProviderAccountView) => {
     try {
-      await activateAccount(account.id);
-      Message.success(t('settings.providerAccounts.messages.activated', { label: account.label }));
+      const result = await activateAccount(account.id);
+      const restartCount = restartRequiredSessionCount(result);
+      if (restartCount > 0) {
+        setRestartNotice({ label: account.label, count: restartCount });
+        Message.warning(
+          t('settings.providerAccounts.messages.activatedRestartRequired', {
+            label: account.label,
+            count: restartCount,
+          })
+        );
+      } else {
+        setRestartNotice(null);
+        Message.success(t('settings.providerAccounts.messages.activated', { label: account.label }));
+      }
     } catch (err) {
       Message.error(extractErrorMessage(err, t('settings.providerAccounts.messages.actionFailed')));
+    }
+  };
+
+  const handleFailoverPolicyChange = async (group: ProviderGroupView, enabled: boolean) => {
+    try {
+      await updateFailoverPolicy(group.provider, enabled);
+      Message.success(
+        enabled
+          ? t('settings.providerAccounts.failover.enabled', { provider: group.display_name })
+          : t('settings.providerAccounts.failover.disabled', { provider: group.display_name })
+      );
+    } catch (err) {
+      if (isPolicyUnsupportedError(err)) {
+        Message.error(t('settings.providerAccounts.failover.unsupported'));
+      } else {
+        Message.error(extractErrorMessage(err, t('settings.providerAccounts.failover.updateFailed')));
+      }
     }
   };
 
@@ -167,6 +201,19 @@ export const ProviderAccountsSettingsContent: React.FC = () => {
         </div>
       </div>
 
+      {restartNotice ? (
+        <Alert
+          type='warning'
+          closable
+          data-testid='provider-accounts-restart-notice'
+          content={t('settings.providerAccounts.notices.restartRequiredSessions', {
+            label: restartNotice.label,
+            count: restartNotice.count,
+          })}
+          onClose={() => setRestartNotice(null)}
+        />
+      ) : null}
+
       {error ? (
         <Alert
           type='error'
@@ -210,6 +257,9 @@ export const ProviderAccountsSettingsContent: React.FC = () => {
               onLogout={(account) => void handleLogout(account)}
               onRename={setRenamingAccount}
               onDelete={setDeletingAccount}
+              policyBusy={Boolean(policyBusyProviders[group.provider])}
+              policyUnsupported={Boolean(policyUnsupportedProviders[group.provider])}
+              onFailoverPolicyChange={(g, enabled) => void handleFailoverPolicyChange(g, enabled)}
             />
           ))}
         </div>

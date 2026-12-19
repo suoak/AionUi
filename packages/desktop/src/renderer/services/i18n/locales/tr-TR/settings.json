@@ -1731,7 +1731,8 @@
     },
     "notices": {
       "newSessionsOnly": "Etkin hesabı değiştirmek yalnızca yeni başlatılan oturumlara uygulanır; çalışan oturumlar mevcut kimlik bilgilerini kullanmaya devam eder.",
-      "claudeCcSwitch": "Claude: seçilen yönetilen hesap cc-switch’e göre önceliklidir; “Sistem varsayılanı” seçildiğinde mevcut cc-switch yapılandırması korunur."
+      "claudeCcSwitch": "Claude: seçilen yönetilen hesap cc-switch’e göre önceliklidir; “Sistem varsayılanı” seçildiğinde mevcut cc-switch yapılandırması korunur.",
+      "restartRequiredSessions": "\"{{label}}\" artık yeni oturumlar için etkin, ancak bu arka uçta çalışan {{count}} oturum hâlâ önceki hesabı kullanıyor. Geçilen hesabın uygulanması için bunları yeniden başlatın."
     },
     "loginSession": {
       "title": "Aşağıdaki bilgilerle resmî oturum açmayı tamamlayın",
@@ -1781,9 +1782,18 @@
       "created": "“{{label}}” hesabı oluşturuldu",
       "renamed": "Hesap yeniden adlandırıldı",
       "deleted": "Hesap silindi",
-      "actionFailed": "İşlem başarısız, lütfen yeniden deneyin"
+      "actionFailed": "İşlem başarısız, lütfen yeniden deneyin",
+      "activatedRestartRequired": "Yeni oturumlar \"{{label}}\" hesabına geçirildi. Bu arka uçta çalışan {{count}} oturumun, geçilen hesabı kullanması için yeniden başlatılması gerekiyor."
     },
     "searchKeywords": "hesap sağlayıcı",
-    "latencyValue": "{{value}} milisaniye"
+    "latencyValue": "{{value}} milisaniye",
+    "failover": {
+      "label": "Kota %100'e ulaştığında otomatik geçiş yap",
+      "description": "Etkinleştirildiğinde, etkin hesabın kotasının %100'e ulaştığı doğrulanırsa yeni oturumlar bu sağlayıcının sonraki sağlıklı ve oturum açmış hesabına geçer. Çalışan oturumlar etkilenmez.",
+      "enabled": "{{provider}} için kota otomatik geçişi etkinleştirildi",
+      "disabled": "{{provider}} için kota otomatik geçişi devre dışı bırakıldı",
+      "updateFailed": "Kota otomatik geçiş ayarı güncellenemedi",
+      "unsupported": "Bu arka uç sürümü kota otomatik geçiş ayarını desteklemiyor."
+    }
   }
 }

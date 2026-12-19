@@ -416,7 +416,8 @@
       "switched": "\"{{label}}\" hesabına geçildi (yeni oturumlar için geçerli)",
       "switchedRestart": "\"{{label}}\" hesabına geçildi. Çalışan oturumların bunu kullanması için yeniden başlatılması gerekir.",
       "switchFailed": "Hesap değiştirilemedi",
-      "refreshFailed": "Bazı kotalar yenilenemedi"
+      "refreshFailed": "Bazı kotalar yenilenemedi",
+      "switchedRestartCount": "\"{{label}}\" hesabına geçildi. Çalışan {{count}} oturumun bunu kullanması için yeniden başlatılması gerekiyor."
     }
   },
   "newMenu": {

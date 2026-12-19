@@ -1731,7 +1731,8 @@
     },
     "notices": {
       "newSessionsOnly": "切换当前账号仅对新启动的会话生效，已在运行中的会话会继续使用原有凭据。",
-      "claudeCcSwitch": "Claude：选择托管账号时会优先于 cc-switch 生效；选择「系统默认」时保留原有 cc-switch 配置。"
+      "claudeCcSwitch": "Claude：选择托管账号时会优先于 cc-switch 生效；选择「系统默认」时保留原有 cc-switch 配置。",
+      "restartRequiredSessions": "“{{label}}”已对新会话生效，但该后端仍有 {{count}} 个正在运行的会话在使用之前的账号。请重启这些会话以使用切换后的账号。"
     },
     "loginSession": {
       "title": "请按以下信息完成官方登录",
@@ -1781,9 +1782,18 @@
       "created": "已创建账号「{{label}}」",
       "renamed": "账号已重命名",
       "deleted": "账号已删除",
-      "actionFailed": "操作失败，请重试"
+      "actionFailed": "操作失败，请重试",
+      "activatedRestartRequired": "已将新会话切换为“{{label}}”。该后端有 {{count}} 个正在运行的会话需要重启后才会使用切换后的账号。"
     },
     "searchKeywords": "账号 反重力",
-    "latencyValue": "{{value}} 毫秒"
+    "latencyValue": "{{value}} 毫秒",
+    "failover": {
+      "label": "额度达到 100% 时自动切换",
+      "description": "开启后，如果当前账号的额度被确认已用到 100%，新会话会切换到该提供商下一个健康且已登录的账号。正在运行的会话不受影响。",
+      "enabled": "已为 {{provider}} 开启额度自动切换",
+      "disabled": "已为 {{provider}} 关闭额度自动切换",
+      "updateFailed": "更新额度自动切换设置失败",
+      "unsupported": "当前后端版本不支持额度自动切换设置。"
+    }
   }
 }

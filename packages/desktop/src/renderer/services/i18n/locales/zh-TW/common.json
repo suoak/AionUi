@@ -416,7 +416,8 @@
       "switched": "已切換到「{{label}}」（對新工作階段生效）",
       "switchedRestart": "已切換到「{{label}}」。執行中的工作階段需要重新啟動後才會使用它。",
       "switchFailed": "切換帳號失敗",
-      "refreshFailed": "部分額度重新整理失敗"
+      "refreshFailed": "部分額度重新整理失敗",
+      "switchedRestartCount": "已切換到「{{label}}」。有 {{count}} 個執行中的工作階段需要重新啟動後才會使用它。"
     }
   },
   "newMenu": {

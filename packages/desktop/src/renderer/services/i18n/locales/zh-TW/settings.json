@@ -1731,7 +1731,8 @@
     },
     "notices": {
       "newSessionsOnly": "切換目前帳號僅對新啟動的工作階段生效，已在執行中的工作階段會繼續使用原有憑證。",
-      "claudeCcSwitch": "Claude：選擇託管帳號時會優先於 cc-switch 生效；選擇「系統預設」時保留原有 cc-switch 設定。"
+      "claudeCcSwitch": "Claude：選擇託管帳號時會優先於 cc-switch 生效；選擇「系統預設」時保留原有 cc-switch 設定。",
+      "restartRequiredSessions": "「{{label}}」已對新工作階段生效，但此後端仍有 {{count}} 個執行中的工作階段在使用先前的帳號。請重新啟動這些工作階段以使用切換後的帳號。"
     },
     "loginSession": {
       "title": "請依以下資訊完成官方登入",
@@ -1781,9 +1782,18 @@
       "created": "已建立帳號「{{label}}」",
       "renamed": "帳號已重新命名",
       "deleted": "帳號已刪除",
-      "actionFailed": "操作失敗，請重試"
+      "actionFailed": "操作失敗，請重試",
+      "activatedRestartRequired": "已將新工作階段切換為「{{label}}」。此後端有 {{count}} 個執行中的工作階段需要重新啟動後才會使用切換後的帳號。"
     },
     "searchKeywords": "帳號 賬號 反重力",
-    "latencyValue": "{{value}} 毫秒"
+    "latencyValue": "{{value}} 毫秒",
+    "failover": {
+      "label": "額度達到 100% 時自動切換",
+      "description": "開啟後，如果目前帳號的額度被確認已用到 100%，新工作階段會切換到該提供者下一個健康且已登入的帳號。執行中的工作階段不受影響。",
+      "enabled": "已為 {{provider}} 開啟額度自動切換",
+      "disabled": "已為 {{provider}} 關閉額度自動切換",
+      "updateFailed": "更新額度自動切換設定失敗",
+      "unsupported": "目前後端版本不支援額度自動切換設定。"
+    }
   }
 }
