@@ -322,7 +322,12 @@
         "generic": "Algo deu errado. Tente novamente.",
         "squad_instantiate_unavailable": "Não é possível criar equipes a partir de Squads agora",
         "squad_spawn_forbidden": "Equipes Squad têm composição fixa; não é permitido adicionar agentes",
-        "squad_leader_backend_unenforceable": "O backend do Leader não consegue aplicar as restrições de somente distribuição"
+        "squad_leader_backend_unenforceable": "O backend do Leader não consegue aplicar as restrições de somente distribuição",
+        "squad_blueprint_not_found": "Modelo de fluxo de trabalho não encontrado.",
+        "squad_blueprint_invalid_objective": "O objetivo deve ter entre 1 e 4000 caracteres.",
+        "squad_blueprint_insufficient_assistants": "Assistentes elegíveis insuficientes para este blueprint.",
+        "squad_work_item_provision_failed": "Falha ao criar item no quadro de tarefas.",
+        "squad_work_item_provision_unavailable": "A criação automática de itens no quadro não está disponível."
       },
       "previewAction": "Visualizar e criar equipe",
       "preview": {
@@ -351,6 +356,58 @@
           "member": "O backend {{backend}} não consegue remover as ferramentas nativas de subagentes deste membro; a proibição de gerar agentes depende só do prompt."
         },
         "leaderUnenforceableNamed": "{{name}} roda em {{backend}}, que não consegue aplicar as restrições do Leader somente distribuição"
+      },
+      "savedTemplatesTitle": "Modelos Squad salvos",
+      "blueprints": {
+        "title": "Blueprints de fluxo empresarial",
+        "description": "Predefinições multiagente executáveis validadas em tempo real com seus assistentes.",
+        "loading": "Carregando blueprints de fluxo…",
+        "empty": "Nenhum blueprint nesta categoria.",
+        "unavailableTitle": "Blueprints de fluxo indisponíveis",
+        "unavailableDescription": "A versão conectada do Core ainda não expõe a API de blueprints.",
+        "categories": {
+          "all": "Todos",
+          "engineering": "Engenharia",
+          "quality": "Qualidade",
+          "operations": "Operações",
+          "release": "Lançamento"
+        },
+        "readiness": {
+          "ready": "Pronto",
+          "fallback": "Modo fallback",
+          "missing": "Faltam {{count}} assistente(s)"
+        },
+        "fallbackDetail": "Sem backend route_only aplicável; será iniciado no modo route_and_work.",
+        "rolesHeading": "Papéis ({{count}})",
+        "leaderRole": "Líder",
+        "unassigned": "Não atribuído",
+        "tasksHeading": "DAG de tarefas iniciais ({{count}})",
+        "moreTasks": "+{{count}} tarefa(s) adicional(is)…",
+        "dependsOn": "Depende de: {{deps}}",
+        "summaryCounts": "{{roles}} papéis · {{tasks}} tarefas iniciais",
+        "launchAction": "Iniciar fluxo",
+        "saveTemplateAction": "Salvar como modelo",
+        "savedAsTemplate": "Salvo como modelo Squad “{{name}}”",
+        "viewDetails": "Detalhes",
+        "detailTitle": "Detalhes do blueprint",
+        "missingTooltip": "Necessário mais {{count}} assistente(s) elegível(is) para iniciar",
+        "launch": {
+          "title": "Iniciar fluxo · {{name}}",
+          "confirm": "Iniciar agora",
+          "goalLabel": "Objetivo do fluxo",
+          "goalPlaceholder": "Descreva o objetivo, escopo e critérios de aceitação…",
+          "runTitleLabel": "Título (opcional)",
+          "runTitlePlaceholder": "Padrão: “{{name}}: <objetivo>”",
+          "workspaceLabel": "Diretório de trabalho (opcional)",
+          "workspacePlaceholder": "Informe ou selecione um diretório compartilhado",
+          "workspaceDefaultHint": "Preenchido com seu workspace atual.",
+          "browse": "Procurar",
+          "notesLabel": "Notas adicionais (opcional)",
+          "notesPlaceholder": "Restrições, branch ou referências…",
+          "provisionHint": "Cria a equipe, vincula um item no quadro e semeia {{count}} tarefa(s).",
+          "launched": "Equipe “{{team}}” iniciada com {{tasks}} tarefa(s)",
+          "launchedWithWorkItem": "Equipe “{{team}}” iniciada, item vinculado e {{tasks}} tarefa(s) criada(s)"
+        }
       }
     },
     "empty": {

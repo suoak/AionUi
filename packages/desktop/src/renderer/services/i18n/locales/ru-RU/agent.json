@@ -322,7 +322,12 @@
         "generic": "Что-то пошло не так. Повторите попытку.",
         "squad_instantiate_unavailable": "Сейчас нельзя создать команду из Squad",
         "squad_spawn_forbidden": "Состав команды Squad фиксирован; добавлять агентов нельзя",
-        "squad_leader_backend_unenforceable": "Бэкенд Leader не может обеспечить ограничения режима только распределения"
+        "squad_leader_backend_unenforceable": "Бэкенд Leader не может обеспечить ограничения режима только распределения",
+        "squad_blueprint_not_found": "Схема рабочего процесса не найдена.",
+        "squad_blueprint_invalid_objective": "Цель должна содержать от 1 до 4000 символов.",
+        "squad_blueprint_insufficient_assistants": "Недостаточно подходящих ассистентов для запуска схемы.",
+        "squad_work_item_provision_failed": "Не удалось создать элемент на доске задач.",
+        "squad_work_item_provision_unavailable": "Автосоздание элементов доски задач недоступно в текущей версии Core."
       },
       "previewAction": "Просмотр и создание команды",
       "preview": {
@@ -351,6 +356,58 @@
           "member": "Бэкенд {{backend}} не может убрать встроенные инструменты субагентов у этого участника; запрет на создание агентов держится только на промпте."
         },
         "leaderUnenforceableNamed": "{{name}} работает на {{backend}}, который не может обеспечить ограничения Leader в режиме только распределения"
+      },
+      "savedTemplatesTitle": "Сохранённые шаблоны Squad",
+      "blueprints": {
+        "title": "Корпоративные схемы рабочих процессов",
+        "description": "Готовые мультиагентные сценарии с проверкой готовности по доступным ассистентам.",
+        "loading": "Загрузка схем рабочих процессов…",
+        "empty": "В этой категории нет схем.",
+        "unavailableTitle": "Схемы рабочих процессов недоступны",
+        "unavailableDescription": "Подключённая версия Core пока не поддерживает API схем.",
+        "categories": {
+          "all": "Все",
+          "engineering": "Разработка",
+          "quality": "Качество",
+          "operations": "Эксплуатация",
+          "release": "Релиз"
+        },
+        "readiness": {
+          "ready": "Готово",
+          "fallback": "Резервный режим",
+          "missing": "Не хватает ассистентов: {{count}}"
+        },
+        "fallbackDetail": "Нет бэкенда со строгим route_only; запуск выполнится в режиме route_and_work.",
+        "rolesHeading": "Роли ({{count}})",
+        "leaderRole": "Руководитель",
+        "unassigned": "Не назначен",
+        "tasksHeading": "Стартовый DAG задач ({{count}})",
+        "moreTasks": "Ещё задач: {{count}}…",
+        "dependsOn": "Зависит от: {{deps}}",
+        "summaryCounts": "Ролей: {{roles}} · Задач: {{tasks}}",
+        "launchAction": "Запустить процесс",
+        "saveTemplateAction": "Сохранить как шаблон",
+        "savedAsTemplate": "Сохранено как шаблон Squad «{{name}}»",
+        "viewDetails": "Подробнее",
+        "detailTitle": "Детали схемы",
+        "missingTooltip": "Для запуска требуется ещё подходящих ассистентов: {{count}}",
+        "launch": {
+          "title": "Запуск процесса · {{name}}",
+          "confirm": "Запустить",
+          "goalLabel": "Цель рабочего процесса",
+          "goalPlaceholder": "Опишите цель, границы и критерии приёмки…",
+          "runTitleLabel": "Название запуска (необязательно)",
+          "runTitlePlaceholder": "По умолчанию: «{{name}}: <цель>»",
+          "workspaceLabel": "Рабочий каталог (необязательно)",
+          "workspacePlaceholder": "Введите или выберите общий рабочий каталог",
+          "workspaceDefaultHint": "Подставлен текущий рабочий каталог.",
+          "browse": "Выбрать",
+          "notesLabel": "Примечания (необязательно)",
+          "notesPlaceholder": "Ограничения, ветка или ссылки…",
+          "provisionHint": "Создаст команду, карточку на доске задач и {{count}} стартовых задач.",
+          "launched": "Команда «{{team}}» запущена, создано задач: {{tasks}}",
+          "launchedWithWorkItem": "Команда «{{team}}» запущена, карточка создана, задач: {{tasks}}"
+        }
       }
     },
     "empty": {

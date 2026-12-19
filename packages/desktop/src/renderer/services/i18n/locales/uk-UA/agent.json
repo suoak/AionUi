@@ -322,7 +322,12 @@
         "generic": "Щось пішло не так. Спробуйте ще раз.",
         "squad_instantiate_unavailable": "Зараз не можна створити команду зі Squad",
         "squad_spawn_forbidden": "Склад команди Squad фіксований; додавати агентів не дозволено",
-        "squad_leader_backend_unenforceable": "Бекенд Leader не може забезпечити обмеження режиму лише розподілу"
+        "squad_leader_backend_unenforceable": "Бекенд Leader не може забезпечити обмеження режиму лише розподілу",
+        "squad_blueprint_not_found": "Схему робочого процесу не знайдено.",
+        "squad_blueprint_invalid_objective": "Мета має містити від 1 до 4000 символів.",
+        "squad_blueprint_insufficient_assistants": "Недостатньо придатних асистентів для цієї схеми.",
+        "squad_work_item_provision_failed": "Не вдалося створити елемент на дошці завдань.",
+        "squad_work_item_provision_unavailable": "Автостворення елементів дошки завдань недоступне в цій версії Core."
       },
       "previewAction": "Перегляд і створення команди",
       "preview": {
@@ -351,6 +356,58 @@
           "member": "Бекенд {{backend}} не може прибрати вбудовані інструменти субагентів у цього учасника; заборона створювати агентів тримається лише на промпті."
         },
         "leaderUnenforceableNamed": "{{name}} працює на {{backend}}, який не може забезпечити обмеження Leader у режимі лише розподілу"
+      },
+      "savedTemplatesTitle": "Збережені шаблони Squad",
+      "blueprints": {
+        "title": "Корпоративні схеми робочих процесів",
+        "description": "Готові мультиагентні сценарії з перевіркою готовності за доступними асистентами.",
+        "loading": "Завантаження схем робочих процесів…",
+        "empty": "У цій категорії немає схем.",
+        "unavailableTitle": "Схеми робочих процесів недоступні",
+        "unavailableDescription": "Підключена версія Core ще не підтримує API схем.",
+        "categories": {
+          "all": "Усі",
+          "engineering": "Розробка",
+          "quality": "Якість",
+          "operations": "Експлуатація",
+          "release": "Реліз"
+        },
+        "readiness": {
+          "ready": "Готово",
+          "fallback": "Резервний режим",
+          "missing": "Бракує асистентів: {{count}}"
+        },
+        "fallbackDetail": "Немає бекенда зі строгим route_only; запуск відбудеться в режимі route_and_work.",
+        "rolesHeading": "Ролі ({{count}})",
+        "leaderRole": "Керівник",
+        "unassigned": "Не призначено",
+        "tasksHeading": "Стартовий DAG завдань ({{count}})",
+        "moreTasks": "Ще завдань: {{count}}…",
+        "dependsOn": "Залежить від: {{deps}}",
+        "summaryCounts": "Ролей: {{roles}} · Завдань: {{tasks}}",
+        "launchAction": "Запустити процес",
+        "saveTemplateAction": "Зберегти як шаблон",
+        "savedAsTemplate": "Збережено як шаблон Squad «{{name}}»",
+        "viewDetails": "Деталі",
+        "detailTitle": "Деталі схеми",
+        "missingTooltip": "Для запуску потрібно ще придатних асистентів: {{count}}",
+        "launch": {
+          "title": "Запуск процесу · {{name}}",
+          "confirm": "Запустити",
+          "goalLabel": "Мета робочого процесу",
+          "goalPlaceholder": "Опишіть мету, межі та критерії приймання…",
+          "runTitleLabel": "Назва запуску (необов’язково)",
+          "runTitlePlaceholder": "Типово: «{{name}}: <мета>»",
+          "workspaceLabel": "Робоча тека (необов’язково)",
+          "workspacePlaceholder": "Введіть або виберіть спільну робочу теку",
+          "workspaceDefaultHint": "Заповнено поточною робочою текою.",
+          "browse": "Огляд",
+          "notesLabel": "Примітки (необов’язково)",
+          "notesPlaceholder": "Обмеження, гілка або посилання…",
+          "provisionHint": "Створить команду, картку на дошці завдань і {{count}} стартових завдань.",
+          "launched": "Команду «{{team}}» запущено, створено завдань: {{tasks}}",
+          "launchedWithWorkItem": "Команду «{{team}}» запущено, картку створено, завдань: {{tasks}}"
+        }
       }
     },
     "empty": {
