@@ -8,7 +8,13 @@ import StatusGlyph from '@/renderer/components/design/StatusGlyph';
 import type { WmStatus } from '@/common/theme/designTokens';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { LeaderResilienceNotice, MemberDeliveryFailure } from './teamResilienceSignals';
+import {
+  DELIVERY_FAILURE_REASON_KEYS,
+  LEADER_RESILIENCE_DESCRIPTION_KEYS,
+  LEADER_RESILIENCE_TITLE_KEYS,
+  type LeaderResilienceNotice,
+  type MemberDeliveryFailure,
+} from './teamResilienceSignals';
 
 export const leaderResilienceStatus = (kind: LeaderResilienceNotice['kind']): WmStatus =>
   kind === 'continuation' ? 'done' : kind === 'continuationFailed' ? 'failed' : 'needsYou';
@@ -70,8 +76,10 @@ export const LeaderResilienceNoticeCard: React.FC<{
 }> = ({ notice, compact = false, testId = 'leader-resilience-card' }) => {
   const { t } = useTranslation();
   const status = leaderResilienceStatus(notice.kind);
-  const title = t('team.resilience.leader.' + notice.kind + '.title');
-  const description = t('team.resilience.leader.' + notice.kind + '.description', { leader: notice.leaderName });
+  const title = t(LEADER_RESILIENCE_TITLE_KEYS[notice.kind]);
+  const description = t(LEADER_RESILIENCE_DESCRIPTION_KEYS[notice.kind], {
+    leader: notice.leaderName,
+  });
   return (
     <div
       role='status'
@@ -128,8 +136,7 @@ export const MemberDeliveryFailureCard: React.FC<{ failure: MemberDeliveryFailur
   const title = t(
     failure.exhausted ? 'team.resilience.delivery.titleExhausted' : 'team.resilience.delivery.titleRetry'
   );
-  const reason =
-    failure.reason === 'other' ? failure.rawReason : t('team.resilience.delivery.reason.' + failure.reason);
+  const reason = failure.reason === 'other' ? failure.rawReason : t(DELIVERY_FAILURE_REASON_KEYS[failure.reason]);
   return (
     <div
       role='status'

@@ -11,7 +11,11 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import StatusGlyph from '@/renderer/components/design/StatusGlyph';
 import { LeaderResilienceNoticeCard, leaderResilienceStatus } from './TeamResilienceCards';
-import { latestLeaderResilienceNotice, type LeaderResilienceNotice } from './teamResilienceSignals';
+import {
+  LEADER_RESILIENCE_TITLE_KEYS,
+  latestLeaderResilienceNotice,
+  type LeaderResilienceNotice,
+} from './teamResilienceSignals';
 
 const REFRESH_MS = 15000;
 const PAGE_LIMIT = 50;
@@ -55,7 +59,7 @@ const TeamLeaderHealthPill: React.FC<{ conversationId: string }> = ({ conversati
   if (!latest) return null;
   const { notice, createdAt } = latest;
   const status = leaderResilienceStatus(notice.kind);
-  const title = t('team.resilience.leader.' + notice.kind + '.title');
+  const title = t(LEADER_RESILIENCE_TITLE_KEYS[notice.kind]);
   const label = t('team.resilience.headerPill', { status: title });
   const time =
     createdAt !== null

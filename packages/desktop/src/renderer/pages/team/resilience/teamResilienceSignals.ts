@@ -4,6 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import type { I18nKey } from '@/renderer/services/i18n/i18n-keys';
+
 /**
  * Parsers for the team resilience notices Core writes (AionCore #330 / #336).
  *
@@ -199,4 +201,23 @@ export const latestLeaderResilienceNotice = (
     }
   });
   return latest;
+};
+
+/** Explicit, statically known i18n keys per leader notice kind (no concatenated key strings). */
+export const LEADER_RESILIENCE_TITLE_KEYS: Record<LeaderResilienceKind, I18nKey> = {
+  truncation: 'team.resilience.leader.truncation.title',
+  continuation: 'team.resilience.leader.continuation.title',
+  continuationFailed: 'team.resilience.leader.continuationFailed.title',
+};
+
+export const LEADER_RESILIENCE_DESCRIPTION_KEYS: Record<LeaderResilienceKind, I18nKey> = {
+  truncation: 'team.resilience.leader.truncation.description',
+  continuation: 'team.resilience.leader.continuation.description',
+  continuationFailed: 'team.resilience.leader.continuationFailed.description',
+};
+
+/** Localized reason keys for the known Core delivery failure classifications. */
+export const DELIVERY_FAILURE_REASON_KEYS: Record<Exclude<DeliveryFailureReason, 'other'>, I18nKey> = {
+  turnStartFailed: 'team.resilience.delivery.reason.turnStartFailed',
+  turnFailed: 'team.resilience.delivery.reason.turnFailed',
 };
