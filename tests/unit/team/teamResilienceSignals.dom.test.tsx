@@ -31,6 +31,13 @@ const DELIVERY_EXHAUSTED =
   '成员投递失败：\n成员：worker-1\n原因：回合启动失败\n消息：1 条（第 3/3 次投递）\n结果：已达重试上限，消息已丢弃，该成员已暂停，需 Leader 或用户介入';
 const DELIVERY_NO_ROWS = '成员投递失败：\n成员：Worker（worker-1）\n原因：turn_timeout\n结果：消息保留未读，将自动重试';
 const LEADER_EVAL = '本轮评估：\n成员：Worker 完成';
+// Verbatim Core #338 output (AionCore crates/aionui-team/src/leader_resilience.rs @ cd3fc34e).
+const PROACTIVE_COMPACT =
+  '[Leader Context Compacted] Planner (claude) proactively compacted context before wake (~82% usage) to prevent overflow.';
+const OVERFLOW_COMPACT_REPLAY =
+  '[Leader Context Compacted] Planner (codex) hit a context limit, compacted the conversation, and replayed the wake turn.';
+const MAILBOX_DEFERRED =
+  '[Leader Mailbox Deferred] Planner received 10 message(s) this turn and deferred 5 older/excess message(s) to the next wake.';
 
 const mocks = vi.hoisted(() => ({
   comments: [] as unknown[],
@@ -314,5 +321,165 @@ describe('TeamLeaderHealthPill', () => {
     render(<TeamLeaderHealthPill conversationId='lead-conv' />);
     const pill = await screen.findByTestId('team-leader-health-pill');
     expect(pill.getAttribute('data-kind')).toBe('continuationFailed');
+  });
+});
+
+describe('parseLeaderResilienceNotice (Core #338 wording)', () => {
+  it('parses the proactive compaction notice with backend and usage percent', () => {
+    expect(parseLeaderResilienceNotice(PROACTIVE_COMPACT)).toMatchObject({
+      kind: 'proactiveCompact',
+      leaderName: 'Planner',
+      backend: 'claude',
+      usagePercent: 82,
+      deliveredCount: null,
+      deferredCount: null,
+      raw: PROACTIVE_COMPACT,
+    });
+  });
+
+  it('parses the overflow compact-then-replay notice', () => {
+    expect(parseLeaderResilienceNotice(OVERFLOW_COMPACT_REPLAY)).toMatchObject({
+      kind: 'overflowCompactReplay',
+      leaderName: 'Planner',
+      backend: 'codex',
+      usagePercent: null,
+    });
+  });
+
+  it('parses the mailbox fan-in deferral notice with delivered and deferred counts', () => {
+    expect(parseLeaderResilienceNotice(MAILBOX_DEFERRED)).toMatchObject({
+      kind: 'mailboxDeferred',
+      leaderName: 'Planner',
+      backend: null,
+      deliveredCount: 10,
+      deferredCount: 5,
+    });
+  });
+
+  it('keeps leader names that contain spaces or parentheses-free punctuation', () => {
+    expect(
+      parseLeaderResilienceNotice(
+        '[Leader Mailbox Deferred] Lead Planner received 1 message(s) this turn and deferred 2 older/excess message(s) to the next wake.'
+      )
+    ).toMatchObject({ leaderName: 'Lead Planner', deliveredCount: 1, deferredCount: 2 });
+  });
+
+  it('ignores lookalike or altered #338 text so it renders unchanged', () => {
+    expect(parseLeaderResilienceNotice('Note: ' + PROACTIVE_COMPACT)).toBeNull();
+    expect(parseLeaderResilienceNotice('[Leader Context Compacted] something else')).toBeNull();
+    expect(
+      parseLeaderResilienceNotice(
+        '[Leader Context Compacted] Planner (claude) proactively compacted context before wake (~high% usage) to prevent overflow.'
+      )
+    ).toBeNull();
+    expect(parseLeaderResilienceNotice(OVERFLOW_COMPACT_REPLAY + ' Extra sentence.')).toBeNull();
+    expect(parseLeaderResilienceNotice('[Leader Mailbox Deferred] Planner deferred messages.')).toBeNull();
+    expect(
+      parseLeaderResilienceNotice(
+        '[Leader Mailbox Deferred] Planner received many message(s) this turn and deferred 5 older/excess message(s) to the next wake.'
+      )
+    ).toBeNull();
+  });
+
+  it('includes #338 notices when picking the latest leader notice', () => {
+    const rows = [
+      {
+        type: 'text',
+        created_at: 1,
+        content: { content: TRUNCATION, teammate_message: true, sender_name: 'team_system' },
+      },
+      {
+        type: 'text',
+        created_at: 3,
+        content: { content: MAILBOX_DEFERRED, teammate_message: true, sender_name: 'team_system' },
+      },
+    ];
+    expect(latestLeaderResilienceNotice(rows)?.notice.kind).toBe('mailboxDeferred');
+  });
+});
+
+describe('MessageText Core #338 leader notices', () => {
+  it.each([
+    [PROACTIVE_COMPACT, 'proactiveCompact', 'team.resilience.leader.proactiveCompact.title'],
+    [OVERFLOW_COMPACT_REPLAY, 'overflowCompactReplay', 'team.resilience.leader.overflowCompactReplay.title'],
+    [MAILBOX_DEFERRED, 'mailboxDeferred', 'team.resilience.leader.mailboxDeferred.title'],
+  ])('renders a status card instead of the raw #338 notice (%#)', (text, kind, title) => {
+    render(<MessageText message={teamSystemMessage(text)} />);
+    const card = screen.getByTestId('leader-resilience-message-card');
+    expect(card.getAttribute('data-kind')).toBe(kind);
+    expect(card.textContent).toContain(title);
+    expect(card.textContent).toContain('"leader":"Planner"');
+    expect(screen.queryByText(text)).toBeNull();
+    fireEvent.click(screen.getByTestId('leader-resilience-message-card-toggle'));
+    expect(screen.getByTestId('leader-resilience-message-card-details').textContent).toBe(text);
+  });
+
+  it('shows the usage percent and mailbox counts reported by Core', () => {
+    const { unmount } = render(<MessageText message={teamSystemMessage(PROACTIVE_COMPACT)} />);
+    expect(screen.getByTestId('leader-resilience-message-card-usage').textContent).toContain('"percent":82');
+    expect(screen.getByTestId('leader-resilience-message-card').textContent).toContain('claude');
+    unmount();
+    render(<MessageText message={teamSystemMessage(MAILBOX_DEFERRED)} />);
+    const mailbox = screen.getByTestId('leader-resilience-message-card-mailbox');
+    expect(mailbox.textContent).toContain('"count":10');
+    expect(mailbox.textContent).toContain('"count":5');
+  });
+
+  it('leaves #338-like text from non team_system senders unchanged', () => {
+    render(<MessageText message={teamSystemMessage(PROACTIVE_COMPACT, 'Worker')} />);
+    expect(screen.queryByTestId('leader-resilience-message-card')).toBeNull();
+    expect(screen.getByTestId('message-text-content').textContent).toContain(PROACTIVE_COMPACT);
+  });
+});
+
+describe('TaskBoardTimeline Core #338 entries', () => {
+  beforeEach(() => {
+    mocks.comments = [];
+  });
+
+  it('renders #338 notices as leader resilience cards and leaves altered text plain', async () => {
+    mocks.comments = [
+      comment('c1', PROACTIVE_COMPACT, { author_id: 'lead' }),
+      comment('c2', OVERFLOW_COMPACT_REPLAY, { author_id: 'lead' }),
+      comment('c3', MAILBOX_DEFERRED, { author_id: 'lead' }),
+      comment('c4', '[Leader Context Compacted] not a Core notice', { author_id: 'lead' }),
+      comment('c5', MAILBOX_DEFERRED, { author_kind: 'user', author_id: 'user' }),
+    ];
+    render(<TaskBoardTimeline taskId='task-1' refreshKey={0} onOpenConversation={() => undefined} />);
+    await screen.findByTestId('task-board-timeline-entry-c5');
+
+    expect(screen.getByTestId('leader-resilience-c1').getAttribute('data-kind')).toBe('proactiveCompact');
+    expect(screen.getByTestId('leader-resilience-c2').getAttribute('data-kind')).toBe('overflowCompactReplay');
+    expect(screen.getByTestId('leader-resilience-c3').getAttribute('data-kind')).toBe('mailboxDeferred');
+    expect(screen.queryByTestId('leader-resilience-c4')).toBeNull();
+    expect(screen.getByTestId('task-board-timeline-entry-c4').textContent).toContain(
+      '[Leader Context Compacted] not a Core notice'
+    );
+    expect(screen.queryByTestId('leader-resilience-c5')).toBeNull();
+  });
+});
+
+describe('TeamLeaderHealthPill Core #338 notices', () => {
+  beforeEach(() => {
+    mocks.messages = [];
+  });
+
+  it.each([
+    [PROACTIVE_COMPACT, 'proactiveCompact', 'team.resilience.leader.proactiveCompact.title'],
+    [OVERFLOW_COMPACT_REPLAY, 'overflowCompactReplay', 'team.resilience.leader.overflowCompactReplay.title'],
+    [MAILBOX_DEFERRED, 'mailboxDeferred', 'team.resilience.leader.mailboxDeferred.title'],
+  ])('shows the latest #338 notice in the leader header pill (%#)', async (text, kind, title) => {
+    mocks.messages = [
+      {
+        type: 'text',
+        created_at: 1,
+        content: { content: TRUNCATION, teammate_message: true, sender_name: 'team_system' },
+      },
+      { type: 'text', created_at: 2, content: { content: text, teammate_message: true, sender_name: 'team_system' } },
+    ];
+    render(<TeamLeaderHealthPill conversationId='lead-conv' />);
+    const pill = await screen.findByTestId('team-leader-health-pill');
+    expect(pill.getAttribute('data-kind')).toBe(kind);
+    expect(pill.textContent).toContain(title);
   });
 });

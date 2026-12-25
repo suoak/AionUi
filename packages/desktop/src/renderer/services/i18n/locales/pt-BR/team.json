@@ -179,6 +179,21 @@
       "continuationFailed": {
         "title": "Falha ao continuar a sessão do líder",
         "description": "{{leader}} atingiu um limite de contexto e não conseguiu se recuperar automaticamente. A continuação foi interrompida para evitar um ciclo de novas tentativas. Revise o quadro de tarefas e envie um acompanhamento mais curto ou redefina a sessão."
+      },
+      "proactiveCompact": {
+        "title": "Contexto do líder compactado",
+        "description": "{{leader}} compactou o contexto proativamente antes da ativação para evitar um estouro. O líder continua normalmente.",
+        "usage": "Uso do contexto antes da compactação: cerca de {{percent}}%."
+      },
+      "overflowCompactReplay": {
+        "title": "Contexto do líder compactado e ativação repetida",
+        "description": "{{leader}} atingiu um limite de contexto, compactou a conversa e repetiu o turno de ativação. O líder se recuperou automaticamente."
+      },
+      "mailboxDeferred": {
+        "title": "Mensagens da caixa do líder adiadas",
+        "description": "{{leader}} processou apenas parte da caixa de mensagens neste turno. Mensagens antigas ou excedentes permanecem não lidas e serão entregues na próxima ativação.",
+        "delivered": "Entregues neste turno: {{count}}",
+        "deferred": "Adiadas para a próxima ativação: {{count}}"
       }
     },
     "delivery": {

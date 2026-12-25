@@ -179,6 +179,21 @@
       "continuationFailed": {
         "title": "Échec de la poursuite de la session du leader",
         "description": "{{leader}} a atteint une limite de contexte et n'a pas pu se rétablir automatiquement. La poursuite a été arrêtée pour éviter une boucle de nouvelles tentatives. Consultez le tableau des tâches et envoyez un suivi plus court ou réinitialisez la session."
+      },
+      "proactiveCompact": {
+        "title": "Contexte du leader compacté",
+        "description": "{{leader}} a compacté son contexte de manière proactive avant le réveil afin d'éviter un débordement. Le leader continue normalement.",
+        "usage": "Utilisation du contexte avant compactage : environ {{percent}} %."
+      },
+      "overflowCompactReplay": {
+        "title": "Contexte du leader compacté et réveil rejoué",
+        "description": "{{leader}} a atteint une limite de contexte, a compacté la conversation et a rejoué le tour de réveil. Le leader a récupéré automatiquement."
+      },
+      "mailboxDeferred": {
+        "title": "Messages de la boîte du leader reportés",
+        "description": "{{leader}} n'a traité qu'une partie de sa boîte de réception pendant ce tour. Les messages anciens ou excédentaires restent non lus et seront remis au prochain réveil.",
+        "delivered": "Remis pendant ce tour : {{count}}",
+        "deferred": "Reportés au prochain réveil : {{count}}"
       }
     },
     "delivery": {

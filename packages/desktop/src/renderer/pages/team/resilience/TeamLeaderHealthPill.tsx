@@ -24,7 +24,8 @@ type LatestNotice = { notice: LeaderResilienceNotice; createdAt: number | null }
 
 /**
  * Leader slot header pill: shows the latest Core leader resilience notice
- * (truncation warning / host-side continuation / continuation failure) persisted
+ * (truncation warning / host-side continuation / continuation failure, and the
+ * #338 context compaction / mailbox deferral notices) persisted
  * in the leader conversation. Renders nothing until Core has written one.
  */
 const TeamLeaderHealthPill: React.FC<{ conversationId: string }> = ({ conversationId }) => {

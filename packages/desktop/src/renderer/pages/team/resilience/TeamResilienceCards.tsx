@@ -16,8 +16,25 @@ import {
   type MemberDeliveryFailure,
 } from './teamResilienceSignals';
 
-export const leaderResilienceStatus = (kind: LeaderResilienceNotice['kind']): WmStatus =>
-  kind === 'continuation' ? 'done' : kind === 'continuationFailed' ? 'failed' : 'needsYou';
+/**
+ * Status tone per notice kind: compaction recovery (#338) is informational/success,
+ * mailbox deferral (#338) and truncation are warnings, continuation failure is an error.
+ */
+export const leaderResilienceStatus = (kind: LeaderResilienceNotice['kind']): WmStatus => {
+  switch (kind) {
+    case 'continuation':
+    case 'proactiveCompact':
+    case 'overflowCompactReplay':
+      return 'done';
+    case 'continuationFailed':
+      return 'failed';
+    case 'truncation':
+    case 'mailboxDeferred':
+      return 'needsYou';
+    default:
+      return 'needsYou';
+  }
+};
 
 const cardStyle: React.CSSProperties = {
   background: 'var(--wm-surface-raised, var(--color-bg-2))',
@@ -68,6 +85,9 @@ const Pill: React.FC<{ children: React.ReactNode; status: WmStatus }> = ({ child
   </span>
 );
 
+/** Leader / backend names may be long; keep pills wrapping inside narrow windows. */
+const metaPillClass = 'inline-flex min-w-0 max-w-full';
+
 /** Enterprise status card for a Core leader resilience notice. */
 export const LeaderResilienceNoticeCard: React.FC<{
   notice: LeaderResilienceNotice;
@@ -79,6 +99,9 @@ export const LeaderResilienceNoticeCard: React.FC<{
   const title = t(LEADER_RESILIENCE_TITLE_KEYS[notice.kind]);
   const description = t(LEADER_RESILIENCE_DESCRIPTION_KEYS[notice.kind], {
     leader: notice.leaderName,
+    backend: notice.backend ?? '',
+    delivered: notice.deliveredCount ?? 0,
+    deferred: notice.deferredCount ?? 0,
   });
   return (
     <div
@@ -103,8 +126,14 @@ export const LeaderResilienceNoticeCard: React.FC<{
       <div className='flex items-center flex-wrap gap-6px min-w-0'>
         <StatusGlyph status={status} size={12} label={title} />
         <span className='text-13px font-medium text-t-primary min-w-0'>{title}</span>
-        <Pill status={status}>{t('team.resilience.leaderLabel', { leader: notice.leaderName })}</Pill>
-        {notice.backend && <Pill status={status}>{notice.backend}</Pill>}
+        <span className={metaPillClass}>
+          <Pill status={status}>{t('team.resilience.leaderLabel', { leader: notice.leaderName })}</Pill>
+        </span>
+        {notice.backend && (
+          <span className={metaPillClass}>
+            <Pill status={status}>{notice.backend}</Pill>
+          </span>
+        )}
       </div>
       <div className='text-12px text-t-secondary'>{description}</div>
       {notice.kind === 'continuation' && notice.activeTaskCount !== null && notice.memberCount !== null && (
@@ -113,6 +142,20 @@ export const LeaderResilienceNoticeCard: React.FC<{
             tasks: notice.activeTaskCount,
             members: notice.memberCount,
           })}
+        </div>
+      )}
+      {notice.kind === 'proactiveCompact' && notice.usagePercent !== null && (
+        <div className='text-12px text-t-tertiary' data-testid={testId + '-usage'}>
+          {t('team.resilience.leader.proactiveCompact.usage', { percent: notice.usagePercent })}
+        </div>
+      )}
+      {notice.kind === 'mailboxDeferred' && notice.deliveredCount !== null && notice.deferredCount !== null && (
+        <div
+          className='flex flex-wrap gap-x-12px gap-y-2px text-12px text-t-tertiary'
+          data-testid={testId + '-mailbox'}
+        >
+          <span>{t('team.resilience.leader.mailboxDeferred.delivered', { count: notice.deliveredCount })}</span>
+          <span>{t('team.resilience.leader.mailboxDeferred.deferred', { count: notice.deferredCount })}</span>
         </div>
       )}
       {notice.kind === 'continuationFailed' && notice.reason && (

@@ -179,6 +179,21 @@
       "continuationFailed": {
         "title": "Leader 续接失败",
         "description": "{{leader}} 达到上下文上限且无法自动恢复。为避免重试循环，续接已停止。请检查任务看板，并发送更简短的后续消息或重置会话。"
+      },
+      "proactiveCompact": {
+        "title": "Leader 上下文已压缩",
+        "description": "{{leader}} 在唤醒前主动压缩了上下文，以避免溢出。Leader 将继续正常工作。",
+        "usage": "压缩前上下文占用：约 {{percent}}%。"
+      },
+      "overflowCompactReplay": {
+        "title": "Leader 上下文已压缩并重放唤醒",
+        "description": "{{leader}} 达到上下文上限，已压缩对话并重放本次唤醒回合。Leader 已自动恢复。"
+      },
+      "mailboxDeferred": {
+        "title": "Leader 邮箱消息已延后",
+        "description": "{{leader}} 本轮只处理了部分邮箱消息。较早或多余的消息保留未读，将在下次唤醒时投递。",
+        "delivered": "本轮已投递：{{count}} 条",
+        "deferred": "延后至下次唤醒：{{count}} 条"
       }
     },
     "delivery": {

@@ -179,6 +179,21 @@
       "continuationFailed": {
         "title": "Leader continuation failed",
         "description": "{{leader}} hit a context limit and could not recover automatically. Continuation stopped to prevent a retry loop. Review the task board and send a shorter follow-up or reset the session."
+      },
+      "proactiveCompact": {
+        "title": "Leader context compacted",
+        "description": "{{leader}} proactively compacted its context before the wake to prevent an overflow. The leader continues normally.",
+        "usage": "Context usage before compaction: about {{percent}}%."
+      },
+      "overflowCompactReplay": {
+        "title": "Leader context compacted and wake replayed",
+        "description": "{{leader}} hit a context limit, compacted the conversation, and replayed the wake turn. The leader recovered automatically."
+      },
+      "mailboxDeferred": {
+        "title": "Leader mailbox messages deferred",
+        "description": "{{leader}} handled part of its mailbox this turn. Older or excess messages were kept unread and will be delivered on the next wake.",
+        "delivered": "Delivered this turn: {{count}}",
+        "deferred": "Deferred to next wake: {{count}}"
       }
     },
     "delivery": {
