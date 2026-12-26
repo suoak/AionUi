@@ -1395,6 +1395,7 @@
     },
     "needsYou": {
       "plan_approval": "計畫待核准",
+      "decision_gate": "待決策",
       "tool_permission": "工具權限",
       "review": "待審查",
       "failed": "失敗",
@@ -1523,6 +1524,34 @@
       "unassign": "收回",
       "noSquads": "尚無 Squad 範本。可在 設定 › 智慧體庫 › Squad 範本 中建立。",
       "manageSquads": "管理 Squad 範本"
+    },
+    "results": {
+      "title": "結果",
+      "changedFiles": "變更檔案",
+      "viewDiff": "查看差異",
+      "deliverables": "交付項目",
+      "verification": "驗證",
+      "verificationStatus": {
+        "pending": "待驗證",
+        "partial": "部分通過",
+        "passed": "已通過",
+        "failed": "未通過"
+      },
+      "verificationCounts": "{{total}} 項驗收標準中 {{passed}} 項已通過",
+      "verificationFailed": "{{count}} 項未通過",
+      "verificationNeeds": "{{count}} 項需要驗證",
+      "delivery": "交付",
+      "adopted": "已採用",
+      "pullRequest": "拉取請求",
+      "pullRequestNumber": "拉取請求 #{{number}}",
+      "issueComment": "Issue 留言",
+      "deliveryRecorded": "已記錄交付",
+      "drafts": "草稿",
+      "posted": "已發布",
+      "notPosted": "未發布",
+      "copy": "複製",
+      "copied": "已複製到剪貼簿",
+      "copyFailed": "複製失敗"
     }
   },
   "squadRouteOnly": {
@@ -1807,5 +1836,11 @@
     "label": "工作流",
     "title": "工作流執行",
     "openRuns": "查看執行記錄"
+  },
+  "steeringHint": {
+    "label": "本輪執行期間：",
+    "steer": "即時修正",
+    "queue": "執行中排隊",
+    "interrupt": "中斷並傳送"
   }
 }

@@ -1395,6 +1395,7 @@
     },
     "needsYou": {
       "plan_approval": "计划待批准",
+      "decision_gate": "待决策",
       "tool_permission": "工具权限",
       "review": "待评审",
       "failed": "失败",
@@ -1523,6 +1524,34 @@
       "unassign": "收回",
       "noSquads": "还没有 Squad 模板。可在 设置 › 智能体库 › Squad 模板 中创建。",
       "manageSquads": "管理 Squad 模板"
+    },
+    "results": {
+      "title": "结果",
+      "changedFiles": "变更文件",
+      "viewDiff": "查看差异",
+      "deliverables": "交付物",
+      "verification": "验证",
+      "verificationStatus": {
+        "pending": "待验证",
+        "partial": "部分通过",
+        "passed": "已通过",
+        "failed": "未通过"
+      },
+      "verificationCounts": "{{total}} 项验收标准中 {{passed}} 项已通过",
+      "verificationFailed": "{{count}} 项未通过",
+      "verificationNeeds": "{{count}} 项需要验证",
+      "delivery": "交付",
+      "adopted": "已采纳",
+      "pullRequest": "拉取请求",
+      "pullRequestNumber": "拉取请求 #{{number}}",
+      "issueComment": "Issue 评论",
+      "deliveryRecorded": "已记录交付",
+      "drafts": "草稿",
+      "posted": "已发布",
+      "notPosted": "未发布",
+      "copy": "复制",
+      "copied": "已复制到剪贴板",
+      "copyFailed": "复制失败"
     }
   },
   "squadRouteOnly": {
@@ -1807,5 +1836,11 @@
     "label": "工作流",
     "title": "工作流运行",
     "openRuns": "查看运行记录"
+  },
+  "steeringHint": {
+    "label": "本轮运行期间：",
+    "steer": "实时纠偏",
+    "queue": "运行中排队",
+    "interrupt": "中断并发送"
   }
 }

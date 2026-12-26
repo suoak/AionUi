@@ -1,3 +1,4 @@
+import SteeringHint from '@/renderer/pages/conversation/components/SteeringHint/SteeringHint';
 import { ipcBridge } from '@/common';
 import type { ConversationInputMode } from '@/common/adapter/ipcBridge';
 import type { IConversationMcpStatus } from '@/common/config/storage';
@@ -827,6 +828,7 @@ Please check your local CLI tool authentication status`,
         onRetryStart={teamRuntime?.onRetryStart ? () => void teamRuntime.onRetryStart?.() : undefined}
       />
       <CrossSessionDisabledBanner />
+      <SteeringHint running={isBusy} capabilities={conversationCapabilities} />
       <SendBox
         onMobilePlusClick={isMobile ? () => setIsMobileSheetOpen(true) : undefined}
         value={content}

@@ -1411,6 +1411,7 @@
     },
     "needsYou": {
       "plan_approval": "План чекає схвалення",
+      "decision_gate": "Потрібне рішення",
       "tool_permission": "Дозвіл інструмента",
       "review": "Готово до перевірки",
       "failed": "Помилка",
@@ -1541,6 +1542,34 @@
       "unassign": "Забрати",
       "noSquads": "Шаблонів Squad поки немає. Створіть його в розділі Налаштування › Бібліотека агентів › Шаблони Squad.",
       "manageSquads": "Керування шаблонами Squad"
+    },
+    "results": {
+      "title": "Результати",
+      "changedFiles": "Змінені файли",
+      "viewDiff": "Показати відмінності",
+      "deliverables": "Результати роботи",
+      "verification": "Перевірка",
+      "verificationStatus": {
+        "pending": "Очікує перевірки",
+        "partial": "Частково пройдено",
+        "passed": "Пройдено",
+        "failed": "Не пройдено"
+      },
+      "verificationCounts": "Пройдено критеріїв: {{passed}} з {{total}}",
+      "verificationFailed": "Не пройдено: {{count}}",
+      "verificationNeeds": "Потребують перевірки: {{count}}",
+      "delivery": "Доставка",
+      "adopted": "Прийнято",
+      "pullRequest": "Запит на злиття",
+      "pullRequestNumber": "Запит на злиття № {{number}}",
+      "issueComment": "Коментар до Issue",
+      "deliveryRecorded": "Доставку записано",
+      "drafts": "Чернетки",
+      "posted": "Опубліковано",
+      "notPosted": "Не опубліковано",
+      "copy": "Копіювати",
+      "copied": "Скопійовано в буфер обміну",
+      "copyFailed": "Не вдалося скопіювати"
     }
   },
   "squadRouteOnly": {
@@ -1825,5 +1854,11 @@
     "label": "Процес",
     "title": "Запуск процесу",
     "openRuns": "Відкрити історію запусків"
+  },
+  "steeringHint": {
+    "label": "Поки виконується цей хід:",
+    "steer": "Коригувати на ходу",
+    "queue": "Ставити в чергу під час виконання",
+    "interrupt": "Перервати й надіслати"
   }
 }
