@@ -1363,6 +1363,20 @@
         "removing": "Wird entfernt",
         "removed": "Entfernt",
         "orphaned": "Verwaist"
+      },
+      "create": {
+        "action": "Worktree erstellen",
+        "hint": "Läuft in {{path}}, noch ohne isolierten Worktree.",
+        "created": "Worktree auf Branch {{branch}} unter {{path}} erstellt.",
+        "errors": {
+          "WORKTREE_NO_REPOSITORY": "Diese Aufgabe hat keinen Repository-Ordner, daher kann kein Worktree erstellt werden.",
+          "NOT_A_REPOSITORY": "Der Aufgabenordner ist kein Git-Repository, daher kann kein Worktree erstellt werden.",
+          "WORKTREE_PATH_INVALID": "Der Aufgabenordner fehlt oder kann nicht gelesen werden.",
+          "WORKTREE_ALREADY_EXISTS": "Diese Aufgabe hat bereits einen Worktree.",
+          "notFound": "Diese Aufgabe existiert nicht mehr.",
+          "unsupported": "Diese Core-Version kann Aufgaben-Worktrees nicht bei Bedarf erstellen.",
+          "failed": "Der Worktree konnte nicht erstellt werden: {{reason}}"
+        }
       }
     },
     "githubImport": {
@@ -1433,7 +1447,16 @@
       "startUnsupported": "Aufgabe erstellt. Diese Core-Version kann Aufgaben hier noch nicht starten.",
       "createdNotStarted": "Aufgabe erstellt, aber nicht gestartet: {{reason}}",
       "createFailed": "Aufgabe konnte nicht erstellt werden: {{reason}}",
-      "fromMessage": "Als Aufgabe anlegen"
+      "fromMessage": "Als Aufgabe anlegen",
+      "worktreeMode": {
+        "label": "Worktree-Erstellung",
+        "eager": "Beim Start erstellen",
+        "onDemand": "Später erstellen",
+        "none": "Kein Worktree",
+        "eagerHint": "Beim Start der Aufgabe wird ein isolierter Worktree erstellt, wenn der Ordner ein Git-Repository ist.",
+        "onDemandHint": "Die Aufgabe läuft direkt im Ordner. Den isolierten Worktree erstellen Sie später in den Aufgabendetails.",
+        "noneHint": "Die Aufgabe läuft immer direkt im Ordner, ohne isolierten Worktree."
+      }
     },
     "detail3": {
       "lane": "Spur",

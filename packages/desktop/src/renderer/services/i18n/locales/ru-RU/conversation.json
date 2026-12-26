@@ -1379,6 +1379,20 @@
         "removing": "Удаляется",
         "removed": "Удалён",
         "orphaned": "Потерян"
+      },
+      "create": {
+        "action": "Создать worktree",
+        "hint": "Выполняется в {{path}}, изолированного worktree пока нет.",
+        "created": "Worktree создан в ветке {{branch}}, путь {{path}}.",
+        "errors": {
+          "WORKTREE_NO_REPOSITORY": "У этой задачи нет папки репозитория, поэтому worktree создать нельзя.",
+          "NOT_A_REPOSITORY": "Папка задачи не является git-репозиторием, поэтому worktree создать нельзя.",
+          "WORKTREE_PATH_INVALID": "Папка задачи отсутствует или недоступна для чтения.",
+          "WORKTREE_ALREADY_EXISTS": "У этой задачи уже есть worktree.",
+          "notFound": "Эта задача больше не существует.",
+          "unsupported": "Эта версия Core не умеет создавать worktree задачи по запросу.",
+          "failed": "Не удалось создать worktree: {{reason}}"
+        }
       }
     },
     "githubImport": {
@@ -1451,7 +1465,16 @@
       "startUnsupported": "Задача создана. Эта версия Core пока не умеет запускать задачи отсюда.",
       "createdNotStarted": "Задача создана, но не начата: {{reason}}",
       "createFailed": "Не удалось создать задачу: {{reason}}",
-      "fromMessage": "Сделать задачей"
+      "fromMessage": "Сделать задачей",
+      "worktreeMode": {
+        "label": "Создание worktree",
+        "eager": "Создавать при запуске",
+        "onDemand": "Создать позже",
+        "none": "Без worktree",
+        "eagerHint": "Изолированный worktree создаётся при запуске задачи, если папка является git-репозиторием.",
+        "onDemandHint": "Задача выполняется прямо в папке. Изолированный worktree можно создать позже в сведениях о задаче.",
+        "noneHint": "Задача всегда выполняется прямо в папке, без изолированного worktree."
+      }
     },
     "detail3": {
       "lane": "Дорожка",

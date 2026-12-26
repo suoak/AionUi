@@ -1363,6 +1363,20 @@
         "removing": "Removing",
         "removed": "Removed",
         "orphaned": "Orphaned"
+      },
+      "create": {
+        "action": "Create worktree",
+        "hint": "Runs in {{path}} without an isolated worktree yet.",
+        "created": "Worktree created on branch {{branch}} at {{path}}.",
+        "errors": {
+          "WORKTREE_NO_REPOSITORY": "This task has no repository folder, so a worktree cannot be created.",
+          "NOT_A_REPOSITORY": "The task folder is not a git repository, so a worktree cannot be created.",
+          "WORKTREE_PATH_INVALID": "The task folder is missing or cannot be read.",
+          "WORKTREE_ALREADY_EXISTS": "This task already has a worktree.",
+          "notFound": "This task no longer exists.",
+          "unsupported": "This Core version cannot create task worktrees on demand.",
+          "failed": "Could not create the worktree: {{reason}}"
+        }
       }
     },
     "githubImport": {
@@ -1433,7 +1447,16 @@
       "startUnsupported": "Task created. This Core version can't start tasks from here yet.",
       "createdNotStarted": "Task created but not started: {{reason}}",
       "createFailed": "Couldn't create the task: {{reason}}",
-      "fromMessage": "Make a task"
+      "fromMessage": "Make a task",
+      "worktreeMode": {
+        "label": "Worktree",
+        "eager": "Create at start",
+        "onDemand": "Create later",
+        "none": "No worktree",
+        "eagerHint": "An isolated worktree is created when the task starts, if the folder is a git repository.",
+        "onDemandHint": "The task runs in the folder itself. Create the isolated worktree later from the task details.",
+        "noneHint": "The task always runs in the folder itself, without an isolated worktree."
+      }
     },
     "detail3": {
       "lane": "Lane",

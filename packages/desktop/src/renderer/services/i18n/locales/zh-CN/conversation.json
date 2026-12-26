@@ -1363,6 +1363,20 @@
         "removing": "移除中",
         "removed": "已移除",
         "orphaned": "孤立"
+      },
+      "create": {
+        "action": "创建 worktree",
+        "hint": "当前在 {{path}} 中运行，尚无独立 worktree。",
+        "created": "已创建 worktree，分支 {{branch}}，路径 {{path}}。",
+        "errors": {
+          "WORKTREE_NO_REPOSITORY": "该任务没有仓库文件夹，无法创建 worktree。",
+          "NOT_A_REPOSITORY": "任务文件夹不是 git 仓库，无法创建 worktree。",
+          "WORKTREE_PATH_INVALID": "任务文件夹不存在或无法读取。",
+          "WORKTREE_ALREADY_EXISTS": "该任务已经有 worktree。",
+          "notFound": "该任务已不存在。",
+          "unsupported": "当前 Core 版本不支持按需创建任务 worktree。",
+          "failed": "无法创建 worktree：{{reason}}"
+        }
       }
     },
     "githubImport": {
@@ -1433,7 +1447,16 @@
       "startUnsupported": "任务已创建。当前 Core 版本还不能从这里开始任务。",
       "createdNotStarted": "任务已创建但未开始：{{reason}}",
       "createFailed": "无法创建任务：{{reason}}",
-      "fromMessage": "转为任务"
+      "fromMessage": "转为任务",
+      "worktreeMode": {
+        "label": "独立工作树",
+        "eager": "启动时创建",
+        "onDemand": "稍后创建",
+        "none": "不使用 worktree",
+        "eagerHint": "任务启动时创建独立 worktree（文件夹为 git 仓库时）。",
+        "onDemandHint": "任务先直接在该文件夹中运行，之后可在任务详情中创建独立 worktree。",
+        "noneHint": "任务始终直接在该文件夹中运行，不创建独立 worktree。"
+      }
     },
     "detail3": {
       "lane": "泳道",

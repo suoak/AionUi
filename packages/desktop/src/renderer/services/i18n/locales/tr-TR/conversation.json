@@ -1363,6 +1363,20 @@
         "removing": "Kaldırılıyor",
         "removed": "Kaldırıldı",
         "orphaned": "Sahipsiz"
+      },
+      "create": {
+        "action": "Worktree oluştur",
+        "hint": "{{path}} içinde çalışıyor, henüz yalıtılmış bir worktree yok.",
+        "created": "Worktree oluşturuldu: dal {{branch}}, konum {{path}}.",
+        "errors": {
+          "WORKTREE_NO_REPOSITORY": "Bu görevin depo klasörü yok, bu yüzden worktree oluşturulamıyor.",
+          "NOT_A_REPOSITORY": "Görev klasörü bir git deposu değil, bu yüzden worktree oluşturulamıyor.",
+          "WORKTREE_PATH_INVALID": "Görev klasörü yok veya okunamıyor.",
+          "WORKTREE_ALREADY_EXISTS": "Bu görevin zaten bir worktree’si var.",
+          "notFound": "Bu görev artık mevcut değil.",
+          "unsupported": "Bu Core sürümü görev worktree’lerini isteğe bağlı oluşturamıyor.",
+          "failed": "Worktree oluşturulamadı: {{reason}}"
+        }
       }
     },
     "githubImport": {
@@ -1433,7 +1447,16 @@
       "startUnsupported": "Görev oluşturuldu. Bu Core sürümü buradan henüz görev başlatamıyor.",
       "createdNotStarted": "Görev oluşturuldu ama başlatılamadı: {{reason}}",
       "createFailed": "Görev oluşturulamadı: {{reason}}",
-      "fromMessage": "Görev yap"
+      "fromMessage": "Görev yap",
+      "worktreeMode": {
+        "label": "Worktree oluşturma",
+        "eager": "Başlarken oluştur",
+        "onDemand": "Daha sonra oluştur",
+        "none": "Worktree yok",
+        "eagerHint": "Klasör bir git deposuysa, görev başladığında yalıtılmış bir worktree oluşturulur.",
+        "onDemandHint": "Görev doğrudan klasörde çalışır. Yalıtılmış worktree’yi daha sonra görev ayrıntılarından oluşturabilirsiniz.",
+        "noneHint": "Görev her zaman doğrudan klasörde çalışır, yalıtılmış worktree oluşturulmaz."
+      }
     },
     "detail3": {
       "lane": "Kulvar",
