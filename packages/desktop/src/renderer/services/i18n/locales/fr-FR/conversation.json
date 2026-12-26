@@ -1749,6 +1749,50 @@
       }
     }
   },
+  "orchestrationRun": {
+    "title": "Exécution de l’orchestration",
+    "status": {
+      "awaiting_plan_approval": "En attente de validation du plan",
+      "running": "En cours",
+      "waiting_decision_gate": "En attente de votre décision",
+      "completed": "Terminée",
+      "failed": "Échouée",
+      "canceled": "Annulée"
+    },
+    "stepStatus": {
+      "pending": "En attente",
+      "waiting_decision_gate": "En attente de décision",
+      "running": "En cours",
+      "succeeded": "Réussie",
+      "failed": "Échouée",
+      "skipped": "Ignorée",
+      "canceled": "Annulée"
+    },
+    "progress": "{{done}} / {{total}} étapes terminées",
+    "countRunning": "{{count}} en cours",
+    "countWaiting": "{{count}} en attente de décision",
+    "countFailed": "{{count}} en échec",
+    "countSkipped": "{{count}} ignorées",
+    "countCanceled": "{{count}} annulées",
+    "replan": "Replanifiée {{count}} / {{max}}",
+    "replanReason": "Motif de la dernière replanification : {{reason}}",
+    "cancelRun": "Annuler l’exécution",
+    "awaitingPlanHint": "Aucune étape ne démarre tant que le plan n’est pas validé.",
+    "gateTitle": "Décision requise",
+    "gateOptions": "Choix : {{options}}",
+    "noteLabel": "Note ou motif (facultatif)",
+    "notePlaceholder": "Ajoutez une note pour l’approbation ou un motif pour le refus",
+    "approveContinue": "Approuver et continuer",
+    "rejectStep": "Refuser l’étape",
+    "waveLabel": "Vague {{index}}",
+    "parallelSteps": "Exécution en parallèle, jusqu’à {{count}} à la fois",
+    "attempt": "Tentative {{count}}",
+    "decisionGate": "Point de décision",
+    "outputSummary": "Résultat :",
+    "errorLabel": "Erreur :",
+    "decisionNote": "Note de décision :",
+    "noSteps": "Cette exécution ne contient aucune étape."
+  },
   "worktreeTerminal": {
     "title": "Terminal",
     "start": "Démarrer",

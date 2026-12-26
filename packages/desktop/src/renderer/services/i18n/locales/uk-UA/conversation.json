@@ -1767,6 +1767,50 @@
       }
     }
   },
+  "orchestrationRun": {
+    "title": "Виконання оркестрації",
+    "status": {
+      "awaiting_plan_approval": "Очікує затвердження плану",
+      "running": "Виконується",
+      "waiting_decision_gate": "Очікує вашого рішення",
+      "completed": "Завершено",
+      "failed": "Помилка",
+      "canceled": "Скасовано"
+    },
+    "stepStatus": {
+      "pending": "Очікує",
+      "waiting_decision_gate": "Очікує рішення",
+      "running": "Виконується",
+      "succeeded": "Успішно",
+      "failed": "Помилка",
+      "skipped": "Пропущено",
+      "canceled": "Скасовано"
+    },
+    "progress": "Завершено кроків: {{done}} із {{total}}",
+    "countRunning": "виконується: {{count}}",
+    "countWaiting": "очікують рішення: {{count}}",
+    "countFailed": "з помилкою: {{count}}",
+    "countSkipped": "пропущено: {{count}}",
+    "countCanceled": "скасовано: {{count}}",
+    "replan": "Переплановано {{count}} / {{max}}",
+    "replanReason": "Причина останнього перепланування: {{reason}}",
+    "cancelRun": "Скасувати виконання",
+    "awaitingPlanHint": "Жоден крок не почнеться, доки план не затверджено.",
+    "gateTitle": "Потрібне рішення",
+    "gateOptions": "Варіанти: {{options}}",
+    "noteLabel": "Нотатка або причина (необов’язково)",
+    "notePlaceholder": "Додайте нотатку під час схвалення або причину під час відхилення",
+    "approveContinue": "Схвалити й продовжити",
+    "rejectStep": "Відхилити крок",
+    "waveLabel": "Хвиля {{index}}",
+    "parallelSteps": "Виконується паралельно, до {{count}} одночасно",
+    "attempt": "Спроба {{count}}",
+    "decisionGate": "Точка рішення",
+    "outputSummary": "Результат:",
+    "errorLabel": "Помилка:",
+    "decisionNote": "Нотатка до рішення:",
+    "noSteps": "У цьому виконанні немає кроків."
+  },
   "worktreeTerminal": {
     "title": "Термінал",
     "start": "Запустити",

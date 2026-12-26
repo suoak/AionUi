@@ -1749,6 +1749,50 @@
       }
     }
   },
+  "orchestrationRun": {
+    "title": "Orchestrierungslauf",
+    "status": {
+      "awaiting_plan_approval": "Wartet auf Planfreigabe",
+      "running": "Läuft",
+      "waiting_decision_gate": "Wartet auf Ihre Entscheidung",
+      "completed": "Abgeschlossen",
+      "failed": "Fehlgeschlagen",
+      "canceled": "Abgebrochen"
+    },
+    "stepStatus": {
+      "pending": "Ausstehend",
+      "waiting_decision_gate": "Wartet auf Entscheidung",
+      "running": "Läuft",
+      "succeeded": "Erfolgreich",
+      "failed": "Fehlgeschlagen",
+      "skipped": "Übersprungen",
+      "canceled": "Abgebrochen"
+    },
+    "progress": "{{done}} / {{total}} Schritte abgeschlossen",
+    "countRunning": "{{count}} laufend",
+    "countWaiting": "{{count}} warten auf Entscheidung",
+    "countFailed": "{{count}} fehlgeschlagen",
+    "countSkipped": "{{count}} übersprungen",
+    "countCanceled": "{{count}} abgebrochen",
+    "replan": "Neu geplant {{count}} / {{max}}",
+    "replanReason": "Grund der letzten Neuplanung: {{reason}}",
+    "cancelRun": "Lauf abbrechen",
+    "awaitingPlanHint": "Kein Schritt startet, bevor der Plan freigegeben ist.",
+    "gateTitle": "Entscheidung erforderlich",
+    "gateOptions": "Optionen: {{options}}",
+    "noteLabel": "Notiz oder Grund (optional)",
+    "notePlaceholder": "Notiz zur Freigabe oder Grund für die Ablehnung",
+    "approveContinue": "Freigeben und fortfahren",
+    "rejectStep": "Schritt ablehnen",
+    "waveLabel": "Welle {{index}}",
+    "parallelSteps": "Läuft parallel, bis zu {{count}} gleichzeitig",
+    "attempt": "Versuch {{count}}",
+    "decisionGate": "Entscheidungspunkt",
+    "outputSummary": "Ergebnis:",
+    "errorLabel": "Fehler:",
+    "decisionNote": "Entscheidungsnotiz:",
+    "noSteps": "Dieser Lauf hat keine Schritte."
+  },
   "worktreeTerminal": {
     "title": "Terminal",
     "start": "Starten",

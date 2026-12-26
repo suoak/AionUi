@@ -1749,6 +1749,50 @@
       }
     }
   },
+  "orchestrationRun": {
+    "title": "编排运行",
+    "status": {
+      "awaiting_plan_approval": "等待确认方案",
+      "running": "运行中",
+      "waiting_decision_gate": "等待你决策",
+      "completed": "已完成",
+      "failed": "失败",
+      "canceled": "已取消"
+    },
+    "stepStatus": {
+      "pending": "待执行",
+      "waiting_decision_gate": "等待决策",
+      "running": "执行中",
+      "succeeded": "已成功",
+      "failed": "失败",
+      "skipped": "已跳过",
+      "canceled": "已取消"
+    },
+    "progress": "已完成 {{done}} / {{total}} 个步骤",
+    "countRunning": "{{count}} 个执行中",
+    "countWaiting": "{{count}} 个等待决策",
+    "countFailed": "{{count}} 个失败",
+    "countSkipped": "{{count}} 个已跳过",
+    "countCanceled": "{{count}} 个已取消",
+    "replan": "已重新规划 {{count}} / {{max}} 次",
+    "replanReason": "最近一次重新规划原因：{{reason}}",
+    "cancelRun": "取消运行",
+    "awaitingPlanHint": "方案确认前不会开始执行任何步骤。",
+    "gateTitle": "需要你决策",
+    "gateOptions": "可选：{{options}}",
+    "noteLabel": "备注或原因（可选）",
+    "notePlaceholder": "批准时可填写备注，拒绝时可填写原因",
+    "approveContinue": "批准并继续",
+    "rejectStep": "拒绝该步骤",
+    "waveLabel": "第 {{index}} 波",
+    "parallelSteps": "并行执行，同时最多 {{count}} 个",
+    "attempt": "第 {{count}} 次尝试",
+    "decisionGate": "决策门",
+    "outputSummary": "结果：",
+    "errorLabel": "错误：",
+    "decisionNote": "决策备注：",
+    "noSteps": "本次运行没有步骤。"
+  },
   "worktreeTerminal": {
     "title": "终端",
     "start": "启动",

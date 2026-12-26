@@ -1749,6 +1749,50 @@
       }
     }
   },
+  "orchestrationRun": {
+    "title": "اجرای هماهنگ‌سازی",
+    "status": {
+      "awaiting_plan_approval": "در انتظار تأیید برنامه",
+      "running": "در حال اجرا",
+      "waiting_decision_gate": "در انتظار تصمیم شما",
+      "completed": "تکمیل شد",
+      "failed": "ناموفق",
+      "canceled": "لغو شد"
+    },
+    "stepStatus": {
+      "pending": "در انتظار",
+      "waiting_decision_gate": "در انتظار تصمیم",
+      "running": "در حال اجرا",
+      "succeeded": "موفق",
+      "failed": "ناموفق",
+      "skipped": "رد شد",
+      "canceled": "لغو شد"
+    },
+    "progress": "{{done}} از {{total}} مرحله تکمیل شد",
+    "countRunning": "{{count}} در حال اجرا",
+    "countWaiting": "{{count}} در انتظار تصمیم",
+    "countFailed": "{{count}} ناموفق",
+    "countSkipped": "{{count}} ردشده",
+    "countCanceled": "{{count}} لغوشده",
+    "replan": "برنامه‌ریزی مجدد {{count}} / {{max}}",
+    "replanReason": "دلیل آخرین برنامه‌ریزی مجدد: {{reason}}",
+    "cancelRun": "لغو اجرا",
+    "awaitingPlanHint": "تا زمانی که برنامه تأیید نشود، هیچ مرحله‌ای شروع نمی‌شود.",
+    "gateTitle": "نیاز به تصمیم",
+    "gateOptions": "گزینه‌ها: {{options}}",
+    "noteLabel": "یادداشت یا دلیل (اختیاری)",
+    "notePlaceholder": "برای تأیید یادداشت یا برای رد کردن دلیل بنویسید",
+    "approveContinue": "تأیید و ادامه",
+    "rejectStep": "رد مرحله",
+    "waveLabel": "موج {{index}}",
+    "parallelSteps": "به‌صورت موازی اجرا می‌شود، حداکثر {{count}} هم‌زمان",
+    "attempt": "تلاش {{count}}",
+    "decisionGate": "نقطه تصمیم",
+    "outputSummary": "نتیجه:",
+    "errorLabel": "خطا:",
+    "decisionNote": "یادداشت تصمیم:",
+    "noSteps": "این اجرا هیچ مرحله‌ای ندارد."
+  },
   "worktreeTerminal": {
     "title": "ترمینال",
     "start": "شروع",

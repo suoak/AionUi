@@ -1767,6 +1767,50 @@
       }
     }
   },
+  "orchestrationRun": {
+    "title": "Выполнение оркестрации",
+    "status": {
+      "awaiting_plan_approval": "Ожидает утверждения плана",
+      "running": "Выполняется",
+      "waiting_decision_gate": "Ожидает вашего решения",
+      "completed": "Завершено",
+      "failed": "Ошибка",
+      "canceled": "Отменено"
+    },
+    "stepStatus": {
+      "pending": "Ожидает",
+      "waiting_decision_gate": "Ожидает решения",
+      "running": "Выполняется",
+      "succeeded": "Успешно",
+      "failed": "Ошибка",
+      "skipped": "Пропущен",
+      "canceled": "Отменён"
+    },
+    "progress": "Завершено шагов: {{done}} из {{total}}",
+    "countRunning": "выполняется: {{count}}",
+    "countWaiting": "ожидают решения: {{count}}",
+    "countFailed": "с ошибкой: {{count}}",
+    "countSkipped": "пропущено: {{count}}",
+    "countCanceled": "отменено: {{count}}",
+    "replan": "Перепланировано {{count}} / {{max}}",
+    "replanReason": "Причина последнего перепланирования: {{reason}}",
+    "cancelRun": "Отменить выполнение",
+    "awaitingPlanHint": "Ни один шаг не начнётся, пока план не утверждён.",
+    "gateTitle": "Требуется решение",
+    "gateOptions": "Варианты: {{options}}",
+    "noteLabel": "Заметка или причина (необязательно)",
+    "notePlaceholder": "Добавьте заметку при одобрении или причину при отклонении",
+    "approveContinue": "Одобрить и продолжить",
+    "rejectStep": "Отклонить шаг",
+    "waveLabel": "Волна {{index}}",
+    "parallelSteps": "Выполняется параллельно, до {{count}} одновременно",
+    "attempt": "Попытка {{count}}",
+    "decisionGate": "Точка решения",
+    "outputSummary": "Результат:",
+    "errorLabel": "Ошибка:",
+    "decisionNote": "Заметка к решению:",
+    "noSteps": "В этом выполнении нет шагов."
+  },
   "worktreeTerminal": {
     "title": "Терминал",
     "start": "Запустить",

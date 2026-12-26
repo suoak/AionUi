@@ -1749,6 +1749,50 @@
       }
     }
   },
+  "orchestrationRun": {
+    "title": "オーケストレーション実行",
+    "status": {
+      "awaiting_plan_approval": "プランの承認待ち",
+      "running": "実行中",
+      "waiting_decision_gate": "判断待ち",
+      "completed": "完了",
+      "failed": "失敗",
+      "canceled": "キャンセル済み"
+    },
+    "stepStatus": {
+      "pending": "待機中",
+      "waiting_decision_gate": "判断待ち",
+      "running": "実行中",
+      "succeeded": "成功",
+      "failed": "失敗",
+      "skipped": "スキップ",
+      "canceled": "キャンセル済み"
+    },
+    "progress": "{{total}} ステップ中 {{done}} 件完了",
+    "countRunning": "実行中 {{count}} 件",
+    "countWaiting": "判断待ち {{count}} 件",
+    "countFailed": "失敗 {{count}} 件",
+    "countSkipped": "スキップ {{count}} 件",
+    "countCanceled": "キャンセル {{count}} 件",
+    "replan": "再プラン {{count}} / {{max}} 回",
+    "replanReason": "前回の再プラン理由：{{reason}}",
+    "cancelRun": "実行をキャンセル",
+    "awaitingPlanHint": "プランが承認されるまで、どのステップも開始されません。",
+    "gateTitle": "判断が必要です",
+    "gateOptions": "選択肢：{{options}}",
+    "noteLabel": "メモまたは理由（任意）",
+    "notePlaceholder": "承認時はメモを、却下時は理由を入力できます",
+    "approveContinue": "承認して続行",
+    "rejectStep": "このステップを却下",
+    "waveLabel": "ウェーブ {{index}}",
+    "parallelSteps": "並列実行、同時に最大 {{count}} 件",
+    "attempt": "{{count}} 回目の試行",
+    "decisionGate": "判断ゲート",
+    "outputSummary": "結果：",
+    "errorLabel": "エラー：",
+    "decisionNote": "判断メモ：",
+    "noSteps": "この実行にはステップがありません。"
+  },
   "worktreeTerminal": {
     "title": "ターミナル",
     "start": "開始",
