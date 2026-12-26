@@ -46,7 +46,22 @@ function getBaseUrl(): string {
   return `http://127.0.0.1:${port}`;
 }
 
+async function waitForDesktopBackendPort(): Promise<void> {
+  // Desktop window may open before aioncore reports its port; the contextBridge
+  // snapshot window.__backendPort then stays 0, so consult the live bridge.
+  if (
+    typeof window !== 'undefined' &&
+    resolveRendererBackendPort() === 0 &&
+    window.__backendStartupBridge?.whenPortReady
+  ) {
+    const state = window.__backendStartupBridge.getState?.();
+    if (state && state.reason !== 'backend_startup_pending_slow') return;
+    await window.__backendStartupBridge.whenPortReady();
+  }
+}
+
 async function fetchJson<T>(method: string, path: string, body?: unknown): Promise<T> {
+  await waitForDesktopBackendPort();
   const url = `${getBaseUrl()}${path}`;
   const headers: Record<string, string> = {};
   if (body !== undefined) {

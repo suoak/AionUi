@@ -43,7 +43,14 @@ type BackendWindow = Window & { __backendPort?: number };
 async function openConversationOn(page: import('@playwright/test').Page, workspace: string): Promise<void> {
   await goToGuid(page);
   const id = await page.evaluate(async (ws) => {
-    const port = (window as BackendWindow).__backendPort;
+    const port = (() => {
+      const w = window as unknown as {
+        __backendPort?: number;
+        __backendStartupBridge?: { getBackendPort?: () => number };
+      };
+      const live = w.__backendStartupBridge?.getBackendPort?.();
+      return live && live > 0 ? live : w.__backendPort;
+    })();
     if (!port) throw new Error('window.__backendPort is not available — is aioncore running?');
     const created = await fetch(`http://127.0.0.1:${port}/api/conversations`, {
       method: 'POST',
