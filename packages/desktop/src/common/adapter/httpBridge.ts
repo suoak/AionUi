@@ -42,21 +42,35 @@ declare global {
  * - Fallback `13400` only applies when neither is initialized — the request
  *   will still fail cleanly with ECONNREFUSED rather than masking the bug.
  */
+function resolveRendererBackendPort(): number {
+  if (typeof window === 'undefined') return 0;
+  const livePort = window.__backendStartupBridge?.getBackendPort?.();
+  if (livePort && livePort > 0) return livePort;
+  const staticPort = (window as Window).__backendPort;
+  return staticPort && staticPort > 0 ? staticPort : 0;
+}
+
 function getBackendPort(): number {
-  if (typeof window !== 'undefined' && (window as Window).__backendPort) {
-    return (window as Window).__backendPort as number;
+  const rendererPort = resolveRendererBackendPort();
+  if (rendererPort > 0) {
+    return rendererPort;
   }
   const g = globalThis as typeof globalThis & { __backendPort?: number };
   return g.__backendPort ?? 13400;
 }
 
 /**
- * WebUI (browser) mode: no Electron preload, so `window.__backendPort` is not
- * injected. Use same-origin URLs; web-host's static-server handles the reverse
- * proxy / WS upgrade to the backend.
+ * WebUI (browser) mode: no Electron preload, so neither `window.electronAPI`
+ * nor `window.__backendPort` is injected. Use same-origin URLs; web-host's
+ * static-server handles the reverse proxy / WS upgrade to the backend.
  */
 function isWebUiBrowserMode(): boolean {
-  return typeof window !== 'undefined' && typeof document !== 'undefined' && !(window as Window).__backendPort;
+  return (
+    typeof window !== 'undefined' &&
+    typeof document !== 'undefined' &&
+    !window.electronAPI &&
+    !resolveRendererBackendPort()
+  );
 }
 
 export function getBaseUrl(): string {

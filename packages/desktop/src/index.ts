@@ -22,7 +22,9 @@ initSentry();
 
 import './process/utils/configureConsoleLog';
 import { app, BrowserWindow, crashReporter, ipcMain, nativeImage, powerMonitor, session } from 'electron';
-import fixPath from 'fix-path';
+const mainModuleT0 = performance.now();
+const markStartup = (label: string) =>
+  console.log(`[CSBU WorkMate:startup] ${label} +${Math.round(performance.now() - mainModuleT0)}ms`);
 import * as fs from 'fs';
 import * as path from 'path';
 import { initMainAdapterWithWindow } from './common/adapter/main';
@@ -64,8 +66,7 @@ import { readStoredLanguage, setInitialLanguage } from '@process/services/i18n';
 import { setupApplicationMenu } from './process/utils/appMenu';
 import { startWebHost } from '@csbu-workmate/web-host';
 import { initializeZoomFactor, setupZoomForWindow } from './process/utils/zoom';
-import { hydrateWindowsProcessPath } from './process/startup/windowsPath';
-import { activateBundledOfficecli, prependPreferredLarkCliToPath } from './process/startup/bundledCliPath';
+import { hydrateProcessEnvironmentAsync } from './process/startup/processEnvironment';
 import { registerWindowsAppUserModelId } from './process/startup/windowsAppUserModelId';
 import {
   MIN_WINDOW_WIDTH,
@@ -149,66 +150,12 @@ if (!gotTheLock) {
   });
 }
 
-// Align GUI-launched PATH with what local CLIs expect on each desktop OS.
-if (process.platform === 'darwin' || process.platform === 'linux') {
-  fixPath();
-
-  // Supplement nvm paths that fix-path might miss (nvm is often only in .zshrc, not .zshenv)
-  const nvmDir = process.env.NVM_DIR || path.join(process.env.HOME || '', '.nvm');
-  const nvmVersionsDir = path.join(nvmDir, 'versions', 'node');
-  if (fs.existsSync(nvmVersionsDir)) {
-    try {
-      const versions = fs.readdirSync(nvmVersionsDir);
-      const nvmPaths = versions.map((v) => path.join(nvmVersionsDir, v, 'bin')).filter((p) => fs.existsSync(p));
-      if (nvmPaths.length > 0) {
-        const currentPath = process.env.PATH || '';
-        const missingPaths = nvmPaths.filter((p) => !currentPath.includes(p));
-        if (missingPaths.length > 0) {
-          process.env.PATH = [...missingPaths, currentPath].join(path.delimiter);
-        }
-      }
-    } catch {
-      // Ignore errors when reading nvm directory
-    }
-  }
-} else if (process.platform === 'win32') {
-  hydrateWindowsProcessPath();
+// Windows AppUserModelId is a fast Electron API call (no subprocess).
+// Login-shell PATH hydration (macOS/Linux), Windows registry PATH hydration,
+// and bundled CLI checksum verification run asynchronously inside handleAppReady()
+// before spawning aioncore so they never block cold-start module load or first paint.
+if (process.platform === 'win32') {
   registerWindowsAppUserModelId({ app });
-}
-
-const activeLarkCli = prependPreferredLarkCliToPath({
-  isPackaged: app.isPackaged,
-  resourcesPath: process.resourcesPath,
-  cwd: process.cwd(),
-  userDataPath: app.getPath('userData'),
-  platform: process.platform,
-  arch: process.arch,
-  env: process.env,
-});
-if (activeLarkCli) {
-  console.info(`[CSBU WorkMate] ${activeLarkCli.source} Lark CLI added to PATH`);
-} else if (app.isPackaged) {
-  console.warn('[CSBU WorkMate] Bundled Lark CLI is missing for this runtime');
-}
-
-const activeOfficecli = activateBundledOfficecli({
-  isPackaged: app.isPackaged,
-  resourcesPath: process.resourcesPath,
-  cwd: process.cwd(),
-  platform: process.platform,
-  arch: process.arch,
-  env: process.env,
-});
-if (activeOfficecli?.active) {
-  console.info(`[CSBU WorkMate] Bundled OfficeCLI ${activeOfficecli.version} activated`);
-} else if (activeOfficecli && 'reason' in activeOfficecli && app.isPackaged) {
-  console.warn(`[CSBU WorkMate] Bundled OfficeCLI is unavailable (${activeOfficecli.reason})`);
-}
-
-// E2E only: login-shell PATH resolution above replaces the launcher's PATH, so
-// tests that stand in fake host CLIs (gh/glab) for Core prepend them here.
-if (process.env.CSBU_WORKMATE_E2E_TEST === '1' && process.env.CSBU_WORKMATE_E2E_PATH_PREPEND) {
-  process.env.PATH = [process.env.CSBU_WORKMATE_E2E_PATH_PREPEND, process.env.PATH || ''].join(path.delimiter);
 }
 
 // Handle Squirrel startup events (Windows installer)
@@ -325,6 +272,8 @@ let backendStartupFailed = false;
 let backendStartupFailureInfo: BackendStartupFailureInfo | null = null;
 let rendererInitialLanguage: string | null = null;
 let backendMigrationsScheduled = false;
+let rendererDidFinishLoad = false;
+let desktopWebUiRestoreScheduled = false;
 let ensureAdminUserPromise: Promise<void> | null = null;
 
 // Main-process callers of the backend (httpBridge, ensureAdminUser, WebUI
@@ -465,7 +414,7 @@ function registerCronResumeBridge(backendPort: number): void {
  * main process. Called from did-finish-load.
  */
 const scheduleBackendMigrations = (): void => {
-  if (backendMigrationsScheduled || !backendStartedOk) return;
+  if (backendMigrationsScheduled || !backendStartedOk || !rendererDidFinishLoad) return;
   backendMigrationsScheduled = true;
   void (async () => {
     try {
@@ -482,8 +431,12 @@ function exposeBackendPort(backendPort: number): void {
   // Expose the backend port to main-process callers of httpBridge (e.g. the
   // one-shot assistant migration hook below). Must land BEFORE any
   // ipcBridge.* invoke from the main process — the renderer side reads
-  // window.__backendPort via preload, but main has no `window`.
+  // window.__backendPort via preload (or live via backend-port-changed), but
+  // main has no `window`.
   (globalThis as typeof globalThis & { __backendPort?: number }).__backendPort = backendPort;
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('backend-port-changed', backendPort);
+  }
 }
 
 function ensureAdminUserOnce(backendPort: number): Promise<void> {
@@ -511,8 +464,17 @@ function markBackendReady(backendPort: number, source: string): void {
   (globalThis as typeof globalThis & { __backendStartupFailed?: boolean }).__backendStartupFailed = false;
   // Backend is ready: tell the renderer to drop any "starting" view and show the App.
   broadcastBackendStartupState(null);
-  void ensureAdminUserOnce(backendPort);
+  const adminReady = ensureAdminUserOnce(backendPort);
+  if (!isWebUIMode && !isResetPasswordMode && !isE2ETestMode && !desktopWebUiRestoreScheduled) {
+    desktopWebUiRestoreScheduled = true;
+    void adminReady.finally(() => {
+      restoreDesktopWebUIFromPreferences().catch((error) => {
+        console.error('[WebUI] Failed to auto-restore:', error);
+      });
+    });
+  }
   scheduleBackendMigrations();
+  markStartup(`backendReady (port=${backendPort})`);
 }
 
 function resolveDebugBackendStartupFailure(): BackendStartupFailureInfo | null {
@@ -639,20 +601,26 @@ const createWindow = ({ showOnReady = true }: { showOnReady?: boolean } = {}): v
       }
     };
     mainWindow.once('ready-to-show', () => {
+      markStartup('window ready-to-show');
       console.log('[CSBU WorkMate] Window ready-to-show');
       showWindow();
     });
     // Belt-and-suspenders: also show on did-finish-load in case ready-to-show already fired
     mainWindow.webContents.once('did-finish-load', () => {
-      console.log('[CSBU WorkMate] Renderer did-finish-load');
       showWindow();
-      scheduleBackendMigrations();
     });
     // Fallback: show window after 5s even if events don't fire (e.g. loadURL failure)
     setTimeout(showWindow, 5000);
   } else if (process.platform === 'darwin' && app.dock) {
     void app.dock.hide();
   }
+
+  mainWindow.webContents.once('did-finish-load', () => {
+    markStartup('renderer did-finish-load');
+    console.log('[CSBU WorkMate] Renderer did-finish-load');
+    rendererDidFinishLoad = true;
+    scheduleBackendMigrations();
+  });
 
   initMainAdapterWithWindow(mainWindow);
   bindMainWindowReferences(mainWindow);
@@ -867,90 +835,77 @@ const handleAppReady = async (): Promise<void> => {
     callback(true);
   });
 
+  markStartup('app.whenReady');
+
+  // Kick off async PATH + bundled CLI hydration immediately so it overlaps with
+  // initializeProcess() and window creation, and is guaranteed settled before
+  // aioncore is spawned (preserving process.env inheritance).
+  const envHydrationPromise = hydrateProcessEnvironmentAsync({
+    platform: process.platform,
+    arch: process.arch,
+    isPackaged: app.isPackaged,
+    resourcesPath: process.resourcesPath,
+    cwd: process.cwd(),
+    userDataPath: app.getPath('userData'),
+    env: process.env,
+    logInfo: console.info,
+    logWarn: console.warn,
+  })
+    .then(() => {
+      mark('envHydration');
+      markStartup('envHydration');
+    })
+    .catch((error) => {
+      console.warn('[CSBU WorkMate] Async environment hydration failed:', error);
+    });
+
   try {
     await initializeProcess();
     rendererInitialLanguage = ProcessConfig.getSync('language') ?? null;
     mark('initializeProcess');
+    markStartup('initializeProcess');
   } catch (error) {
     console.error('Failed to initialize process:', error);
     app.exit(1);
     return;
   }
 
-  /**
-   * 启动单目标 CDP 通道，并把端口/口令写进自己的 env。
-   *
-   * ⚠️ 必须在 startBackendOrExit() 之前 —— 这是硬顺序，不是风格问题。
-   *
-   * 两个值靠进程继承链传给 Agent：aioncore 是本进程的子进程，内置浏览器 MCP 又是
-   * aioncore 的子进程，所以不用落库、不用写配置。但继承是「spawn 那一刻的快照」：
-   * backend-launcher 用 `{ ...process.env }` spawn aioncore，此后我们再改 process.env
-   * 对已经起来的 aioncore 毫无影响。一旦这段挪到 backend 启动之后，aioncore 继承到的
-   * 口令就是 undefined，浏览器 MCP 读不到凭证直接 exit(1)，「Agent 可控」这条链就断在
-   * 最后一环 —— 而手动浏览、标签、前进后退全都正常，故障看起来跟浏览器无关，极难排查。
-   *
-   * 这里只起一个 node http/ws 服务，不碰 Electron 的 app.ready 相关能力，
-   * 附加目标是后续渲染进程通过 IPC 报上来的，所以放在这个位置是安全的。
-   *
-   * Start the single-target CDP bridge and publish port/token into our own env.
-   *
-   * ⚠️ MUST run before startBackendOrExit(). This ordering is a hard requirement, not
-   * style. Both values reach the agent by process inheritance (aioncore is our child; the
-   * in-app browser MCP is aioncore's child), so neither is persisted. But inheritance is a
-   * snapshot taken at spawn time: backend-launcher spawns aioncore with
-   * `{ ...process.env }`, and any later mutation of our process.env is invisible to the
-   * already-running aioncore. Move this block after backend startup and aioncore inherits
-   * an undefined token, so the browser MCP exits(1) for want of credentials and agent
-   * control silently breaks at the last hop — while manual browsing, tabs and history all
-   * keep working, making the failure look unrelated to the browser and very hard to trace.
-   *
-   * Safe this early: it only starts a node http/ws server and touches no app.ready-gated
-   * Electron API. The attach target arrives later over IPC from the renderer.
-   */
-  const { cdpStartupEnabled, setActiveCdpPort } = await import('./process/utils/configureChromium');
-  if (cdpStartupEnabled) {
-    try {
-      const { startCdpBridge } = await import('./process/resources/builtinMcp/cdpBridge');
-      const { setCdpBridgeHandle } = await import('./process/utils/cdpBridgeRegistry');
-      const bridge = await startCdpBridge();
-      setCdpBridgeHandle(bridge);
-      /**
-       * 回填真实端口，让设置页显示的是「连得上的地址」。
-       * 以前这里显示的是 9230 段那个预留号，而通道走 listen(0) —— 用户照着复制的
-       * MCP 配置根本连不上。
-       *
-       * Backfill the real port so the settings page shows a reachable address. It used to
-       * display the reserved 9230-range number while the bridge listened on listen(0), so
-       * any MCP config the user copied from there could never connect.
-       */
-      setActiveCdpPort(bridge.port);
-      process.env.AIONUI_CDP_ACTIVE_PORT = String(bridge.port);
-      process.env.AIONUI_CDP_BRIDGE_TOKEN = bridge.token;
-      console.log(`[CDP] Single-target bridge listening on 127.0.0.1:${bridge.port} (token required)`);
-      app.once('will-quit', () => {
-        void bridge.close();
-        setCdpBridgeHandle(null);
-        setActiveCdpPort(null);
-      });
-      mark('cdpBridge');
-    } catch (error) {
-      /**
-       * 通道起不来就不设 env。MCP 读不到端口/口令会自行退出（见 browserServer.ts），
-       * 绝不会退回去自己开一个独立 Chrome —— 那正是我们要消灭的行为。
-       *
-       * If the bridge fails to start we leave the env unset. The MCP exits when it cannot
-       * read port/token (see browserServer.ts) and never falls back to spawning its own
-       * separate Chrome — the exact behaviour we are eliminating.
-       */
-      console.error('[CDP] Failed to start single-target bridge; agent browser control stays off.', error);
-    }
-  }
+  const startBackendFlow = async (): Promise<boolean> => {
+    // Wait for PATH / OfficeCLI / Lark CLI hydration before spawning aioncore.
+    await envHydrationPromise;
 
-  const debugBackendStartupFailure = resolveDebugBackendStartupFailure();
-  if (debugBackendStartupFailure) {
-    applyDebugBackendStartupFailure(debugBackendStartupFailure);
-    mark(`debugBackendStartupFailure:${debugBackendStartupFailure.reason}`);
-  } else {
+    // Start the single-target CDP bridge BEFORE startBackendOrExit() so aioncore
+    // inherits AIONUI_CDP_ACTIVE_PORT and AIONUI_CDP_BRIDGE_TOKEN at spawn time.
+    const { cdpStartupEnabled, setActiveCdpPort } = await import('./process/utils/configureChromium');
+    if (cdpStartupEnabled) {
+      try {
+        const { startCdpBridge } = await import('./process/resources/builtinMcp/cdpBridge');
+        const { setCdpBridgeHandle } = await import('./process/utils/cdpBridgeRegistry');
+        const bridge = await startCdpBridge();
+        setCdpBridgeHandle(bridge);
+        setActiveCdpPort(bridge.port);
+        process.env.AIONUI_CDP_ACTIVE_PORT = String(bridge.port);
+        process.env.AIONUI_CDP_BRIDGE_TOKEN = bridge.token;
+        console.log(`[CDP] Single-target bridge listening on 127.0.0.1:${bridge.port} (token required)`);
+        app.once('will-quit', () => {
+          void bridge.close();
+          setCdpBridgeHandle(null);
+          setActiveCdpPort(null);
+        });
+        mark('cdpBridge');
+      } catch (error) {
+        console.error('[CDP] Failed to start single-target bridge; agent browser control stays off.', error);
+      }
+    }
+
+    const debugBackendStartupFailure = resolveDebugBackendStartupFailure();
+    if (debugBackendStartupFailure) {
+      applyDebugBackendStartupFailure(debugBackendStartupFailure);
+      broadcastBackendStartupState(backendStartupFailureInfo);
+      mark(`debugBackendStartupFailure:${debugBackendStartupFailure.reason}`);
+      return false;
+    }
+
     // Start aioncore only after initializeProcess(). initStorage may open
     // the legacy Electron SQLite catalog for a one-shot v26 migration and must
     // close it before the backend touches the same file.
@@ -976,10 +931,6 @@ const handleAppReady = async (): Promise<void> => {
             allowPendingOnHealthTimeout: !(isWebUIMode || isResetPasswordMode),
             onHealthTimeout: async (error) => {
               markBackendStartupFailed(error);
-              // Hard rule: while the process is still alive, a health timeout is a
-              // recoverable "still starting" state — never auto-report to Sentry
-              // or escalate to a fatal dialog. Only genuinely abnormal shapes that
-              // fall through to a non-pending reason are captured.
               if (backendStartupFailureInfo?.reason === 'backend_startup_pending_slow') {
                 return;
               }
@@ -1013,133 +964,143 @@ const handleAppReady = async (): Promise<void> => {
       exitOnFailure: isWebUIMode || isResetPasswordMode,
       logError: console.error,
     });
-    if (!backendStartup.ok) {
-      if (isWebUIMode || isResetPasswordMode) {
-        return;
-      }
-    }
+    return backendStartup.ok;
+  };
 
-    // One-shot WebUI admin credential migration. Must run after the backend is
-    // up (__backendPort set) and before any mode branch below that might log the
-    // user in. Swallows its own errors; the next boot retries.
+  if (isResetPasswordMode || isWebUIMode) {
+    // Headless / CLI modes need the backend up before proceeding.
+    const backendOk = await startBackendFlow();
+    if (!backendOk) {
+      return;
+    }
     const bootBackendPort = (globalThis as typeof globalThis & { __backendPort?: number }).__backendPort;
     if (backendStartedOk && bootBackendPort) {
       await ensureAdminUserOnce(bootBackendPort);
     }
-  }
 
-  // One-shot backend migrations are deferred until after the renderer finishes
-  // loading. Some migration steps (ConfigStorage.get, ipcBridge.listProviders)
-  // route through the renderer via BroadcastChannel; running them here would
-  // deadlock because the renderer does not exist yet. See scheduleBackendMigrations().
+    if (isResetPasswordMode) {
+      // Handle password reset without creating window
+      try {
+        const { resetPasswordCLI, resolveResetPasswordUsername } = await import('./process/utils/resetPasswordCLI');
+        const username = resolveResetPasswordUsername(process.argv);
 
-  try {
-    initializeZoomFactor(await ProcessConfig.get('ui.zoomFactor'));
-    mark('initializeZoomFactor');
-  } catch (error) {
-    console.error('[CSBU WorkMate] Failed to restore zoom factor:', error);
-    initializeZoomFactor(undefined);
-  }
+        await resetPasswordCLI(username);
 
-  try {
-    loadSavedWindowBounds(await ProcessConfig.get('window.bounds'));
-    mark('restoreWindowBounds');
-  } catch (error) {
-    console.error('[CSBU WorkMate] Failed to restore window bounds:', error);
-    loadSavedWindowBounds(undefined);
-  }
-
-  if (isResetPasswordMode) {
-    // Handle password reset without creating window
-    try {
-      const { resetPasswordCLI, resolveResetPasswordUsername } = await import('./process/utils/resetPasswordCLI');
-      const username = resolveResetPasswordUsername(process.argv);
-
-      await resetPasswordCLI(username);
-
-      app.quit();
-    } catch {
-      app.exit(1);
-    }
-  } else if (isWebUIMode) {
-    const userConfigInfo = loadUserWebUIConfig();
-    if (userConfigInfo.exists && userConfigInfo.path) {
-      // Config file loaded from user directory
-    }
-    const resolvedPort = resolveWebUIPort(userConfigInfo.config, getSwitchValue);
-    const allowRemote = resolveRemoteAccess(userConfigInfo.config, isRemoteMode);
-    try {
-      // Inside Electron (`CSBU WorkMate --webui` or packaged `csbu-workmate-web` mode that
-      // launches via the Electron shell), reuse the desktop app's data-dir so
-      // that conversations / cron jobs created in any path show up everywhere.
-      // Matches the desktop IPC path at line 493 above.
-      const { getDataPath } = await import('./process/utils/utils');
-      const { getSystemDir } = await import('./process/utils/initStorage');
-      const sysDirWebUI = getSystemDir();
-      // M6: Switch to @csbu-workmate/web-host
-      const handle = await startWebHost({
-        app: {
-          version: app.getVersion(),
-          isPackaged: app.isPackaged,
-          resourcesPath: app.getAppPath(),
-          // Same reason as dataDir below: webui.config.json must live next to
-          // the DB under the CLI-safe symlink path, so every password-change
-          // entry point (CLI --resetpass, settings-toggle IPC, browser login)
-          // reads the same file.
-          userDataPath: getDataPath(),
-        },
-        staticDir: path.join(__dirname, '../renderer'),
-        port: resolvedPort,
-        allowRemote,
-        dataDir: getDataPath(),
-        logDir: sysDirWebUI.logDir,
-        // Expose the same CSBU_WORKMATE_{CACHE,WORK,LOG}_DIR env the desktop IPC path
-        // passes at line 493, so /api/system/info reports the symlink workDir
-        // instead of the path-with-spaces userData root.
-        dirs: {
-          cacheDir: sysDirWebUI.cacheDir,
-          workDir: sysDirWebUI.workDir,
-          logDir: sysDirWebUI.logDir,
-        },
-        backend: {
-          kind: 'useExistingBackend',
-          port: (() => {
-            // Reuse the backend already spawned by backendManager.start() above.
-            // Spawning a second backend here would race the first on SQLite.
-            const port = (globalThis as typeof globalThis & { __backendPort?: number }).__backendPort;
-            if (!port) {
-              throw new Error('[WebUI] Cannot start: aioncore is not running (globalThis.__backendPort unset)');
-            }
-            return port;
-          })(),
-        },
-      });
-      console.log(`[WebUI] Headless server started (port=${handle.port}, backendPort=${handle.backendPort})`);
-    } catch (err) {
-      console.error(`[WebUI] Failed to start server on port ${resolvedPort}:`, err);
-      app.exit(1);
-      return;
-    }
-
-    // Keep the process alive in WebUI mode by preventing default quit behavior.
-    // On Linux headless (systemd), Electron may attempt to quit when no windows exist.
-    app.on('will-quit', (event) => {
-      // Only prevent quit if this is an unexpected exit (server still running).
-      // Explicit app.exit() calls bypass will-quit, so they are unaffected.
-      if (!isExplicitQuit) {
-        event.preventDefault();
-        console.warn('[WebUI] Prevented unexpected quit — server is still running');
+        app.quit();
+      } catch {
+        app.exit(1);
       }
-    });
+    } else {
+      const userConfigInfo = loadUserWebUIConfig();
+      if (userConfigInfo.exists && userConfigInfo.path) {
+        // Config file loaded from user directory
+      }
+      const resolvedPort = resolveWebUIPort(userConfigInfo.config, getSwitchValue);
+      const allowRemote = resolveRemoteAccess(userConfigInfo.config, isRemoteMode);
+      try {
+        const { getDataPath } = await import('./process/utils/utils');
+        const { getSystemDir } = await import('./process/utils/initStorage');
+        const sysDirWebUI = getSystemDir();
+        const handle = await startWebHost({
+          app: {
+            version: app.getVersion(),
+            isPackaged: app.isPackaged,
+            resourcesPath: app.getAppPath(),
+            userDataPath: getDataPath(),
+          },
+          staticDir: path.join(__dirname, '../renderer'),
+          port: resolvedPort,
+          allowRemote,
+          dataDir: getDataPath(),
+          logDir: sysDirWebUI.logDir,
+          dirs: {
+            cacheDir: sysDirWebUI.cacheDir,
+            workDir: sysDirWebUI.workDir,
+            logDir: sysDirWebUI.logDir,
+          },
+          backend: {
+            kind: 'useExistingBackend',
+            port: (() => {
+              const port = (globalThis as typeof globalThis & { __backendPort?: number }).__backendPort;
+              if (!port) {
+                throw new Error('[WebUI] Cannot start: aioncore is not running (globalThis.__backendPort unset)');
+              }
+              return port;
+            })(),
+          },
+        });
+        console.log(`[WebUI] Headless server started (port=${handle.port}, backendPort=${handle.backendPort})`);
+      } catch (err) {
+        console.error(`[WebUI] Failed to start server on port ${resolvedPort}:`, err);
+        app.exit(1);
+        return;
+      }
+
+      app.on('will-quit', (event) => {
+        if (!isExplicitQuit) {
+          event.preventDefault();
+          console.warn('[WebUI] Prevented unexpected quit — server is still running');
+        }
+      });
+    }
   } else {
-    // Native menus must be translated before the tray is created. Creating the tray first
-    // exposes the English fallback menu and relies on a later asynchronous rebuild, which
-    // can lose a race and leave Windows showing English until the next language change.
-    try {
-      const savedLanguage = await readStoredLanguage();
-      await setInitialLanguage(savedLanguage);
-    } catch (error) {
-      console.error('[index] Failed to initialize i18n language:', error);
+    // Desktop mode: kick off aioncore startup in the background and show the
+    // main window immediately with the benign "Starting up" view until
+    // markBackendReady() pushes the live port and transitions to the App.
+    const debugFailure = resolveDebugBackendStartupFailure();
+    if (debugFailure) {
+      applyDebugBackendStartupFailure(debugFailure);
+    } else if (!backendStartedOk && !backendStartupFailed) {
+      backendStartupFailureInfo = { reason: 'backend_startup_pending_slow' };
+    }
+
+    if (!debugFailure) {
+      void startBackendFlow();
+    }
+
+    // Read lightweight local UI settings in parallel before creating the window.
+    await Promise.all([
+      ProcessConfig.get('ui.zoomFactor')
+        .then((zoom) => initializeZoomFactor(zoom))
+        .catch((error) => {
+          console.error('[CSBU WorkMate] Failed to restore zoom factor:', error);
+          initializeZoomFactor(undefined);
+        }),
+      ProcessConfig.get('window.bounds')
+        .then((bounds) => loadSavedWindowBounds(bounds))
+        .catch((error) => {
+          console.error('[CSBU WorkMate] Failed to restore window bounds:', error);
+          loadSavedWindowBounds(undefined);
+        }),
+      (async () => {
+        try {
+          const savedLanguage = await readStoredLanguage();
+          await setInitialLanguage(savedLanguage);
+        } catch (error) {
+          console.error('[index] Failed to initialize i18n language:', error);
+        }
+      })(),
+      (async () => {
+        if (isE2ETestMode) {
+          setCloseToTrayEnabled(false);
+          destroyTray();
+          return;
+        }
+        try {
+          const savedCloseToTray = await readCloseToTraySetting();
+          setCloseToTrayEnabled(savedCloseToTray);
+        } catch {
+          // Ignore storage read errors, default to false
+        }
+      })(),
+    ]);
+    mark('loadLocalWindowConfig');
+    markStartup('loadLocalWindowConfig');
+
+    // Native menus must be translated before the tray is created (setInitialLanguage
+    // has already completed above).
+    if (!isE2ETestMode && getCloseToTrayEnabled()) {
+      createOrUpdateTray();
     }
 
     // Listen for language changes after the initial language is ready.
@@ -1147,35 +1108,18 @@ const handleAppReady = async (): Promise<void> => {
       void refreshTrayMenu();
     });
 
-    // 初始化关闭到托盘设置 / Initialize close-to-tray setting
-    if (isE2ETestMode) {
-      setCloseToTrayEnabled(false);
-      destroyTray();
-    } else {
-      try {
-        const savedCloseToTray = await readCloseToTraySetting();
-        setCloseToTrayEnabled(savedCloseToTray);
-        if (getCloseToTrayEnabled()) {
-          createOrUpdateTray();
-        }
-      } catch {
-        // Ignore storage read errors, default to false
-      }
-    }
-
     const showMainWindowOnReady = !(wasLaunchedAtLogin() && getCloseToTrayEnabled());
 
     createWindow({ showOnReady: showMainWindowOnReady });
     appReadyDone = true;
     mark('createWindow');
+    markStartup('createWindow');
     crashReporter.addExtraParameter('startup_phase', 'ready');
     crashReporter.addExtraParameter('window_state', 'created');
     crashReporter.addExtraParameter('session_phase', 'running');
 
     if (isE2ETestMode && process.env.CSBU_WORKMATE_E2E_NATIVE_CRASH === '1') {
       crashReporter.addExtraParameter('session_phase', 'e2e-native-crash');
-      // Leave enough time for Playwright to finish its Electron connection
-      // handshake before intentionally terminating the main process.
       setTimeout(() => process.crash(), 3000);
     }
 
@@ -1186,8 +1130,6 @@ const handleAppReady = async (): Promise<void> => {
           try {
             const petEnabled = await ProcessConfig.get('pet.enabled');
             if (petEnabled === true) {
-              // Read pet sub-settings before creating the pet so flags are honored
-              // on the first createPetWindow() call (which is sync).
               const confirmEnabled = (await ProcessConfig.get('pet.confirmEnabled')) ?? true;
               const { createPetWindow, setPetConfirmEnabled } = await import('./process/pet/petManager');
               setPetConfirmEnabled(confirmEnabled);
@@ -1202,13 +1144,6 @@ const handleAppReady = async (): Promise<void> => {
           }
         })();
       }, 3000);
-    }
-
-    if (!isE2ETestMode) {
-      // 窗口创建后异步恢复 WebUI，不阻塞 UI / Restore WebUI async after window creation, non-blocking
-      restoreDesktopWebUIFromPreferences().catch((error) => {
-        console.error('[WebUI] Failed to auto-restore:', error);
-      });
     }
 
     // Flush pending deep-link URL (received before window was ready)

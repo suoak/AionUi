@@ -90,11 +90,17 @@ type ServerFrame = {
  *   web-host's static-server proxies/upgrades to the backend and session
  *   cookies ride along automatically.
  */
+const resolveRendererBackendPort = (): number => {
+  if (typeof window === 'undefined') return 0;
+  const livePort = window.__backendStartupBridge?.getBackendPort?.();
+  if (livePort && livePort > 0) return livePort;
+  const w = window as Window & { __backendPort?: number };
+  return w.__backendPort && w.__backendPort > 0 ? w.__backendPort : 0;
+};
+
 const getBackendPort = (): number => {
-  if (typeof window !== 'undefined') {
-    const w = window as Window & { __backendPort?: number };
-    if (w.__backendPort) return w.__backendPort;
-  }
+  const rendererPort = resolveRendererBackendPort();
+  if (rendererPort > 0) return rendererPort;
   const g = globalThis as typeof globalThis & { __backendPort?: number };
   return g.__backendPort ?? 13400;
 };
@@ -102,7 +108,8 @@ const getBackendPort = (): number => {
 const isWebUiBrowserMode = (): boolean =>
   typeof window !== 'undefined' &&
   typeof document !== 'undefined' &&
-  !(window as Window & { __backendPort?: number }).__backendPort;
+  !window.electronAPI &&
+  !resolveRendererBackendPort();
 
 /** Resolve the streaming endpoint URL for the current runtime mode. */
 export const getSpeechStreamUrl = (): string => {

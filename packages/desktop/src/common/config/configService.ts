@@ -8,13 +8,26 @@ declare global {
   }
 }
 
+function resolveRendererBackendPort(): number {
+  if (typeof window === 'undefined') return 0;
+  const livePort = window.__backendStartupBridge?.getBackendPort?.();
+  if (livePort && livePort > 0) return livePort;
+  const staticPort = (window as Window).__backendPort;
+  return staticPort && staticPort > 0 ? staticPort : 0;
+}
+
 function getBaseUrl(): string {
-  // WebUI browser mode: no preload, fetch same-origin so web-host's
+  // WebUI browser mode: no Electron preload, fetch same-origin so web-host's
   // static-server reverse-proxies /api/* to the backend.
-  if (typeof window !== 'undefined' && typeof document !== 'undefined' && !(window as Window).__backendPort) {
+  if (
+    typeof window !== 'undefined' &&
+    typeof document !== 'undefined' &&
+    !window.electronAPI &&
+    !resolveRendererBackendPort()
+  ) {
     return '';
   }
-  const port = typeof window !== 'undefined' ? (window as Window).__backendPort || 13400 : 13400;
+  const port = resolveRendererBackendPort() || 13400;
   return `http://127.0.0.1:${port}`;
 }
 
@@ -56,6 +69,15 @@ class ConfigServiceImpl {
   initialize(): Promise<void> {
     if (this.initPromise) return this.initPromise;
     this.initPromise = (async () => {
+      // When the desktop window opens while aioncore is still booting, wait for
+      // the backend port to be reported before fetching client settings.
+      if (
+        typeof window !== 'undefined' &&
+        resolveRendererBackendPort() === 0 &&
+        window.__backendStartupBridge?.whenPortReady
+      ) {
+        await window.__backendStartupBridge.whenPortReady();
+      }
       const data = await fetchJson<Record<string, unknown>>('GET', '/api/settings/client');
       this.cache.clear();
       if (data) {

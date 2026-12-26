@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, promises as fsPromises, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 type BundledCliPathOptions = {
@@ -152,6 +152,60 @@ export function activateBundledOfficecli(options: BundledCliPathOptions): Bundle
       return { active: false, reason: 'invalidManifest' };
     }
     const binarySha256 = createHash('sha256').update(readFileSync(binaryPath)).digest('hex');
+    if (binarySha256 !== manifest.binarySha256) return { active: false, reason: 'checksumMismatch' };
+
+    activateLarkCliDirectory({
+      directory,
+      bundledRoot: path.join(resourcesRoot, 'bundled-officecli'),
+      platform: options.platform,
+      env: options.env,
+    });
+    return { active: true, directory, binaryPath, version: manifest.version };
+  } catch {
+    return { active: false, reason: 'invalidManifest' };
+  }
+}
+
+/** Async variant of activateBundledOfficecli that avoids blocking the main thread while hashing the binary. */
+export async function activateBundledOfficecliAsync(
+  options: BundledCliPathOptions
+): Promise<BundledOfficecliActivation | null> {
+  const resourcesRoot = options.isPackaged ? options.resourcesPath : path.join(options.cwd, 'resources');
+  const runtimeKey = `${options.platform}-${options.arch}`;
+  const directory = path.join(resourcesRoot, 'bundled-officecli', runtimeKey);
+  const binaryPath = path.join(directory, options.platform === 'win32' ? 'officecli.exe' : 'officecli');
+  const manifestPath = path.join(directory, 'manifest.json');
+
+  if (!options.isPackaged && !existsSync(directory)) return null;
+
+  options.env[OFFICECLI_MODE_ENV] = 'bundled';
+  options.env[OFFICECLI_PATH_ENV] = binaryPath;
+
+  if (!existsSync(binaryPath)) return { active: false, reason: 'missingBinary' };
+  if (!existsSync(manifestPath)) return { active: false, reason: 'missingManifest' };
+
+  try {
+    const [manifestRaw, binaryBytes] = await Promise.all([
+      fsPromises.readFile(manifestPath, 'utf8'),
+      fsPromises.readFile(binaryPath),
+    ]);
+    const manifest = JSON.parse(manifestRaw) as {
+      name?: string;
+      version?: string;
+      platform?: string;
+      arch?: string;
+      binarySha256?: string;
+    };
+    if (
+      manifest.name !== 'suoak/OfficeCLI' ||
+      manifest.platform !== options.platform ||
+      manifest.arch !== options.arch ||
+      !manifest.version ||
+      !manifest.binarySha256
+    ) {
+      return { active: false, reason: 'invalidManifest' };
+    }
+    const binarySha256 = createHash('sha256').update(binaryBytes).digest('hex');
     if (binarySha256 !== manifest.binarySha256) return { active: false, reason: 'checksumMismatch' };
 
     activateLarkCliDirectory({

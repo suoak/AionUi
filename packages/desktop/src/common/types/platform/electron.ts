@@ -94,6 +94,10 @@ declare global {
     __backendStartupBridge?: {
       getState: () => BackendStartupFailureInfo | null;
       subscribe: (callback: (state: BackendStartupFailureInfo | null) => void) => () => void;
+      /** Live backend port (may transition from 0 -> N when main window opens before backend finishes booting). */
+      getBackendPort?: () => number;
+      /** Resolves with the live backend port once the backend has reported it. */
+      whenPortReady?: () => Promise<number>;
     };
     __installationIntegrityReportCount?: number;
     __lastInstallationIntegrityReportMessage?: string;
