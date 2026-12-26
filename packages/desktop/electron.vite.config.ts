@@ -281,28 +281,14 @@ export default defineConfig(({ mode }) => {
               // build (dmg + electron-vite preview). Co-locating them removes the
               // cross-chunk edges entirely; a single vendor chunk is loaded from
               // disk (file://) so the extra granularity bought nothing.
-              if (
-                id.includes('/react-dom/') ||
-                id.includes('/react/') ||
-                id.includes('/@arco-design/') ||
-                id.includes('/react-markdown/') ||
-                id.includes('/remark-') ||
-                id.includes('/rehype-') ||
-                id.includes('/unified/') ||
-                id.includes('/mdast-') ||
-                id.includes('/hast-') ||
-                id.includes('/micromark') ||
-                id.includes('/react-syntax-highlighter/') ||
-                id.includes('/refractor/') ||
-                id.includes('/highlight.js/') ||
-                id.includes('/monaco-editor/') ||
-                id.includes('/@monaco-editor/') ||
-                id.includes('/codemirror/') ||
-                id.includes('/@codemirror/') ||
-                id.includes('/katex/') ||
-                // WaveDrom timing diagrams (markdown code blocks, CJS)
-                id.includes('/wavedrom/')
-              )
+              // Only React and Arco stay pinned to the shared vendor chunk. Markdown
+              // (react-markdown/remark/rehype/micromark, which pull in KaTeX through
+              // micromark-extension-math), syntax highlighting, CodeMirror, Monaco and
+              // WaveDrom are only reached through lazily loaded surfaces now, so they
+              // are left to Rollup and land in on-demand chunks instead of being
+              // downloaded and parsed on first paint. They are not given manual chunk
+              // names, so no new cross-chunk edges (and no cycles) are introduced.
+              if (id.includes('/react-dom/') || id.includes('/react/') || id.includes('/@arco-design/'))
                 return 'vendor';
               if (id.includes('/@icon-park/')) return 'vendor-icons';
               if (id.includes('/diff2html/')) return 'vendor-diff';
