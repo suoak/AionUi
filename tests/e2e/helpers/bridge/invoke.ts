@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 import { RESPONSE_MAPPERS } from './mappers';
 import { HTTP_ROUTES } from './routes';
+import { resolveBackendPort } from '../backendPort';
 
 type ElectronApi = {
   emit?: (name: string, data: unknown) => Promise<unknown>;
@@ -30,13 +31,9 @@ export async function invokeBridge<T = unknown>(
     const body =
       route.method === 'GET' || route.method === 'DELETE' ? undefined : route.mapBody ? route.mapBody(params) : data;
 
+    const backendPort = await resolveBackendPort(page);
     const raw = await page.evaluate(
-      async ({ method, path, requestBody, requestTimeoutMs }) => {
-        const port = (window as unknown as { __backendPort?: number }).__backendPort;
-        if (!port) {
-          throw new Error('window.__backendPort is not available in renderer context');
-        }
-
+      async ({ method, path, requestBody, requestTimeoutMs, port }) => {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), requestTimeoutMs);
 
@@ -84,6 +81,7 @@ export async function invokeBridge<T = unknown>(
         path: resolvedPath,
         requestBody: body,
         requestTimeoutMs: timeoutMs,
+        port: backendPort,
       }
     );
 

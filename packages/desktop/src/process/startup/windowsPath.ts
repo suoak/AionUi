@@ -4,7 +4,8 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
+import { promises as fsPromises } from 'node:fs';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 
@@ -263,6 +264,96 @@ export function hydrateWindowsProcessPath(env: NodeJS.ProcessEnv = process.env):
     machineRegistryOutput: readWindowsRegistryPath(MACHINE_PATH_REGISTRY_KEY),
     profileContents: readWindowsProfileContents(env),
     fallbackPathEntries: getExistingWindowsFallbackPathEntries(env),
+    env,
+  });
+
+  if (hydratedPath.length > 0) {
+    setCurrentWindowsPath(env, hydratedPath);
+  }
+
+  return getCurrentWindowsPath(env);
+}
+
+function readWindowsRegistryPathAsync(registryKey: string): Promise<string> {
+  return new Promise((resolve) => {
+    try {
+      execFile(
+        'reg',
+        ['query', registryKey, '/v', 'Path'],
+        { encoding: 'utf8', windowsHide: true, timeout: 3000 },
+        (error, stdout) => {
+          resolve(error ? '' : stdout || '');
+        }
+      );
+    } catch {
+      resolve('');
+    }
+  });
+}
+
+async function readTextFileIfPresentAsync(filePath: string): Promise<string> {
+  try {
+    return await fsPromises.readFile(filePath, 'utf8');
+  } catch {
+    return '';
+  }
+}
+
+async function isExistingDirectoryAsync(directoryPath: string): Promise<boolean> {
+  try {
+    return (await fsPromises.stat(directoryPath)).isDirectory();
+  } catch {
+    return false;
+  }
+}
+
+async function readWindowsProfileContentsAsync(env: NodeJS.ProcessEnv): Promise<string[]> {
+  const contents = await Promise.all(getWindowsProfileFilePaths(env).map(readTextFileIfPresentAsync));
+  return contents.filter((content) => content.length > 0);
+}
+
+async function getExistingWindowsFallbackPathEntriesAsync(env: NodeJS.ProcessEnv): Promise<string[]> {
+  const userProfile = env.USERPROFILE || env.HOME || '';
+  const appData = env.APPDATA || (userProfile ? path.win32.join(userProfile, 'AppData', 'Roaming') : '');
+  const localAppData = env.LOCALAPPDATA || (userProfile ? path.win32.join(userProfile, 'AppData', 'Local') : '');
+  const scoop = env.SCOOP || (userProfile ? path.win32.join(userProfile, 'scoop') : '');
+  const scoopGlobal = env.SCOOP_GLOBAL || 'C:\\ProgramData\\scoop';
+
+  const candidates = [
+    scoop && path.win32.join(scoop, 'shims'),
+    scoopGlobal && path.win32.join(scoopGlobal, 'shims'),
+    'C:\\Scoop\\shims',
+    'D:\\Scoop\\shims',
+    appData && path.win32.join(appData, 'npm'),
+    localAppData && path.win32.join(localAppData, 'Microsoft', 'WindowsApps'),
+    userProfile && path.win32.join(userProfile, '.bun', 'bin'),
+    userProfile && path.win32.join(userProfile, '.cargo', 'bin'),
+    userProfile && path.win32.join(userProfile, '.local', 'bin'),
+  ].filter((candidate): candidate is string => Boolean(candidate));
+
+  const checks = await Promise.all(candidates.map(async (c) => ((await isExistingDirectoryAsync(c)) ? c : null)));
+  return dedupeWindowsPathEntries(checks.filter((c): c is string => Boolean(c)));
+}
+
+/**
+ * Non-blocking Windows PATH hydration. Runs the two registry queries, profile
+ * reads, and fallback directory stats in parallel without blocking Electron
+ * startup on synchronous reg.exe spawns.
+ */
+export async function hydrateWindowsProcessPathAsync(env: NodeJS.ProcessEnv = process.env): Promise<string> {
+  const [userRegistryOutput, machineRegistryOutput, profileContents, fallbackPathEntries] = await Promise.all([
+    readWindowsRegistryPathAsync(USER_PATH_REGISTRY_KEY),
+    readWindowsRegistryPathAsync(MACHINE_PATH_REGISTRY_KEY),
+    readWindowsProfileContentsAsync(env),
+    getExistingWindowsFallbackPathEntriesAsync(env),
+  ]);
+
+  const hydratedPath = buildWindowsHydratedPath({
+    currentPath: getCurrentWindowsPath(env),
+    userRegistryOutput,
+    machineRegistryOutput,
+    profileContents,
+    fallbackPathEntries,
     env,
   });
 

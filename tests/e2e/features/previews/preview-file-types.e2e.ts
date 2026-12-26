@@ -76,7 +76,14 @@ const UNSUPPORTED_SAMPLES = [
  */
 async function createProjectConversation(page: import('@playwright/test').Page, workspace: string): Promise<string> {
   const conversationId = await page.evaluate(async (ws) => {
-    const port = (window as BackendWindow).__backendPort;
+    const port = (() => {
+      const w = window as unknown as {
+        __backendPort?: number;
+        __backendStartupBridge?: { getBackendPort?: () => number };
+      };
+      const live = w.__backendStartupBridge?.getBackendPort?.();
+      return live && live > 0 ? live : w.__backendPort;
+    })();
     if (!port) throw new Error('window.__backendPort is not available — is aioncore running?');
 
     const created = await fetch(`http://127.0.0.1:${port}/api/conversations`, {
@@ -109,7 +116,14 @@ async function createProjectConversation(page: import('@playwright/test').Page, 
 
 async function deleteConversation(page: import('@playwright/test').Page, conversationId: string): Promise<void> {
   await page.evaluate(async (id) => {
-    const port = (window as BackendWindow).__backendPort;
+    const port = (() => {
+      const w = window as unknown as {
+        __backendPort?: number;
+        __backendStartupBridge?: { getBackendPort?: () => number };
+      };
+      const live = w.__backendStartupBridge?.getBackendPort?.();
+      return live && live > 0 ? live : w.__backendPort;
+    })();
     if (!port) return;
     await fetch(`http://127.0.0.1:${port}/api/conversations/${encodeURIComponent(id)}`, { method: 'DELETE' }).catch(
       () => {}

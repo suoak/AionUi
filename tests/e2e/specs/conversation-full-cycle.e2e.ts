@@ -393,7 +393,14 @@ async function expectCronBuiltinAutoSkill(page: import('@playwright/test').Page)
 async function hasCronSkill(page: import('@playwright/test').Page, jobId: string): Promise<boolean> {
   return page.evaluate(
     async ({ jobId }) => {
-      const port = (window as unknown as { __backendPort?: number }).__backendPort;
+      const port = (() => {
+        const w = window as unknown as {
+          __backendPort?: number;
+          __backendStartupBridge?: { getBackendPort?: () => number };
+        };
+        const live = w.__backendStartupBridge?.getBackendPort?.();
+        return live && live > 0 ? live : w.__backendPort;
+      })();
       if (!port) throw new Error('window.__backendPort is not available');
       const res = await fetch(`http://127.0.0.1:${port}/api/cron/jobs/${encodeURIComponent(jobId)}/skill`);
       if (!res.ok) {
@@ -409,7 +416,14 @@ async function hasCronSkill(page: import('@playwright/test').Page, jobId: string
 async function deleteCronSkill(page: import('@playwright/test').Page, jobId: string): Promise<void> {
   await page.evaluate(
     async ({ jobId }) => {
-      const port = (window as unknown as { __backendPort?: number }).__backendPort;
+      const port = (() => {
+        const w = window as unknown as {
+          __backendPort?: number;
+          __backendStartupBridge?: { getBackendPort?: () => number };
+        };
+        const live = w.__backendStartupBridge?.getBackendPort?.();
+        return live && live > 0 ? live : w.__backendPort;
+      })();
       if (!port) throw new Error('window.__backendPort is not available');
       const res = await fetch(`http://127.0.0.1:${port}/api/cron/jobs/${encodeURIComponent(jobId)}/skill`, {
         method: 'DELETE',
@@ -537,7 +551,14 @@ async function getConversationArtifacts(
 ): Promise<ConversationArtifactRecord[]> {
   return page.evaluate(
     async ({ conversationId }) => {
-      const port = (window as unknown as { __backendPort?: number }).__backendPort;
+      const port = (() => {
+        const w = window as unknown as {
+          __backendPort?: number;
+          __backendStartupBridge?: { getBackendPort?: () => number };
+        };
+        const live = w.__backendStartupBridge?.getBackendPort?.();
+        return live && live > 0 ? live : w.__backendPort;
+      })();
       if (!port) throw new Error('window.__backendPort is not available');
 
       const res = await fetch(
@@ -561,7 +582,14 @@ async function getConversationExtra(
 ): Promise<Record<string, unknown>> {
   return page.evaluate(
     async ({ conversationId }) => {
-      const port = (window as unknown as { __backendPort?: number }).__backendPort;
+      const port = (() => {
+        const w = window as unknown as {
+          __backendPort?: number;
+          __backendStartupBridge?: { getBackendPort?: () => number };
+        };
+        const live = w.__backendStartupBridge?.getBackendPort?.();
+        return live && live > 0 ? live : w.__backendPort;
+      })();
       if (!port) throw new Error('window.__backendPort is not available');
 
       const res = await fetch(`http://127.0.0.1:${port}/api/conversations/${encodeURIComponent(conversationId)}`);
@@ -1501,7 +1529,14 @@ test.describe('Conversation Full Cycle', () => {
                 node.getAttribute('data-message-type')
               );
               const skillSuggestNode = document.querySelector('[data-testid="skill-suggest-card"]');
-              const port = (window as unknown as { __backendPort?: number }).__backendPort;
+              const port = (() => {
+                const w = window as unknown as {
+                  __backendPort?: number;
+                  __backendStartupBridge?: { getBackendPort?: () => number };
+                };
+                const live = w.__backendStartupBridge?.getBackendPort?.();
+                return live && live > 0 ? live : w.__backendPort;
+              })();
               let hasSkill = null;
               let skillSuggestArtifact = null;
               if (port) {

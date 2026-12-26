@@ -8,17 +8,60 @@ declare global {
   }
 }
 
+function resolveRendererBackendPort(): number {
+  if (typeof window === 'undefined') return 0;
+  const livePort = window.__backendStartupBridge?.getBackendPort?.();
+  if (livePort && livePort > 0) return livePort;
+  const staticPort = (window as Window).__backendPort;
+  return staticPort && staticPort > 0 ? staticPort : 0;
+}
+
+/**
+ * Electron desktop renderer detection.
+ *
+ * The desktop preload always exposes `window.__backendStartupBridge` and
+ * `window.__backendPort` (0 while aioncore is still booting, then the live
+ * port). `window.electronAPI` is deliberately NOT used: it is not a reliable
+ * marker of the Electron preload (test environments stub it), and keying on it
+ * made WebUI/jsdom fall back to `http://127.0.0.1:13400` instead of same-origin.
+ */
+function isElectronDesktopRenderer(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (window.__backendStartupBridge) return true;
+  return typeof (window as Window).__backendPort === 'number';
+}
+
 function getBaseUrl(): string {
-  // WebUI browser mode: no preload, fetch same-origin so web-host's
+  // WebUI browser mode: no Electron preload, fetch same-origin so web-host's
   // static-server reverse-proxies /api/* to the backend.
-  if (typeof window !== 'undefined' && typeof document !== 'undefined' && !(window as Window).__backendPort) {
+  if (
+    typeof window !== 'undefined' &&
+    typeof document !== 'undefined' &&
+    !isElectronDesktopRenderer() &&
+    !resolveRendererBackendPort()
+  ) {
     return '';
   }
-  const port = typeof window !== 'undefined' ? (window as Window).__backendPort || 13400 : 13400;
+  const port = resolveRendererBackendPort() || 13400;
   return `http://127.0.0.1:${port}`;
 }
 
+async function waitForDesktopBackendPort(): Promise<void> {
+  // Desktop window may open before aioncore reports its port; the contextBridge
+  // snapshot window.__backendPort then stays 0, so consult the live bridge.
+  if (
+    typeof window !== 'undefined' &&
+    resolveRendererBackendPort() === 0 &&
+    window.__backendStartupBridge?.whenPortReady
+  ) {
+    const state = window.__backendStartupBridge.getState?.();
+    if (state && state.reason !== 'backend_startup_pending_slow') return;
+    await window.__backendStartupBridge.whenPortReady();
+  }
+}
+
 async function fetchJson<T>(method: string, path: string, body?: unknown): Promise<T> {
+  await waitForDesktopBackendPort();
   const url = `${getBaseUrl()}${path}`;
   const headers: Record<string, string> = {};
   if (body !== undefined) {
@@ -56,6 +99,15 @@ class ConfigServiceImpl {
   initialize(): Promise<void> {
     if (this.initPromise) return this.initPromise;
     this.initPromise = (async () => {
+      // When the desktop window opens while aioncore is still booting, wait for
+      // the backend port to be reported before fetching client settings.
+      if (
+        typeof window !== 'undefined' &&
+        resolveRendererBackendPort() === 0 &&
+        window.__backendStartupBridge?.whenPortReady
+      ) {
+        await window.__backendStartupBridge.whenPortReady();
+      }
       const data = await fetchJson<Record<string, unknown>>('GET', '/api/settings/client');
       this.cache.clear();
       if (data) {

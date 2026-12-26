@@ -42,21 +42,50 @@ declare global {
  * - Fallback `13400` only applies when neither is initialized — the request
  *   will still fail cleanly with ECONNREFUSED rather than masking the bug.
  */
+function resolveRendererBackendPort(): number {
+  if (typeof window === 'undefined') return 0;
+  const livePort = window.__backendStartupBridge?.getBackendPort?.();
+  if (livePort && livePort > 0) return livePort;
+  const staticPort = (window as Window).__backendPort;
+  return staticPort && staticPort > 0 ? staticPort : 0;
+}
+
+/**
+ * Electron desktop renderer detection.
+ *
+ * The desktop preload always exposes `window.__backendStartupBridge` and
+ * `window.__backendPort` (0 while aioncore is still booting, then the live
+ * port). `window.electronAPI` is deliberately NOT used: it is not a reliable
+ * marker of the Electron preload (test environments stub it), and keying on it
+ * made WebUI/jsdom fall back to `http://127.0.0.1:13400` instead of same-origin.
+ */
+function isElectronDesktopRenderer(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (window.__backendStartupBridge) return true;
+  return typeof (window as Window).__backendPort === 'number';
+}
+
 function getBackendPort(): number {
-  if (typeof window !== 'undefined' && (window as Window).__backendPort) {
-    return (window as Window).__backendPort as number;
+  const rendererPort = resolveRendererBackendPort();
+  if (rendererPort > 0) {
+    return rendererPort;
   }
   const g = globalThis as typeof globalThis & { __backendPort?: number };
   return g.__backendPort ?? 13400;
 }
 
 /**
- * WebUI (browser) mode: no Electron preload, so `window.__backendPort` is not
- * injected. Use same-origin URLs; web-host's static-server handles the reverse
- * proxy / WS upgrade to the backend.
+ * WebUI (browser) mode: no Electron preload, so neither
+ * `window.__backendStartupBridge` nor `window.__backendPort` is injected. Use same-origin URLs; web-host's
+ * static-server handles the reverse proxy / WS upgrade to the backend.
  */
 function isWebUiBrowserMode(): boolean {
-  return typeof window !== 'undefined' && typeof document !== 'undefined' && !(window as Window).__backendPort;
+  return (
+    typeof window !== 'undefined' &&
+    typeof document !== 'undefined' &&
+    !isElectronDesktopRenderer() &&
+    !resolveRendererBackendPort()
+  );
 }
 
 export function getBaseUrl(): string {
@@ -75,6 +104,44 @@ function getWsUrl(): string {
   }
   return `ws://127.0.0.1:${getBackendPort()}/ws`;
 }
+
+/**
+ * Desktop startup opens the window before aioncore reports its port, and the
+ * contextBridge snapshot `window.__backendPort` stays 0 for the page lifetime.
+ * Early callers (e.g. the i18n languageChanged subscription opens the realtime
+ * socket at module load) must wait for the live port instead of dialing
+ * 127.0.0.1:0. Resolves immediately outside Electron desktop mode, once the
+ * port is known, or when startup has already failed for a fatal reason.
+ */
+async function waitForDesktopBackendPort(): Promise<void> {
+  if (typeof window === 'undefined' || !isElectronDesktopRenderer()) return;
+  if (resolveRendererBackendPort() > 0) return;
+  const bridge = window.__backendStartupBridge;
+  if (!bridge?.whenPortReady) return;
+  const state = bridge.getState?.();
+  if (state && state.reason !== 'backend_startup_pending_slow') return;
+  await new Promise<void>((resolve) => {
+    let settled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let unsubscribe: (() => void) | undefined;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      if (timer !== undefined) clearTimeout(timer);
+      unsubscribe?.();
+      resolve();
+    };
+    timer = setTimeout(finish, DESKTOP_PORT_WAIT_TIMEOUT_MS);
+    unsubscribe = bridge.subscribe?.((next) => {
+      // Fatal startup failure: stop waiting so the request fails honestly.
+      if (next && next.reason !== 'backend_startup_pending_slow') finish();
+    });
+    if (settled) unsubscribe?.();
+    bridge.whenPortReady!().then(finish, finish);
+  });
+}
+
+const DESKTOP_PORT_WAIT_TIMEOUT_MS = 60_000;
 
 // ---------------------------------------------------------------------------
 // Structured backend error
@@ -236,6 +303,8 @@ export async function httpRequest<T>(
   options?: HttpRequestOptions
 ): Promise<T> {
   const headers: Record<string, string> = {};
+
+  await waitForDesktopBackendPort();
 
   if (body !== undefined) {
     headers['Content-Type'] = 'application/json';
@@ -433,6 +502,8 @@ function dispatchWsEvent(eventName: string, payload: unknown): void {
   }
 }
 
+let wsPortWaitPending = false;
+
 function ensureWs(): void {
   if (typeof window === 'undefined') {
     console.debug('[ensureWs] skipped: no window');
@@ -440,6 +511,23 @@ function ensureWs(): void {
   }
   if (ws && (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING)) {
     console.debug('[ensureWs] skipped: already open/connecting, readyState=', ws.readyState);
+    return;
+  }
+
+  // The window can open before aioncore reports its port. Dialing
+  // ws://127.0.0.1:0 would only fail and back off; wait for the live port once.
+  if (
+    isElectronDesktopRenderer() &&
+    resolveRendererBackendPort() === 0 &&
+    window.__backendStartupBridge?.whenPortReady
+  ) {
+    if (!wsPortWaitPending) {
+      wsPortWaitPending = true;
+      void waitForDesktopBackendPort().finally(() => {
+        wsPortWaitPending = false;
+        if (resolveRendererBackendPort() > 0) ensureWs();
+      });
+    }
     return;
   }
 
