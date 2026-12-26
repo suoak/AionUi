@@ -1541,8 +1541,8 @@
       "digestLabel": "چکیده",
       "backendLabel": "بک‌اند",
       "actions": {
-        "push": "Git push",
-        "merge": "Git merge",
+        "push": "ارسال Git",
+        "merge": "ادغام Git",
         "publish": "انتشار بسته",
         "outbound_message": "پیام خروجی",
         "pr_create": "ایجاد Pull Request",

@@ -1539,10 +1539,10 @@
       "expiresIn": "Caduca en {{minutes}} min",
       "ruleLabel": "Regla",
       "digestLabel": "Resumen",
-      "backendLabel": "Backend",
+      "backendLabel": "Motor de ejecución",
       "actions": {
-        "push": "Git push",
-        "merge": "Git merge",
+        "push": "Envío de Git",
+        "merge": "Fusión de Git",
         "publish": "Publicar paquete",
         "outbound_message": "Mensaje saliente",
         "pr_create": "Crear pull request",

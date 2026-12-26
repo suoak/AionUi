@@ -1541,8 +1541,8 @@
       "digestLabel": "Özet",
       "backendLabel": "Arka uç",
       "actions": {
-        "push": "Git push",
-        "merge": "Git merge",
+        "push": "Git gönderimi",
+        "merge": "Git birleştirmesi",
         "publish": "Paket yayınlama",
         "outbound_message": "Dışa gönderilen mesaj",
         "pr_create": "PR oluşturma",

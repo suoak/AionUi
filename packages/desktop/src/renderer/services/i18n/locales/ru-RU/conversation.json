@@ -1559,8 +1559,8 @@
       "digestLabel": "Дайджест",
       "backendLabel": "Бэкенд",
       "actions": {
-        "push": "Git push",
-        "merge": "Git merge",
+        "push": "Отправка в Git",
+        "merge": "Слияние Git",
         "publish": "Публикация пакета",
         "outbound_message": "Исходящее сообщение",
         "pr_create": "Создание PR",

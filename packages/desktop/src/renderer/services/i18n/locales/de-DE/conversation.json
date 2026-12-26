@@ -1539,7 +1539,7 @@
       "expiresIn": "Läuft in {{minutes}} Min. ab",
       "ruleLabel": "Regel",
       "digestLabel": "Prüfsumme",
-      "backendLabel": "Backend",
+      "backendLabel": "Ausführungsdienst",
       "actions": {
         "push": "Git-Push",
         "merge": "Git-Merge",
