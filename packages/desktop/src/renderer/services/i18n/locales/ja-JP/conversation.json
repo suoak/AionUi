@@ -1513,6 +1513,41 @@
       },
       "commit": "コミット {{ref}}"
     },
+    "replyDrafts": {
+      "title": "返信の下書き（コピー専用）",
+      "copyOnlyBadge": "コピー専用",
+      "notice": "下書きはコピー専用です。WorkMate が自動で送信することはありません。",
+      "empty": "返信の下書きはまだありません。",
+      "recipient": "宛先",
+      "subject": "件名",
+      "copy": "コピー",
+      "copied": "コピーしました",
+      "delete": "下書きを削除",
+      "newDraft": "新しい下書き",
+      "channelLabel": "チャネル",
+      "toneLabel": "トーン",
+      "recipientOptional": "宛先（任意）",
+      "subjectOptional": "件名（任意）",
+      "bodyLabel": "返信内容",
+      "bodyRequired": "返信内容を入力してください。",
+      "save": "下書きを保存",
+      "cancel": "キャンセル",
+      "saveHint": "コピー専用の下書きとして保存され、何も送信されません。",
+      "failed": "返信の下書きの操作に失敗しました: {{reason}}",
+      "toneNotMatched": "あなたのトーンには合わせていません",
+      "channel": {
+        "email": "メール",
+        "slack": "Slack メッセージ",
+        "github": "GitHub コメント",
+        "other": "その他"
+      },
+      "tone": {
+        "concise": "簡潔",
+        "formal": "フォーマル",
+        "warm": "親しみやすい",
+        "direct": "率直"
+      }
+    },
     "moreActions": "その他の操作",
     "advanced": {
       "title": "詳細設定",

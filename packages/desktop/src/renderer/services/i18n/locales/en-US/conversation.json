@@ -1513,6 +1513,41 @@
       },
       "commit": "Commit {{ref}}"
     },
+    "replyDrafts": {
+      "title": "Reply drafts (copy only)",
+      "copyOnlyBadge": "Copy only",
+      "notice": "Drafts are for copying only. WorkMate never sends them automatically.",
+      "empty": "No reply drafts yet.",
+      "recipient": "To",
+      "subject": "Subject",
+      "copy": "Copy",
+      "copied": "Copied",
+      "delete": "Delete draft",
+      "newDraft": "New draft",
+      "channelLabel": "Channel",
+      "toneLabel": "Tone",
+      "recipientOptional": "Recipient (optional)",
+      "subjectOptional": "Subject (optional)",
+      "bodyLabel": "Reply",
+      "bodyRequired": "Enter the reply text.",
+      "save": "Save draft",
+      "cancel": "Cancel",
+      "saveHint": "Saved as a copy-only draft; nothing is sent.",
+      "failed": "Reply draft action failed: {{reason}}",
+      "toneNotMatched": "Not rewritten to your tone",
+      "channel": {
+        "email": "Email",
+        "slack": "Slack",
+        "github": "GitHub",
+        "other": "Other"
+      },
+      "tone": {
+        "concise": "Concise",
+        "formal": "Formal",
+        "warm": "Warm",
+        "direct": "Direct"
+      }
+    },
     "moreActions": "More actions",
     "advanced": {
       "title": "Advanced",

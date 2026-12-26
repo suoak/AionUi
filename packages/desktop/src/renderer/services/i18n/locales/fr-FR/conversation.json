@@ -1513,6 +1513,41 @@
       },
       "commit": "Commit {{ref}}"
     },
+    "replyDrafts": {
+      "title": "Brouillons de réponse (copie uniquement)",
+      "copyOnlyBadge": "Copie uniquement",
+      "notice": "Les brouillons sont uniquement destinés à être copiés. WorkMate ne les envoie jamais automatiquement.",
+      "empty": "Aucun brouillon de réponse pour le moment.",
+      "recipient": "À",
+      "subject": "Objet",
+      "copy": "Copier",
+      "copied": "Copié",
+      "delete": "Supprimer le brouillon",
+      "newDraft": "Nouveau brouillon",
+      "channelLabel": "Canal",
+      "toneLabel": "Ton",
+      "recipientOptional": "Destinataire (facultatif)",
+      "subjectOptional": "Objet (facultatif)",
+      "bodyLabel": "Réponse",
+      "bodyRequired": "Saisissez le texte de la réponse.",
+      "save": "Enregistrer le brouillon",
+      "cancel": "Annuler",
+      "saveHint": "Enregistré comme brouillon à copier uniquement ; rien n’est envoyé.",
+      "failed": "Échec de l’action sur le brouillon de réponse : {{reason}}",
+      "toneNotMatched": "Non réécrit selon votre ton",
+      "channel": {
+        "email": "E-mail",
+        "slack": "Message Slack",
+        "github": "Commentaire GitHub",
+        "other": "Autre"
+      },
+      "tone": {
+        "concise": "Concis",
+        "formal": "Formel",
+        "warm": "Chaleureux",
+        "direct": "Direct et franc"
+      }
+    },
     "moreActions": "Plus d’actions",
     "advanced": {
       "title": "Avancé",
