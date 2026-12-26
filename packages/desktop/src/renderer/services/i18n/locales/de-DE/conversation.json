@@ -1395,6 +1395,7 @@
     },
     "needsYou": {
       "plan_approval": "Plan wartet auf Freigabe",
+      "decision_gate": "Entscheidung nötig",
       "tool_permission": "Tool-Berechtigung",
       "review": "Bereit zur Prüfung",
       "failed": "Fehlgeschlagen",
@@ -1523,6 +1524,34 @@
       "unassign": "Zurücknehmen",
       "noSquads": "Noch keine Squad-Vorlagen. Erstellen Sie eine unter Einstellungen › Agentenbibliothek › Squad-Vorlagen.",
       "manageSquads": "Squad-Vorlagen verwalten"
+    },
+    "results": {
+      "title": "Ergebnisse",
+      "changedFiles": "Geänderte Dateien",
+      "viewDiff": "Diff anzeigen",
+      "deliverables": "Lieferobjekte",
+      "verification": "Verifizierung",
+      "verificationStatus": {
+        "pending": "Ausstehend",
+        "partial": "Teilweise bestanden",
+        "passed": "Bestanden",
+        "failed": "Fehlgeschlagen"
+      },
+      "verificationCounts": "{{passed}} von {{total}} Kriterien bestanden",
+      "verificationFailed": "{{count}} fehlgeschlagen",
+      "verificationNeeds": "{{count}} müssen verifiziert werden",
+      "delivery": "Auslieferung",
+      "adopted": "Übernommen",
+      "pullRequest": "Pull Request",
+      "pullRequestNumber": "Pull Request Nr. {{number}}",
+      "issueComment": "Issue-Kommentar",
+      "deliveryRecorded": "Auslieferung erfasst",
+      "drafts": "Entwürfe",
+      "posted": "Veröffentlicht",
+      "notPosted": "Nicht veröffentlicht",
+      "copy": "Kopieren",
+      "copied": "In die Zwischenablage kopiert",
+      "copyFailed": "Kopieren fehlgeschlagen"
     }
   },
   "squadRouteOnly": {
@@ -1807,5 +1836,11 @@
     "label": "Arbeitsablauf",
     "title": "Workflow-Lauf",
     "openRuns": "Laufverlauf anzeigen"
+  },
+  "steeringHint": {
+    "label": "Während dieser Durchlauf läuft:",
+    "steer": "Live steuern",
+    "queue": "Während der Ausführung einreihen",
+    "interrupt": "Unterbrechen und senden"
   }
 }

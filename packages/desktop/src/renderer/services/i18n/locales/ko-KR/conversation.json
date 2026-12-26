@@ -1395,6 +1395,7 @@
     },
     "needsYou": {
       "plan_approval": "계획 승인 대기",
+      "decision_gate": "결정 필요",
       "tool_permission": "도구 권한",
       "review": "검토 대기",
       "failed": "실패",
@@ -1523,6 +1524,34 @@
       "unassign": "되돌리기",
       "noSquads": "아직 Squad 템플릿이 없습니다. 설정 › 에이전트 라이브러리 › Squad 템플릿에서 만들 수 있습니다.",
       "manageSquads": "Squad 템플릿 관리"
+    },
+    "results": {
+      "title": "결과",
+      "changedFiles": "변경된 파일",
+      "viewDiff": "차이 보기",
+      "deliverables": "산출물",
+      "verification": "검증",
+      "verificationStatus": {
+        "pending": "검증 대기",
+        "partial": "일부 통과",
+        "passed": "통과",
+        "failed": "실패"
+      },
+      "verificationCounts": "{{total}}개 수락 기준 중 {{passed}}개 통과",
+      "verificationFailed": "{{count}}개 실패",
+      "verificationNeeds": "{{count}}개 검증 필요",
+      "delivery": "전달",
+      "adopted": "채택됨",
+      "pullRequest": "풀 리퀘스트",
+      "pullRequestNumber": "풀 리퀘스트 #{{number}}",
+      "issueComment": "Issue 댓글",
+      "deliveryRecorded": "전달 기록됨",
+      "drafts": "초안",
+      "posted": "게시됨",
+      "notPosted": "게시 안 됨",
+      "copy": "복사",
+      "copied": "클립보드에 복사했습니다",
+      "copyFailed": "복사하지 못했습니다"
     }
   },
   "squadRouteOnly": {
@@ -1807,5 +1836,11 @@
     "label": "워크플로",
     "title": "워크플로 실행",
     "openRuns": "실행 기록 보기"
+  },
+  "steeringHint": {
+    "label": "이 턴이 실행되는 동안:",
+    "steer": "실시간 조정",
+    "queue": "실행 중 대기열에 추가",
+    "interrupt": "중단하고 보내기"
   }
 }

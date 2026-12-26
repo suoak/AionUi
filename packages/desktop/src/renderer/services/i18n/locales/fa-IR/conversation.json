@@ -1395,6 +1395,7 @@
     },
     "needsYou": {
       "plan_approval": "برنامه در انتظار تأیید",
+      "decision_gate": "نیازمند تصمیم",
       "tool_permission": "مجوز ابزار",
       "review": "آمادهٔ بازبینی",
       "failed": "ناموفق",
@@ -1523,6 +1524,34 @@
       "unassign": "پس گرفتن",
       "noSquads": "هنوز قالب Squad وجود ندارد. از تنظیمات › کتابخانه عامل‌ها › قالب‌های Squad یکی بسازید.",
       "manageSquads": "مدیریت قالب‌های Squad"
+    },
+    "results": {
+      "title": "نتایج",
+      "changedFiles": "فایل‌های تغییر یافته",
+      "viewDiff": "مشاهده تفاوت",
+      "deliverables": "خروجی‌ها",
+      "verification": "راستی‌آزمایی",
+      "verificationStatus": {
+        "pending": "در انتظار",
+        "partial": "تا حدی موفق",
+        "passed": "موفق",
+        "failed": "ناموفق"
+      },
+      "verificationCounts": "{{passed}} از {{total}} معیار پذیرش موفق بود",
+      "verificationFailed": "{{count}} ناموفق",
+      "verificationNeeds": "{{count}} نیازمند راستی‌آزمایی",
+      "delivery": "تحویل",
+      "adopted": "پذیرفته شد",
+      "pullRequest": "درخواست ادغام",
+      "pullRequestNumber": "درخواست ادغام شمارهٔ {{number}}",
+      "issueComment": "نظر Issue",
+      "deliveryRecorded": "تحویل ثبت شد",
+      "drafts": "پیش‌نویس‌ها",
+      "posted": "منتشر شد",
+      "notPosted": "منتشر نشده",
+      "copy": "کپی",
+      "copied": "در کلیپ‌بورد کپی شد",
+      "copyFailed": "کپی انجام نشد"
     }
   },
   "squadRouteOnly": {
@@ -1807,5 +1836,11 @@
     "label": "گردش کار",
     "title": "اجرای گردش کار",
     "openRuns": "مشاهده تاریخچه اجرا"
+  },
+  "steeringHint": {
+    "label": "در حین اجرای این نوبت:",
+    "steer": "هدایت زنده",
+    "queue": "صف‌بندی هنگام اجرا",
+    "interrupt": "قطع و ارسال"
   }
 }
