@@ -1212,6 +1212,41 @@
     "retry": "다시 시도",
     "showCancelled": "취소된 항목 표시",
     "noConversation": "이 작업 항목에 연결된 대화가 없습니다",
+    "copyOnlyReplyDrafts": {
+      "title": "답장 초안(복사 전용)",
+      "copyOnlyBadge": "복사 전용",
+      "notice": "초안은 복사용입니다. WorkMate는 초안을 자동으로 보내지 않습니다.",
+      "empty": "아직 답장 초안이 없습니다.",
+      "recipient": "받는 사람",
+      "subject": "제목",
+      "copy": "복사",
+      "copied": "복사됨",
+      "delete": "초안 삭제",
+      "newDraft": "새 초안",
+      "channelLabel": "채널",
+      "toneLabel": "어조",
+      "recipientOptional": "받는 사람(선택)",
+      "subjectOptional": "제목(선택)",
+      "bodyLabel": "답장 내용",
+      "bodyRequired": "답장 내용을 입력하세요.",
+      "save": "초안 저장",
+      "cancel": "취소",
+      "saveHint": "복사 전용 초안으로 저장되며 아무것도 전송되지 않습니다.",
+      "failed": "답장 초안 작업 실패: {{reason}}",
+      "toneNotMatched": "내 어조로 다시 쓰지 않음",
+      "channel": {
+        "email": "이메일",
+        "slack": "Slack 메시지",
+        "github": "GitHub 댓글",
+        "other": "기타"
+      },
+      "tone": {
+        "concise": "간결하게",
+        "formal": "격식 있게",
+        "warm": "따뜻하게",
+        "direct": "직설적으로"
+      }
+    },
     "columns": {
       "backlog": "백로그",
       "todo": "할 일",

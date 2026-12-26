@@ -1212,6 +1212,41 @@
     "retry": "重试",
     "showCancelled": "显示已取消",
     "noConversation": "此工作项没有关联对话",
+    "copyOnlyReplyDrafts": {
+      "title": "回复草稿（仅复制）",
+      "copyOnlyBadge": "仅复制",
+      "notice": "草稿仅供复制。WorkMate 绝不会自动发送。",
+      "empty": "还没有回复草稿。",
+      "recipient": "收件人",
+      "subject": "主题",
+      "copy": "复制",
+      "copied": "已复制",
+      "delete": "删除草稿",
+      "newDraft": "新建草稿",
+      "channelLabel": "渠道",
+      "toneLabel": "语气",
+      "recipientOptional": "收件人（可选）",
+      "subjectOptional": "主题（可选）",
+      "bodyLabel": "回复内容",
+      "bodyRequired": "请输入回复内容。",
+      "save": "保存草稿",
+      "cancel": "取消",
+      "saveHint": "保存为仅复制草稿，不会发送任何内容。",
+      "failed": "回复草稿操作失败：{{reason}}",
+      "toneNotMatched": "未按语气改写",
+      "channel": {
+        "email": "邮件",
+        "slack": "Slack 消息",
+        "github": "GitHub 评论",
+        "other": "其他"
+      },
+      "tone": {
+        "concise": "简洁",
+        "formal": "正式",
+        "warm": "亲切",
+        "direct": "直接"
+      }
+    },
     "columns": {
       "backlog": "待规划",
       "todo": "待办",
