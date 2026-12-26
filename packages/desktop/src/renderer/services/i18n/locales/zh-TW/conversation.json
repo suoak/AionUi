@@ -89,6 +89,50 @@
     }
   },
   "notFound": "會話不存在或已被刪除",
+  "orchestrationPlan": {
+    "title": "編排方案",
+    "awaitingReview": "等待你確認",
+    "stepCount": "步驟數：{{count}}",
+    "waveCount": "波次：{{count}}",
+    "maxParallel": "最大平行數：{{count}}",
+    "gateCount": "決策關卡：{{count}}",
+    "risksTitle": "開始前請留意以下風險",
+    "highRiskSteps": "高風險步驟：{{steps}}",
+    "noSteps": "此方案沒有步驟。",
+    "waveLabel": "第 {{index}} 波",
+    "parallelSteps": "平行執行，同時最多 {{count}} 個",
+    "dependsOn": "依賴於",
+    "acceptance": "驗收標準",
+    "decisionGate": "執行前需你決策",
+    "gateOptions": "可選：{{options}}",
+    "risk": {
+      "low": "低風險",
+      "medium": "中風險",
+      "high": "高風險"
+    },
+    "kind": {
+      "work": "執行",
+      "research": "調研",
+      "implement": "實作",
+      "review": "評審",
+      "verify": "驗證",
+      "gate": "決策關卡",
+      "synthesize": "彙整",
+      "deliver": "交付"
+    },
+    "workspace": {
+      "read_only": "唯讀",
+      "worktree": "獨立工作樹",
+      "shared": "共用資料夾"
+    },
+    "revisionLabel": "這個方案需要調整什麼？",
+    "revisionPlaceholder": "說明希望如何修改方案",
+    "revisionDismiss": "返回",
+    "revisionSubmit": "送出修改意見",
+    "cancel": "取消",
+    "requestChanges": "要求修改",
+    "approve": "確認並開始"
+  },
   "history": {
     "renameTitle": "重新命名對話",
     "markAsRead": "標為已讀",

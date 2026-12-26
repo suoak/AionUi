@@ -89,6 +89,50 @@
     }
   },
   "notFound": "Konuşma bulunamadı veya silinmiş",
+  "orchestrationPlan": {
+    "title": "Orkestrasyon planı",
+    "awaitingReview": "Onayınız bekleniyor",
+    "stepCount": "Adım sayısı: {{count}}",
+    "waveCount": "Dalga sayısı: {{count}}",
+    "maxParallel": "En fazla paralel: {{count}}",
+    "gateCount": "Karar noktası: {{count}}",
+    "risksTitle": "Başlamadan önce incelenmesi gereken riskler",
+    "highRiskSteps": "Yüksek riskli adımlar: {{steps}}",
+    "noSteps": "Bu planda adım yok.",
+    "waveLabel": "Dalga {{index}}",
+    "parallelSteps": "Paralel çalışır, aynı anda en fazla {{count}}",
+    "dependsOn": "Bağlı olduğu adımlar",
+    "acceptance": "Kabul ölçütleri",
+    "decisionGate": "Kararınız için duraklar",
+    "gateOptions": "Seçenekler: {{options}}",
+    "risk": {
+      "low": "Düşük risk",
+      "medium": "Orta risk",
+      "high": "Yüksek risk"
+    },
+    "kind": {
+      "work": "Çalışma",
+      "research": "Araştırma",
+      "implement": "Uygulama",
+      "review": "İnceleme",
+      "verify": "Doğrulama",
+      "gate": "Karar noktası",
+      "synthesize": "Özetleme",
+      "deliver": "Teslim"
+    },
+    "workspace": {
+      "read_only": "Salt okunur",
+      "worktree": "Yalıtılmış worktree",
+      "shared": "Paylaşılan klasör"
+    },
+    "revisionLabel": "Bu planda ne değişmeli?",
+    "revisionPlaceholder": "İstediğiniz değişiklikleri açıklayın",
+    "revisionDismiss": "Geri",
+    "revisionSubmit": "Değişiklik isteğini gönder",
+    "cancel": "İptal",
+    "requestChanges": "Değişiklik iste",
+    "approve": "Onayla ve başlat"
+  },
   "history": {
     "renameTitle": "Sohbeti Yeniden Adlandır",
     "markAsRead": "Okundu olarak işaretle",

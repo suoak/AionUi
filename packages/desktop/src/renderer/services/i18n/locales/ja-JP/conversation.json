@@ -89,6 +89,50 @@
     }
   },
   "notFound": "会話が存在しないか、削除されました",
+  "orchestrationPlan": {
+    "title": "オーケストレーション計画",
+    "awaitingReview": "確認待ち",
+    "stepCount": "ステップ数：{{count}}",
+    "waveCount": "ウェーブ数：{{count}}",
+    "maxParallel": "最大並列数：{{count}}",
+    "gateCount": "判断ゲート：{{count}}",
+    "risksTitle": "開始前に確認すべきリスク",
+    "highRiskSteps": "高リスクのステップ：{{steps}}",
+    "noSteps": "この計画にはステップがありません。",
+    "waveLabel": "ウェーブ {{index}}",
+    "parallelSteps": "並列実行（同時に最大 {{count}} 件）",
+    "dependsOn": "依存先",
+    "acceptance": "完了条件",
+    "decisionGate": "実行前にあなたの判断が必要です",
+    "gateOptions": "選択肢：{{options}}",
+    "risk": {
+      "low": "低リスク",
+      "medium": "中リスク",
+      "high": "高リスク"
+    },
+    "kind": {
+      "work": "作業",
+      "research": "調査",
+      "implement": "実装",
+      "review": "レビュー",
+      "verify": "検証",
+      "gate": "判断ゲート",
+      "synthesize": "まとめ",
+      "deliver": "引き渡し"
+    },
+    "workspace": {
+      "read_only": "読み取り専用",
+      "worktree": "分離ワークツリー",
+      "shared": "共有フォルダー"
+    },
+    "revisionLabel": "この計画のどこを変更しますか？",
+    "revisionPlaceholder": "希望する変更内容を入力してください",
+    "revisionDismiss": "戻る",
+    "revisionSubmit": "修正依頼を送信",
+    "cancel": "キャンセル",
+    "requestChanges": "修正を依頼",
+    "approve": "承認して開始"
+  },
   "history": {
     "renameTitle": "チャット名を変更",
     "markAsRead": "既読にする",

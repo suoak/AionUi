@@ -91,6 +91,50 @@
     }
   },
   "notFound": "Розмову не знайдено або її видалено",
+  "orchestrationPlan": {
+    "title": "План оркестрації",
+    "awaitingReview": "Очікує на ваше підтвердження",
+    "stepCount": "Кроків: {{count}}",
+    "waveCount": "Хвиль: {{count}}",
+    "maxParallel": "Макс. паралельно: {{count}}",
+    "gateCount": "Точок ухвалення рішення: {{count}}",
+    "risksTitle": "Ризики, які варто переглянути перед запуском",
+    "highRiskSteps": "Кроки з високим ризиком: {{steps}}",
+    "noSteps": "У цьому плані немає кроків.",
+    "waveLabel": "Хвиля {{index}}",
+    "parallelSteps": "Виконується паралельно, одночасно до {{count}}",
+    "dependsOn": "Залежить від",
+    "acceptance": "Критерії приймання",
+    "decisionGate": "Призупиняється до вашого рішення",
+    "gateOptions": "Варіанти: {{options}}",
+    "risk": {
+      "low": "Низький ризик",
+      "medium": "Середній ризик",
+      "high": "Високий ризик"
+    },
+    "kind": {
+      "work": "Робота",
+      "research": "Дослідження",
+      "implement": "Реалізація",
+      "review": "Перевірка",
+      "verify": "Верифікація",
+      "gate": "Точка рішення",
+      "synthesize": "Підсумок",
+      "deliver": "Передавання"
+    },
+    "workspace": {
+      "read_only": "Лише читання",
+      "worktree": "Ізольований worktree",
+      "shared": "Спільна тека"
+    },
+    "revisionLabel": "Що потрібно змінити в цьому плані?",
+    "revisionPlaceholder": "Опишіть бажані зміни",
+    "revisionDismiss": "Назад",
+    "revisionSubmit": "Надіслати запит на зміну",
+    "cancel": "Скасувати",
+    "requestChanges": "Запросити зміни",
+    "approve": "Затвердити й запустити"
+  },
   "history": {
     "renameTitle": "Перейменувати чат",
     "markAsRead": "Позначити як прочитане",

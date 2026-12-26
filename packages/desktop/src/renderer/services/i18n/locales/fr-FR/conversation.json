@@ -89,6 +89,50 @@
     }
   },
   "notFound": "Conversation introuvable ou supprimée",
+  "orchestrationPlan": {
+    "title": "Plan d’orchestration",
+    "awaitingReview": "En attente de votre confirmation",
+    "stepCount": "Étapes : {{count}}",
+    "waveCount": "Vagues : {{count}}",
+    "maxParallel": "Parallélisme max. : {{count}}",
+    "gateCount": "Points de décision : {{count}}",
+    "risksTitle": "Risques à examiner avant de commencer",
+    "highRiskSteps": "Étapes à haut risque : {{steps}}",
+    "noSteps": "Ce plan ne contient aucune étape.",
+    "waveLabel": "Vague {{index}}",
+    "parallelSteps": "Exécution en parallèle, jusqu’à {{count}} à la fois",
+    "dependsOn": "Dépend de",
+    "acceptance": "Critères d’acceptation",
+    "decisionGate": "S’arrête pour votre décision",
+    "gateOptions": "Choix possibles : {{options}}",
+    "risk": {
+      "low": "Risque faible",
+      "medium": "Risque moyen",
+      "high": "Risque élevé"
+    },
+    "kind": {
+      "work": "Travail",
+      "research": "Recherche",
+      "implement": "Implémentation",
+      "review": "Relecture",
+      "verify": "Vérification",
+      "gate": "Point de décision",
+      "synthesize": "Synthèse",
+      "deliver": "Livraison"
+    },
+    "workspace": {
+      "read_only": "Lecture seule",
+      "worktree": "Worktree isolé",
+      "shared": "Dossier partagé"
+    },
+    "revisionLabel": "Que faut-il modifier dans ce plan ?",
+    "revisionPlaceholder": "Décrivez les modifications souhaitées",
+    "revisionDismiss": "Retour",
+    "revisionSubmit": "Envoyer la demande de modification",
+    "cancel": "Annuler",
+    "requestChanges": "Demander des modifications",
+    "approve": "Approuver et démarrer"
+  },
   "history": {
     "renameTitle": "Renommer le chat",
     "markAsRead": "Marquer comme lu",

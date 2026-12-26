@@ -91,6 +91,50 @@
     }
   },
   "notFound": "Беседа не найдена или была удалена",
+  "orchestrationPlan": {
+    "title": "План оркестрации",
+    "awaitingReview": "Ожидает вашего подтверждения",
+    "stepCount": "Шагов: {{count}}",
+    "waveCount": "Волн: {{count}}",
+    "maxParallel": "Макс. параллельно: {{count}}",
+    "gateCount": "Точек принятия решения: {{count}}",
+    "risksTitle": "Риски, которые стоит проверить перед запуском",
+    "highRiskSteps": "Шаги с высоким риском: {{steps}}",
+    "noSteps": "В этом плане нет шагов.",
+    "waveLabel": "Волна {{index}}",
+    "parallelSteps": "Выполняется параллельно, одновременно до {{count}}",
+    "dependsOn": "Зависит от",
+    "acceptance": "Критерии приёмки",
+    "decisionGate": "Приостанавливается до вашего решения",
+    "gateOptions": "Варианты: {{options}}",
+    "risk": {
+      "low": "Низкий риск",
+      "medium": "Средний риск",
+      "high": "Высокий риск"
+    },
+    "kind": {
+      "work": "Работа",
+      "research": "Исследование",
+      "implement": "Реализация",
+      "review": "Проверка",
+      "verify": "Верификация",
+      "gate": "Точка решения",
+      "synthesize": "Сводка",
+      "deliver": "Передача"
+    },
+    "workspace": {
+      "read_only": "Только чтение",
+      "worktree": "Изолированный worktree",
+      "shared": "Общая папка"
+    },
+    "revisionLabel": "Что нужно изменить в этом плане?",
+    "revisionPlaceholder": "Опишите желаемые изменения",
+    "revisionDismiss": "Назад",
+    "revisionSubmit": "Отправить запрос на изменение",
+    "cancel": "Отмена",
+    "requestChanges": "Запросить изменения",
+    "approve": "Утвердить и запустить"
+  },
   "history": {
     "renameTitle": "Переименовать чат",
     "markAsRead": "Пометить как прочитанное",

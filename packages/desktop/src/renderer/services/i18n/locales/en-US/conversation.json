@@ -89,6 +89,50 @@
     }
   },
   "notFound": "Conversation not found or has been deleted",
+  "orchestrationPlan": {
+    "title": "Orchestration plan",
+    "awaitingReview": "Waiting for your confirmation",
+    "stepCount": "Steps: {{count}}",
+    "waveCount": "Waves: {{count}}",
+    "maxParallel": "Max parallel: {{count}}",
+    "gateCount": "Decision gates: {{count}}",
+    "risksTitle": "Risks to review before starting",
+    "highRiskSteps": "High-risk steps: {{steps}}",
+    "noSteps": "This plan has no steps.",
+    "waveLabel": "Wave {{index}}",
+    "parallelSteps": "Runs in parallel, up to {{count}} at a time",
+    "dependsOn": "Depends on",
+    "acceptance": "Acceptance criteria",
+    "decisionGate": "Pauses for your decision",
+    "gateOptions": "Options: {{options}}",
+    "risk": {
+      "low": "Low risk",
+      "medium": "Medium risk",
+      "high": "High risk"
+    },
+    "kind": {
+      "work": "Work",
+      "research": "Research",
+      "implement": "Implement",
+      "review": "Review",
+      "verify": "Verify",
+      "gate": "Decision gate",
+      "synthesize": "Summarize",
+      "deliver": "Deliver"
+    },
+    "workspace": {
+      "read_only": "Read-only",
+      "worktree": "Isolated worktree",
+      "shared": "Shared folder"
+    },
+    "revisionLabel": "What should change in this plan?",
+    "revisionPlaceholder": "Describe the changes you want",
+    "revisionDismiss": "Back",
+    "revisionSubmit": "Send revision request",
+    "cancel": "Cancel",
+    "requestChanges": "Request changes",
+    "approve": "Approve & start"
+  },
   "history": {
     "renameTitle": "Rename Chat",
     "markAsRead": "Mark as read",
