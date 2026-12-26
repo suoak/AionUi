@@ -98,6 +98,18 @@ const resolveRendererBackendPort = (): number => {
   return w.__backendPort && w.__backendPort > 0 ? w.__backendPort : 0;
 };
 
+// Electron desktop renderer detection — see httpBridge.ts. The desktop preload
+// always exposes `window.__backendStartupBridge` and `window.__backendPort`
+// (0 while aioncore is still booting). `window.electronAPI` is deliberately not
+// used: test environments stub it, which made WebUI/jsdom fall back to
+// `ws://127.0.0.1:13400` instead of same-origin.
+const isElectronDesktopRenderer = (): boolean => {
+  if (typeof window === 'undefined') return false;
+  if (window.__backendStartupBridge) return true;
+  const w = window as Window & { __backendPort?: number };
+  return typeof w.__backendPort === 'number';
+};
+
 const getBackendPort = (): number => {
   const rendererPort = resolveRendererBackendPort();
   if (rendererPort > 0) return rendererPort;
@@ -108,7 +120,7 @@ const getBackendPort = (): number => {
 const isWebUiBrowserMode = (): boolean =>
   typeof window !== 'undefined' &&
   typeof document !== 'undefined' &&
-  !window.electronAPI &&
+  !isElectronDesktopRenderer() &&
   !resolveRendererBackendPort();
 
 /** Resolve the streaming endpoint URL for the current runtime mode. */
