@@ -1212,6 +1212,41 @@
     "retry": "Reintentar",
     "showCancelled": "Mostrar canceladas",
     "noConversation": "Este elemento no tiene conversación vinculada",
+    "copyOnlyReplyDrafts": {
+      "title": "Borradores de respuesta (solo copiar)",
+      "copyOnlyBadge": "Solo copiar",
+      "notice": "Los borradores son solo para copiar. WorkMate nunca los envía automáticamente.",
+      "empty": "Aún no hay borradores de respuesta.",
+      "recipient": "Para",
+      "subject": "Asunto",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "delete": "Eliminar borrador",
+      "newDraft": "Nuevo borrador",
+      "channelLabel": "Canal",
+      "toneLabel": "Tono",
+      "recipientOptional": "Destinatario (opcional)",
+      "subjectOptional": "Asunto (opcional)",
+      "bodyLabel": "Respuesta",
+      "bodyRequired": "Escribe el texto de la respuesta.",
+      "save": "Guardar borrador",
+      "cancel": "Cancelar",
+      "saveHint": "Se guarda como borrador solo para copiar; no se envía nada.",
+      "failed": "Error en la acción del borrador de respuesta: {{reason}}",
+      "toneNotMatched": "No se reescribió con tu tono",
+      "channel": {
+        "email": "Correo electrónico",
+        "slack": "Mensaje de Slack",
+        "github": "Comentario de GitHub",
+        "other": "Otro"
+      },
+      "tone": {
+        "concise": "Conciso",
+        "formal": "Formal y cortés",
+        "warm": "Cordial",
+        "direct": "Directo"
+      }
+    },
     "columns": {
       "backlog": "Pendientes",
       "todo": "Por hacer",
@@ -1512,41 +1547,6 @@
         "task_ended": "La tarea terminó."
       },
       "commit": "Commit {{ref}}"
-    },
-    "replyDrafts": {
-      "title": "Borradores de respuesta (solo copiar)",
-      "copyOnlyBadge": "Solo copiar",
-      "notice": "Los borradores son solo para copiar. WorkMate nunca los envía automáticamente.",
-      "empty": "Aún no hay borradores de respuesta.",
-      "recipient": "Para",
-      "subject": "Asunto",
-      "copy": "Copiar",
-      "copied": "Copiado",
-      "delete": "Eliminar borrador",
-      "newDraft": "Nuevo borrador",
-      "channelLabel": "Canal",
-      "toneLabel": "Tono",
-      "recipientOptional": "Destinatario (opcional)",
-      "subjectOptional": "Asunto (opcional)",
-      "bodyLabel": "Respuesta",
-      "bodyRequired": "Escribe el texto de la respuesta.",
-      "save": "Guardar borrador",
-      "cancel": "Cancelar",
-      "saveHint": "Se guarda como borrador solo para copiar; no se envía nada.",
-      "failed": "Error en la acción del borrador de respuesta: {{reason}}",
-      "toneNotMatched": "No se reescribió con tu tono",
-      "channel": {
-        "email": "Correo electrónico",
-        "slack": "Mensaje de Slack",
-        "github": "Comentario de GitHub",
-        "other": "Otro"
-      },
-      "tone": {
-        "concise": "Conciso",
-        "formal": "Formal y cortés",
-        "warm": "Cordial",
-        "direct": "Directo"
-      }
     },
     "moreActions": "Más acciones",
     "advanced": {

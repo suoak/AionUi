@@ -87,7 +87,7 @@ type Props = {
 
 type LoadState = 'loading' | 'ready' | 'unsupported';
 
-const K = 'conversation.taskBoard.replyDrafts';
+const K = 'conversation.taskBoard.copyOnlyReplyDrafts';
 
 /**
  * Copy-only reply drafts (aioncore #345): list, save, copy and delete drafts for

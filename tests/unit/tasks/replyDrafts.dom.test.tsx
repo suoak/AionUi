@@ -82,19 +82,19 @@ describe('TaskReplyDraftsPanel (copy-only reply drafts, Core #345)', () => {
     await screen.findByTestId('task-reply-draft-rd_1');
     expect(mocks.list).toHaveBeenCalledWith({ id: 'task_1' });
     expect(screen.getByTestId('task-reply-drafts-copy-only-badge').textContent).toBe(
-      'conversation.taskBoard.replyDrafts.copyOnlyBadge'
+      'conversation.taskBoard.copyOnlyReplyDrafts.copyOnlyBadge'
     );
     expect(screen.getByTestId('task-reply-drafts-notice').textContent).toBe(
-      'conversation.taskBoard.replyDrafts.notice'
+      'conversation.taskBoard.copyOnlyReplyDrafts.notice'
     );
     const first = screen.getByTestId('task-reply-draft-rd_1');
-    expect(first.textContent).toContain('conversation.taskBoard.replyDrafts.channel.email');
-    expect(first.textContent).toContain('conversation.taskBoard.replyDrafts.tone.formal');
+    expect(first.textContent).toContain('conversation.taskBoard.copyOnlyReplyDrafts.channel.email');
+    expect(first.textContent).toContain('conversation.taskBoard.copyOnlyReplyDrafts.tone.formal');
     expect(first.textContent).toContain('octocat');
     expect(first.textContent).toContain('Re: login');
     expect(first.textContent).toContain('Thanks, fixed in the PR.');
     expect(screen.getByTestId('task-reply-draft-tone-note-rd_1').textContent).toBe(
-      'conversation.taskBoard.replyDrafts.toneNotMatched'
+      'conversation.taskBoard.copyOnlyReplyDrafts.toneNotMatched'
     );
     expect(screen.queryByTestId('task-reply-draft-tone-note-rd_2')).toBeNull();
   });
@@ -112,7 +112,7 @@ describe('TaskReplyDraftsPanel (copy-only reply drafts, Core #345)', () => {
     const button = await screen.findByTestId('task-reply-draft-copy-rd_1');
     fireEvent.click(button);
     await waitFor(() => expect(mocks.copyText).toHaveBeenCalledWith('Thanks, fixed in the PR.'));
-    await waitFor(() => expect(button.textContent).toContain('conversation.taskBoard.replyDrafts.copied'));
+    await waitFor(() => expect(button.textContent).toContain('conversation.taskBoard.copyOnlyReplyDrafts.copied'));
   });
 
   it('deletes a draft through Core and refreshes the list', async () => {

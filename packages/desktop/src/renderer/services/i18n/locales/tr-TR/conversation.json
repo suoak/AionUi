@@ -1212,6 +1212,41 @@
     "retry": "Yeniden dene",
     "showCancelled": "İptal edilenleri göster",
     "noConversation": "Bu iş öğesinin bağlı sohbeti yok",
+    "copyOnlyReplyDrafts": {
+      "title": "Yanıt taslakları (yalnızca kopyalama)",
+      "copyOnlyBadge": "Yalnızca kopyala",
+      "notice": "Taslaklar yalnızca kopyalamak içindir. WorkMate bunları asla otomatik olarak göndermez.",
+      "empty": "Henüz yanıt taslağı yok.",
+      "recipient": "Alıcı",
+      "subject": "Konu",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı",
+      "delete": "Taslağı sil",
+      "newDraft": "Yeni taslak",
+      "channelLabel": "Kanal",
+      "toneLabel": "Üslup",
+      "recipientOptional": "Alıcı (isteğe bağlı)",
+      "subjectOptional": "Konu (isteğe bağlı)",
+      "bodyLabel": "Yanıt",
+      "bodyRequired": "Yanıt metnini girin.",
+      "save": "Taslağı kaydet",
+      "cancel": "İptal",
+      "saveHint": "Yalnızca kopyalanacak taslak olarak kaydedilir; hiçbir şey gönderilmez.",
+      "failed": "Yanıt taslağı işlemi başarısız oldu: {{reason}}",
+      "toneNotMatched": "Üslubunuza göre yeniden yazılmadı",
+      "channel": {
+        "email": "E-posta",
+        "slack": "Slack iletisi",
+        "github": "GitHub yorumu",
+        "other": "Diğer"
+      },
+      "tone": {
+        "concise": "Kısa",
+        "formal": "Resmî",
+        "warm": "Samimi",
+        "direct": "Doğrudan"
+      }
+    },
     "columns": {
       "backlog": "Bekleyen",
       "todo": "Yapılacak",
@@ -1512,41 +1547,6 @@
         "task_ended": "Görev sona erdi."
       },
       "commit": "Commit {{ref}}"
-    },
-    "replyDrafts": {
-      "title": "Yanıt taslakları (yalnızca kopyalama)",
-      "copyOnlyBadge": "Yalnızca kopyala",
-      "notice": "Taslaklar yalnızca kopyalamak içindir. WorkMate bunları asla otomatik olarak göndermez.",
-      "empty": "Henüz yanıt taslağı yok.",
-      "recipient": "Alıcı",
-      "subject": "Konu",
-      "copy": "Kopyala",
-      "copied": "Kopyalandı",
-      "delete": "Taslağı sil",
-      "newDraft": "Yeni taslak",
-      "channelLabel": "Kanal",
-      "toneLabel": "Üslup",
-      "recipientOptional": "Alıcı (isteğe bağlı)",
-      "subjectOptional": "Konu (isteğe bağlı)",
-      "bodyLabel": "Yanıt",
-      "bodyRequired": "Yanıt metnini girin.",
-      "save": "Taslağı kaydet",
-      "cancel": "İptal",
-      "saveHint": "Yalnızca kopyalanacak taslak olarak kaydedilir; hiçbir şey gönderilmez.",
-      "failed": "Yanıt taslağı işlemi başarısız oldu: {{reason}}",
-      "toneNotMatched": "Üslubunuza göre yeniden yazılmadı",
-      "channel": {
-        "email": "E-posta",
-        "slack": "Slack iletisi",
-        "github": "GitHub yorumu",
-        "other": "Diğer"
-      },
-      "tone": {
-        "concise": "Kısa",
-        "formal": "Resmî",
-        "warm": "Samimi",
-        "direct": "Doğrudan"
-      }
     },
     "moreActions": "Diğer işlemler",
     "advanced": {

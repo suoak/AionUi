@@ -1212,6 +1212,41 @@
     "retry": "تلاش دوباره",
     "showCancelled": "نمایش لغوشده‌ها",
     "noConversation": "این مورد گفتگوی مرتبطی ندارد",
+    "copyOnlyReplyDrafts": {
+      "title": "پیش‌نویس‌های پاسخ (فقط کپی)",
+      "copyOnlyBadge": "فقط کپی",
+      "notice": "پیش‌نویس‌ها فقط برای کپی هستند. WorkMate هرگز آن‌ها را به‌طور خودکار ارسال نمی‌کند.",
+      "empty": "هنوز پیش‌نویس پاسخی وجود ندارد.",
+      "recipient": "به",
+      "subject": "موضوع",
+      "copy": "کپی",
+      "copied": "کپی شد",
+      "delete": "حذف پیش‌نویس",
+      "newDraft": "پیش‌نویس جدید",
+      "channelLabel": "کانال",
+      "toneLabel": "لحن",
+      "recipientOptional": "گیرنده (اختیاری)",
+      "subjectOptional": "موضوع (اختیاری)",
+      "bodyLabel": "پاسخ",
+      "bodyRequired": "متن پاسخ را وارد کنید.",
+      "save": "ذخیره پیش‌نویس",
+      "cancel": "لغو",
+      "saveHint": "به‌عنوان پیش‌نویس فقط برای کپی ذخیره می‌شود؛ چیزی ارسال نمی‌شود.",
+      "failed": "عملیات پیش‌نویس پاسخ ناموفق بود: {{reason}}",
+      "toneNotMatched": "با لحن شما بازنویسی نشده است",
+      "channel": {
+        "email": "ایمیل",
+        "slack": "پیام Slack",
+        "github": "دیدگاه GitHub",
+        "other": "سایر"
+      },
+      "tone": {
+        "concise": "مختصر",
+        "formal": "رسمی",
+        "warm": "گرم",
+        "direct": "مستقیم"
+      }
+    },
     "columns": {
       "backlog": "انباشته",
       "todo": "برای انجام",
@@ -1512,41 +1547,6 @@
         "task_ended": "کار پایان یافت."
       },
       "commit": "کامیت {{ref}}"
-    },
-    "replyDrafts": {
-      "title": "پیش‌نویس‌های پاسخ (فقط کپی)",
-      "copyOnlyBadge": "فقط کپی",
-      "notice": "پیش‌نویس‌ها فقط برای کپی هستند. WorkMate هرگز آن‌ها را به‌طور خودکار ارسال نمی‌کند.",
-      "empty": "هنوز پیش‌نویس پاسخی وجود ندارد.",
-      "recipient": "به",
-      "subject": "موضوع",
-      "copy": "کپی",
-      "copied": "کپی شد",
-      "delete": "حذف پیش‌نویس",
-      "newDraft": "پیش‌نویس جدید",
-      "channelLabel": "کانال",
-      "toneLabel": "لحن",
-      "recipientOptional": "گیرنده (اختیاری)",
-      "subjectOptional": "موضوع (اختیاری)",
-      "bodyLabel": "پاسخ",
-      "bodyRequired": "متن پاسخ را وارد کنید.",
-      "save": "ذخیره پیش‌نویس",
-      "cancel": "لغو",
-      "saveHint": "به‌عنوان پیش‌نویس فقط برای کپی ذخیره می‌شود؛ چیزی ارسال نمی‌شود.",
-      "failed": "عملیات پیش‌نویس پاسخ ناموفق بود: {{reason}}",
-      "toneNotMatched": "با لحن شما بازنویسی نشده است",
-      "channel": {
-        "email": "ایمیل",
-        "slack": "پیام Slack",
-        "github": "دیدگاه GitHub",
-        "other": "سایر"
-      },
-      "tone": {
-        "concise": "مختصر",
-        "formal": "رسمی",
-        "warm": "گرم",
-        "direct": "مستقیم"
-      }
     },
     "moreActions": "اقدامات بیشتر",
     "advanced": {

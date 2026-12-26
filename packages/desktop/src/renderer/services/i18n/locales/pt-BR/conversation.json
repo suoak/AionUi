@@ -1212,6 +1212,41 @@
     "retry": "Tentar novamente",
     "showCancelled": "Mostrar canceladas",
     "noConversation": "Este item não tem conversa vinculada",
+    "copyOnlyReplyDrafts": {
+      "title": "Rascunhos de resposta (somente copiar)",
+      "copyOnlyBadge": "Somente copiar",
+      "notice": "Os rascunhos servem apenas para copiar. O WorkMate nunca os envia automaticamente.",
+      "empty": "Ainda não há rascunhos de resposta.",
+      "recipient": "Para",
+      "subject": "Assunto",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "delete": "Excluir rascunho",
+      "newDraft": "Novo rascunho",
+      "channelLabel": "Canal",
+      "toneLabel": "Tom",
+      "recipientOptional": "Destinatário (opcional)",
+      "subjectOptional": "Assunto (opcional)",
+      "bodyLabel": "Resposta",
+      "bodyRequired": "Digite o texto da resposta.",
+      "save": "Salvar rascunho",
+      "cancel": "Cancelar",
+      "saveHint": "Salvo como rascunho somente para copiar; nada é enviado.",
+      "failed": "Falha na ação do rascunho de resposta: {{reason}}",
+      "toneNotMatched": "Não reescrito no seu tom",
+      "channel": {
+        "email": "E-mail",
+        "slack": "Mensagem do Slack",
+        "github": "Comentário do GitHub",
+        "other": "Outro"
+      },
+      "tone": {
+        "concise": "Conciso",
+        "formal": "Formal e cortês",
+        "warm": "Cordial",
+        "direct": "Direto"
+      }
+    },
     "columns": {
       "backlog": "Backlog",
       "todo": "A fazer",
@@ -1512,41 +1547,6 @@
         "task_ended": "A tarefa terminou."
       },
       "commit": "Commit {{ref}}"
-    },
-    "replyDrafts": {
-      "title": "Rascunhos de resposta (somente copiar)",
-      "copyOnlyBadge": "Somente copiar",
-      "notice": "Os rascunhos servem apenas para copiar. O WorkMate nunca os envia automaticamente.",
-      "empty": "Ainda não há rascunhos de resposta.",
-      "recipient": "Para",
-      "subject": "Assunto",
-      "copy": "Copiar",
-      "copied": "Copiado",
-      "delete": "Excluir rascunho",
-      "newDraft": "Novo rascunho",
-      "channelLabel": "Canal",
-      "toneLabel": "Tom",
-      "recipientOptional": "Destinatário (opcional)",
-      "subjectOptional": "Assunto (opcional)",
-      "bodyLabel": "Resposta",
-      "bodyRequired": "Digite o texto da resposta.",
-      "save": "Salvar rascunho",
-      "cancel": "Cancelar",
-      "saveHint": "Salvo como rascunho somente para copiar; nada é enviado.",
-      "failed": "Falha na ação do rascunho de resposta: {{reason}}",
-      "toneNotMatched": "Não reescrito no seu tom",
-      "channel": {
-        "email": "E-mail",
-        "slack": "Mensagem do Slack",
-        "github": "Comentário do GitHub",
-        "other": "Outro"
-      },
-      "tone": {
-        "concise": "Conciso",
-        "formal": "Formal e cortês",
-        "warm": "Cordial",
-        "direct": "Direto"
-      }
     },
     "moreActions": "Mais ações",
     "advanced": {

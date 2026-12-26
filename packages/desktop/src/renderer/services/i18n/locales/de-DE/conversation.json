@@ -1212,6 +1212,41 @@
     "retry": "Erneut versuchen",
     "showCancelled": "Abgebrochene anzeigen",
     "noConversation": "Dieses Arbeitselement hat keine verknüpfte Unterhaltung",
+    "copyOnlyReplyDrafts": {
+      "title": "Antwortentwürfe (nur zum Kopieren)",
+      "copyOnlyBadge": "Nur kopieren",
+      "notice": "Entwürfe sind nur zum Kopieren gedacht. WorkMate sendet sie nie automatisch.",
+      "empty": "Noch keine Antwortentwürfe.",
+      "recipient": "An",
+      "subject": "Betreff",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "delete": "Entwurf löschen",
+      "newDraft": "Neuer Entwurf",
+      "channelLabel": "Kanal",
+      "toneLabel": "Tonfall",
+      "recipientOptional": "Empfänger (optional)",
+      "subjectOptional": "Betreff (optional)",
+      "bodyLabel": "Antwort",
+      "bodyRequired": "Geben Sie den Antworttext ein.",
+      "save": "Entwurf speichern",
+      "cancel": "Abbrechen",
+      "saveHint": "Wird als Entwurf nur zum Kopieren gespeichert; nichts wird gesendet.",
+      "failed": "Aktion für den Antwortentwurf fehlgeschlagen: {{reason}}",
+      "toneNotMatched": "Nicht an Ihren Tonfall angepasst",
+      "channel": {
+        "email": "E-Mail",
+        "slack": "Slack-Nachricht",
+        "github": "GitHub-Kommentar",
+        "other": "Sonstige"
+      },
+      "tone": {
+        "concise": "Knapp",
+        "formal": "Förmlich",
+        "warm": "Freundlich",
+        "direct": "Direkt"
+      }
+    },
     "columns": {
       "backlog": "Backlog",
       "todo": "Zu erledigen",
@@ -1512,41 +1547,6 @@
         "task_ended": "Die Aufgabe ist beendet."
       },
       "commit": "Commit {{ref}}"
-    },
-    "replyDrafts": {
-      "title": "Antwortentwürfe (nur zum Kopieren)",
-      "copyOnlyBadge": "Nur kopieren",
-      "notice": "Entwürfe sind nur zum Kopieren gedacht. WorkMate sendet sie nie automatisch.",
-      "empty": "Noch keine Antwortentwürfe.",
-      "recipient": "An",
-      "subject": "Betreff",
-      "copy": "Kopieren",
-      "copied": "Kopiert",
-      "delete": "Entwurf löschen",
-      "newDraft": "Neuer Entwurf",
-      "channelLabel": "Kanal",
-      "toneLabel": "Tonfall",
-      "recipientOptional": "Empfänger (optional)",
-      "subjectOptional": "Betreff (optional)",
-      "bodyLabel": "Antwort",
-      "bodyRequired": "Geben Sie den Antworttext ein.",
-      "save": "Entwurf speichern",
-      "cancel": "Abbrechen",
-      "saveHint": "Wird als Entwurf nur zum Kopieren gespeichert; nichts wird gesendet.",
-      "failed": "Aktion für den Antwortentwurf fehlgeschlagen: {{reason}}",
-      "toneNotMatched": "Nicht an Ihren Tonfall angepasst",
-      "channel": {
-        "email": "E-Mail",
-        "slack": "Slack-Nachricht",
-        "github": "GitHub-Kommentar",
-        "other": "Sonstige"
-      },
-      "tone": {
-        "concise": "Knapp",
-        "formal": "Förmlich",
-        "warm": "Freundlich",
-        "direct": "Direkt"
-      }
     },
     "moreActions": "Weitere Aktionen",
     "advanced": {
