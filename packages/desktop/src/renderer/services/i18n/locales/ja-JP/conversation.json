@@ -1399,7 +1399,8 @@
       "review": "レビュー待ち",
       "failed": "失敗",
       "merge_conflict": "マージの競合",
-      "input": "入力待ち"
+      "input": "入力待ち",
+      "release_lock": "リリースロック"
     },
     "flow": {
       "viewBoard": "ボード",
@@ -1487,7 +1488,8 @@
       "summary": {
         "plan": "計画を承認",
         "goal": "目標を承認",
-        "adopt": "{{strategy}} で {{target}} に採用"
+        "adopt": "{{strategy}} で {{target}} に採用",
+        "release": "リリース操作を承認"
       },
       "where": {
         "desktop": "このデスクトップ",
@@ -1523,6 +1525,45 @@
       "unassign": "取り戻す",
       "noSquads": "Squad テンプレートはまだありません。設定 › エージェントライブラリ › Squad テンプレートで作成できます。",
       "manageSquads": "Squad テンプレートを管理"
+    },
+    "releaseLock": {
+      "title": "リリースロック",
+      "pendingTitle": "リリースロックにより操作がブロックされました",
+      "approveOnce": "今回のみ承認",
+      "reject": "拒否",
+      "approved": "今回のみ承認済み",
+      "rejected": "拒否済み",
+      "expired": "承認の有効期限切れ",
+      "invalidated": "無効になりました",
+      "decideFailed": "判断を送信できませんでした: {{reason}}",
+      "expiresIn": "残り {{minutes}} 分",
+      "ruleLabel": "一致ルール",
+      "digestLabel": "ダイジェスト",
+      "backendLabel": "バックエンド",
+      "actions": {
+        "push": "Git プッシュ",
+        "merge": "Git マージ",
+        "publish": "パッケージ公開",
+        "outbound_message": "外部送信メッセージ",
+        "pr_create": "PR 作成",
+        "deploy": "デプロイ"
+      },
+      "decisions": {
+        "blocked": "ブロック済み",
+        "allowed_by_user": "ユーザーが許可",
+        "allowed_by_explicit_request": "明示的指示により許可",
+        "denied": "拒否済み"
+      },
+      "capability": {
+        "label": "リリースロック",
+        "disabled": "オフ",
+        "supported": "有効",
+        "mode_dependent": "権限モード依存",
+        "unsupported": "このバックエンドでは非対応",
+        "supportedHint": "実行前にプッシュ、マージ、公開、デプロイ、PR作成、外部送信を検知してブロックします。",
+        "modeDependentHint": "ブロック可否は現在の権限モードに依存します。バイパスモードではチェックがスキップされる場合があります。",
+        "unsupportedHint": "このバックエンドは実行前に分類可能なコマンド文字列を公開しないため、自動ブロックできません。"
+      }
     }
   },
   "squadRouteOnly": {

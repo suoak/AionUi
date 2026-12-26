@@ -1399,7 +1399,8 @@
       "review": "İncelemeye hazır",
       "failed": "Başarısız",
       "merge_conflict": "Birleştirme çakışması",
-      "input": "Girdi bekleniyor"
+      "input": "Girdi bekleniyor",
+      "release_lock": "Yayın kilidi"
     },
     "flow": {
       "viewBoard": "Pano",
@@ -1487,7 +1488,8 @@
       "summary": {
         "plan": "Planı onayla",
         "goal": "Hedefi onayla",
-        "adopt": "{{strategy}} ile {{target}} dalına al"
+        "adopt": "{{strategy}} ile {{target}} dalına al",
+        "release": "Yayın işlemini onayla"
       },
       "where": {
         "desktop": "bu masaüstü",
@@ -1523,6 +1525,45 @@
       "unassign": "Geri al",
       "noSquads": "Henüz Squad şablonu yok. Ayarlar › Ajan kitaplığı › Squad şablonları altında oluşturun.",
       "manageSquads": "Squad şablonlarını yönet"
+    },
+    "releaseLock": {
+      "title": "Yayın kilidi",
+      "pendingTitle": "İşlem yayın kilidi tarafından engellendi",
+      "approveOnce": "Bir kez onayla",
+      "reject": "Reddet",
+      "approved": "Bir kez onaylandı",
+      "rejected": "Reddedildi",
+      "expired": "Onay süresi doldu",
+      "invalidated": "Artık geçerli değil",
+      "decideFailed": "Karar gönderilemedi: {{reason}}",
+      "expiresIn": "{{minutes}} dk içinde sona erer",
+      "ruleLabel": "Kural",
+      "digestLabel": "Özet",
+      "backendLabel": "Arka uç",
+      "actions": {
+        "push": "Git gönderimi",
+        "merge": "Git birleştirmesi",
+        "publish": "Paket yayınlama",
+        "outbound_message": "Dışa gönderilen mesaj",
+        "pr_create": "PR oluşturma",
+        "deploy": "Dağıtım"
+      },
+      "decisions": {
+        "blocked": "Engellendi",
+        "allowed_by_user": "Kullanıcı tarafından izin verildi",
+        "allowed_by_explicit_request": "Açık istekle izin verildi",
+        "denied": "Reddedildi"
+      },
+      "capability": {
+        "label": "Yayın kilidi",
+        "disabled": "Kapalı",
+        "supported": "Etkin",
+        "mode_dependent": "Moda bağlı",
+        "unsupported": "Bu arka uçta desteklenmiyor",
+        "supportedHint": "Push, merge, paket yayınlama, dağıtım, PR oluşturma ve dışa gönderim işlemlerini yürütmeden önce engeller.",
+        "modeDependentHint": "Engelleme etkin izin moduna bağlıdır; atlama modları kontrolleri geçebilir.",
+        "unsupportedHint": "Bu arka uç yürütmeden önce sınıflandırılabilir komut metni sunmaz. Otomatik engelleme yapılamaz."
+      }
     }
   },
   "squadRouteOnly": {

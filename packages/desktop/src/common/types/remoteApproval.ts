@@ -9,7 +9,7 @@
  * identity answers one exact request (bound to a digest, one-shot, expiring);
  * an approval runs at once on the desktop's Core.
  */
-export type ApprovalRequestKind = 'plan' | 'goal' | 'adopt';
+export type ApprovalRequestKind = 'plan' | 'goal' | 'adopt' | 'release';
 export type ApprovalRequestStatus = 'pending' | 'approved' | 'rejected' | 'expired' | 'invalidated';
 
 export type ApprovalRequest = {
@@ -18,6 +18,8 @@ export type ApprovalRequest = {
   kind: ApprovalRequestKind;
   status: ApprovalRequestStatus;
   digest: string;
+  /** Subject digest echoed by release-lock approvals (Core #340). */
+  subject_digest?: string | null;
   approval_id?: string | null;
   artifact_id?: string | null;
   fanout_group_id?: string | null;
@@ -57,3 +59,13 @@ export type RemoteApprover = { platform_type: string; platform_user_id: string; 
 /** Core limits for `ttl_minutes`. */
 export const REMOTE_APPROVAL_TTL_DEFAULT = 30;
 export const REMOTE_APPROVAL_TTL_MAX = 24 * 60;
+
+export type RemoteApprovalDecision = 'approve' | 'reject';
+
+/** Body for `POST /api/approval-requests/{id}/decision` (`deny_unknown_fields` in Core). */
+export type RemoteApprovalDecisionInput = {
+  id: string;
+  decision: RemoteApprovalDecision;
+  digest: string;
+  comment?: string;
+};

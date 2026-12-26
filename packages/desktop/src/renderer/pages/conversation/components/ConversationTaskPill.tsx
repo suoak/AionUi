@@ -7,7 +7,12 @@
 import { ipcBridge } from '@/common';
 import type { TaskBoardItem, TaskSession } from '@/common/types/agent/taskSession';
 import { columnsFromBoardResponse } from '@/renderer/pages/tasks/boardModel';
-import { laneForItem, needsYouReasonForItem, planProgress } from '@/renderer/pages/tasks/laneModel';
+import {
+  laneForItem,
+  NEEDS_YOU_REASON_I18N,
+  needsYouReasonForItem,
+  planProgress,
+} from '@/renderer/pages/tasks/laneModel';
 import { Tooltip } from '@arco-design/web-react';
 import { ListCheckbox } from '@icon-park/react';
 import classNames from 'classnames';
@@ -66,7 +71,7 @@ const ConversationTaskPill: React.FC<{ task: TaskSession }> = ({ task }) => {
   const lane = item ? laneForItem(item) : null;
   const reason = item ? needsYouReasonForItem(item) : null;
   const stateLabel = lane
-    ? t(`conversation.taskBoard.lanes.${lane}`) + (reason ? ` · ${t(`conversation.taskBoard.needsYou.${reason}`)}` : '')
+    ? t(`conversation.taskBoard.lanes.${lane}`) + (reason ? ` · ${t(NEEDS_YOU_REASON_I18N[reason])}` : '')
     : t(`conversation.taskSession.status.${task.status}`);
   return (
     <Tooltip

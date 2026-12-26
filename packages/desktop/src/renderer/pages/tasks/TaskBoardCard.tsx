@@ -13,7 +13,7 @@ import type { WorktreeInfo } from '@/common/types/worktree';
 import { formatRelativeTime } from '@/renderer/utils/chat/relativeTime';
 import { runBadgeForTask, type TaskRunBadge } from './boardModel';
 import { SquadRunBadge } from './SquadRunStatus';
-import { isTaskFlowItem, laneForItem, needsYouReasonForItem, planProgress } from './laneModel';
+import { isTaskFlowItem, laneForItem, NEEDS_YOU_REASON_I18N, needsYouReasonForItem, planProgress } from './laneModel';
 
 const RUN_BADGE_COLOR: Record<TaskRunBadge, string> = {
   running: 'arcoblue',
@@ -81,7 +81,7 @@ const TaskBoardCard: React.FC<TaskBoardCardProps> = ({ task, onOpen, dragging = 
           className='self-start text-12px leading-18px px-6px rd-4px bg-[rgba(var(--warning-6),0.12)] text-[rgb(var(--warning-6))]'
           data-testid='task-board-card-needs-you'
         >
-          {t(`conversation.taskBoard.needsYou.${reason}`)}
+          {t(NEEDS_YOU_REASON_I18N[reason])}
         </div>
       ) : null}
       {plan ? (

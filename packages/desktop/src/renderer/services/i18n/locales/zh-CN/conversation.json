@@ -1399,7 +1399,8 @@
       "review": "待评审",
       "failed": "失败",
       "merge_conflict": "合入冲突",
-      "input": "等待输入"
+      "input": "等待输入",
+      "release_lock": "发布锁审批"
     },
     "flow": {
       "viewBoard": "看板",
@@ -1487,7 +1488,8 @@
       "summary": {
         "plan": "批准计划",
         "goal": "批准目标",
-        "adopt": "以 {{strategy}} 采纳到 {{target}}"
+        "adopt": "以 {{strategy}} 采纳到 {{target}}",
+        "release": "放行发布操作"
       },
       "where": {
         "desktop": "本机",
@@ -1523,6 +1525,45 @@
       "unassign": "收回",
       "noSquads": "还没有 Squad 模板。可在 设置 › 智能体库 › Squad 模板 中创建。",
       "manageSquads": "管理 Squad 模板"
+    },
+    "releaseLock": {
+      "title": "发布锁",
+      "pendingTitle": "操作已被发布锁拦截",
+      "approveOnce": "单次放行",
+      "reject": "拒绝",
+      "approved": "已单次放行",
+      "rejected": "已拒绝",
+      "expired": "审批已过期",
+      "invalidated": "审批已失效",
+      "decideFailed": "提交审批结果失败：{{reason}}",
+      "expiresIn": "{{minutes}} 分钟后过期",
+      "ruleLabel": "命中规则",
+      "digestLabel": "命令摘要",
+      "backendLabel": "后端",
+      "actions": {
+        "push": "Git 推送",
+        "merge": "Git 合并",
+        "publish": "包发布",
+        "outbound_message": "外发消息",
+        "pr_create": "创建 PR",
+        "deploy": "部署上线"
+      },
+      "decisions": {
+        "blocked": "已拦截",
+        "allowed_by_user": "用户已放行",
+        "allowed_by_explicit_request": "显式指令已放行",
+        "denied": "已拒绝"
+      },
+      "capability": {
+        "label": "发布锁",
+        "disabled": "已关闭",
+        "supported": "已启用拦截",
+        "mode_dependent": "依赖权限模式",
+        "unsupported": "当前后端不支持拦截",
+        "supportedHint": "在执行前拦截推送、合并、发布、部署、建 PR 及外发操作。",
+        "modeDependentHint": "是否拦截取决于当前权限模式；绕过模式下可能无法拦截。",
+        "unsupportedHint": "当前后端在执行前不暴露可分类的命令文本，发布锁无法自动拦截。"
+      }
     }
   },
   "squadRouteOnly": {

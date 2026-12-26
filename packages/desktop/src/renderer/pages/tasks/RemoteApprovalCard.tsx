@@ -4,7 +4,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import type { ApprovalRequest } from '@/common/types/remoteApproval';
+import type { ReleaseLockSummary } from '@/common/types/releaseLock';
+import type { ApprovalRequest, ApprovalRequestKind } from '@/common/types/remoteApproval';
+import ReleaseLockApprovalCard from '@/renderer/components/release-lock/ReleaseLockApprovalCard';
+import type { I18nKey } from '@/renderer/services/i18n/i18n-keys';
 import { Typography } from '@arco-design/web-react';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -20,16 +23,24 @@ const TONE_DOT: Record<'info' | 'success' | 'warning' | 'error', string> = {
   error: 'bg-wm-status-failed',
 };
 
+const SUMMARY_I18N: Record<Exclude<ApprovalRequestKind, 'adopt'>, I18nKey> = {
+  plan: 'conversation.taskBoard.remote.summary.plan',
+  goal: 'conversation.taskBoard.remote.summary.goal',
+  release: 'conversation.taskBoard.remote.summary.release',
+};
+
 /**
  * 3.0 U9: the newest remote approval request on a task — what it approves
  * (summary), how long it stays answerable, and what happened: approved on a
  * phone or in IM and ran, did not run (Core's error), rejected, expired or
- * voided.
+ * voided. Release-lock requests render the interactive ReleaseLockApprovalCard.
  */
-const RemoteApprovalCard: React.FC<{ requests: readonly ApprovalRequest[] | null; now?: () => number }> = ({
-  requests,
-  now = Date.now,
-}) => {
+const RemoteApprovalCard: React.FC<{
+  requests: readonly ApprovalRequest[] | null;
+  releaseLock?: ReleaseLockSummary | null;
+  now?: () => number;
+  onDecided?: () => void;
+}> = ({ requests, releaseLock, now = Date.now, onDecided }) => {
   const { t } = useTranslation();
   const [clock, setClock] = useState(() => now());
   const request = latestRequest(requests);
@@ -40,6 +51,16 @@ const RemoteApprovalCard: React.FC<{ requests: readonly ApprovalRequest[] | null
     return () => clearInterval(timer);
   }, [pending, now]);
   if (!request) return null;
+  if (request.kind === 'release') {
+    return (
+      <div data-testid='task-remote-approval' data-kind='release'>
+        <Typography.Text type='secondary' className='text-12px block mb-4px'>
+          {t('conversation.taskBoard.releaseLock.title')} · {t(SUMMARY_I18N.release)}
+        </Typography.Text>
+        <ReleaseLockApprovalCard request={request} summary={releaseLock} now={now} onDecided={() => onDecided?.()} />
+      </div>
+    );
+  }
   const view = remoteApprovalView(request, clock);
   const where = view.decider ? t(`conversation.taskBoard.remote.where.${view.decider}`) : '';
   const summary =
@@ -48,7 +69,7 @@ const RemoteApprovalCard: React.FC<{ requests: readonly ApprovalRequest[] | null
           strategy: request.strategy ?? 'squash',
           target: request.target_branch ?? '',
         })
-      : t(`conversation.taskBoard.remote.summary.${request.kind}`);
+      : t(SUMMARY_I18N[request.kind]);
   const title = t(`conversation.taskBoard.remote.state.${view.state}`, {
     where,
     minutes: minutesLeft(request.expires_at, clock),

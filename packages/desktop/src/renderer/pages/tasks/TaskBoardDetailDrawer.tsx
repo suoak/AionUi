@@ -21,8 +21,9 @@ import { SquadRunPanel } from './SquadRunStatus';
 import { userMoveTargets } from './boardModel';
 import { canStartSquadForItem } from './workItemWorktreeModel';
 import TaskReviewTab from './TaskReviewTab';
-import { laneForItem, needsYouReasonForItem, planProgress } from './laneModel';
+import { laneForItem, NEEDS_YOU_REASON_I18N, needsYouReasonForItem, planProgress } from './laneModel';
 import { parseDelivery, type TaskDetailTab } from './taskDetailModel';
+import ReleaseLockCapabilityBadge from '@/renderer/components/release-lock/ReleaseLockCapabilityBadge';
 import RemoteApprovalCard from './RemoteApprovalCard';
 import { useRemoteApprovalRequests } from './useRemoteApprovalRequests';
 
@@ -91,7 +92,7 @@ const TaskBoardDetailDrawer: React.FC<TaskBoardDetailDrawerProps> = ({
   const taskId = task?.id ?? null;
   const [session, setSession] = useState<TaskSession | null>(null);
   const [tab, setTab] = useState<TaskDetailTab>(() => (reviewRequested ? 'review' : initialTab(task)));
-  const { requests: remoteRequests } = useRemoteApprovalRequests(taskId);
+  const { requests: remoteRequests, reload: reloadRemoteRequests } = useRemoteApprovalRequests(taskId);
 
   useEffect(() => {
     setTab(reviewRequested ? 'review' : initialTab(task));
@@ -168,9 +169,10 @@ const TaskBoardDetailDrawer: React.FC<TaskBoardDetailDrawerProps> = ({
                 value: (
                   <span data-testid='task-detail-lane'>
                     {t(`conversation.taskBoard.lanes.${laneForItem(task)}`)}
-                    {needsYouReasonForItem(task)
-                      ? ` · ${t(`conversation.taskBoard.needsYou.${needsYouReasonForItem(task)}`)}`
-                      : ''}
+                    {(() => {
+                      const r = needsYouReasonForItem(task);
+                      return r ? ` · ${t(NEEDS_YOU_REASON_I18N[r])}` : '';
+                    })()}
                   </span>
                 ),
               },
@@ -242,7 +244,13 @@ const TaskBoardDetailDrawer: React.FC<TaskBoardDetailDrawerProps> = ({
 
   const overview = (
     <div className='flex flex-col gap-16px'>
-      <RemoteApprovalCard requests={remoteRequests} />
+      <RemoteApprovalCard requests={remoteRequests} releaseLock={task.release_lock} onDecided={reloadRemoteRequests} />
+      {task.release_lock ? (
+        <section className='flex flex-col gap-6px' data-testid='task-board-detail-release-lock'>
+          <div className='text-13px font-medium text-t-primary'>{t('conversation.taskBoard.releaseLock.title')}</div>
+          <ReleaseLockCapabilityBadge summary={task.release_lock} variant='detail' />
+        </section>
+      ) : null}
       {interactive && moveTargets.length > 0 ? (
         <section className='flex flex-col gap-6px'>
           <div className='text-13px font-medium text-t-primary'>{t('conversation.taskBoard.move.title')}</div>
