@@ -140,6 +140,7 @@ import type {
   StartTaskInput,
   DeliverTaskInput,
   IssueCommentDraft,
+  ProvisionTaskWorktreeResponse,
   StartTaskResult,
 } from '../types/agent/taskSession';
 import type {
@@ -1379,6 +1380,16 @@ export const taskSession = {
       (params) => `/api/task-sessions/${encodeURIComponent(params.id)}/start`,
       // Undefined fields are dropped by JSON; Core rejects unknown keys.
       (params) => ({ approach: params.approach, assistant_id: params.assistant_id })
+    ),
+    /**
+     * On-demand worktree (aioncore #344): create the task's isolated git worktree now.
+     * 201 { task_session_id, worktree_mode, worktree, task }. 400 WORKTREE_NO_REPOSITORY /
+     * NOT_A_REPOSITORY / WORKTREE_PATH_INVALID, 409 WORKTREE_ALREADY_EXISTS, 404 unknown task.
+     * Older cores answer 404/405.
+     */
+    provisionWorktree: httpPost<ProvisionTaskWorktreeResponse, { id: string }>(
+      (params) => `/api/task-sessions/${encodeURIComponent(params.id)}/worktree`,
+      () => ({})
     ),
     /** 3.0 C3 "Request changes": the note goes to the same conversation and worktree. */
     followUp: httpPost<StartTaskResult, { id: string; text: string }>(

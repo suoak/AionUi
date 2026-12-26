@@ -1363,6 +1363,20 @@
         "removing": "در حال حذف",
         "removed": "حذف شد",
         "orphaned": "یتیم"
+      },
+      "create": {
+        "action": "ایجاد worktree",
+        "hint": "در {{path}} اجرا می‌شود و هنوز worktree جداگانه ندارد.",
+        "created": "worktree روی شاخه {{branch}} در {{path}} ایجاد شد.",
+        "errors": {
+          "WORKTREE_NO_REPOSITORY": "این کار پوشه مخزن ندارد، بنابراین نمی‌توان worktree ایجاد کرد.",
+          "NOT_A_REPOSITORY": "پوشه کار یک مخزن git نیست، بنابراین نمی‌توان worktree ایجاد کرد.",
+          "WORKTREE_PATH_INVALID": "پوشه کار وجود ندارد یا قابل خواندن نیست.",
+          "WORKTREE_ALREADY_EXISTS": "این کار از قبل یک worktree دارد.",
+          "notFound": "این کار دیگر وجود ندارد.",
+          "unsupported": "این نسخه Core نمی‌تواند worktree کار را در صورت نیاز ایجاد کند.",
+          "failed": "ایجاد worktree ممکن نشد: {{reason}}"
+        }
       }
     },
     "githubImport": {
@@ -1433,7 +1447,16 @@
       "startUnsupported": "کار ساخته شد. این نسخهٔ Core هنوز نمی‌تواند از اینجا کار را شروع کند.",
       "createdNotStarted": "کار ساخته شد اما شروع نشد: {{reason}}",
       "createFailed": "ساختن کار ممکن نشد: {{reason}}",
-      "fromMessage": "تبدیل به کار"
+      "fromMessage": "تبدیل به کار",
+      "worktreeMode": {
+        "label": "ایجاد worktree",
+        "eager": "ایجاد هنگام شروع",
+        "onDemand": "ایجاد بعداً",
+        "none": "بدون worktree",
+        "eagerHint": "اگر پوشه یک مخزن git باشد، هنگام شروع کار یک worktree جداگانه ایجاد می‌شود.",
+        "onDemandHint": "کار مستقیماً در همان پوشه اجرا می‌شود. worktree جداگانه را بعداً از جزئیات کار ایجاد کنید.",
+        "noneHint": "کار همیشه مستقیماً در همان پوشه اجرا می‌شود و worktree جداگانه ساخته نمی‌شود."
+      }
     },
     "detail3": {
       "lane": "خط",

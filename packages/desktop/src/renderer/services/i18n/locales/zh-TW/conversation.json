@@ -1363,6 +1363,20 @@
         "removing": "移除中",
         "removed": "已移除",
         "orphaned": "孤立"
+      },
+      "create": {
+        "action": "建立 worktree",
+        "hint": "目前在 {{path}} 中執行，尚無獨立 worktree。",
+        "created": "已建立 worktree，分支 {{branch}}，路徑 {{path}}。",
+        "errors": {
+          "WORKTREE_NO_REPOSITORY": "此任務沒有儲存庫資料夾，無法建立 worktree。",
+          "NOT_A_REPOSITORY": "任務資料夾不是 git 儲存庫，無法建立 worktree。",
+          "WORKTREE_PATH_INVALID": "任務資料夾不存在或無法讀取。",
+          "WORKTREE_ALREADY_EXISTS": "此任務已經有 worktree。",
+          "notFound": "此任務已不存在。",
+          "unsupported": "目前的 Core 版本不支援隨需建立任務 worktree。",
+          "failed": "無法建立 worktree：{{reason}}"
+        }
       }
     },
     "githubImport": {
@@ -1433,7 +1447,16 @@
       "startUnsupported": "任務已建立。目前的 Core 版本還無法從這裡開始任務。",
       "createdNotStarted": "任務已建立但未開始：{{reason}}",
       "createFailed": "無法建立任務：{{reason}}",
-      "fromMessage": "轉為任務"
+      "fromMessage": "轉為任務",
+      "worktreeMode": {
+        "label": "獨立工作樹",
+        "eager": "啟動時建立",
+        "onDemand": "稍後建立",
+        "none": "不使用 worktree",
+        "eagerHint": "任務啟動時建立獨立 worktree（資料夾為 git 儲存庫時）。",
+        "onDemandHint": "任務先直接在該資料夾中執行，之後可在任務詳情中建立獨立 worktree。",
+        "noneHint": "任務一律直接在該資料夾中執行，不建立獨立 worktree。"
+      }
     },
     "detail3": {
       "lane": "泳道",

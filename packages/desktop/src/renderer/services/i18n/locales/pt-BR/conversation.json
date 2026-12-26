@@ -1363,6 +1363,20 @@
         "removing": "Removendo",
         "removed": "Removido",
         "orphaned": "Órfão"
+      },
+      "create": {
+        "action": "Criar worktree",
+        "hint": "Executando em {{path}}, ainda sem worktree isolado.",
+        "created": "Worktree criado no branch {{branch}}, em {{path}}.",
+        "errors": {
+          "WORKTREE_NO_REPOSITORY": "Esta tarefa não tem pasta de repositório, então não é possível criar um worktree.",
+          "NOT_A_REPOSITORY": "A pasta da tarefa não é um repositório git, então não é possível criar um worktree.",
+          "WORKTREE_PATH_INVALID": "A pasta da tarefa não existe ou não pode ser lida.",
+          "WORKTREE_ALREADY_EXISTS": "Esta tarefa já tem um worktree.",
+          "notFound": "Esta tarefa não existe mais.",
+          "unsupported": "Esta versão do Core não consegue criar worktrees de tarefa sob demanda.",
+          "failed": "Não foi possível criar o worktree: {{reason}}"
+        }
       }
     },
     "githubImport": {
@@ -1433,7 +1447,16 @@
       "startUnsupported": "Tarefa criada. Esta versão do Core ainda não inicia tarefas por aqui.",
       "createdNotStarted": "Tarefa criada, mas não iniciada: {{reason}}",
       "createFailed": "Não foi possível criar a tarefa: {{reason}}",
-      "fromMessage": "Transformar em tarefa"
+      "fromMessage": "Transformar em tarefa",
+      "worktreeMode": {
+        "label": "Criação do worktree",
+        "eager": "Criar ao iniciar",
+        "onDemand": "Criar depois",
+        "none": "Sem worktree",
+        "eagerHint": "Um worktree isolado é criado quando a tarefa inicia, se a pasta for um repositório git.",
+        "onDemandHint": "A tarefa é executada diretamente na pasta. Crie o worktree isolado depois, nos detalhes da tarefa.",
+        "noneHint": "A tarefa sempre é executada diretamente na pasta, sem worktree isolado."
+      }
     },
     "detail3": {
       "lane": "Raia",

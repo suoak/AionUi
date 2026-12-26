@@ -17,6 +17,7 @@ import TaskSquadPicker from './TaskSquadPicker';
 import TaskBoardSquadStart from './TaskBoardSquadStart';
 import TaskBoardTimeline from './TaskBoardTimeline';
 import TaskBoardWorktreePanel from './TaskBoardWorktreePanel';
+import TaskOnDemandWorktree from './TaskOnDemandWorktree';
 import { SquadRunPanel } from './SquadRunStatus';
 import { userMoveTargets } from './boardModel';
 import { canStartSquadForItem } from './workItemWorktreeModel';
@@ -298,6 +299,13 @@ const TaskBoardDetailDrawer: React.FC<TaskBoardDetailDrawerProps> = ({
       {worktree ? (
         <TaskBoardWorktreePanel worktree={worktree} boardStatus={task.board_status} refreshKey={refreshKey} />
       ) : null}
+      <TaskOnDemandWorktree
+        task={task}
+        session={session && session.id === task.id ? session : null}
+        worktree={worktree}
+        refreshKey={refreshKey}
+        onChanged={() => onSquadStarted?.()}
+      />
       {interactive ? (
         <TaskDetailAdvanced taskId={task.id} defaultOpen={task.assignee?.kind === 'squad'}>
           <TaskSquadPicker item={task} onUpdated={(item) => onItemUpdated?.(item)} onStale={() => onStale?.()} />
