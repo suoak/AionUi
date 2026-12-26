@@ -32,7 +32,10 @@ import { useProjectPanelCollapse } from '@renderer/hooks/ui/useProjectPanelColla
 import { useExtensionPanelSession } from '@renderer/hooks/system/ExtensionPanelSessionContext';
 import { dispatchWorkspaceToggleEvent } from '@renderer/utils/workspace/workspaceEvents';
 import { MIN_PREVIEW_PANEL_PX } from '@renderer/pages/conversation/utils/layoutCalc';
-import { PreviewPanel } from '@renderer/pages/conversation/Preview';
+import {
+  PreviewPanelFallback,
+  LazyPreviewPanel as PreviewPanel,
+} from '@renderer/pages/conversation/Preview/components/PreviewPanel/LazyPreviewPanel';
 import { LayoutContext } from '@renderer/hooks/context/LayoutContext';
 import { NavigationHistoryProvider } from '@renderer/hooks/context/NavigationHistoryContext';
 import { useDeepLink } from '@renderer/hooks/system/useDeepLink';
@@ -550,7 +553,9 @@ const Layout: React.FC<{
                         lineStyle: { width: '2px' },
                       })}
                     <div className='h-full w-full overflow-hidden'>
-                      <PreviewPanel />
+                      <React.Suspense fallback={<PreviewPanelFallback />}>
+                        <PreviewPanel />
+                      </React.Suspense>
                     </div>
                   </div>
                 )}

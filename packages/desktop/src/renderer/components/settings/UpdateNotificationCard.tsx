@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import MarkdownView from '@/renderer/components/Markdown';
+const MarkdownView = React.lazy(() => import('@/renderer/components/Markdown'));
 import { useFeedback } from '@/renderer/hooks/context/FeedbackContext';
 import { FEEDBACK_REPORTING_ENABLED } from '@/common/types/feedbackDiagnostics';
 import { Button, Modal, Progress } from '@arco-design/web-react';
@@ -372,7 +372,17 @@ const UpdateNotificationCard: React.FC = () => {
           {state.releaseNotesStatus === 'loading' ? (
             <span>{t('update.releaseNotesLoading')}</span>
           ) : releaseNotes ? (
-            <MarkdownView allowHtml>{releaseNotes}</MarkdownView>
+            <React.Suspense
+              fallback={
+                <div
+                  aria-hidden='true'
+                  data-testid='update-release-log-loading'
+                  className='min-h-40px rounded-6px bg-fill-2'
+                />
+              }
+            >
+              <MarkdownView allowHtml>{releaseNotes}</MarkdownView>
+            </React.Suspense>
           ) : (
             <span>{t('update.releaseNotesLoading')}</span>
           )}
