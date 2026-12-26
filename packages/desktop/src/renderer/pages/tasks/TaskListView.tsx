@@ -13,7 +13,13 @@ import { ListCheckbox } from '@icon-park/react';
 import type { TaskBoardItem, TaskLane } from '@/common/types/agent/taskSession';
 import type { WorktreeInfo } from '@/common/types/worktree';
 import { formatRelativeTime } from '@/renderer/utils/chat/relativeTime';
-import { isTaskFlowItem, needsYouReasonForItem, planProgress, type LaneItems } from './laneModel';
+import {
+  isTaskFlowItem,
+  NEEDS_YOU_REASON_I18N,
+  needsYouReasonForItem,
+  planProgress,
+  type LaneItems,
+} from './laneModel';
 
 type TaskListViewProps = {
   lanes: LaneItems;
@@ -91,7 +97,7 @@ const TaskListView: React.FC<TaskListViewProps> = ({
                         <div className='text-14px text-t-primary truncate'>{item.title || item.id}</div>
                         <div className='text-12px text-t-tertiary truncate'>
                           {[
-                            reason ? t(`conversation.taskBoard.needsYou.${reason}`) : null,
+                            reason ? t(NEEDS_YOU_REASON_I18N[reason]) : null,
                             plan
                               ? t('conversation.taskBoard.flow.planProgress', { done: plan.done, total: plan.total })
                               : null,

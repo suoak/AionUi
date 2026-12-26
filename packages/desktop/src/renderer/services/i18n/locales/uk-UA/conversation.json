@@ -1415,7 +1415,8 @@
       "review": "Готово до перевірки",
       "failed": "Помилка",
       "merge_conflict": "Конфлікт злиття",
-      "input": "Чекає введення"
+      "input": "Чекає введення",
+      "release_lock": "Блокування релізу"
     },
     "flow": {
       "viewBoard": "Дошка",
@@ -1505,7 +1506,8 @@
       "summary": {
         "plan": "Схвалити план",
         "goal": "Схвалити мету",
-        "adopt": "Прийняти ({{strategy}}) у {{target}}"
+        "adopt": "Прийняти ({{strategy}}) у {{target}}",
+        "release": "Схвалити дію релізу"
       },
       "where": {
         "desktop": "цьому комп’ютері",
@@ -1541,6 +1543,45 @@
       "unassign": "Забрати",
       "noSquads": "Шаблонів Squad поки немає. Створіть його в розділі Налаштування › Бібліотека агентів › Шаблони Squad.",
       "manageSquads": "Керування шаблонами Squad"
+    },
+    "releaseLock": {
+      "title": "Блокування релізу",
+      "pendingTitle": "Дію заблоковано захистом релізу",
+      "approveOnce": "Дозволити один раз",
+      "reject": "Відхилити",
+      "approved": "Дозволено один раз",
+      "rejected": "Відхилено",
+      "expired": "Термін схвалення минув",
+      "invalidated": "Більше не дійсне",
+      "decideFailed": "Не вдалося надіслати рішення: {{reason}}",
+      "expiresIn": "Спливає через {{minutes}} хв",
+      "ruleLabel": "Правило",
+      "digestLabel": "Дайджест",
+      "backendLabel": "Бекенд",
+      "actions": {
+        "push": "Git push",
+        "merge": "Git merge",
+        "publish": "Публікація пакета",
+        "outbound_message": "Вихідне повідомлення",
+        "pr_create": "Створення PR",
+        "deploy": "Розгортання"
+      },
+      "decisions": {
+        "blocked": "Заблоковано",
+        "allowed_by_user": "Дозволено користувачем",
+        "allowed_by_explicit_request": "Дозволено явним запитом",
+        "denied": "Відхилено"
+      },
+      "capability": {
+        "label": "Блокування релізу",
+        "disabled": "Вимк",
+        "supported": "Активне",
+        "mode_dependent": "Залежить від режиму",
+        "unsupported": "Не підтримується цим бекендом",
+        "supportedHint": "Перехоплює push, merge, публікацію, розгортання, створення PR та вихідні дії до виконання.",
+        "modeDependentHint": "Перехоплення залежить від активного режиму дозволів; режими обходу можуть пропускати перевірки.",
+        "unsupportedHint": "Цей бекенд не надає класифікований текст команд до виконання. Автоматичне блокування неможливе."
+      }
     }
   },
   "squadRouteOnly": {

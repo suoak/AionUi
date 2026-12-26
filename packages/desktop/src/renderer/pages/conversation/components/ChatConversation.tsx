@@ -680,6 +680,7 @@ const AionrsConversationPanel: React.FC<{ conversation: AionrsConversation; slid
         agent_name={presetAssistantInfo?.name}
         assistantId={aionrsAssistantId}
         forkCapability={conversation.fork_capability}
+        releaseLock={conversation.release_lock}
       />
     </ChatLayout>
   );
@@ -761,6 +762,7 @@ const ChatConversation: React.FC<{
             assistantId={acpAssistantId}
             forkCapability={conversation.fork_capability}
             promptCapability={conversation.prompt_capability}
+            releaseLock={conversation.release_lock}
           ></AcpChat>
         );
       default:

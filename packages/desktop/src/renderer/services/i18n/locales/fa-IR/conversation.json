@@ -1399,7 +1399,8 @@
       "review": "آمادهٔ بازبینی",
       "failed": "ناموفق",
       "merge_conflict": "تعارض ادغام",
-      "input": "در انتظار ورودی"
+      "input": "در انتظار ورودی",
+      "release_lock": "قفل انتشار"
     },
     "flow": {
       "viewBoard": "بورد",
@@ -1487,7 +1488,8 @@
       "summary": {
         "plan": "تأیید برنامه",
         "goal": "تأیید هدف",
-        "adopt": "پذیرش با {{strategy}} در {{target}}"
+        "adopt": "پذیرش با {{strategy}} در {{target}}",
+        "release": "تأیید اقدام انتشار"
       },
       "where": {
         "desktop": "این دسکتاپ",
@@ -1523,6 +1525,45 @@
       "unassign": "پس گرفتن",
       "noSquads": "هنوز قالب Squad وجود ندارد. از تنظیمات › کتابخانه عامل‌ها › قالب‌های Squad یکی بسازید.",
       "manageSquads": "مدیریت قالب‌های Squad"
+    },
+    "releaseLock": {
+      "title": "قفل انتشار",
+      "pendingTitle": "اقدام توسط قفل انتشار مسدود شد",
+      "approveOnce": "تأیید یک‌باره",
+      "reject": "رد",
+      "approved": "یک‌بار تأیید شد",
+      "rejected": "رد شد",
+      "expired": "زمان تأیید منقضی شد",
+      "invalidated": "دیگر معتبر نیست",
+      "decideFailed": "ارسال تصمیم ممکن نشد: {{reason}}",
+      "expiresIn": "انقضا در {{minutes}} دقیقه",
+      "ruleLabel": "قانون",
+      "digestLabel": "چکیده",
+      "backendLabel": "بک‌اند",
+      "actions": {
+        "push": "Git push",
+        "merge": "Git merge",
+        "publish": "انتشار بسته",
+        "outbound_message": "پیام خروجی",
+        "pr_create": "ایجاد Pull Request",
+        "deploy": "استقرار"
+      },
+      "decisions": {
+        "blocked": "مسدود شد",
+        "allowed_by_user": "تأیید توسط کاربر",
+        "allowed_by_explicit_request": "مجاز با درخواست صریح",
+        "denied": "رد شد"
+      },
+      "capability": {
+        "label": "قفل انتشار",
+        "disabled": "خاموش",
+        "supported": "فعال",
+        "mode_dependent": "وابسته به حالت مجوز",
+        "unsupported": "در این بک‌اند پشتیبانی نمی‌شود",
+        "supportedHint": "پیش از اجرا، اقدامات push، merge، انتشار، استقرار، ایجاد PR و پیام خروجی را مسدود می‌کند.",
+        "modeDependentHint": "مسدودسازی به حالت مجوز فعال بستگی دارد؛ حالت‌های عبور ممکن است بررسی را رد کنند.",
+        "unsupportedHint": "این بک‌اند پیش از اجرا متن دستور قابل طبقه‌بندی ارائه نمی‌دهد و مسدودسازی خودکار ممکن نیست."
+      }
     }
   },
   "squadRouteOnly": {

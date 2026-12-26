@@ -1399,7 +1399,8 @@
       "review": "待審查",
       "failed": "失敗",
       "merge_conflict": "合併衝突",
-      "input": "等待輸入"
+      "input": "等待輸入",
+      "release_lock": "發佈鎖審批"
     },
     "flow": {
       "viewBoard": "看板",
@@ -1487,7 +1488,8 @@
       "summary": {
         "plan": "核准計畫",
         "goal": "核准目標",
-        "adopt": "以 {{strategy}} 採納到 {{target}}"
+        "adopt": "以 {{strategy}} 採納到 {{target}}",
+        "release": "放行發佈操作"
       },
       "where": {
         "desktop": "本機",
@@ -1523,6 +1525,45 @@
       "unassign": "收回",
       "noSquads": "尚無 Squad 範本。可在 設定 › 智慧體庫 › Squad 範本 中建立。",
       "manageSquads": "管理 Squad 範本"
+    },
+    "releaseLock": {
+      "title": "發佈鎖",
+      "pendingTitle": "操作已被發佈鎖攔截",
+      "approveOnce": "單次放行",
+      "reject": "拒絕",
+      "approved": "已單次放行",
+      "rejected": "已拒絕",
+      "expired": "審批已過期",
+      "invalidated": "審批已失效",
+      "decideFailed": "提交審批結果失敗：{{reason}}",
+      "expiresIn": "{{minutes}} 分鐘後過期",
+      "ruleLabel": "命中規則",
+      "digestLabel": "命令摘要",
+      "backendLabel": "後端",
+      "actions": {
+        "push": "Git 推送",
+        "merge": "Git 合併",
+        "publish": "套件發佈",
+        "outbound_message": "外發訊息",
+        "pr_create": "建立 PR",
+        "deploy": "部署上線"
+      },
+      "decisions": {
+        "blocked": "已攔截",
+        "allowed_by_user": "使用者已放行",
+        "allowed_by_explicit_request": "明確指令已放行",
+        "denied": "已拒絕"
+      },
+      "capability": {
+        "label": "發佈鎖",
+        "disabled": "已關閉",
+        "supported": "已啟用攔截",
+        "mode_dependent": "相依權限模式",
+        "unsupported": "目前後端不支援攔截",
+        "supportedHint": "在執行前攔截推送、合併、發佈、部署、建 PR 與外發操作。",
+        "modeDependentHint": "是否攔截取決於目前權限模式；略過模式下可能無法攔截。",
+        "unsupportedHint": "目前後端在執行前未提供可分類的命令文字，發佈鎖無法自動攔截。"
+      }
     }
   },
   "squadRouteOnly": {

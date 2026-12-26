@@ -165,6 +165,7 @@ import type {
   ApprovalRequest,
   ApprovalRequestChangedEvent,
   ApprovalRequestKind,
+  RemoteApprovalDecisionInput,
   RemoteApprovalSettings,
   RemoteApprover,
 } from '@/common/types/remoteApproval';
@@ -4502,6 +4503,14 @@ export const remoteApproval = {
   >(
     (p) => `/api/task-sessions/${encodeURIComponent(p.task_session_id)}/approval-requests`,
     (p) => ({ kind: p.kind, strategy: p.strategy, target_branch: p.target_branch })
+  ),
+  decide: httpPost<ApprovalRequest, RemoteApprovalDecisionInput>(
+    (p) => `/api/approval-requests/${encodeURIComponent(p.id)}/decision`,
+    (p) => ({
+      decision: p.decision,
+      digest: p.digest,
+      ...(p.comment !== undefined ? { comment: p.comment } : {}),
+    })
   ),
   settings: {
     get: httpGet<RemoteApprovalSettings, void>('/api/remote-approval/settings', { silentStatuses: [404] }),
