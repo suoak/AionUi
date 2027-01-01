@@ -604,6 +604,23 @@
     "shortTitle": "Suche",
     "empty": "Keine übereinstimmenden Nachrichten gefunden"
   },
+  "htmlResultCard": {
+    "title": "HTML-Ergebnis",
+    "sandboxedPreview": "Sandbox-Vorschau",
+    "sandboxedHint": "Läuft in einer isolierten Sandbox: kein Netzwerkzugriff und kein Zugriff auf WorkMate.",
+    "viewMode": "Ansicht",
+    "preview": "Vorschau",
+    "source": "Quelltext",
+    "expand": "Erweitern",
+    "collapse": "Einklappen",
+    "copyHtml": "HTML kopieren",
+    "copied": "Kopiert",
+    "copyFailed": "Kopieren fehlgeschlagen",
+    "oversizedTitle": "HTML ist zu groß für die Vorschau",
+    "oversizedDescription": "Dieses HTML ist {{size}} KB groß und überschreitet das Vorschau-Limit von {{limit}} KB, daher wird es nicht dargestellt. Der Quelltext kann weiterhin kopiert werden.",
+    "frameTitle": "HTML-Vorschau in der Sandbox",
+    "sourceLabel": "HTML-Quelltext"
+  },
   "workspace": {
     "title": "Arbeitsbereich",
     "createNewConversation": "Neuen Chat im aktuellen Arbeitsbereich erstellen",

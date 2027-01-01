@@ -1,0 +1,92 @@
+/* Batch 4 PR-11B: the card follows the width of its host (message column, drawer or
+   panel), so header controls wrap before the host gets narrow, not only the viewport. */
+.root {
+  container-type: inline-size;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--color-border-2);
+  background: var(--color-fill-1);
+}
+
+.title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  margin-inline-start: auto;
+}
+
+.segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px;
+  border: 1px solid var(--color-border-2);
+  border-radius: 5px;
+  background: var(--color-bg-1);
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 280px;
+  border: 0;
+  background: #fff;
+}
+
+.frameExpanded {
+  height: 560px;
+}
+
+.source {
+  margin: 0;
+  height: 280px;
+  overflow: auto;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  tab-size: 2;
+}
+
+.sourceExpanded {
+  height: 560px;
+}
+
+@container (max-width: 480px) {
+  .header {
+    align-items: flex-start;
+  }
+
+  .controls {
+    width: 100%;
+    margin-inline-start: 0;
+  }
+
+  .frame,
+  .source {
+    height: 240px;
+  }
+
+  .frameExpanded,
+  .sourceExpanded {
+    height: 440px;
+  }
+}

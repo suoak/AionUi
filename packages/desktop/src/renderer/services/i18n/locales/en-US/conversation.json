@@ -604,6 +604,23 @@
     "shortTitle": "Search",
     "empty": "No matching messages found"
   },
+  "htmlResultCard": {
+    "title": "HTML result",
+    "sandboxedPreview": "Sandboxed preview",
+    "sandboxedHint": "Runs in an isolated sandbox: no network access and no access to WorkMate.",
+    "viewMode": "View mode",
+    "preview": "Preview",
+    "source": "Source",
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "copyHtml": "Copy HTML",
+    "copied": "Copied",
+    "copyFailed": "Copy failed",
+    "oversizedTitle": "HTML is too large to preview",
+    "oversizedDescription": "This HTML is {{size}} KB, above the {{limit}} KB preview limit, so it is not rendered. You can still copy the source.",
+    "frameTitle": "Sandboxed HTML preview",
+    "sourceLabel": "HTML source"
+  },
   "workspace": {
     "title": "Project",
     "createNewConversation": "Create new chat in current project",

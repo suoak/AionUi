@@ -604,6 +604,23 @@
     "shortTitle": "Pesquisar",
     "empty": "Nenhuma mensagem correspondente encontrada"
   },
+  "htmlResultCard": {
+    "title": "Resultado HTML",
+    "sandboxedPreview": "Prévia em sandbox",
+    "sandboxedHint": "Executa em um sandbox isolado: sem acesso à rede e sem acesso ao WorkMate.",
+    "viewMode": "Modo de exibição",
+    "preview": "Prévia",
+    "source": "Código-fonte",
+    "expand": "Expandir",
+    "collapse": "Recolher",
+    "copyHtml": "Copiar HTML",
+    "copied": "Copiado",
+    "copyFailed": "Falha ao copiar",
+    "oversizedTitle": "O HTML é grande demais para a prévia",
+    "oversizedDescription": "Este HTML tem {{size}} KB e excede o limite de prévia de {{limit}} KB, por isso não é renderizado. Você ainda pode copiar o código-fonte.",
+    "frameTitle": "Prévia HTML em sandbox",
+    "sourceLabel": "Código-fonte HTML"
+  },
   "workspace": {
     "title": "Projeto",
     "createNewConversation": "Criar novo chat no projeto atual",

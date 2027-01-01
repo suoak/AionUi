@@ -604,6 +604,23 @@
     "shortTitle": "검색",
     "empty": "일치하는 메시지를 찾을 수 없습니다"
   },
+  "htmlResultCard": {
+    "title": "HTML 결과",
+    "sandboxedPreview": "샌드박스 미리보기",
+    "sandboxedHint": "격리된 샌드박스에서 실행되며 네트워크와 WorkMate에 접근할 수 없습니다.",
+    "viewMode": "보기 모드",
+    "preview": "미리보기",
+    "source": "소스",
+    "expand": "펼치기",
+    "collapse": "접기",
+    "copyHtml": "HTML 복사",
+    "copied": "복사됨",
+    "copyFailed": "복사 실패",
+    "oversizedTitle": "HTML이 너무 커서 미리 볼 수 없습니다",
+    "oversizedDescription": "이 HTML은 {{size}} KB로 미리보기 한도 {{limit}} KB를 초과하여 렌더링되지 않습니다. 소스는 복사할 수 있습니다.",
+    "frameTitle": "샌드박스 HTML 미리보기",
+    "sourceLabel": "HTML 소스"
+  },
   "workspace": {
     "title": "프로젝트",
     "createNewConversation": "현재 프로젝트에서 새 채팅 만들기",

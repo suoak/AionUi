@@ -604,6 +604,23 @@
     "shortTitle": "Ara",
     "empty": "Eşleşen mesaj bulunamadı"
   },
+  "htmlResultCard": {
+    "title": "HTML sonucu",
+    "sandboxedPreview": "Korumalı alan önizlemesi",
+    "sandboxedHint": "Yalıtılmış bir korumalı alanda çalışır: ağa ve WorkMate’e erişemez.",
+    "viewMode": "Görünüm modu",
+    "preview": "Önizleme",
+    "source": "Kaynak",
+    "expand": "Genişlet",
+    "collapse": "Daralt",
+    "copyHtml": "HTML’yi kopyala",
+    "copied": "Kopyalandı",
+    "copyFailed": "Kopyalanamadı",
+    "oversizedTitle": "HTML önizlemek için çok büyük",
+    "oversizedDescription": "Bu HTML {{size}} KB boyutunda ve {{limit}} KB önizleme sınırını aşıyor, bu yüzden görüntülenmiyor. Kaynağı yine de kopyalayabilirsiniz.",
+    "frameTitle": "Korumalı alan HTML önizlemesi",
+    "sourceLabel": "HTML kaynağı"
+  },
   "workspace": {
     "title": "Proje",
     "createNewConversation": "Mevcut çalışma alanında yeni sohbet oluştur",
