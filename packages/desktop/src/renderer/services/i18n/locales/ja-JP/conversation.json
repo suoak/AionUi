@@ -529,6 +529,47 @@
     }
   },
   "noModelConfigured": "モデルが設定されていません。設定ページで設定してください。",
+  "nextSteps": {
+    "title": "次のステップ",
+    "priorityHigh": "対応が必要",
+    "reviewDecisionGate": {
+      "title": "判断ゲートを確認",
+      "description": "あなたの判断を待っているステップ: {{count}}",
+      "action": "確認する"
+    },
+    "replanAfterFailure": {
+      "title": "失敗後に再プラン",
+      "description": "失敗したステップがあります。再プランして残りの作業を続けられます。",
+      "action": "再プラン"
+    },
+    "runVerification": {
+      "title": "検証を実行",
+      "description": "変更されたファイルはまだ検証されていません。",
+      "failedDescription": "前回の検証は失敗しました。",
+      "action": "検証する",
+      "retryAction": "再検証"
+    },
+    "inspectChangedFiles": {
+      "title": "変更ファイルを確認",
+      "description": "このタスクで変更されたファイル: {{count}}",
+      "action": "ファイルを表示"
+    },
+    "createWorktree": {
+      "title": "ワークツリーを作成",
+      "description": "このタスクにはまだ分離されたワークツリーがありません。",
+      "action": "ワークツリーを作成"
+    },
+    "prepareReplyDraft": {
+      "title": "返信の下書きを準備",
+      "description": "確認してコピーできる返信を下書きします。送信はされません。",
+      "action": "下書きを準備"
+    },
+    "reviewDelivery": {
+      "title": "成果物をレビュー",
+      "description": "成果物のレビュー準備ができました。",
+      "action": "成果物を確認"
+    }
+  },
   "skill_generator": {
     "title": "スキル/ルールを生成",
     "description": "会話履歴を分析して以下を生成します：",

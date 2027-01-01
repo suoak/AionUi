@@ -529,6 +529,47 @@
     }
   },
   "noModelConfigured": "未配置模型，请前往设置页面配置。",
+  "nextSteps": {
+    "title": "下一步建议",
+    "priorityHigh": "需要你处理",
+    "reviewDecisionGate": {
+      "title": "处理决策闸门",
+      "description": "等待你决策的步骤：{{count}}",
+      "action": "去处理"
+    },
+    "replanAfterFailure": {
+      "title": "失败后重新规划",
+      "description": "有步骤执行失败，可重新规划以继续剩余工作。",
+      "action": "重新规划"
+    },
+    "runVerification": {
+      "title": "运行验证",
+      "description": "变更的文件尚未经过验证。",
+      "failedDescription": "上次验证未通过。",
+      "action": "开始验证",
+      "retryAction": "重新验证"
+    },
+    "inspectChangedFiles": {
+      "title": "查看变更文件",
+      "description": "此任务变更的文件数：{{count}}",
+      "action": "查看文件"
+    },
+    "createWorktree": {
+      "title": "创建工作树",
+      "description": "此任务还没有隔离的工作树。",
+      "action": "创建工作树"
+    },
+    "prepareReplyDraft": {
+      "title": "准备回复草稿",
+      "description": "起草一份供你审阅和复制的回复，不会自动发送。",
+      "action": "准备草稿"
+    },
+    "reviewDelivery": {
+      "title": "审阅交付结果",
+      "description": "交付结果已就绪，等待你审阅。",
+      "action": "审阅交付"
+    }
+  },
   "skill_generator": {
     "title": "生成 Skill/规则",
     "description": "分析会话历史，自动生成：",

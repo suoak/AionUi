@@ -529,6 +529,47 @@
     }
   },
   "noModelConfigured": "مدلی پیکربندی نشده است. لطفاً در تنظیمات پیکربندی کنید.",
+  "nextSteps": {
+    "title": "گام‌های بعدی",
+    "priorityHigh": "نیازمند اقدام شما",
+    "reviewDecisionGate": {
+      "title": "بررسی درگاه تصمیم",
+      "description": "گام‌هایی که منتظر تصمیم شما هستند: {{count}}",
+      "action": "بررسی"
+    },
+    "replanAfterFailure": {
+      "title": "برنامه‌ریزی دوباره پس از خطا",
+      "description": "یکی از گام‌ها ناموفق بود. برای ادامهٔ کار باقی‌مانده دوباره برنامه‌ریزی کنید.",
+      "action": "برنامه‌ریزی دوباره"
+    },
+    "runVerification": {
+      "title": "اجرای راستی‌آزمایی",
+      "description": "فایل‌های تغییرکرده هنوز راستی‌آزمایی نشده‌اند.",
+      "failedDescription": "آخرین راستی‌آزمایی ناموفق بود.",
+      "action": "راستی‌آزمایی",
+      "retryAction": "راستی‌آزمایی دوباره"
+    },
+    "inspectChangedFiles": {
+      "title": "بررسی فایل‌های تغییرکرده",
+      "description": "فایل‌های تغییرکرده در این کار: {{count}}",
+      "action": "مشاهده فایل‌ها"
+    },
+    "createWorktree": {
+      "title": "ایجاد worktree",
+      "description": "این کار هنوز worktree جداگانه‌ای ندارد.",
+      "action": "ایجاد worktree"
+    },
+    "prepareReplyDraft": {
+      "title": "آماده‌سازی پیش‌نویس پاسخ",
+      "description": "پیش‌نویس پاسخی برای بررسی و کپی شما آماده می‌شود. چیزی ارسال نمی‌شود.",
+      "action": "آماده‌سازی پیش‌نویس"
+    },
+    "reviewDelivery": {
+      "title": "بررسی تحویل",
+      "description": "تحویل برای بررسی شما آماده است.",
+      "action": "مشاهده تحویل"
+    }
+  },
   "skill_generator": {
     "title": "ساخت مهارت/قانون",
     "description": "تاریخچه مکالمه را تحلیل کنید و بسازید:",

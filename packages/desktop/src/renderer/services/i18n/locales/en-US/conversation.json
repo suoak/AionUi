@@ -529,6 +529,47 @@
     }
   },
   "noModelConfigured": "No model configured. Please configure in settings.",
+  "nextSteps": {
+    "title": "Next steps",
+    "priorityHigh": "Needs you",
+    "reviewDecisionGate": {
+      "title": "Review decision gate",
+      "description": "Steps waiting for your decision: {{count}}",
+      "action": "Review"
+    },
+    "replanAfterFailure": {
+      "title": "Replan after failure",
+      "description": "A step failed. Replan to continue with the remaining work.",
+      "action": "Replan"
+    },
+    "runVerification": {
+      "title": "Run verification",
+      "description": "Changed files have not been verified yet.",
+      "failedDescription": "The last verification failed.",
+      "action": "Verify",
+      "retryAction": "Verify again"
+    },
+    "inspectChangedFiles": {
+      "title": "Inspect changed files",
+      "description": "Files changed by this task: {{count}}",
+      "action": "View files"
+    },
+    "createWorktree": {
+      "title": "Create a worktree",
+      "description": "This task has no isolated worktree yet.",
+      "action": "Create worktree"
+    },
+    "prepareReplyDraft": {
+      "title": "Prepare a reply draft",
+      "description": "Draft a reply for you to review and copy. Nothing is sent.",
+      "action": "Prepare draft"
+    },
+    "reviewDelivery": {
+      "title": "Review delivery",
+      "description": "The delivery is ready for your review.",
+      "action": "Review delivery"
+    }
+  },
   "skill_generator": {
     "title": "Generate Skill/Rule",
     "description": "Analyze conversation history to generate:",

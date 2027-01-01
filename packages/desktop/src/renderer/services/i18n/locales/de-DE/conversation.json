@@ -529,6 +529,47 @@
     }
   },
   "noModelConfigured": "Kein Modell konfiguriert. Bitte in den Einstellungen konfigurieren.",
+  "nextSteps": {
+    "title": "Nächste Schritte",
+    "priorityHigh": "Aktion nötig",
+    "reviewDecisionGate": {
+      "title": "Entscheidungspunkt prüfen",
+      "description": "Schritte, die auf Ihre Entscheidung warten: {{count}}",
+      "action": "Prüfen"
+    },
+    "replanAfterFailure": {
+      "title": "Nach Fehler neu planen",
+      "description": "Ein Schritt ist fehlgeschlagen. Planen Sie neu, um die restliche Arbeit fortzusetzen.",
+      "action": "Neu planen"
+    },
+    "runVerification": {
+      "title": "Verifizierung ausführen",
+      "description": "Die geänderten Dateien wurden noch nicht verifiziert.",
+      "failedDescription": "Die letzte Verifizierung ist fehlgeschlagen.",
+      "action": "Verifizieren",
+      "retryAction": "Erneut verifizieren"
+    },
+    "inspectChangedFiles": {
+      "title": "Geänderte Dateien ansehen",
+      "description": "Von dieser Aufgabe geänderte Dateien: {{count}}",
+      "action": "Dateien anzeigen"
+    },
+    "createWorktree": {
+      "title": "Worktree erstellen",
+      "description": "Diese Aufgabe hat noch keinen isolierten Worktree.",
+      "action": "Worktree erstellen"
+    },
+    "prepareReplyDraft": {
+      "title": "Antwortentwurf vorbereiten",
+      "description": "Einen Antwortentwurf zum Prüfen und Kopieren erstellen. Es wird nichts gesendet.",
+      "action": "Entwurf vorbereiten"
+    },
+    "reviewDelivery": {
+      "title": "Lieferung prüfen",
+      "description": "Die Lieferung ist bereit für Ihre Prüfung.",
+      "action": "Lieferung ansehen"
+    }
+  },
   "skill_generator": {
     "title": "Skill/Regel generieren",
     "description": "Gesprächsverlauf analysieren, um zu generieren:",

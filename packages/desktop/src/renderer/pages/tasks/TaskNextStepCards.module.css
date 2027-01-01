@@ -1,0 +1,22 @@
+/* Batch 4 PR-11: next-step cards follow the width of their host (drawer or panel),
+   not the viewport, so a narrow drawer never gets a cramped two-column grid. */
+.root {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+@container (min-width: 560px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
