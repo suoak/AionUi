@@ -1363,6 +1363,20 @@
         "removing": "削除中",
         "removed": "削除済み",
         "orphaned": "孤立"
+      },
+      "create": {
+        "action": "ワークツリーを作成",
+        "hint": "{{path}} で実行中です。分離されたワークツリーはまだありません。",
+        "created": "ワークツリーを作成しました。ブランチ {{branch}}、パス {{path}}。",
+        "errors": {
+          "WORKTREE_NO_REPOSITORY": "このタスクにはリポジトリのフォルダーがないため、ワークツリーを作成できません。",
+          "NOT_A_REPOSITORY": "タスクのフォルダーは git リポジトリではないため、ワークツリーを作成できません。",
+          "WORKTREE_PATH_INVALID": "タスクのフォルダーが存在しないか、読み取れません。",
+          "WORKTREE_ALREADY_EXISTS": "このタスクにはすでにワークツリーがあります。",
+          "notFound": "このタスクは存在しません。",
+          "unsupported": "この Core バージョンはタスクのワークツリーをオンデマンドで作成できません。",
+          "failed": "ワークツリーを作成できませんでした: {{reason}}"
+        }
       }
     },
     "githubImport": {
@@ -1433,7 +1447,16 @@
       "startUnsupported": "タスクを作成しました。この Core バージョンではここからタスクを開始できません。",
       "createdNotStarted": "タスクは作成されましたが、開始できませんでした：{{reason}}",
       "createFailed": "タスクを作成できませんでした：{{reason}}",
-      "fromMessage": "タスクにする"
+      "fromMessage": "タスクにする",
+      "worktreeMode": {
+        "label": "ワークツリー",
+        "eager": "開始時に作成",
+        "onDemand": "後で作成",
+        "none": "ワークツリーなし",
+        "eagerHint": "フォルダーが git リポジトリの場合、タスク開始時に分離されたワークツリーを作成します。",
+        "onDemandHint": "タスクはフォルダー内で直接実行されます。分離されたワークツリーは後でタスク詳細から作成できます。",
+        "noneHint": "タスクは常にフォルダー内で直接実行され、分離されたワークツリーは作成しません。"
+      }
     },
     "detail3": {
       "lane": "レーン",

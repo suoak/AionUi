@@ -8,11 +8,16 @@ import { ipcBridge } from '@/common';
 import { isBackendHttpError } from '@/common/adapter/httpBridge';
 import type { Assistant } from '@/common/types/agent/assistantTypes';
 import { assistantRuntimeKey } from '@/common/types/agent/assistantTypes';
-import type { CreateTaskSessionInput, StartTaskResult, TaskSession } from '@/common/types/agent/taskSession';
+import type {
+  CreateTaskSessionInput,
+  StartTaskResult,
+  TaskSession,
+  TaskWorktreeMode,
+} from '@/common/types/agent/taskSession';
 import { resolveLocaleKey } from '@/common/utils';
 import { resolveAssistantName } from '@/renderer/utils/model/assistantDisplay';
 import { selectableAssistants } from '@/renderer/utils/model/assistantSelection';
-import { Checkbox, Input, Message, Modal, Select, Switch } from '@arco-design/web-react';
+import { Checkbox, Input, Message, Modal, Radio, Select, Switch } from '@arco-design/web-react';
 import { ComposerFolderChip, ComposerHostChip } from '@/renderer/components/composer/ComposerContextChips';
 import { useUnifiedComposerEnabled } from '@/renderer/components/composer/composerSetting';
 import { useAgentPreflight } from '@/renderer/pages/agent-center/useAgentPreflight';
@@ -59,7 +64,7 @@ export const titleFromPrompt = (prompt: string): string => {
 
 /** Body for `POST /api/task-sessions` (Core ≥ 0.6 task flow; older cores ignore the extra fields). */
 export const buildCreateTaskInput = (
-  form: { title: string; prompt: string; planFirst: boolean },
+  form: { title: string; prompt: string; planFirst: boolean; worktreeMode?: TaskWorktreeMode },
   assistant: Pick<Assistant, 'id' | 'agent'> | null,
   prefill?: NewTaskPrefill
 ): CreateTaskSessionInput => {
@@ -79,6 +84,10 @@ export const buildCreateTaskInput = (
     ...(fromConversation ? { source_ref: prefill?.sourceRef } : {}),
     ...(prefill?.projectId ? { project_id: prefill.projectId } : {}),
     ...(prefill?.repoPath ? { repo_path: prefill.repoPath } : {}),
+    // Default eager is omitted so the body stays identical for older cores.
+    ...(prefill?.repoPath && form.worktreeMode && form.worktreeMode !== 'eager'
+      ? { worktree_mode: form.worktreeMode }
+      : {}),
   };
 };
 
@@ -105,6 +114,8 @@ const NewTaskDialog: React.FC<Props> = ({ visible, prefill, onClose, onCreated }
   const [title, setTitle] = useState('');
   const [prompt, setPrompt] = useState('');
   const [planFirst, setPlanFirst] = useState(false);
+  // On-demand worktree (Core #344). Only offered when the task has a repository path.
+  const [worktreeMode, setWorktreeMode] = useState<TaskWorktreeMode>('eager');
   // D5: a new task starts right away unless the user unticks this.
   const [startNow, setStartNow] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -121,6 +132,7 @@ const NewTaskDialog: React.FC<Props> = ({ visible, prefill, onClose, onCreated }
     setTitle(initial?.title ?? '');
     setPrompt(initial?.prompt ?? '');
     setPlanFirst(false);
+    setWorktreeMode('eager');
     setStartNow(true);
     setSubmitting(false);
     let cancelled = false;
@@ -150,7 +162,7 @@ const NewTaskDialog: React.FC<Props> = ({ visible, prefill, onClose, onCreated }
     setSubmitting(true);
     try {
       const task = await ipcBridge.taskSession.create.invoke(
-        buildCreateTaskInput({ title, prompt, planFirst }, assistant, prefillRef.current)
+        buildCreateTaskInput({ title, prompt, planFirst, worktreeMode }, assistant, prefillRef.current)
       );
       let start: StartTaskResult | null = null;
       if (startNow && assistant) {
@@ -295,6 +307,35 @@ const NewTaskDialog: React.FC<Props> = ({ visible, prefill, onClose, onCreated }
             {t('conversation.taskBoard.newTask.startNow')}
           </Checkbox>
         </div>
+        {prefill?.repoPath ? (
+          <div className='flex flex-col gap-6px min-w-0' data-testid='new-task-worktree-mode'>
+            <span className='text-13px text-t-secondary'>{t('conversation.taskBoard.newTask.worktreeMode.label')}</span>
+            <Radio.Group
+              type='button'
+              size='small'
+              value={worktreeMode}
+              onChange={(value: TaskWorktreeMode) => setWorktreeMode(value)}
+              className='flex flex-wrap max-w-full'
+            >
+              <Radio value='eager' data-testid='new-task-worktree-eager'>
+                {t('conversation.taskBoard.newTask.worktreeMode.eager')}
+              </Radio>
+              <Radio value='on_demand' data-testid='new-task-worktree-on-demand'>
+                {t('conversation.taskBoard.newTask.worktreeMode.onDemand')}
+              </Radio>
+              <Radio value='none' data-testid='new-task-worktree-none'>
+                {t('conversation.taskBoard.newTask.worktreeMode.none')}
+              </Radio>
+            </Radio.Group>
+            <span className='text-12px text-t-tertiary break-words'>
+              {worktreeMode === 'on_demand'
+                ? t('conversation.taskBoard.newTask.worktreeMode.onDemandHint')
+                : worktreeMode === 'none'
+                  ? t('conversation.taskBoard.newTask.worktreeMode.noneHint')
+                  : t('conversation.taskBoard.newTask.worktreeMode.eagerHint')}
+            </span>
+          </div>
+        ) : null}
         <div className='text-12px text-t-tertiary'>
           {planFirst
             ? t('conversation.taskBoard.newTask.planFirstHint')

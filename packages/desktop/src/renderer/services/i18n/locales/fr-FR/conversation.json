@@ -1363,6 +1363,20 @@
         "removing": "Suppression",
         "removed": "Supprimé",
         "orphaned": "Orphelin"
+      },
+      "create": {
+        "action": "Créer le worktree",
+        "hint": "S’exécute dans {{path}}, sans worktree isolé pour l’instant.",
+        "created": "Worktree créé sur la branche {{branch}} dans {{path}}.",
+        "errors": {
+          "WORKTREE_NO_REPOSITORY": "Cette tâche n’a pas de dossier de dépôt ; impossible de créer un worktree.",
+          "NOT_A_REPOSITORY": "Le dossier de la tâche n’est pas un dépôt git ; impossible de créer un worktree.",
+          "WORKTREE_PATH_INVALID": "Le dossier de la tâche est introuvable ou illisible.",
+          "WORKTREE_ALREADY_EXISTS": "Cette tâche a déjà un worktree.",
+          "notFound": "Cette tâche n’existe plus.",
+          "unsupported": "Cette version de Core ne peut pas créer de worktree de tâche à la demande.",
+          "failed": "Impossible de créer le worktree : {{reason}}"
+        }
       }
     },
     "githubImport": {
@@ -1433,7 +1447,16 @@
       "startUnsupported": "Tâche créée. Cette version de Core ne peut pas encore démarrer de tâches d’ici.",
       "createdNotStarted": "Tâche créée mais non démarrée : {{reason}}",
       "createFailed": "Impossible de créer la tâche : {{reason}}",
-      "fromMessage": "En faire une tâche"
+      "fromMessage": "En faire une tâche",
+      "worktreeMode": {
+        "label": "Création du worktree",
+        "eager": "Créer au démarrage",
+        "onDemand": "Créer plus tard",
+        "none": "Sans worktree",
+        "eagerHint": "Un worktree isolé est créé au démarrage de la tâche, si le dossier est un dépôt git.",
+        "onDemandHint": "La tâche s’exécute directement dans le dossier. Créez le worktree isolé plus tard depuis les détails de la tâche.",
+        "noneHint": "La tâche s’exécute toujours directement dans le dossier, sans worktree isolé."
+      }
     },
     "detail3": {
       "lane": "Couloir",

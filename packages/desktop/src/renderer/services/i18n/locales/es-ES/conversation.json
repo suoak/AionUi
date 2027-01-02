@@ -1363,6 +1363,20 @@
         "removing": "Eliminando",
         "removed": "Eliminado",
         "orphaned": "Huérfano"
+      },
+      "create": {
+        "action": "Crear worktree",
+        "hint": "Se ejecuta en {{path}}, todavía sin worktree aislado.",
+        "created": "Worktree creado en la rama {{branch}}, en {{path}}.",
+        "errors": {
+          "WORKTREE_NO_REPOSITORY": "Esta tarea no tiene carpeta de repositorio, así que no se puede crear un worktree.",
+          "NOT_A_REPOSITORY": "La carpeta de la tarea no es un repositorio git, así que no se puede crear un worktree.",
+          "WORKTREE_PATH_INVALID": "La carpeta de la tarea no existe o no se puede leer.",
+          "WORKTREE_ALREADY_EXISTS": "Esta tarea ya tiene un worktree.",
+          "notFound": "Esta tarea ya no existe.",
+          "unsupported": "Esta versión de Core no puede crear worktrees de tareas bajo demanda.",
+          "failed": "No se pudo crear el worktree: {{reason}}"
+        }
       }
     },
     "githubImport": {
@@ -1433,7 +1447,16 @@
       "startUnsupported": "Tarea creada. Esta versión de Core aún no puede iniciar tareas desde aquí.",
       "createdNotStarted": "Tarea creada pero no iniciada: {{reason}}",
       "createFailed": "No se pudo crear la tarea: {{reason}}",
-      "fromMessage": "Convertir en tarea"
+      "fromMessage": "Convertir en tarea",
+      "worktreeMode": {
+        "label": "Creación del worktree",
+        "eager": "Crear al iniciar",
+        "onDemand": "Crear más tarde",
+        "none": "Sin worktree",
+        "eagerHint": "Se crea un worktree aislado al iniciar la tarea, si la carpeta es un repositorio git.",
+        "onDemandHint": "La tarea se ejecuta directamente en la carpeta. Cree el worktree aislado más tarde desde los detalles de la tarea.",
+        "noneHint": "La tarea siempre se ejecuta directamente en la carpeta, sin worktree aislado."
+      }
     },
     "detail3": {
       "lane": "Carril",

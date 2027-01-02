@@ -55,6 +55,10 @@ export type TaskBoardItem = {
   source?: TaskSource;
   assistant_id?: string;
   plan_first?: boolean;
+  /** Absolute repo / project folder, when a Core build includes it (absent on Core #344). */
+  repo_path?: string;
+  /** Worktree timing, when a Core build includes it (absent on Core #344; absent means eager). */
+  worktree_mode?: TaskWorktreeMode;
   /** Set while the task waits for a run slot. */
   queued_at?: number;
   /** Adopt / PR outcome, e.g. `{ adopt: { status, strategy, result_commit }, pull_request: { url } }`. */
@@ -275,6 +279,10 @@ export type TaskSession = {
   status: TaskSessionStatus;
   agent_type: string;
   agent_session_id?: string;
+  /** Absolute repo / project folder, when a Core build includes it (absent on Core #344). */
+  repo_path?: string;
+  /** Worktree timing, when a Core build includes it (absent on Core #344; absent means eager). */
+  worktree_mode?: TaskWorktreeMode;
   runtime_binding?: RuntimeBinding;
   created_at: number;
   updated_at: number;
@@ -312,7 +320,47 @@ export type CreateTaskSessionInput = Pick<TaskSession, 'title' | 'mode' | 'objec
   source?: Extract<TaskSource, 'manual' | 'conversation'>;
   /** Message id the task was made from (`source = conversation`). */
   source_ref?: string;
+  /**
+   * When the task's git worktree is created (aioncore on-demand worktree, #344).
+   * Omit for the default eager so older cores see the original body.
+   */
+  worktree_mode?: TaskWorktreeMode;
 };
+
+export const TASK_WORKTREE_MODES = ['eager', 'on_demand', 'none'] as const;
+/** eager (default): worktree at start. on_demand: later via POST worktree. none: never. */
+export type TaskWorktreeMode = (typeof TASK_WORKTREE_MODES)[number];
+
+/** A managed git worktree recorded for a task session (Core TaskWorktreeInfo). */
+export type TaskWorktreeInfo = {
+  id: string;
+  path: string;
+  branch: string;
+  base_ref: string;
+  base_commit: string;
+  status: string;
+  source_repo_path: string;
+  fanout_group_id?: string;
+  conversation_id?: string;
+};
+
+/** POST /api/task-sessions/{id}/worktree 201 body (data). */
+export type ProvisionTaskWorktreeResponse = {
+  task_session_id: string;
+  /** Mode stored at creation (eager when none was requested). */
+  worktree_mode: TaskWorktreeMode;
+  worktree: TaskWorktreeInfo;
+  task: TaskSession;
+};
+
+/** Structured reasons Core puts at the start of the error message (CODE: detail). */
+export const TASK_WORKTREE_ERROR_CODES = [
+  'WORKTREE_NO_REPOSITORY',
+  'NOT_A_REPOSITORY',
+  'WORKTREE_PATH_INVALID',
+  'WORKTREE_ALREADY_EXISTS',
+] as const;
+export type TaskWorktreeErrorCode = (typeof TASK_WORKTREE_ERROR_CODES)[number];
 
 export type UpdateTaskSessionInput = Partial<
   Pick<
