@@ -1807,5 +1807,26 @@
     "label": "ワークフロー",
     "title": "ワークフロー実行",
     "openRuns": "実行履歴を表示"
+  },
+  "gateBar": {
+    "title": "判断が必要です",
+    "pendingCount": "{{count}} 件が待機中",
+    "switcherLabel": "判断待ちの項目",
+    "previous": "前の判断",
+    "next": "次の判断",
+    "position": "{{current}} / {{total}}",
+    "risk": {
+      "low": "低リスク",
+      "medium": "中リスク",
+      "high": "高リスク"
+    },
+    "reasonLabel": "承認が必要な理由",
+    "questionLabel": "質問",
+    "optionsLabel": "回答の候補",
+    "optionHint": "候補を選んでもメモに入力されるだけで、送信はされません。",
+    "noteLabel": "メモ（任意）",
+    "notePlaceholder": "メモや理由を入力",
+    "approve": "承認して続行",
+    "reject": "却下"
   }
 }

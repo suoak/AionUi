@@ -1807,5 +1807,26 @@
     "label": "工作流",
     "title": "工作流运行",
     "openRuns": "查看运行记录"
+  },
+  "gateBar": {
+    "title": "需要你决策",
+    "pendingCount": "{{count}} 项待处理",
+    "switcherLabel": "待决策事项",
+    "previous": "上一项决策",
+    "next": "下一项决策",
+    "position": "第 {{current}} / {{total}} 项",
+    "risk": {
+      "low": "低风险",
+      "medium": "中风险",
+      "high": "高风险"
+    },
+    "reasonLabel": "需要审批的原因",
+    "questionLabel": "问题",
+    "optionsLabel": "建议选项",
+    "optionHint": "选择选项只会填入备注，不会提交。",
+    "noteLabel": "备注（可选）",
+    "notePlaceholder": "添加备注或理由",
+    "approve": "批准并继续",
+    "reject": "拒绝"
   }
 }

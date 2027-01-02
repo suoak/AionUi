@@ -1807,5 +1807,26 @@
     "label": "워크플로",
     "title": "워크플로 실행",
     "openRuns": "실행 기록 보기"
+  },
+  "gateBar": {
+    "title": "결정이 필요합니다",
+    "pendingCount": "{{count}}건 대기 중",
+    "switcherLabel": "결정 대기 항목",
+    "previous": "이전 결정",
+    "next": "다음 결정",
+    "position": "{{current}} / {{total}}",
+    "risk": {
+      "low": "낮은 위험",
+      "medium": "중간 위험",
+      "high": "높은 위험"
+    },
+    "reasonLabel": "승인이 필요한 이유",
+    "questionLabel": "질문",
+    "optionsLabel": "추천 답변",
+    "optionHint": "옵션을 선택하면 메모에만 입력되며 제출되지 않습니다.",
+    "noteLabel": "메모(선택)",
+    "notePlaceholder": "메모 또는 사유 입력",
+    "approve": "승인 후 계속",
+    "reject": "거부"
   }
 }

@@ -1807,5 +1807,26 @@
     "label": "گردش کار",
     "title": "اجرای گردش کار",
     "openRuns": "مشاهده تاریخچه اجرا"
+  },
+  "gateBar": {
+    "title": "نیاز به تصمیم شماست",
+    "pendingCount": "{{count}} مورد در انتظار",
+    "switcherLabel": "تصمیم‌های در انتظار",
+    "previous": "تصمیم قبلی",
+    "next": "تصمیم بعدی",
+    "position": "{{current}} از {{total}}",
+    "risk": {
+      "low": "خطر کم",
+      "medium": "خطر متوسط",
+      "high": "خطر زیاد"
+    },
+    "reasonLabel": "دلیل نیاز به تأیید",
+    "questionLabel": "پرسش",
+    "optionsLabel": "پاسخ‌های پیشنهادی",
+    "optionHint": "انتخاب یک گزینه فقط یادداشت را پر می‌کند و چیزی ارسال نمی‌شود.",
+    "noteLabel": "یادداشت (اختیاری)",
+    "notePlaceholder": "یادداشت یا دلیل را بنویسید",
+    "approve": "تأیید و ادامه",
+    "reject": "رد"
   }
 }

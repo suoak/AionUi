@@ -1807,5 +1807,26 @@
     "label": "İş akışı",
     "title": "İş akışı çalıştırması",
     "openRuns": "Çalıştırma geçmişini görüntüle"
+  },
+  "gateBar": {
+    "title": "Karar gerekiyor",
+    "pendingCount": "{{count}} bekliyor",
+    "switcherLabel": "Bekleyen kararlar",
+    "previous": "Önceki karar",
+    "next": "Sonraki karar",
+    "position": "{{current}} / {{total}}",
+    "risk": {
+      "low": "Düşük risk",
+      "medium": "Orta risk",
+      "high": "Yüksek risk"
+    },
+    "reasonLabel": "Onay gerekmesinin nedeni",
+    "questionLabel": "Soru",
+    "optionsLabel": "Önerilen yanıtlar",
+    "optionHint": "Bir seçenek seçmek yalnızca notu doldurur. Hiçbir şey gönderilmez.",
+    "noteLabel": "Not (isteğe bağlı)",
+    "notePlaceholder": "Not veya gerekçe ekleyin",
+    "approve": "Onayla ve devam et",
+    "reject": "Reddet"
   }
 }
