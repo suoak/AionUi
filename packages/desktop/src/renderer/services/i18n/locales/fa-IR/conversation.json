@@ -604,6 +604,23 @@
     "shortTitle": "جستجو",
     "empty": "پیام منطبقی یافت نشد"
   },
+  "htmlResultCard": {
+    "title": "نتیجه HTML",
+    "sandboxedPreview": "پیش‌نمایش سندباکس",
+    "sandboxedHint": "در یک سندباکس ایزوله اجرا می‌شود: بدون دسترسی به شبکه و بدون دسترسی به WorkMate.",
+    "viewMode": "حالت نمایش",
+    "preview": "پیش‌نمایش",
+    "source": "منبع",
+    "expand": "باز کردن",
+    "collapse": "جمع کردن",
+    "copyHtml": "کپی HTML",
+    "copied": "کپی شد",
+    "copyFailed": "کپی ناموفق بود",
+    "oversizedTitle": "HTML برای پیش‌نمایش بیش از حد بزرگ است",
+    "oversizedDescription": "حجم این HTML برابر {{size}} کیلوبایت است و از سقف پیش‌نمایش {{limit}} کیلوبایت بیشتر است، بنابراین نمایش داده نمی‌شود. همچنان می‌توانید منبع را کپی کنید.",
+    "frameTitle": "پیش‌نمایش HTML در سندباکس",
+    "sourceLabel": "منبع HTML"
+  },
   "workspace": {
     "title": "پروژه",
     "createNewConversation": "ایجاد چت جدید در پروژه فعلی",

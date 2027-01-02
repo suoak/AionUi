@@ -604,6 +604,23 @@
     "shortTitle": "搜尋",
     "empty": "沒有找到匹配的訊息"
   },
+  "htmlResultCard": {
+    "title": "HTML 結果",
+    "sandboxedPreview": "沙箱預覽",
+    "sandboxedHint": "在隔離沙箱中執行：無法連網，也無法存取 WorkMate。",
+    "viewMode": "檢視方式",
+    "preview": "預覽",
+    "source": "原始碼",
+    "expand": "展開",
+    "collapse": "收合",
+    "copyHtml": "複製 HTML",
+    "copied": "已複製",
+    "copyFailed": "複製失敗",
+    "oversizedTitle": "HTML 過大，無法預覽",
+    "oversizedDescription": "此 HTML 為 {{size}} KB，超過 {{limit}} KB 的預覽上限，因此不予轉譯。你仍可以複製原始碼。",
+    "frameTitle": "沙箱 HTML 預覽",
+    "sourceLabel": "HTML 原始碼"
+  },
   "workspace": {
     "title": "專案",
     "createNewConversation": "當前空間創建新會話",

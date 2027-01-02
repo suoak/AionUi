@@ -604,6 +604,23 @@
     "shortTitle": "Buscar",
     "empty": "No se encontraron mensajes coincidentes"
   },
+  "htmlResultCard": {
+    "title": "Resultado HTML",
+    "sandboxedPreview": "Vista previa aislada",
+    "sandboxedHint": "Se ejecuta en un entorno aislado: sin acceso a la red ni a WorkMate.",
+    "viewMode": "Modo de vista",
+    "preview": "Vista previa",
+    "source": "Código fuente",
+    "expand": "Expandir",
+    "collapse": "Contraer",
+    "copyHtml": "Copiar HTML",
+    "copied": "Copiado",
+    "copyFailed": "Error al copiar",
+    "oversizedTitle": "El HTML es demasiado grande para previsualizarlo",
+    "oversizedDescription": "Este HTML ocupa {{size}} KB y supera el límite de vista previa de {{limit}} KB, por lo que no se muestra. Aún puedes copiar el código fuente.",
+    "frameTitle": "Vista previa HTML aislada",
+    "sourceLabel": "Código fuente HTML"
+  },
   "workspace": {
     "title": "Proyecto",
     "createNewConversation": "Crear nuevo chat en el proyecto actual",

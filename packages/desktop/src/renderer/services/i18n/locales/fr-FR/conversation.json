@@ -604,6 +604,23 @@
     "shortTitle": "Rechercher",
     "empty": "Aucun message correspondant trouvé"
   },
+  "htmlResultCard": {
+    "title": "Résultat HTML",
+    "sandboxedPreview": "Aperçu en bac à sable",
+    "sandboxedHint": "S’exécute dans un bac à sable isolé : aucun accès réseau ni accès à WorkMate.",
+    "viewMode": "Mode d’affichage",
+    "preview": "Aperçu",
+    "source": "Code source",
+    "expand": "Développer",
+    "collapse": "Réduire",
+    "copyHtml": "Copier le HTML",
+    "copied": "Copié",
+    "copyFailed": "Échec de la copie",
+    "oversizedTitle": "Le HTML est trop volumineux pour être prévisualisé",
+    "oversizedDescription": "Ce HTML fait {{size}} Ko, au-delà de la limite d’aperçu de {{limit}} Ko ; il n’est donc pas affiché. Vous pouvez toujours copier la source.",
+    "frameTitle": "Aperçu HTML en bac à sable",
+    "sourceLabel": "Code source HTML"
+  },
   "workspace": {
     "title": "Espace de travail",
     "createNewConversation": "Créer un nouveau chat dans l'espace de travail actuel",

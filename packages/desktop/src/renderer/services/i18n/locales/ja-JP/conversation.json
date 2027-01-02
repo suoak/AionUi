@@ -604,6 +604,23 @@
     "shortTitle": "検索",
     "empty": "一致するメッセージが見つかりません"
   },
+  "htmlResultCard": {
+    "title": "HTML 結果",
+    "sandboxedPreview": "サンドボックスプレビュー",
+    "sandboxedHint": "隔離されたサンドボックスで実行されます。ネットワークにも WorkMate にもアクセスできません。",
+    "viewMode": "表示モード",
+    "preview": "プレビュー",
+    "source": "ソース",
+    "expand": "展開",
+    "collapse": "折りたたむ",
+    "copyHtml": "HTML をコピー",
+    "copied": "コピーしました",
+    "copyFailed": "コピーに失敗しました",
+    "oversizedTitle": "HTML が大きすぎてプレビューできません",
+    "oversizedDescription": "この HTML は {{size}} KB で、プレビュー上限の {{limit}} KB を超えているため表示されません。ソースはコピーできます。",
+    "frameTitle": "サンドボックス HTML プレビュー",
+    "sourceLabel": "HTML ソース"
+  },
   "workspace": {
     "title": "プロジェクト",
     "createNewConversation": "現在のプロジェクトで新しいチャットを作成",

@@ -604,6 +604,23 @@
     "shortTitle": "搜索",
     "empty": "没有找到匹配的消息"
   },
+  "htmlResultCard": {
+    "title": "HTML 结果",
+    "sandboxedPreview": "沙箱预览",
+    "sandboxedHint": "在隔离沙箱中运行：无法联网，也无法访问 WorkMate。",
+    "viewMode": "查看方式",
+    "preview": "预览",
+    "source": "源码",
+    "expand": "展开",
+    "collapse": "收起",
+    "copyHtml": "复制 HTML",
+    "copied": "已复制",
+    "copyFailed": "复制失败",
+    "oversizedTitle": "HTML 过大，无法预览",
+    "oversizedDescription": "此 HTML 为 {{size}} KB，超过 {{limit}} KB 的预览上限，因此不予渲染。你仍可以复制源码。",
+    "frameTitle": "沙箱 HTML 预览",
+    "sourceLabel": "HTML 源码"
+  },
   "workspace": {
     "title": "项目",
     "createNewConversation": "当前空间创建新会话",

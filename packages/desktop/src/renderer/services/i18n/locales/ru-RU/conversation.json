@@ -612,6 +612,23 @@
     "shortTitle": "Поиск",
     "empty": "Сообщения не найдены"
   },
+  "htmlResultCard": {
+    "title": "Результат HTML",
+    "sandboxedPreview": "Предпросмотр в песочнице",
+    "sandboxedHint": "Выполняется в изолированной песочнице: без доступа к сети и к WorkMate.",
+    "viewMode": "Режим просмотра",
+    "preview": "Предпросмотр",
+    "source": "Исходный код",
+    "expand": "Развернуть",
+    "collapse": "Свернуть",
+    "copyHtml": "Копировать HTML",
+    "copied": "Скопировано",
+    "copyFailed": "Не удалось скопировать",
+    "oversizedTitle": "HTML слишком большой для предпросмотра",
+    "oversizedDescription": "Размер этого HTML — {{size}} КБ, что превышает лимит предпросмотра {{limit}} КБ, поэтому он не отображается. Исходный код всё ещё можно скопировать.",
+    "frameTitle": "Предпросмотр HTML в песочнице",
+    "sourceLabel": "Исходный код HTML"
+  },
   "workspace": {
     "title": "Проект",
     "createNewConversation": "Создать новый чат в текущем проекте",
