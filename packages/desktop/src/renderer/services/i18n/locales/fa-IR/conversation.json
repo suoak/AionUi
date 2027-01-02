@@ -89,6 +89,50 @@
     }
   },
   "notFound": "مکالمه یافت نشد یا حذف شده است",
+  "orchestrationPlan": {
+    "title": "طرح هماهنگ‌سازی",
+    "awaitingReview": "در انتظار تأیید شما",
+    "stepCount": "تعداد گام‌ها: {{count}}",
+    "waveCount": "تعداد موج‌ها: {{count}}",
+    "maxParallel": "حداکثر موازی: {{count}}",
+    "gateCount": "نقاط تصمیم: {{count}}",
+    "risksTitle": "خطرهایی که پیش از شروع باید بررسی شوند",
+    "highRiskSteps": "گام‌های پرخطر: {{steps}}",
+    "noSteps": "این طرح هیچ گامی ندارد.",
+    "waveLabel": "موج {{index}}",
+    "parallelSteps": "به‌صورت موازی اجرا می‌شود، حداکثر {{count}} هم‌زمان",
+    "dependsOn": "وابسته به",
+    "acceptance": "معیارهای پذیرش",
+    "decisionGate": "برای تصمیم شما متوقف می‌شود",
+    "gateOptions": "گزینه‌ها: {{options}}",
+    "risk": {
+      "low": "خطر کم",
+      "medium": "خطر متوسط",
+      "high": "خطر زیاد"
+    },
+    "kind": {
+      "work": "کار",
+      "research": "پژوهش",
+      "implement": "پیاده‌سازی",
+      "review": "بازبینی",
+      "verify": "راستی‌آزمایی",
+      "gate": "نقطه تصمیم",
+      "synthesize": "جمع‌بندی",
+      "deliver": "تحویل"
+    },
+    "workspace": {
+      "read_only": "فقط خواندنی",
+      "worktree": "worktree جداگانه",
+      "shared": "پوشه مشترک"
+    },
+    "revisionLabel": "چه چیزی در این طرح باید تغییر کند؟",
+    "revisionPlaceholder": "تغییرات مورد نظر خود را شرح دهید",
+    "revisionDismiss": "بازگشت",
+    "revisionSubmit": "ارسال درخواست تغییر",
+    "cancel": "لغو",
+    "requestChanges": "درخواست تغییر",
+    "approve": "تأیید و شروع"
+  },
   "history": {
     "renameTitle": "تغییر نام چت",
     "markAsRead": "علامت‌گذاری به عنوان خوانده‌شده",

@@ -89,6 +89,50 @@
     }
   },
   "notFound": "Conversa não encontrada ou foi deletada",
+  "orchestrationPlan": {
+    "title": "Plano de orquestração",
+    "awaitingReview": "Aguardando sua confirmação",
+    "stepCount": "Etapas: {{count}}",
+    "waveCount": "Ondas: {{count}}",
+    "maxParallel": "Paralelismo máx.: {{count}}",
+    "gateCount": "Pontos de decisão: {{count}}",
+    "risksTitle": "Riscos a revisar antes de começar",
+    "highRiskSteps": "Etapas de alto risco: {{steps}}",
+    "noSteps": "Este plano não tem etapas.",
+    "waveLabel": "Onda {{index}}",
+    "parallelSteps": "Executa em paralelo, até {{count}} por vez",
+    "dependsOn": "Depende de",
+    "acceptance": "Critérios de aceitação",
+    "decisionGate": "Pausa para sua decisão",
+    "gateOptions": "Opções disponíveis: {{options}}",
+    "risk": {
+      "low": "Risco baixo",
+      "medium": "Risco médio",
+      "high": "Risco alto"
+    },
+    "kind": {
+      "work": "Trabalho",
+      "research": "Pesquisa",
+      "implement": "Implementação",
+      "review": "Revisão",
+      "verify": "Verificação",
+      "gate": "Ponto de decisão",
+      "synthesize": "Síntese",
+      "deliver": "Entrega"
+    },
+    "workspace": {
+      "read_only": "Somente leitura",
+      "worktree": "Worktree isolado",
+      "shared": "Pasta compartilhada"
+    },
+    "revisionLabel": "O que deve mudar neste plano?",
+    "revisionPlaceholder": "Descreva as alterações desejadas",
+    "revisionDismiss": "Voltar",
+    "revisionSubmit": "Enviar pedido de alteração",
+    "cancel": "Cancelar",
+    "requestChanges": "Solicitar alterações",
+    "approve": "Aprovar e iniciar"
+  },
   "history": {
     "renameTitle": "Renomear Chat",
     "markAsRead": "Marcar como lida",

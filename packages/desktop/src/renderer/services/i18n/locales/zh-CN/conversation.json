@@ -89,6 +89,50 @@
     }
   },
   "notFound": "会话不存在或已被删除",
+  "orchestrationPlan": {
+    "title": "编排方案",
+    "awaitingReview": "等待你确认",
+    "stepCount": "步骤数：{{count}}",
+    "waveCount": "波次：{{count}}",
+    "maxParallel": "最大并行数：{{count}}",
+    "gateCount": "决策门：{{count}}",
+    "risksTitle": "开始前请留意以下风险",
+    "highRiskSteps": "高风险步骤：{{steps}}",
+    "noSteps": "该方案没有步骤。",
+    "waveLabel": "第 {{index}} 波",
+    "parallelSteps": "并行执行，同时最多 {{count}} 个",
+    "dependsOn": "依赖于",
+    "acceptance": "验收标准",
+    "decisionGate": "执行前需你决策",
+    "gateOptions": "可选：{{options}}",
+    "risk": {
+      "low": "低风险",
+      "medium": "中风险",
+      "high": "高风险"
+    },
+    "kind": {
+      "work": "执行",
+      "research": "调研",
+      "implement": "实现",
+      "review": "评审",
+      "verify": "验证",
+      "gate": "决策门",
+      "synthesize": "汇总",
+      "deliver": "交付"
+    },
+    "workspace": {
+      "read_only": "只读",
+      "worktree": "独立工作树",
+      "shared": "共享目录"
+    },
+    "revisionLabel": "这个方案需要调整什么？",
+    "revisionPlaceholder": "说明希望如何修改方案",
+    "revisionDismiss": "返回",
+    "revisionSubmit": "提交修改意见",
+    "cancel": "取消",
+    "requestChanges": "要求修改",
+    "approve": "确认并开始"
+  },
   "history": {
     "renameTitle": "重命名对话",
     "markAsRead": "标为已读",

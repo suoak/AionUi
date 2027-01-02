@@ -89,6 +89,50 @@
     }
   },
   "notFound": "Conversación no encontrada o ha sido eliminada",
+  "orchestrationPlan": {
+    "title": "Plan de orquestación",
+    "awaitingReview": "Esperando tu confirmación",
+    "stepCount": "Pasos: {{count}}",
+    "waveCount": "Oleadas: {{count}}",
+    "maxParallel": "Paralelismo máx.: {{count}}",
+    "gateCount": "Puntos de decisión: {{count}}",
+    "risksTitle": "Riesgos que revisar antes de empezar",
+    "highRiskSteps": "Pasos de alto riesgo: {{steps}}",
+    "noSteps": "Este plan no tiene pasos.",
+    "waveLabel": "Oleada {{index}}",
+    "parallelSteps": "Se ejecuta en paralelo, hasta {{count}} a la vez",
+    "dependsOn": "Depende de",
+    "acceptance": "Criterios de aceptación",
+    "decisionGate": "Se detiene para tu decisión",
+    "gateOptions": "Opciones disponibles: {{options}}",
+    "risk": {
+      "low": "Riesgo bajo",
+      "medium": "Riesgo medio",
+      "high": "Riesgo alto"
+    },
+    "kind": {
+      "work": "Trabajo",
+      "research": "Investigación",
+      "implement": "Implementación",
+      "review": "Revisión",
+      "verify": "Verificación",
+      "gate": "Punto de decisión",
+      "synthesize": "Síntesis",
+      "deliver": "Entrega"
+    },
+    "workspace": {
+      "read_only": "Solo lectura",
+      "worktree": "Worktree aislado",
+      "shared": "Carpeta compartida"
+    },
+    "revisionLabel": "¿Qué debería cambiar en este plan?",
+    "revisionPlaceholder": "Describe los cambios que quieres",
+    "revisionDismiss": "Volver",
+    "revisionSubmit": "Enviar solicitud de cambios",
+    "cancel": "Cancelar",
+    "requestChanges": "Solicitar cambios",
+    "approve": "Aprobar e iniciar"
+  },
   "history": {
     "renameTitle": "Renombrar chat",
     "markAsRead": "Marcar como leído",
