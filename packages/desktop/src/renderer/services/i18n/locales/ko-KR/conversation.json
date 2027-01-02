@@ -874,6 +874,35 @@
     "expand": "계획 펼치기",
     "collapse": "계획 접기"
   },
+  "draftReviewCard": {
+    "title": "초안 검토",
+    "copyOnly": "복사 전용 · 자동 전송 안 함",
+    "copyOnlyHint": "이 초안을 검토하고 복사한 후 직접 보내세요. WorkMate는 초안을 자동으로 보내지 않습니다.",
+    "channels": {
+      "email": "이메일",
+      "slack": "Slack",
+      "im": "인스턴트 메시지",
+      "prComment": "PR 댓글",
+      "other": "기타"
+    },
+    "recipient": "받는 사람",
+    "subject": "제목",
+    "body": "본문",
+    "toneApplied": "어조 적용됨",
+    "edited": "수정됨",
+    "updatedAt": "업데이트: {{time}}",
+    "copy": "복사",
+    "copied": "복사됨",
+    "copyFailed": "복사하지 못했습니다. 다시 시도하세요.",
+    "edit": "편집",
+    "save": "저장",
+    "cancel": "취소",
+    "discard": "삭제",
+    "bodyRequired": "본문을 입력해야 합니다.",
+    "saveFailed": "초안을 저장하지 못했습니다. 변경 내용은 여기에 유지됩니다. 다시 시도하세요.",
+    "discardFailed": "초안을 삭제하지 못했습니다. 다시 시도하세요.",
+    "copyNotifyFailed": "초안은 복사되었지만 복사 작업을 기록하지 못했습니다."
+  },
   "taskSession": {
     "mode": {
       "agent": "에이전트",

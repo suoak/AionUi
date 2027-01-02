@@ -874,6 +874,35 @@
     "expand": "展開計劃",
     "collapse": "收合計劃"
   },
+  "draftReviewCard": {
+    "title": "草稿審閱",
+    "copyOnly": "僅複製 · 絕不自動傳送",
+    "copyOnlyHint": "請審閱此草稿並複製，然後自行傳送。WorkMate 絕不會自動傳送。",
+    "channels": {
+      "email": "電子郵件",
+      "slack": "Slack",
+      "im": "即時訊息",
+      "prComment": "PR 留言",
+      "other": "其他"
+    },
+    "recipient": "收件者",
+    "subject": "主旨",
+    "body": "內文",
+    "toneApplied": "已調整語氣",
+    "edited": "已編輯",
+    "updatedAt": "更新於 {{time}}",
+    "copy": "複製",
+    "copied": "已複製",
+    "copyFailed": "複製失敗，請重試。",
+    "edit": "編輯",
+    "save": "儲存",
+    "cancel": "取消",
+    "discard": "捨棄",
+    "bodyRequired": "內文不能為空。",
+    "saveFailed": "草稿儲存失敗。你的修改仍保留在此處，請重試。",
+    "discardFailed": "捨棄草稿失敗，請重試。",
+    "copyNotifyFailed": "草稿已複製，但未能記錄複製操作。"
+  },
   "taskSession": {
     "mode": {
       "agent": "執行",

@@ -874,6 +874,35 @@
     "expand": "Expand plan",
     "collapse": "Collapse plan"
   },
+  "draftReviewCard": {
+    "title": "Draft review",
+    "copyOnly": "Copy only · Never auto-sent",
+    "copyOnlyHint": "Review this draft and copy it to send it yourself. WorkMate never sends it automatically.",
+    "channels": {
+      "email": "Email",
+      "slack": "Slack",
+      "im": "Instant message",
+      "prComment": "PR comment",
+      "other": "Other"
+    },
+    "recipient": "Recipient",
+    "subject": "Subject",
+    "body": "Message",
+    "toneApplied": "Tone adapted",
+    "edited": "Edited",
+    "updatedAt": "Updated {{time}}",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Copy failed. Try again.",
+    "edit": "Edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "discard": "Discard",
+    "bodyRequired": "The message cannot be empty.",
+    "saveFailed": "Could not save the draft. Your changes are still here; try again.",
+    "discardFailed": "Could not discard the draft. Try again.",
+    "copyNotifyFailed": "The draft was copied, but the copy could not be recorded."
+  },
   "taskSession": {
     "mode": {
       "agent": "Agent",

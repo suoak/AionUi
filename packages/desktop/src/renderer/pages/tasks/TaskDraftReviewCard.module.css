@@ -1,0 +1,229 @@
+/* Batch 4 PR-11C: respond to both the host container and the viewport width. */
+.root {
+  position: relative;
+  container-type: inline-size;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-border-2);
+  border-radius: 8px;
+  background: var(--color-bg-1);
+  color: var(--color-text-1);
+}
+
+.header,
+.content,
+.footer {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--color-border-2);
+  background: var(--color-fill-1);
+}
+
+.title {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.safety,
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 1px 6px;
+  border: 1px solid var(--color-border-2);
+  border-radius: 4px;
+  background: var(--color-fill-2);
+  color: var(--color-text-2);
+  font-size: 11px;
+  line-height: 18px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+}
+
+.metadata {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--color-text-2);
+}
+
+.meta {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.label {
+  margin-inline-end: 4px;
+  color: var(--color-text-3);
+}
+
+.time {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--color-text-3);
+  overflow-wrap: anywhere;
+}
+
+.body {
+  min-width: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.editor,
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+}
+
+.field {
+  gap: 4px;
+  font-size: 12px;
+  color: var(--color-text-2);
+}
+
+.root .input,
+.field :global(.arco-textarea),
+.field :global(.arco-textarea-wrapper) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+
+.root :global(.arco-textarea) {
+  resize: none;
+}
+
+.error {
+  color: rgb(var(--danger-6));
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--color-border-2);
+}
+
+.status {
+  min-width: 0;
+  margin-inline-end: auto;
+  color: var(--color-text-2);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.status:empty {
+  position: absolute;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.root .button {
+  max-width: 100%;
+  height: auto;
+  min-height: 28px;
+  white-space: normal;
+}
+
+@container (max-width: 479.98px) {
+  .header,
+  .content,
+  .footer {
+    padding-inline: 10px;
+  }
+
+  .metadata {
+    flex-wrap: wrap;
+  }
+
+  .status,
+  .footer > .error {
+    flex-basis: 100%;
+    margin-inline-end: 0;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .root .button {
+    width: 100%;
+  }
+
+  .body {
+    max-height: 240px;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .header,
+  .content,
+  .footer {
+    padding-inline: 10px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .root .button {
+    width: 100%;
+  }
+}

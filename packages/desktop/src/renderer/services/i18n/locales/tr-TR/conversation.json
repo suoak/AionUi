@@ -874,6 +874,35 @@
     "expand": "Planı genişlet",
     "collapse": "Planı daralt"
   },
+  "draftReviewCard": {
+    "title": "Taslak incelemesi",
+    "copyOnly": "Yalnızca kopyalama · Otomatik gönderilmez",
+    "copyOnlyHint": "Bu taslağı inceleyip kopyalayın ve kendiniz gönderin. WorkMate taslağı asla otomatik olarak göndermez.",
+    "channels": {
+      "email": "E-posta",
+      "slack": "Slack",
+      "im": "Anlık mesaj",
+      "prComment": "PR yorumu",
+      "other": "Diğer"
+    },
+    "recipient": "Alıcı",
+    "subject": "Konu",
+    "body": "Mesaj",
+    "toneApplied": "Üslup uyarlandı",
+    "edited": "Düzenlendi",
+    "updatedAt": "Güncellendi: {{time}}",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "copyFailed": "Kopyalanamadı. Tekrar deneyin.",
+    "edit": "Düzenle",
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "discard": "Taslağı at",
+    "bodyRequired": "Mesaj boş olamaz.",
+    "saveFailed": "Taslak kaydedilemedi. Değişiklikleriniz burada duruyor; tekrar deneyin.",
+    "discardFailed": "Taslak silinemedi. Tekrar deneyin.",
+    "copyNotifyFailed": "Taslak kopyalandı ancak kopyalama işlemi kaydedilemedi."
+  },
   "taskSession": {
     "mode": {
       "agent": "Ajan",

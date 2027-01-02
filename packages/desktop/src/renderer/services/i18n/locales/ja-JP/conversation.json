@@ -874,6 +874,35 @@
     "expand": "プランを展開",
     "collapse": "プランを折りたたむ"
   },
+  "draftReviewCard": {
+    "title": "下書きの確認",
+    "copyOnly": "コピーのみ · 自動送信しません",
+    "copyOnlyHint": "この下書きを確認してコピーし、手動で送信してください。WorkMate が自動送信することはありません。",
+    "channels": {
+      "email": "メール",
+      "slack": "Slack",
+      "im": "インスタントメッセージ",
+      "prComment": "PR コメント",
+      "other": "その他"
+    },
+    "recipient": "宛先",
+    "subject": "件名",
+    "body": "本文",
+    "toneApplied": "文体を調整済み",
+    "edited": "編集済み",
+    "updatedAt": "更新日時 {{time}}",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "copyFailed": "コピーできませんでした。もう一度お試しください。",
+    "edit": "編集",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "discard": "破棄",
+    "bodyRequired": "本文を入力してください。",
+    "saveFailed": "下書きを保存できませんでした。変更内容は保持されています。もう一度お試しください。",
+    "discardFailed": "下書きを破棄できませんでした。もう一度お試しください。",
+    "copyNotifyFailed": "下書きはコピーされましたが、コピー操作を記録できませんでした。"
+  },
   "taskSession": {
     "mode": {
       "agent": "エージェント",
