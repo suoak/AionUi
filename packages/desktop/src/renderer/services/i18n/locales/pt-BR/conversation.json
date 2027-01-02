@@ -874,6 +874,35 @@
     "expand": "Expandir plano",
     "collapse": "Recolher plano"
   },
+  "draftReviewCard": {
+    "title": "Revisão do rascunho",
+    "copyOnly": "Somente cópia · Nunca enviado automaticamente",
+    "copyOnlyHint": "Revise este rascunho e copie-o para enviar você mesmo. O WorkMate nunca o envia automaticamente.",
+    "channels": {
+      "email": "E-mail",
+      "slack": "Slack",
+      "im": "Mensagem instantânea",
+      "prComment": "Comentário de PR",
+      "other": "Outro"
+    },
+    "recipient": "Destinatário",
+    "subject": "Assunto",
+    "body": "Mensagem",
+    "toneApplied": "Tom adaptado",
+    "edited": "Editado",
+    "updatedAt": "Atualizado em {{time}}",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyFailed": "Falha ao copiar. Tente novamente.",
+    "edit": "Editar",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "discard": "Descartar",
+    "bodyRequired": "A mensagem não pode ficar vazia.",
+    "saveFailed": "Não foi possível salvar o rascunho. Suas alterações foram mantidas aqui; tente novamente.",
+    "discardFailed": "Não foi possível descartar o rascunho. Tente novamente.",
+    "copyNotifyFailed": "O rascunho foi copiado, mas não foi possível registrar a cópia."
+  },
   "taskSession": {
     "mode": {
       "agent": "Agente",

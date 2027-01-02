@@ -60,6 +60,7 @@ const SAME_AS_ENGLISH: Record<string, string[]> = {
     'settings.channels.slackTitle',
     'settings.usage.channelTelegram',
     'settings.usage.channelSlack',
+    'conversation.draftReviewCard.channels.slack',
     'settings.usage.channelDiscord',
     'settings.channels.dingtalkTitle',
     'settings.channels.weixinTitle',

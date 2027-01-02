@@ -874,6 +874,35 @@
     "expand": "Développer le plan",
     "collapse": "Réduire le plan"
   },
+  "draftReviewCard": {
+    "title": "Vérification du brouillon",
+    "copyOnly": "Copie uniquement · Jamais envoyé automatiquement",
+    "copyOnlyHint": "Vérifiez ce brouillon et copiez-le pour l’envoyer vous-même. WorkMate ne l’envoie jamais automatiquement.",
+    "channels": {
+      "email": "E-mail",
+      "slack": "Slack",
+      "im": "Message instantané",
+      "prComment": "Commentaire de PR",
+      "other": "Autre"
+    },
+    "recipient": "Destinataire",
+    "subject": "Objet",
+    "body": "Contenu",
+    "toneApplied": "Ton adapté",
+    "edited": "Modifié",
+    "updatedAt": "Mis à jour le {{time}}",
+    "copy": "Copier",
+    "copied": "Copié",
+    "copyFailed": "Échec de la copie. Réessayez.",
+    "edit": "Modifier",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "discard": "Supprimer",
+    "bodyRequired": "Le message ne peut pas être vide.",
+    "saveFailed": "Impossible d’enregistrer le brouillon. Vos modifications sont conservées ici ; réessayez.",
+    "discardFailed": "Impossible de supprimer le brouillon. Réessayez.",
+    "copyNotifyFailed": "Le brouillon a été copié, mais la copie n’a pas pu être enregistrée."
+  },
   "taskSession": {
     "mode": {
       "agent": "Agent",

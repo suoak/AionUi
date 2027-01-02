@@ -874,6 +874,35 @@
     "expand": "Plan ausklappen",
     "collapse": "Plan einklappen"
   },
+  "draftReviewCard": {
+    "title": "Entwurf prüfen",
+    "copyOnly": "Nur kopieren · Nie automatisch gesendet",
+    "copyOnlyHint": "Prüfen und kopieren Sie diesen Entwurf, um ihn selbst zu versenden. WorkMate versendet ihn niemals automatisch.",
+    "channels": {
+      "email": "E-Mail",
+      "slack": "Slack",
+      "im": "Sofortnachricht",
+      "prComment": "PR-Kommentar",
+      "other": "Andere"
+    },
+    "recipient": "Empfänger",
+    "subject": "Betreff",
+    "body": "Nachricht",
+    "toneApplied": "Tonfall angepasst",
+    "edited": "Bearbeitet",
+    "updatedAt": "Aktualisiert: {{time}}",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "copyFailed": "Kopieren fehlgeschlagen. Versuchen Sie es erneut.",
+    "edit": "Bearbeiten",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "discard": "Verwerfen",
+    "bodyRequired": "Die Nachricht darf nicht leer sein.",
+    "saveFailed": "Der Entwurf konnte nicht gespeichert werden. Ihre Änderungen sind weiterhin vorhanden; versuchen Sie es erneut.",
+    "discardFailed": "Der Entwurf konnte nicht verworfen werden. Versuchen Sie es erneut.",
+    "copyNotifyFailed": "Der Entwurf wurde kopiert, aber das Kopieren konnte nicht protokolliert werden."
+  },
   "taskSession": {
     "mode": {
       "agent": "Agent",

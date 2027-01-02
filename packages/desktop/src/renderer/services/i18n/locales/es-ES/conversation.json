@@ -874,6 +874,35 @@
     "expand": "Expandir plan",
     "collapse": "Contraer plan"
   },
+  "draftReviewCard": {
+    "title": "Revisión del borrador",
+    "copyOnly": "Solo copia · Nunca se envía automáticamente",
+    "copyOnlyHint": "Revise este borrador y cópielo para enviarlo usted mismo. WorkMate nunca lo envía automáticamente.",
+    "channels": {
+      "email": "Correo electrónico",
+      "slack": "Slack",
+      "im": "Mensaje instantáneo",
+      "prComment": "Comentario de PR",
+      "other": "Otro"
+    },
+    "recipient": "Destinatario",
+    "subject": "Asunto",
+    "body": "Mensaje",
+    "toneApplied": "Tono adaptado",
+    "edited": "Editado",
+    "updatedAt": "Actualizado: {{time}}",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyFailed": "No se pudo copiar. Inténtelo de nuevo.",
+    "edit": "Editar",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "discard": "Descartar",
+    "bodyRequired": "El mensaje no puede estar vacío.",
+    "saveFailed": "No se pudo guardar el borrador. Sus cambios se conservan aquí; inténtelo de nuevo.",
+    "discardFailed": "No se pudo descartar el borrador. Inténtelo de nuevo.",
+    "copyNotifyFailed": "El borrador se copió, pero no se pudo registrar la copia."
+  },
   "taskSession": {
     "mode": {
       "agent": "Agente",
