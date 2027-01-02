@@ -17,7 +17,7 @@
  * import { PreviewProvider, usePreviewContext } from '@/renderer/pages/conversation/Preview';
  *
  * // 使用组件
- * import { PreviewPanel, MarkdownViewer } from '@/renderer/pages/conversation/Preview';
+ * import PreviewPanel from '@/renderer/pages/conversation/Preview/components/PreviewPanel/PreviewPanel';
  *
  * // 使用类型
  * import type { PreviewContentType } from '@/renderer/pages/conversation/Preview';
@@ -33,8 +33,11 @@ export type * from './types';
 // Hooks
 export * from './hooks';
 
-// Components
-export * from './components';
+// Components are intentionally NOT re-exported here. The barrel is imported by the
+// app shell and chat surfaces only for `usePreviewContext`; re-exporting the
+// viewers/editors would statically pull CodeMirror, diff2html and every previewer
+// into the first-paint bundle. Import components from their own modules, or load
+// the panel on demand via `./components/PreviewPanel/LazyPreviewPanel`.
 
 // Constants
 export * from './constants';
