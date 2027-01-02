@@ -1395,6 +1395,7 @@
     },
     "needsYou": {
       "plan_approval": "Plano para aprovar",
+      "decision_gate": "Decisão necessária",
       "tool_permission": "Permissão de ferramenta",
       "review": "Pronta para revisão",
       "failed": "Falhou",
@@ -1523,6 +1524,34 @@
       "unassign": "Retomar",
       "noSquads": "Ainda não há modelos de Squad. Crie um em Configurações › Biblioteca de agentes › Modelos de Squad.",
       "manageSquads": "Gerenciar modelos de Squad"
+    },
+    "results": {
+      "title": "Resultados",
+      "changedFiles": "Arquivos alterados",
+      "viewDiff": "Ver diff",
+      "deliverables": "Entregáveis",
+      "verification": "Verificação",
+      "verificationStatus": {
+        "pending": "Pendente",
+        "partial": "Aprovada parcialmente",
+        "passed": "Aprovada",
+        "failed": "Reprovada"
+      },
+      "verificationCounts": "{{passed}} de {{total}} critérios aprovados",
+      "verificationFailed": "{{count}} reprovados",
+      "verificationNeeds": "{{count}} precisam de verificação",
+      "delivery": "Entrega",
+      "adopted": "Adotado",
+      "pullRequest": "Solicitação de pull",
+      "pullRequestNumber": "Solicitação de pull nº {{number}}",
+      "issueComment": "Comentário da issue",
+      "deliveryRecorded": "Entrega registrada",
+      "drafts": "Rascunhos",
+      "posted": "Publicado",
+      "notPosted": "Não publicado",
+      "copy": "Copiar",
+      "copied": "Copiado para a área de transferência",
+      "copyFailed": "Não foi possível copiar"
     }
   },
   "squadRouteOnly": {
@@ -1807,5 +1836,11 @@
     "label": "Fluxo de trabalho",
     "title": "Execução do fluxo de trabalho",
     "openRuns": "Ver histórico de execuções"
+  },
+  "steeringHint": {
+    "label": "Enquanto este turno é executado:",
+    "steer": "Orientar ao vivo",
+    "queue": "Enfileirar durante a execução",
+    "interrupt": "Interromper e enviar"
   }
 }

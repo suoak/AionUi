@@ -1411,6 +1411,7 @@
     },
     "needsYou": {
       "plan_approval": "План ждёт одобрения",
+      "decision_gate": "Требуется решение",
       "tool_permission": "Разрешение инструмента",
       "review": "Готово к проверке",
       "failed": "Ошибка",
@@ -1541,6 +1542,34 @@
       "unassign": "Забрать",
       "noSquads": "Шаблонов Squad пока нет. Создайте его в разделе Настройки › Библиотека агентов › Шаблоны Squad.",
       "manageSquads": "Управление шаблонами Squad"
+    },
+    "results": {
+      "title": "Результаты",
+      "changedFiles": "Изменённые файлы",
+      "viewDiff": "Показать различия",
+      "deliverables": "Результаты работы",
+      "verification": "Проверка",
+      "verificationStatus": {
+        "pending": "Ожидает проверки",
+        "partial": "Частично пройдена",
+        "passed": "Пройдена",
+        "failed": "Не пройдена"
+      },
+      "verificationCounts": "Пройдено критериев: {{passed}} из {{total}}",
+      "verificationFailed": "Не пройдено: {{count}}",
+      "verificationNeeds": "Требуют проверки: {{count}}",
+      "delivery": "Доставка",
+      "adopted": "Принято",
+      "pullRequest": "Запрос на слияние",
+      "pullRequestNumber": "Запрос на слияние № {{number}}",
+      "issueComment": "Комментарий к Issue",
+      "deliveryRecorded": "Доставка записана",
+      "drafts": "Черновики",
+      "posted": "Опубликовано",
+      "notPosted": "Не опубликовано",
+      "copy": "Копировать",
+      "copied": "Скопировано в буфер обмена",
+      "copyFailed": "Не удалось скопировать"
     }
   },
   "squadRouteOnly": {
@@ -1825,5 +1854,11 @@
     "label": "Процесс",
     "title": "Запуск процесса",
     "openRuns": "Открыть историю запусков"
+  },
+  "steeringHint": {
+    "label": "Пока выполняется этот ход:",
+    "steer": "Корректировать на ходу",
+    "queue": "Ставить в очередь во время выполнения",
+    "interrupt": "Прервать и отправить"
   }
 }

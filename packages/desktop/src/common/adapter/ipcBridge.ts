@@ -141,6 +141,7 @@ import type {
   DeliverTaskInput,
   IssueCommentDraft,
   StartTaskResult,
+  ConversationSteeringCapabilities,
 } from '../types/agent/taskSession';
 import type {
   CreateWorktreeInput,
@@ -3301,6 +3302,11 @@ export interface IConversationCapabilities {
   followup: boolean;
   steer: boolean;
   inject: boolean;
+  /**
+   * Batch 3 PR-7 (aioncore #342): explicit runtime input modes derived from real
+   * backend dispatch. Absent on older Core builds and legacy capability snapshots.
+   */
+  steering?: ConversationSteeringCapabilities;
   tool_enforcement: ToolEnforcementLevel;
   tool_surface?: IConversationToolSurface;
   revision?: number;

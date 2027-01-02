@@ -1395,6 +1395,7 @@
     },
     "needsYou": {
       "plan_approval": "Plan à approuver",
+      "decision_gate": "Décision requise",
       "tool_permission": "Autorisation d’outil",
       "review": "Prête pour la revue",
       "failed": "Échec",
@@ -1523,6 +1524,34 @@
       "unassign": "Reprendre",
       "noSquads": "Aucun modèle de Squad. Créez-en un dans Paramètres › Bibliothèque d'agents › Modèles de Squad.",
       "manageSquads": "Gérer les modèles de Squad"
+    },
+    "results": {
+      "title": "Résultats",
+      "changedFiles": "Fichiers modifiés",
+      "viewDiff": "Voir le diff",
+      "deliverables": "Livrables",
+      "verification": "Vérification",
+      "verificationStatus": {
+        "pending": "En attente",
+        "partial": "Partiellement validé",
+        "passed": "Validé",
+        "failed": "Échoué"
+      },
+      "verificationCounts": "{{passed}} critères validés sur {{total}}",
+      "verificationFailed": "{{count}} en échec",
+      "verificationNeeds": "{{count}} à vérifier",
+      "delivery": "Livraison",
+      "adopted": "Adopté",
+      "pullRequest": "Demande de fusion",
+      "pullRequestNumber": "Demande de fusion nº {{number}}",
+      "issueComment": "Commentaire sur l’Issue",
+      "deliveryRecorded": "Livraison enregistrée",
+      "drafts": "Brouillons",
+      "posted": "Publié",
+      "notPosted": "Non publié",
+      "copy": "Copier",
+      "copied": "Copié dans le presse-papiers",
+      "copyFailed": "Échec de la copie"
     }
   },
   "squadRouteOnly": {
@@ -1807,5 +1836,11 @@
     "label": "Flux de travail",
     "title": "Exécution du workflow",
     "openRuns": "Voir l'historique des exécutions"
+  },
+  "steeringHint": {
+    "label": "Pendant ce tour :",
+    "steer": "Piloter en direct",
+    "queue": "Mettre en file pendant l’exécution",
+    "interrupt": "Interrompre et envoyer"
   }
 }

@@ -1395,6 +1395,7 @@
     },
     "needsYou": {
       "plan_approval": "Onay bekleyen plan",
+      "decision_gate": "Karar gerekli",
       "tool_permission": "Araç izni",
       "review": "İncelemeye hazır",
       "failed": "Başarısız",
@@ -1523,6 +1524,34 @@
       "unassign": "Geri al",
       "noSquads": "Henüz Squad şablonu yok. Ayarlar › Ajan kitaplığı › Squad şablonları altında oluşturun.",
       "manageSquads": "Squad şablonlarını yönet"
+    },
+    "results": {
+      "title": "Sonuçlar",
+      "changedFiles": "Değiştirilen dosyalar",
+      "viewDiff": "Farkı görüntüle",
+      "deliverables": "Teslim edilenler",
+      "verification": "Doğrulama",
+      "verificationStatus": {
+        "pending": "Beklemede",
+        "partial": "Kısmen geçti",
+        "passed": "Geçti",
+        "failed": "Başarısız"
+      },
+      "verificationCounts": "{{total}} kabul ölçütünden {{passed}} tanesi geçti",
+      "verificationFailed": "{{count}} başarısız",
+      "verificationNeeds": "{{count}} tanesi doğrulama gerektiriyor",
+      "delivery": "Teslimat",
+      "adopted": "Benimsendi",
+      "pullRequest": "Birleştirme isteği",
+      "pullRequestNumber": "Birleştirme isteği #{{number}}",
+      "issueComment": "Issue yorumu",
+      "deliveryRecorded": "Teslimat kaydedildi",
+      "drafts": "Taslaklar",
+      "posted": "Yayınlandı",
+      "notPosted": "Yayınlanmadı",
+      "copy": "Kopyala",
+      "copied": "Panoya kopyalandı",
+      "copyFailed": "Kopyalanamadı"
     }
   },
   "squadRouteOnly": {
@@ -1807,5 +1836,11 @@
     "label": "İş akışı",
     "title": "İş akışı çalıştırması",
     "openRuns": "Çalıştırma geçmişini görüntüle"
+  },
+  "steeringHint": {
+    "label": "Bu tur çalışırken:",
+    "steer": "Canlı yönlendir",
+    "queue": "Çalışırken sıraya al",
+    "interrupt": "Kes ve gönder"
   }
 }

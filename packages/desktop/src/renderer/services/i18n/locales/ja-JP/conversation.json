@@ -1395,6 +1395,7 @@
     },
     "needsYou": {
       "plan_approval": "計画の承認待ち",
+      "decision_gate": "判断待ち",
       "tool_permission": "ツールの許可",
       "review": "レビュー待ち",
       "failed": "失敗",
@@ -1523,6 +1524,34 @@
       "unassign": "取り戻す",
       "noSquads": "Squad テンプレートはまだありません。設定 › エージェントライブラリ › Squad テンプレートで作成できます。",
       "manageSquads": "Squad テンプレートを管理"
+    },
+    "results": {
+      "title": "成果",
+      "changedFiles": "変更ファイル",
+      "viewDiff": "差分を表示",
+      "deliverables": "成果物",
+      "verification": "検証",
+      "verificationStatus": {
+        "pending": "検証待ち",
+        "partial": "一部合格",
+        "passed": "合格",
+        "failed": "不合格"
+      },
+      "verificationCounts": "{{total}} 件の受け入れ基準のうち {{passed}} 件が合格",
+      "verificationFailed": "{{count}} 件が不合格",
+      "verificationNeeds": "{{count}} 件が検証を必要としています",
+      "delivery": "デリバリー",
+      "adopted": "採用済み",
+      "pullRequest": "プルリクエスト",
+      "pullRequestNumber": "プルリクエスト #{{number}}",
+      "issueComment": "Issue コメント",
+      "deliveryRecorded": "デリバリーを記録済み",
+      "drafts": "下書き",
+      "posted": "投稿済み",
+      "notPosted": "未投稿",
+      "copy": "コピー",
+      "copied": "クリップボードにコピーしました",
+      "copyFailed": "コピーできませんでした"
     }
   },
   "squadRouteOnly": {
@@ -1807,5 +1836,11 @@
     "label": "ワークフロー",
     "title": "ワークフロー実行",
     "openRuns": "実行履歴を表示"
+  },
+  "steeringHint": {
+    "label": "このターンの実行中：",
+    "steer": "ライブで指示を反映",
+    "queue": "実行中はキューに追加",
+    "interrupt": "中断して送信"
   }
 }

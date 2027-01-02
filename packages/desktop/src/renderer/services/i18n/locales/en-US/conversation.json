@@ -1395,6 +1395,7 @@
     },
     "needsYou": {
       "plan_approval": "Plan to approve",
+      "decision_gate": "Decision needed",
       "tool_permission": "Tool permission",
       "review": "Ready for review",
       "failed": "Failed",
@@ -1523,6 +1524,34 @@
       "unassign": "Take back",
       "noSquads": "No Squad templates yet. Create one under Settings › Agent library › Squad templates.",
       "manageSquads": "Manage Squad templates"
+    },
+    "results": {
+      "title": "Results",
+      "changedFiles": "Changed files",
+      "viewDiff": "View diff",
+      "deliverables": "Deliverables",
+      "verification": "Verification",
+      "verificationStatus": {
+        "pending": "Pending",
+        "partial": "Partially passed",
+        "passed": "Passed",
+        "failed": "Failed"
+      },
+      "verificationCounts": "{{passed}} of {{total}} criteria passed",
+      "verificationFailed": "{{count}} failed",
+      "verificationNeeds": "{{count}} need verification",
+      "delivery": "Delivery",
+      "adopted": "Adopted",
+      "pullRequest": "Pull request",
+      "pullRequestNumber": "Pull request #{{number}}",
+      "issueComment": "Issue comment",
+      "deliveryRecorded": "Delivery recorded",
+      "drafts": "Drafts",
+      "posted": "Posted",
+      "notPosted": "Not posted",
+      "copy": "Copy",
+      "copied": "Copied to clipboard",
+      "copyFailed": "Could not copy"
     }
   },
   "squadRouteOnly": {
@@ -1807,5 +1836,11 @@
     "label": "Workflow",
     "title": "Workflow run",
     "openRuns": "View run history"
+  },
+  "steeringHint": {
+    "label": "While this turn runs:",
+    "steer": "Steer live",
+    "queue": "Queue while running",
+    "interrupt": "Interrupt & send"
   }
 }

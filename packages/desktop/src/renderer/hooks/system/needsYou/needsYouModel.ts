@@ -15,6 +15,7 @@ export const NEEDS_YOU_REASON_LABEL: Record<NeedsYouReason, string> = {
   blocked: 'common.commandPalette.needsYou.blocked',
   waiting: 'common.commandPalette.needsYou.waiting',
   plan_approval: 'conversation.taskBoard.needsYou.plan_approval',
+  decision_gate: 'conversation.taskBoard.needsYou.decision_gate',
   tool_permission: 'conversation.taskBoard.needsYou.tool_permission',
   review: 'conversation.taskBoard.needsYou.review',
   failed: 'conversation.taskBoard.needsYou.failed',

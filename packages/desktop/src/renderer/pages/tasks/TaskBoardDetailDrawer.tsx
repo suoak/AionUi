@@ -24,6 +24,8 @@ import TaskReviewTab from './TaskReviewTab';
 import { laneForItem, needsYouReasonForItem, planProgress } from './laneModel';
 import { parseDelivery, type TaskDetailTab } from './taskDetailModel';
 import RemoteApprovalCard from './RemoteApprovalCard';
+import TaskResultsPanel from './TaskResultsPanel';
+import { parseTaskResults } from './taskResultsModel';
 import { useRemoteApprovalRequests } from './useRemoteApprovalRequests';
 
 const PRIORITY_KEYS = ['none', 'low', 'medium', 'high', 'urgent'] as const;
@@ -116,6 +118,8 @@ const TaskBoardDetailDrawer: React.FC<TaskBoardDetailDrawerProps> = ({
 
   const moveTargets = task ? userMoveTargets(task.board_status) : [];
   const delivery = parseDelivery(task);
+  // Only the detail response of this task carries `results`; older cores omit it.
+  const results = session && session.id === taskId ? parseTaskResults(session) : null;
 
   const data = task
     ? [
@@ -243,6 +247,7 @@ const TaskBoardDetailDrawer: React.FC<TaskBoardDetailDrawerProps> = ({
   const overview = (
     <div className='flex flex-col gap-16px'>
       <RemoteApprovalCard requests={remoteRequests} />
+      {results ? <TaskResultsPanel results={results} onOpenReview={() => setTab('review')} /> : null}
       {interactive && moveTargets.length > 0 ? (
         <section className='flex flex-col gap-6px'>
           <div className='text-13px font-medium text-t-primary'>{t('conversation.taskBoard.move.title')}</div>

@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import SteeringHint from '@/renderer/pages/conversation/components/SteeringHint/SteeringHint';
 import { Select, Tooltip } from '@arco-design/web-react';
 import { AtSign, Comments, FolderClose, Lock } from '@icon-park/react';
 import React, { useCallback, useMemo, useState } from 'react';
@@ -255,6 +256,7 @@ const Composer: React.FC<ComposerProps> = ({
       />
       {status}
       <CrossSessionDisabledBanner />
+      <SteeringHint running={busy} capabilities={capabilities} />
       <SendBox
         value={content}
         onChange={setContent}

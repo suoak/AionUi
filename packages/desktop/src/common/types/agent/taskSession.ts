@@ -59,13 +59,22 @@ export type TaskBoardItem = {
   queued_at?: number;
   /** Adopt / PR outcome, e.g. `{ adopt: { status, strategy, result_commit }, pull_request: { url } }`. */
   delivery?: Record<string, unknown>;
+  /** Batch 3 PR-7 (aioncore #342): lightweight persisted results counts; omitted when the task has none. */
+  results?: TaskBoardResultsSummary;
 };
 
 /** 3.0 board lane, derived by Core from `board_status` and the run state. */
 export type TaskLane = 'todo' | 'in_progress' | 'needs_you' | 'done' | 'cancelled';
 export const TASK_LANES: readonly TaskLane[] = ['todo', 'in_progress', 'needs_you', 'done', 'cancelled'];
 
-export type TaskNeedsYouReason = 'plan_approval' | 'tool_permission' | 'review' | 'failed' | 'merge_conflict' | 'input';
+export type TaskNeedsYouReason =
+  | 'plan_approval'
+  | 'decision_gate'
+  | 'tool_permission'
+  | 'review'
+  | 'failed'
+  | 'merge_conflict'
+  | 'input';
 
 export type TaskSource = 'manual' | 'conversation' | 'github' | 'cron' | 'agent';
 
@@ -284,6 +293,93 @@ export type TaskSession = {
   retry_timeout_ms?: number;
   /** Board column (aioncore ≥ M8 E6-2, migration 072; absent on older cores). */
   board_status?: TaskBoardStatus;
+  /**
+   * Batch 3 PR-7 (aioncore #342): persisted results summary, attached on
+   * `GET /api/task-sessions/{id}`. Omitted on list/create/update paths and on older cores.
+   */
+  results?: TaskResultsSummary;
+  /**
+   * Batch 3 PR-7 (aioncore #342): honest runtime steering capabilities of the bound
+   * conversation. Omitted when no conversation is bound, on non-detail paths, and on older cores.
+   */
+  steering_capabilities?: ConversationSteeringCapabilities;
+};
+
+// ---- Batch 3 PR-7 results summary (mirrors aionui-api-types task_session.rs) ----
+
+/** Changed file recorded in persisted task run evidence (`kind = "file"` / `"diff"`). */
+export type TaskChangedFileSummary = {
+  path: string;
+  change_type?: string;
+  added_lines?: number;
+  deleted_lines?: number;
+  run_id?: string;
+  diff_evidence_id?: string;
+};
+
+/** Persisted deliverable or artifact entry for a task session. */
+export type TaskDeliverableSummary = {
+  id: string;
+  kind: string;
+  title: string;
+  reference?: string;
+  status?: string;
+  run_id?: string;
+  size_bytes?: number;
+  updated_at: number;
+};
+
+/** Aggregated verification status derived from persisted task acceptance criteria. */
+export type TaskVerificationStatus = 'pending' | 'partial' | 'passed' | 'failed';
+
+/** Persisted verification summary derived from task acceptance criteria. */
+export type TaskVerificationSummary = {
+  status: TaskVerificationStatus;
+  passed: number;
+  failed: number;
+  pending: number;
+  needs_verification: number;
+  total: number;
+  last_verified_at?: number;
+};
+
+/** Persisted or eligible draft associated with a task (e.g. GitHub Issue comment draft or reply draft). */
+export type TaskDraftSummary = {
+  id: string;
+  kind: string;
+  title: string;
+  preview?: string;
+  posted_url?: string;
+  updated_at?: number;
+};
+
+/** Aggregated results summary for `GET /api/task-sessions/{id}`; every field comes from persisted records. */
+export type TaskResultsSummary = {
+  changed_files: TaskChangedFileSummary[];
+  deliverables: TaskDeliverableSummary[];
+  verification?: TaskVerificationSummary;
+  delivery?: Record<string, unknown>;
+  drafts: TaskDraftSummary[];
+};
+
+/** Lightweight results counts/flags for board items (`GET /api/task-sessions/board`). */
+export type TaskBoardResultsSummary = {
+  has_results: boolean;
+  changed_files_count: number;
+  deliverables_count: number;
+  verification_status?: TaskVerificationStatus;
+  has_delivery: boolean;
+  drafts_count: number;
+};
+
+/**
+ * Explicit runtime input/steering modes supported by a conversation's backend
+ * (aioncore #342). Every flag matches the actual Core dispatch path.
+ */
+export type ConversationSteeringCapabilities = {
+  queue_while_running: boolean;
+  steer_while_running: boolean;
+  interrupt_then_send: boolean;
 };
 
 /** `PUT /api/task-sessions/{id}/retry-policy` body (aioncore ≥ M7 E5-5). */
