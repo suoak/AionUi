@@ -529,6 +529,47 @@
     }
   },
   "noModelConfigured": "Yapılandırılmış model yok. Lütfen ayarlardan yapılandırın.",
+  "nextSteps": {
+    "title": "Sonraki adımlar",
+    "priorityHigh": "Sizin işleminiz gerekli",
+    "reviewDecisionGate": {
+      "title": "Karar noktasını incele",
+      "description": "Kararınızı bekleyen adımlar: {{count}}",
+      "action": "İncele"
+    },
+    "replanAfterFailure": {
+      "title": "Başarısızlıktan sonra yeniden planla",
+      "description": "Bir adım başarısız oldu. Kalan işe devam etmek için yeniden planlayın.",
+      "action": "Yeniden planla"
+    },
+    "runVerification": {
+      "title": "Doğrulamayı çalıştır",
+      "description": "Değiştirilen dosyalar henüz doğrulanmadı.",
+      "failedDescription": "Son doğrulama başarısız oldu.",
+      "action": "Doğrula",
+      "retryAction": "Yeniden doğrula"
+    },
+    "inspectChangedFiles": {
+      "title": "Değiştirilen dosyaları incele",
+      "description": "Bu görevin değiştirdiği dosyalar: {{count}}",
+      "action": "Dosyaları görüntüle"
+    },
+    "createWorktree": {
+      "title": "Worktree oluştur",
+      "description": "Bu görevin henüz yalıtılmış bir worktree’si yok.",
+      "action": "Worktree oluştur"
+    },
+    "prepareReplyDraft": {
+      "title": "Yanıt taslağı hazırla",
+      "description": "İnceleyip kopyalayabileceğiniz bir yanıt taslağı hazırlanır. Hiçbir şey gönderilmez.",
+      "action": "Taslak hazırla"
+    },
+    "reviewDelivery": {
+      "title": "Teslimi incele",
+      "description": "Teslim, incelemeniz için hazır.",
+      "action": "Teslimi görüntüle"
+    }
+  },
   "skill_generator": {
     "title": "Yetenek/Kural Oluştur",
     "description": "Oluşturmak için konuşma geçmişini analiz et:",

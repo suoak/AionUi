@@ -529,6 +529,47 @@
     }
   },
   "noModelConfigured": "Aucun modèle configuré. Veuillez configurer dans les paramètres.",
+  "nextSteps": {
+    "title": "Étapes suivantes",
+    "priorityHigh": "Action requise",
+    "reviewDecisionGate": {
+      "title": "Examiner le point de décision",
+      "description": "Étapes en attente de votre décision : {{count}}",
+      "action": "Examiner"
+    },
+    "replanAfterFailure": {
+      "title": "Replanifier après un échec",
+      "description": "Une étape a échoué. Replanifiez pour poursuivre le travail restant.",
+      "action": "Replanifier"
+    },
+    "runVerification": {
+      "title": "Lancer la vérification",
+      "description": "Les fichiers modifiés n’ont pas encore été vérifiés.",
+      "failedDescription": "La dernière vérification a échoué.",
+      "action": "Vérifier",
+      "retryAction": "Vérifier à nouveau"
+    },
+    "inspectChangedFiles": {
+      "title": "Inspecter les fichiers modifiés",
+      "description": "Fichiers modifiés par cette tâche : {{count}}",
+      "action": "Voir les fichiers"
+    },
+    "createWorktree": {
+      "title": "Créer un worktree",
+      "description": "Cette tâche n’a pas encore de worktree isolé.",
+      "action": "Créer le worktree"
+    },
+    "prepareReplyDraft": {
+      "title": "Préparer un brouillon de réponse",
+      "description": "Rédiger une réponse à relire et à copier. Rien n’est envoyé.",
+      "action": "Préparer le brouillon"
+    },
+    "reviewDelivery": {
+      "title": "Examiner la livraison",
+      "description": "La livraison est prête à être examinée.",
+      "action": "Voir la livraison"
+    }
+  },
   "skill_generator": {
     "title": "Générer une compétence/règle",
     "description": "Analyser l'historique de conversation pour générer :",

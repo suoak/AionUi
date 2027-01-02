@@ -529,6 +529,47 @@
     }
   },
   "noModelConfigured": "Sin modelo configurado. Por favor configura uno en ajustes.",
+  "nextSteps": {
+    "title": "Siguientes pasos",
+    "priorityHigh": "Requiere tu atención",
+    "reviewDecisionGate": {
+      "title": "Revisar punto de decisión",
+      "description": "Pasos que esperan tu decisión: {{count}}",
+      "action": "Revisar"
+    },
+    "replanAfterFailure": {
+      "title": "Replanificar tras un fallo",
+      "description": "Un paso ha fallado. Replanifica para continuar con el trabajo restante.",
+      "action": "Replanificar"
+    },
+    "runVerification": {
+      "title": "Ejecutar verificación",
+      "description": "Los archivos modificados aún no se han verificado.",
+      "failedDescription": "La última verificación falló.",
+      "action": "Verificar",
+      "retryAction": "Verificar de nuevo"
+    },
+    "inspectChangedFiles": {
+      "title": "Inspeccionar archivos modificados",
+      "description": "Archivos modificados por esta tarea: {{count}}",
+      "action": "Ver archivos"
+    },
+    "createWorktree": {
+      "title": "Crear un worktree",
+      "description": "Esta tarea aún no tiene un worktree aislado.",
+      "action": "Crear worktree"
+    },
+    "prepareReplyDraft": {
+      "title": "Preparar borrador de respuesta",
+      "description": "Redacta una respuesta para que la revises y copies. No se envía nada.",
+      "action": "Preparar borrador"
+    },
+    "reviewDelivery": {
+      "title": "Revisar la entrega",
+      "description": "La entrega está lista para tu revisión.",
+      "action": "Ver la entrega"
+    }
+  },
   "skill_generator": {
     "title": "Generar habilidad/regla",
     "description": "Analizar el historial de conversación para generar:",

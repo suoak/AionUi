@@ -529,6 +529,47 @@
     }
   },
   "noModelConfigured": "未設定模型，請前往設定頁面設定。",
+  "nextSteps": {
+    "title": "下一步建議",
+    "priorityHigh": "需要你處理",
+    "reviewDecisionGate": {
+      "title": "處理決策關卡",
+      "description": "等待你決策的步驟：{{count}}",
+      "action": "前往處理"
+    },
+    "replanAfterFailure": {
+      "title": "失敗後重新規劃",
+      "description": "有步驟執行失敗，可重新規劃以繼續剩餘工作。",
+      "action": "重新規劃"
+    },
+    "runVerification": {
+      "title": "執行驗證",
+      "description": "變更的檔案尚未經過驗證。",
+      "failedDescription": "上次驗證未通過。",
+      "action": "開始驗證",
+      "retryAction": "重新驗證"
+    },
+    "inspectChangedFiles": {
+      "title": "檢視變更檔案",
+      "description": "此任務變更的檔案數：{{count}}",
+      "action": "檢視檔案"
+    },
+    "createWorktree": {
+      "title": "建立工作樹",
+      "description": "此任務還沒有隔離的工作樹。",
+      "action": "建立工作樹"
+    },
+    "prepareReplyDraft": {
+      "title": "準備回覆草稿",
+      "description": "起草一份供你審閱和複製的回覆，不會自動傳送。",
+      "action": "準備草稿"
+    },
+    "reviewDelivery": {
+      "title": "審閱交付結果",
+      "description": "交付結果已就緒，等待你審閱。",
+      "action": "審閱交付"
+    }
+  },
   "skill_generator": {
     "title": "生成 Skill/規則",
     "description": "分析會話歷史，自動生成：",
