@@ -1807,5 +1807,26 @@
     "label": "Fluxo de trabalho",
     "title": "Execução do fluxo de trabalho",
     "openRuns": "Ver histórico de execuções"
+  },
+  "gateBar": {
+    "title": "Decisão necessária",
+    "pendingCount": "{{count}} pendentes",
+    "switcherLabel": "Decisões pendentes",
+    "previous": "Decisão anterior",
+    "next": "Próxima decisão",
+    "position": "{{current}} de {{total}}",
+    "risk": {
+      "low": "Risco baixo",
+      "medium": "Risco médio",
+      "high": "Risco alto"
+    },
+    "reasonLabel": "Motivo da aprovação necessária",
+    "questionLabel": "Pergunta",
+    "optionsLabel": "Respostas sugeridas",
+    "optionHint": "Escolher uma opção apenas preenche a nota. Nada é enviado.",
+    "noteLabel": "Nota (opcional)",
+    "notePlaceholder": "Adicione uma nota ou motivo",
+    "approve": "Aprovar e continuar",
+    "reject": "Rejeitar"
   }
 }

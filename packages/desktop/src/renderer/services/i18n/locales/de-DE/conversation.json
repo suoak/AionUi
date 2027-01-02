@@ -1807,5 +1807,26 @@
     "label": "Arbeitsablauf",
     "title": "Workflow-Lauf",
     "openRuns": "Laufverlauf anzeigen"
+  },
+  "gateBar": {
+    "title": "Entscheidung erforderlich",
+    "pendingCount": "{{count}} ausstehend",
+    "switcherLabel": "Ausstehende Entscheidungen",
+    "previous": "Vorherige Entscheidung",
+    "next": "Nächste Entscheidung",
+    "position": "{{current}} von {{total}}",
+    "risk": {
+      "low": "Geringes Risiko",
+      "medium": "Mittleres Risiko",
+      "high": "Hohes Risiko"
+    },
+    "reasonLabel": "Grund für die erforderliche Freigabe",
+    "questionLabel": "Frage",
+    "optionsLabel": "Vorgeschlagene Antworten",
+    "optionHint": "Eine Auswahl füllt nur die Notiz aus. Es wird nichts übermittelt.",
+    "noteLabel": "Notiz (optional)",
+    "notePlaceholder": "Notiz oder Begründung hinzufügen",
+    "approve": "Freigeben und fortfahren",
+    "reject": "Ablehnen"
   }
 }

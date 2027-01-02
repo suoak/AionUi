@@ -1807,5 +1807,26 @@
     "label": "Workflow",
     "title": "Workflow run",
     "openRuns": "View run history"
+  },
+  "gateBar": {
+    "title": "Decision needed",
+    "pendingCount": "{{count}} waiting",
+    "switcherLabel": "Waiting decisions",
+    "previous": "Previous decision",
+    "next": "Next decision",
+    "position": "{{current}} of {{total}}",
+    "risk": {
+      "low": "Low risk",
+      "medium": "Medium risk",
+      "high": "High risk"
+    },
+    "reasonLabel": "Why approval is needed",
+    "questionLabel": "Question",
+    "optionsLabel": "Suggested answers",
+    "optionHint": "Choosing an option only fills the note. Nothing is submitted.",
+    "noteLabel": "Note (optional)",
+    "notePlaceholder": "Add a note or reason",
+    "approve": "Approve & Continue",
+    "reject": "Reject"
   }
 }

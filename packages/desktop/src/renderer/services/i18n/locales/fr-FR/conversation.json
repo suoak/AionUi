@@ -1807,5 +1807,26 @@
     "label": "Flux de travail",
     "title": "Exécution du workflow",
     "openRuns": "Voir l'historique des exécutions"
+  },
+  "gateBar": {
+    "title": "Décision requise",
+    "pendingCount": "{{count}} en attente",
+    "switcherLabel": "Décisions en attente",
+    "previous": "Décision précédente",
+    "next": "Décision suivante",
+    "position": "{{current}} sur {{total}}",
+    "risk": {
+      "low": "Risque faible",
+      "medium": "Risque moyen",
+      "high": "Risque élevé"
+    },
+    "reasonLabel": "Motif de la validation requise",
+    "questionLabel": "Question posée",
+    "optionsLabel": "Réponses suggérées",
+    "optionHint": "Choisir une option remplit seulement la note. Rien n’est envoyé.",
+    "noteLabel": "Note (facultatif)",
+    "notePlaceholder": "Ajouter une note ou un motif",
+    "approve": "Approuver et continuer",
+    "reject": "Refuser"
   }
 }
