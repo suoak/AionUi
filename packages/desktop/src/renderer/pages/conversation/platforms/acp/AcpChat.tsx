@@ -5,6 +5,8 @@
  */
 
 import type { IConversationMcpStatus } from '@/common/config/storage';
+import type { ReleaseLockSummary } from '@/common/types/releaseLock';
+import ConversationReleaseLockBar from '@/renderer/components/release-lock/ConversationReleaseLockBar';
 import type { ChatFileRef } from '@/common/types/chatFile';
 import { ConversationProvider } from '@/renderer/hooks/context/ConversationContext';
 import ConversationPlanBar from '@renderer/pages/conversation/PlanBar/ConversationPlanBar';
@@ -48,6 +50,7 @@ const AcpChat: React.FC<{
   assistantId?: string;
   forkCapability?: { at_turn: boolean };
   promptCapability?: { image: boolean; audio: boolean };
+  releaseLock?: ReleaseLockSummary;
 }> = ({
   conversation_id,
   workspace,
@@ -65,6 +68,7 @@ const AcpChat: React.FC<{
   assistantId,
   forkCapability,
   promptCapability,
+  releaseLock,
 }) => {
   useMessageLstCache(conversation_id);
   usePendingConfirmationsRecovery(conversation_id);
@@ -106,6 +110,7 @@ const AcpChat: React.FC<{
             <MessageList className='flex-1' emptySlot={emptySlot} />
           </FlexFullContainer>
           <AcpE2EStreamInjector conversationId={conversation_id} />
+          <ConversationReleaseLockBar conversationId={conversation_id} releaseLock={releaseLock} />
           <ConversationPlanBar conversation_id={conversation_id} />
           {!hideSendBox && useComposer && (
             <AcpComposer

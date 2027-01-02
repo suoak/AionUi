@@ -11,7 +11,13 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
-import { laneForItem, needsYouReasonForItem, planProgress } from '@/renderer/pages/tasks/laneModel';
+import ReleaseLockCapabilityBadge from '@/renderer/components/release-lock/ReleaseLockCapabilityBadge';
+import {
+  laneForItem,
+  NEEDS_YOU_REASON_I18N,
+  needsYouReasonForItem,
+  planProgress,
+} from '@/renderer/pages/tasks/laneModel';
 import { dispatchChatMessageJump } from '@/renderer/utils/chat/chatMinimapEvents';
 import type { ConversationDetails } from './useConversationDetails';
 import type { PlanEntry } from './detailsModel';
@@ -99,7 +105,7 @@ const ConversationDetailsPanel: React.FC<{ conversationId: string; details: Conv
                   data-testid='conversation-details-lane'
                 >
                   {t(`conversation.taskBoard.lanes.${lane}`)}
-                  {reason ? ` · ${t(`conversation.taskBoard.needsYou.${reason}`)}` : ''}
+                  {reason ? ` · ${t(NEEDS_YOU_REASON_I18N[reason])}` : ''}
                 </span>
               </Row>
             ) : (
@@ -157,6 +163,12 @@ const ConversationDetailsPanel: React.FC<{ conversationId: string; details: Conv
                 </ul>
               </div>
             ) : null}
+          </Section>
+        ) : null}
+
+        {boardItem?.release_lock ? (
+          <Section title={t('conversation.taskBoard.releaseLock.title')} testId='conversation-details-release-lock'>
+            <ReleaseLockCapabilityBadge summary={boardItem.release_lock} variant='detail' />
           </Section>
         ) : null}
 

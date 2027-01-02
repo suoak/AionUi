@@ -7,7 +7,7 @@
 import { agentLibraryPath } from '@renderer/pages/agent-center/agentLibraryRoutes';
 import { ipcBridge } from '@/common';
 import type { TaskBoardItem } from '@/common/types/agent/taskSession';
-import { laneForItem, needsYouReasonForItem } from '@/renderer/pages/tasks/laneModel';
+import { laneForItem, NEEDS_YOU_REASON_I18N, needsYouReasonForItem } from '@/renderer/pages/tasks/laneModel';
 import { NEEDS_YOU_REASON_LABEL } from '@/renderer/hooks/system/needsYou/needsYouModel';
 import { getNeedsYouState, refreshNeedsYou } from '@/renderer/hooks/system/needsYou/needsYouStore';
 import { isHiddenBuiltinExtension } from '@/renderer/hooks/system/hiddenBuiltinExtensions';
@@ -26,7 +26,7 @@ import { NEEDS_YOU_LIMIT, type PaletteCommand } from './commandRegistry';
 
 const taskSubtitleKey = (item: TaskBoardItem): string => {
   const reason = needsYouReasonForItem(item);
-  return reason ? `conversation.taskBoard.needsYou.${reason}` : `conversation.taskBoard.lanes.${laneForItem(item)}`;
+  return reason ? NEEDS_YOU_REASON_I18N[reason] : `conversation.taskBoard.lanes.${laneForItem(item)}`;
 };
 
 /** How many rows each source keeps in memory (display caps are smaller). */

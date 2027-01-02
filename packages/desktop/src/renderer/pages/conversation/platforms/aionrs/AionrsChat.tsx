@@ -5,6 +5,8 @@
  */
 
 import type { IConversationMcpStatus } from '@/common/config/storage';
+import type { ReleaseLockSummary } from '@/common/types/releaseLock';
+import ConversationReleaseLockBar from '@/renderer/components/release-lock/ConversationReleaseLockBar';
 import type { ChatFileRef } from '@/common/types/chatFile';
 import type { ConversationContextValue } from '@/renderer/hooks/context/ConversationContext';
 import { ConversationProvider } from '@/renderer/hooks/context/ConversationContext';
@@ -45,6 +47,7 @@ const AionrsChat: React.FC<{
   teamRuntime?: TeamSendBoxRuntime;
   assistantId?: string;
   forkCapability?: { at_turn: boolean };
+  releaseLock?: ReleaseLockSummary;
 }> = ({
   conversation_id,
   workspace,
@@ -60,6 +63,7 @@ const AionrsChat: React.FC<{
   teamRuntime,
   assistantId,
   forkCapability,
+  releaseLock,
 }) => {
   useMessageLstCache(conversation_id);
   usePendingConfirmationsRecovery(conversation_id);
@@ -100,6 +104,7 @@ const AionrsChat: React.FC<{
           <FlexFullContainer>
             <MessageList className='flex-1' emptySlot={emptySlot} />
           </FlexFullContainer>
+          <ConversationReleaseLockBar conversationId={conversation_id} releaseLock={releaseLock} />
           <ConversationPlanBar conversation_id={conversation_id} />
           {useComposer ? (
             <AionrsComposer conversation_id={conversation_id} modelSelection={modelSelection} agent_name={agent_name} />

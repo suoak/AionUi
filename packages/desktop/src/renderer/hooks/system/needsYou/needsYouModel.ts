@@ -7,10 +7,11 @@
 import type { IInboxItem } from '@/common/adapter/ipcBridge';
 import type { TaskBoardItem, TaskNeedsYouReason } from '@/common/types/agent/taskSession';
 import { inboxItemTarget } from '@/renderer/hooks/system/inbox/inboxItemTarget';
+import type { I18nKey } from '@/renderer/services/i18n/i18n-keys';
 
 export type NeedsYouReason = TaskNeedsYouReason | 'approval' | 'blocked' | 'waiting';
 
-export const NEEDS_YOU_REASON_LABEL: Record<NeedsYouReason, string> = {
+export const NEEDS_YOU_REASON_LABEL: Record<NeedsYouReason, I18nKey> = {
   approval: 'common.commandPalette.needsYou.approval',
   blocked: 'common.commandPalette.needsYou.blocked',
   waiting: 'common.commandPalette.needsYou.waiting',
@@ -20,6 +21,7 @@ export const NEEDS_YOU_REASON_LABEL: Record<NeedsYouReason, string> = {
   failed: 'conversation.taskBoard.needsYou.failed',
   merge_conflict: 'conversation.taskBoard.needsYou.merge_conflict',
   input: 'conversation.taskBoard.needsYou.input',
+  release_lock: 'conversation.taskBoard.needsYou.release_lock',
 };
 
 /** One thing waiting on the user, wherever it came from. */

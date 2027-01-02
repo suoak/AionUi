@@ -1399,7 +1399,8 @@
       "review": "Ready for review",
       "failed": "Failed",
       "merge_conflict": "Merge conflict",
-      "input": "Waiting for input"
+      "input": "Waiting for input",
+      "release_lock": "Release lock"
     },
     "flow": {
       "viewBoard": "Board",
@@ -1487,7 +1488,8 @@
       "summary": {
         "plan": "Approve the plan",
         "goal": "Approve the goal",
-        "adopt": "Adopt with {{strategy}} into {{target}}"
+        "adopt": "Adopt with {{strategy}} into {{target}}",
+        "release": "Approve release action"
       },
       "where": {
         "desktop": "this desktop",
@@ -1523,6 +1525,45 @@
       "unassign": "Take back",
       "noSquads": "No Squad templates yet. Create one under Settings › Agent library › Squad templates.",
       "manageSquads": "Manage Squad templates"
+    },
+    "releaseLock": {
+      "title": "Release lock",
+      "pendingTitle": "Action blocked by release lock",
+      "approveOnce": "Approve once",
+      "reject": "Reject",
+      "approved": "Approved once",
+      "rejected": "Rejected",
+      "expired": "Approval expired",
+      "invalidated": "No longer valid",
+      "decideFailed": "Couldn't submit decision: {{reason}}",
+      "expiresIn": "Expires in {{minutes}} min",
+      "ruleLabel": "Rule",
+      "digestLabel": "Digest",
+      "backendLabel": "Backend",
+      "actions": {
+        "push": "Git push",
+        "merge": "Git merge",
+        "publish": "Package publish",
+        "outbound_message": "Outbound message",
+        "pr_create": "Create pull request",
+        "deploy": "Deploy"
+      },
+      "decisions": {
+        "blocked": "Blocked",
+        "allowed_by_user": "Allowed by user",
+        "allowed_by_explicit_request": "Allowed by explicit request",
+        "denied": "Denied"
+      },
+      "capability": {
+        "label": "Release lock",
+        "disabled": "Off",
+        "supported": "Active",
+        "mode_dependent": "Mode-dependent",
+        "unsupported": "Unsupported on this backend",
+        "supportedHint": "Intercepts push, merge, publish, deploy, PR creation, and outbound actions before execution.",
+        "modeDependentHint": "Interception depends on the active permission mode; bypass modes may skip checks.",
+        "unsupportedHint": "This backend does not expose classifiable command text before execution. Release lock cannot block actions automatically."
+      }
     }
   },
   "squadRouteOnly": {

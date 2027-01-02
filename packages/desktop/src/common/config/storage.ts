@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import type { ReleaseLockSummary } from '@/common/types/releaseLock';
 import type { SpeechToTextConfig } from '@/common/types/provider/speech';
 import type { Theme } from '@/common/theme/types';
 import { buildStorage } from '@/common/platform/storage';
@@ -211,6 +212,11 @@ interface IChatConversation<T, Extra> {
    * agent as file paths instead of native image/audio content blocks.
    */
   prompt_capability?: { image: boolean; audio: boolean };
+  /**
+   * Release lock summary (from `ConversationResponse.release_lock`, Core #340).
+   * Absent on older Cores (≤ v0.6.2).
+   */
+  release_lock?: ReleaseLockSummary;
 }
 
 /**

@@ -1399,7 +1399,8 @@
       "review": "검토 대기",
       "failed": "실패",
       "merge_conflict": "병합 충돌",
-      "input": "입력 대기"
+      "input": "입력 대기",
+      "release_lock": "릴리스 잠금"
     },
     "flow": {
       "viewBoard": "보드",
@@ -1487,7 +1488,8 @@
       "summary": {
         "plan": "계획 승인",
         "goal": "목표 승인",
-        "adopt": "{{strategy}} 방식으로 {{target}}에 채택"
+        "adopt": "{{strategy}} 방식으로 {{target}}에 채택",
+        "release": "릴리스 작업 승인"
       },
       "where": {
         "desktop": "이 데스크톱",
@@ -1523,6 +1525,45 @@
       "unassign": "되돌리기",
       "noSquads": "아직 Squad 템플릿이 없습니다. 설정 › 에이전트 라이브러리 › Squad 템플릿에서 만들 수 있습니다.",
       "manageSquads": "Squad 템플릿 관리"
+    },
+    "releaseLock": {
+      "title": "릴리스 잠금",
+      "pendingTitle": "릴리스 잠금에 의해 작업이 차단됨",
+      "approveOnce": "한 번 승인",
+      "reject": "거부",
+      "approved": "한 번 승인됨",
+      "rejected": "거부됨",
+      "expired": "승인 만료됨",
+      "invalidated": "더 이상 유효하지 않음",
+      "decideFailed": "결정을 제출하지 못했습니다: {{reason}}",
+      "expiresIn": "{{minutes}}분 후 만료",
+      "ruleLabel": "규칙",
+      "digestLabel": "다이제스트",
+      "backendLabel": "백엔드",
+      "actions": {
+        "push": "Git 푸시",
+        "merge": "Git 병합",
+        "publish": "패키지 배포",
+        "outbound_message": "외부 메시지 전송",
+        "pr_create": "PR 생성",
+        "deploy": "배포"
+      },
+      "decisions": {
+        "blocked": "차단됨",
+        "allowed_by_user": "사용자 승인",
+        "allowed_by_explicit_request": "명시적 요청으로 허용",
+        "denied": "거부됨"
+      },
+      "capability": {
+        "label": "릴리스 잠금",
+        "disabled": "꺼짐",
+        "supported": "활성",
+        "mode_dependent": "권한 모드에 따라 다름",
+        "unsupported": "이 백엔드에서는 지원되지 않음",
+        "supportedHint": "실행 전 푸시, 병합, 패키지 배포, 배포, PR 생성 및 외부 전송을 차단합니다.",
+        "modeDependentHint": "차단 여부는 활성 권한 모드에 따라 달라지며 우회 모드에서는 검사가 건너뛸 수 있습니다.",
+        "unsupportedHint": "이 백엔드는 실행 전 분류 가능한 명령 텍스트를 노출하지 않아 자동으로 차단할 수 없습니다."
+      }
     }
   },
   "squadRouteOnly": {

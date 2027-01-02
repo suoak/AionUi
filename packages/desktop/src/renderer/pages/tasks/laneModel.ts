@@ -19,7 +19,18 @@ import {
   type TaskLane,
   type TaskNeedsYouReason,
 } from '@/common/types/agent/taskSession';
+import type { I18nKey } from '@/renderer/services/i18n/i18n-keys';
 import { compareBoardItems, type BoardItemColumns } from './boardModel';
+
+export const NEEDS_YOU_REASON_I18N: Record<TaskNeedsYouReason, I18nKey> = {
+  plan_approval: 'conversation.taskBoard.needsYou.plan_approval',
+  tool_permission: 'conversation.taskBoard.needsYou.tool_permission',
+  review: 'conversation.taskBoard.needsYou.review',
+  failed: 'conversation.taskBoard.needsYou.failed',
+  merge_conflict: 'conversation.taskBoard.needsYou.merge_conflict',
+  input: 'conversation.taskBoard.needsYou.input',
+  release_lock: 'conversation.taskBoard.needsYou.release_lock',
+};
 
 /** Lanes shown by default, in display order. */
 /** Lane order on the board: what needs you first (UI overhaul plan §D). */

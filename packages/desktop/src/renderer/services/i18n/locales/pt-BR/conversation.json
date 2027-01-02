@@ -1399,7 +1399,8 @@
       "review": "Pronta para revisão",
       "failed": "Falhou",
       "merge_conflict": "Conflito de merge",
-      "input": "Aguardando entrada"
+      "input": "Aguardando entrada",
+      "release_lock": "Trava de publicação"
     },
     "flow": {
       "viewBoard": "Quadro",
@@ -1487,7 +1488,8 @@
       "summary": {
         "plan": "Aprovar o plano",
         "goal": "Aprovar a meta",
-        "adopt": "Adotar com {{strategy}} em {{target}}"
+        "adopt": "Adotar com {{strategy}} em {{target}}",
+        "release": "Aprovar ação de publicação"
       },
       "where": {
         "desktop": "este computador",
@@ -1523,6 +1525,45 @@
       "unassign": "Retomar",
       "noSquads": "Ainda não há modelos de Squad. Crie um em Configurações › Biblioteca de agentes › Modelos de Squad.",
       "manageSquads": "Gerenciar modelos de Squad"
+    },
+    "releaseLock": {
+      "title": "Trava de publicação",
+      "pendingTitle": "Ação bloqueada pela trava de publicação",
+      "approveOnce": "Aprovar uma vez",
+      "reject": "Rejeitar",
+      "approved": "Aprovada uma vez",
+      "rejected": "Rejeitada",
+      "expired": "Aprovação expirada",
+      "invalidated": "Não é mais válida",
+      "decideFailed": "Não foi possível enviar a decisão: {{reason}}",
+      "expiresIn": "Expira em {{minutes}} min",
+      "ruleLabel": "Regra",
+      "digestLabel": "Resumo",
+      "backendLabel": "Mecanismo de execução",
+      "actions": {
+        "push": "Envio do Git",
+        "merge": "Mesclagem do Git",
+        "publish": "Publicar pacote",
+        "outbound_message": "Mensagem externa",
+        "pr_create": "Criar pull request",
+        "deploy": "Implantar"
+      },
+      "decisions": {
+        "blocked": "Bloqueado",
+        "allowed_by_user": "Permitido pelo usuário",
+        "allowed_by_explicit_request": "Permitido por solicitação explícita",
+        "denied": "Negado"
+      },
+      "capability": {
+        "label": "Trava de publicação",
+        "disabled": "Desativada",
+        "supported": "Ativa",
+        "mode_dependent": "Depende do modo",
+        "unsupported": "Não suportado neste backend",
+        "supportedHint": "Intercepta push, merge, publicação, implantação, criação de PR e ações externas antes da execução.",
+        "modeDependentHint": "A interceptação depende do modo de permissão ativo; modos de bypass podem ignorar verificações.",
+        "unsupportedHint": "Este backend não expõe texto de comando classificável antes da execução. O bloqueio automático não está disponível."
+      }
     }
   },
   "squadRouteOnly": {

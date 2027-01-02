@@ -1399,7 +1399,8 @@
       "review": "Bereit zur Prüfung",
       "failed": "Fehlgeschlagen",
       "merge_conflict": "Merge-Konflikt",
-      "input": "Wartet auf Eingabe"
+      "input": "Wartet auf Eingabe",
+      "release_lock": "Release-Sperre"
     },
     "flow": {
       "viewBoard": "Board",
@@ -1487,7 +1488,8 @@
       "summary": {
         "plan": "Plan freigeben",
         "goal": "Ziel freigeben",
-        "adopt": "Mit {{strategy}} in {{target}} übernehmen"
+        "adopt": "Mit {{strategy}} in {{target}} übernehmen",
+        "release": "Release-Aktion freigeben"
       },
       "where": {
         "desktop": "diesem Desktop",
@@ -1523,6 +1525,45 @@
       "unassign": "Zurücknehmen",
       "noSquads": "Noch keine Squad-Vorlagen. Erstellen Sie eine unter Einstellungen › Agentenbibliothek › Squad-Vorlagen.",
       "manageSquads": "Squad-Vorlagen verwalten"
+    },
+    "releaseLock": {
+      "title": "Release-Sperre",
+      "pendingTitle": "Aktion durch Release-Sperre blockiert",
+      "approveOnce": "Einmalig freigeben",
+      "reject": "Ablehnen",
+      "approved": "Einmalig freigegeben",
+      "rejected": "Abgelehnt",
+      "expired": "Freigabe abgelaufen",
+      "invalidated": "Nicht mehr gültig",
+      "decideFailed": "Entscheidung konnte nicht gesendet werden: {{reason}}",
+      "expiresIn": "Läuft in {{minutes}} Min. ab",
+      "ruleLabel": "Regel",
+      "digestLabel": "Prüfsumme",
+      "backendLabel": "Ausführungsdienst",
+      "actions": {
+        "push": "Git-Push",
+        "merge": "Git-Merge",
+        "publish": "Paket veröffentlichen",
+        "outbound_message": "Ausgehende Nachricht",
+        "pr_create": "Pull Request erstellen",
+        "deploy": "Bereitstellen"
+      },
+      "decisions": {
+        "blocked": "Blockiert",
+        "allowed_by_user": "Vom Benutzer erlaubt",
+        "allowed_by_explicit_request": "Durch explizite Anfrage erlaubt",
+        "denied": "Abgelehnt"
+      },
+      "capability": {
+        "label": "Release-Sperre",
+        "disabled": "Aus",
+        "supported": "Aktiv",
+        "mode_dependent": "Modusabhängig",
+        "unsupported": "Von diesem Backend nicht unterstützt",
+        "supportedHint": "Fängt Push-, Merge-, Veröffentlichungs-, Deploy-, PR- und ausgehende Aktionen vor der Ausführung ab.",
+        "modeDependentHint": "Die Abfangfunktion hängt vom aktiven Berechtigungsmodus ab; Bypass-Modi können Prüfungen überspringen.",
+        "unsupportedHint": "Dieses Backend stellt vor der Ausführung keinen klassifizierbaren Befehlstext bereit. Automatische Blockierung ist nicht möglich."
+      }
     }
   },
   "squadRouteOnly": {

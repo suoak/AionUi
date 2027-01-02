@@ -1,3 +1,4 @@
+import type { ReleaseLockSummary } from '../releaseLock';
 import type { SquadRunPayload } from './squadRun';
 export const TASK_SESSION_MODES = ['agent', 'plan', 'goal'] as const;
 export type TaskSessionMode = (typeof TASK_SESSION_MODES)[number];
@@ -59,13 +60,22 @@ export type TaskBoardItem = {
   queued_at?: number;
   /** Adopt / PR outcome, e.g. `{ adopt: { status, strategy, result_commit }, pull_request: { url } }`. */
   delivery?: Record<string, unknown>;
+  /** Release lock summary (Core #340). Absent on older Cores (≤ v0.6.2). */
+  release_lock?: ReleaseLockSummary;
 };
 
 /** 3.0 board lane, derived by Core from `board_status` and the run state. */
 export type TaskLane = 'todo' | 'in_progress' | 'needs_you' | 'done' | 'cancelled';
 export const TASK_LANES: readonly TaskLane[] = ['todo', 'in_progress', 'needs_you', 'done', 'cancelled'];
 
-export type TaskNeedsYouReason = 'plan_approval' | 'tool_permission' | 'review' | 'failed' | 'merge_conflict' | 'input';
+export type TaskNeedsYouReason =
+  | 'plan_approval'
+  | 'tool_permission'
+  | 'review'
+  | 'failed'
+  | 'merge_conflict'
+  | 'input'
+  | 'release_lock';
 
 export type TaskSource = 'manual' | 'conversation' | 'github' | 'cron' | 'agent';
 
