@@ -40,7 +40,14 @@ async function mainWindow(app: ElectronApplication): Promise<Page> {
   await page.waitForLoadState('domcontentloaded');
   await page.waitForFunction(
     () => {
-      const port = (window as unknown as { __backendPort?: number }).__backendPort;
+      const port = (() => {
+        const w = window as unknown as {
+          __backendPort?: number;
+          __backendStartupBridge?: { getBackendPort?: () => number };
+        };
+        const live = w.__backendStartupBridge?.getBackendPort?.();
+        return live && live > 0 ? live : w.__backendPort;
+      })();
       return typeof port === 'number' && port > 0;
     },
     undefined,

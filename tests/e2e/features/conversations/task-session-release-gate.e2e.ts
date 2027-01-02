@@ -183,7 +183,14 @@ test.describe('M1.5 packaged release gate', () => {
 
     await page.evaluate(
       ({ sessionId, approvalId, artifactId, artifactHash }) => {
-        const port = (window as unknown as { __backendPort?: number }).__backendPort;
+        const port = (() => {
+          const w = window as unknown as {
+            __backendPort?: number;
+            __backendStartupBridge?: { getBackendPort?: () => number };
+          };
+          const live = w.__backendStartupBridge?.getBackendPort?.();
+          return live && live > 0 ? live : w.__backendPort;
+        })();
         if (!port) throw new Error('Backend port is unavailable');
         void fetch(`http://127.0.0.1:${port}/api/task-sessions/${sessionId}/execute`, {
           method: 'POST',

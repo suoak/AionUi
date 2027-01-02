@@ -9,25 +9,14 @@ import {
   normalizeLanguageCode,
   mergeWithFallback,
   ensureAndSwitch,
-  type LocaleData,
   type SupportedLanguage,
 } from '@/common/config/i18n';
 import { applyDocumentDirection } from './direction';
 
-// Static imports for all locales to ensure packaged app can always switch language.
+// Only the fallback locale is statically imported into the renderer entry chunk.
+// All other locales are code-split into per-language Vite chunks and loaded on
+// demand, keeping ~4.5 MB of unused locale JSON out of the cold-start bundle.
 import enUS from './locales/en-US/index';
-import zhCN from './locales/zh-CN/index';
-import jaJP from './locales/ja-JP/index';
-import zhTW from './locales/zh-TW/index';
-import koKR from './locales/ko-KR/index';
-import trTR from './locales/tr-TR/index';
-import ruRU from './locales/ru-RU/index';
-import ukUA from './locales/uk-UA/index';
-import ptBR from './locales/pt-BR/index';
-import deDE from './locales/de-DE/index';
-import esES from './locales/es-ES/index';
-import frFR from './locales/fr-FR/index';
-import faIR from './locales/fa-IR/index';
 export type { I18nKey, I18nModule } from './i18n-keys';
 
 // Re-exports
@@ -36,36 +25,28 @@ export type { SupportedLanguage } from '@/common/config/i18n';
 
 export const supportedLanguages = i18nConfig.supportedLanguages;
 
-const localeData: LocaleData = {
-  'en-US': enUS,
-  'zh-CN': zhCN,
-  'ja-JP': jaJP,
-  'zh-TW': zhTW,
-  'ko-KR': koKR,
-  'tr-TR': trTR,
-  'ru-RU': ruRU,
-  'uk-UA': ukUA,
-  'pt-BR': ptBR,
-  'de-DE': deDE,
-  'es-ES': esES,
-  'fr-FR': frFR,
-  'fa-IR': faIR,
+type LocaleModule = { default: Record<string, unknown> };
+type LocaleLoader = () => Promise<LocaleModule>;
+
+const localeLoaders: Record<string, LocaleLoader> = {
+  'zh-CN': () => import('./locales/zh-CN/index'),
+  'ja-JP': () => import('./locales/ja-JP/index'),
+  'zh-TW': () => import('./locales/zh-TW/index'),
+  'ko-KR': () => import('./locales/ko-KR/index'),
+  'tr-TR': () => import('./locales/tr-TR/index'),
+  'ru-RU': () => import('./locales/ru-RU/index'),
+  'uk-UA': () => import('./locales/uk-UA/index'),
+  'pt-BR': () => import('./locales/pt-BR/index'),
+  'de-DE': () => import('./locales/de-DE/index'),
+  'es-ES': () => import('./locales/es-ES/index'),
+  'fr-FR': () => import('./locales/fr-FR/index'),
+  'fa-IR': () => import('./locales/fa-IR/index'),
 };
 
-const fallbackLocale = localeData[DEFAULT_LANGUAGE] ?? {};
+const fallbackLocale = enUS as Record<string, unknown>;
 
 // Cache for loaded translations
-const loadedTranslations = new Map<string, Record<string, unknown>>();
-
-// Pre-populate cache with the synchronously loaded fallback locale
-loadedTranslations.set(DEFAULT_LANGUAGE, fallbackLocale as Record<string, unknown>);
-
-function getLocaleModules(locale: string): Record<string, unknown> {
-  const normalized = normalizeLanguageCode(locale);
-  const modules = localeData[normalized] ?? fallbackLocale;
-  if (normalized === DEFAULT_LANGUAGE) return modules;
-  return mergeWithFallback(fallbackLocale, modules);
-}
+const loadedTranslations = new Map<string, Record<string, unknown>>([[DEFAULT_LANGUAGE, fallbackLocale]]);
 
 function getLocalStorageLanguageHint(): string | null {
   if (typeof localStorage === 'undefined') return null;
@@ -100,35 +81,32 @@ async function loadLocaleModules(locale: string): Promise<Record<string, unknown
   const cached = loadedTranslations.get(normalized);
   if (cached) return cached;
 
-  const modules = getLocaleModules(normalized);
-  loadedTranslations.set(normalized, modules);
-  return modules;
+  const loader = localeLoaders[normalized];
+  if (!loader) return fallbackLocale;
+
+  const mod = await loader();
+  const merged = mergeWithFallback(fallbackLocale, mod.default as Record<string, unknown>);
+  loadedTranslations.set(normalized, merged);
+  return merged;
 }
 
-const initialLanguage = getInitialLanguage();
-const initialResources: Record<string, { translation: Record<string, unknown> }> = {
-  [DEFAULT_LANGUAGE]: {
-    translation: fallbackLocale,
-  },
-};
-if (initialLanguage !== DEFAULT_LANGUAGE) {
-  initialResources[initialLanguage] = {
-    translation: getLocaleModules(initialLanguage),
-  };
-}
+export const initialLanguage = getInitialLanguage();
 
-// Initialize i18n with fallback and initial locale loaded synchronously to avoid FOUC.
+// Initialize i18n with fallback synchronously, then load only the active initial
+// locale chunk asynchronously (awaited by main.tsx before first paint to avoid FOUC).
 // NOTE: We intentionally do NOT use i18next-browser-languagedetector here.
 // In WebUI mode the browser's localStorage is on a different origin than the
 // Electron renderer, so the detector would read the wrong (or missing) value
 // and fall back to navigator.language, causing a language mismatch (Issue #1176).
-// Instead, we use localStorage and Electron's injected local config language
-// only as hints for the initial render, then let configService be the source of truth.
-i18n
+const i18nInitPromise = i18n
   .use(initReactI18next)
   .init({
-    resources: initialResources,
-    lng: initialLanguage,
+    resources: {
+      [DEFAULT_LANGUAGE]: {
+        translation: fallbackLocale,
+      },
+    },
+    lng: DEFAULT_LANGUAGE,
     fallbackLng: DEFAULT_LANGUAGE,
     debug: false,
     interpolation: { escapeValue: false },
@@ -137,7 +115,16 @@ i18n
     console.error('Failed to initialize i18n:', error);
   });
 
-// Load initial language from configService (single source of truth).
+export const initialLocaleReady: Promise<void> = (async () => {
+  await i18nInitPromise;
+  if (initialLanguage !== DEFAULT_LANGUAGE) {
+    await ensureAndSwitch(i18n, initialLanguage, loadLocaleModules);
+  }
+})().catch((error) => {
+  console.error('Failed to load initial locale:', error);
+});
+
+// Load authoritative language from configService (single source of truth).
 // Wait until configService.whenReady() so we observe the authoritative value
 // fetched from the backend rather than the empty cache that exists during
 // module load.
@@ -208,6 +195,7 @@ export async function changeLanguage(lang: string): Promise<void> {
 // Clear translation cache (useful for development/testing)
 export function clearTranslationCache(): void {
   loadedTranslations.clear();
+  loadedTranslations.set(DEFAULT_LANGUAGE, fallbackLocale);
 }
 
 // Get loaded languages

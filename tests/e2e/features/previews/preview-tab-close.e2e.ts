@@ -39,7 +39,14 @@ function tabByTitle(page: import('@playwright/test').Page, title: string) {
 async function openConversationWithWorkspace(page: import('@playwright/test').Page, workspace: string): Promise<void> {
   await goToGuid(page);
   const id = await page.evaluate(async (ws) => {
-    const port = (window as { __backendPort?: number }).__backendPort;
+    const port = (() => {
+      const w = window as unknown as {
+        __backendPort?: number;
+        __backendStartupBridge?: { getBackendPort?: () => number };
+      };
+      const live = w.__backendStartupBridge?.getBackendPort?.();
+      return live && live > 0 ? live : w.__backendPort;
+    })();
     const created = await fetch(`http://127.0.0.1:${port}/api/conversations`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

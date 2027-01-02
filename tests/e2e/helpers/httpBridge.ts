@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { resolveBackendPort } from './backendPort';
 
 /**
  * HTTP bridge helper for E2E tests.
@@ -24,9 +25,9 @@ export async function httpInvoke<T = unknown>(
   path: string,
   body?: unknown
 ): Promise<T> {
+  const port = await resolveBackendPort(page);
   return page.evaluate(
-    async ({ method: m, path: p, body: b }) => {
-      const port = (window as unknown as { __backendPort?: number }).__backendPort ?? 13400;
+    async ({ method: m, path: p, body: b, port }) => {
       const url = `http://127.0.0.1:${port}${p}`;
       // DELETE routes require Content-Type: application/json AND a JSON-parseable
       // body even when the operation takes no body (e.g. DELETE /api/skills/external-paths
@@ -66,7 +67,7 @@ export async function httpInvoke<T = unknown>(
       }
       return json;
     },
-    { method, path, body }
+    { method, path, body, port }
   ) as Promise<T>;
 }
 

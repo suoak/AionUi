@@ -50,7 +50,8 @@ function isWebUiBrowserMode(): boolean {
   return (
     typeof window !== 'undefined' &&
     typeof document !== 'undefined' &&
-    !(window as { __backendPort?: number }).__backendPort
+    !(window as { __backendPort?: number }).__backendPort &&
+    !(window as { __backendStartupBridge?: unknown }).__backendStartupBridge
   );
 }
 

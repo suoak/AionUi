@@ -55,7 +55,14 @@ async function fetchAssistantCatalog(
   page: import('@playwright/test').Page
 ): Promise<Array<{ id: string; enabled?: boolean; source?: string }>> {
   return page.evaluate(async () => {
-    const port = window.__backendPort;
+    const port = (() => {
+      const w = window as unknown as {
+        __backendPort?: number;
+        __backendStartupBridge?: { getBackendPort?: () => number };
+      };
+      const live = w.__backendStartupBridge?.getBackendPort?.();
+      return live && live > 0 ? live : w.__backendPort;
+    })();
     const response = await fetch(`http://127.0.0.1:${port}/api/assistants`);
     const payload = (await response.json()) as {
       data?: Array<{ id: string; enabled?: boolean; source?: string }>;

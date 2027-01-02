@@ -55,24 +55,70 @@ contextBridge.exposeInMainWorld('electronAPI', {
 
 // Synchronously fetch the aioncore port and expose it to the renderer
 // via contextBridge (direct window assignment is invisible under contextIsolation).
-const backendPort = ipcRenderer.sendSync('get-backend-port') as number;
+let currentBackendPort = ipcRenderer.sendSync('get-backend-port') as number;
 const initialLanguage = ipcRenderer.sendSync('get-initial-language') as string | null;
 const backendStartupFailed = ipcRenderer.sendSync('get-backend-startup-failed') as boolean;
 const backendStartupFailure = ipcRenderer.sendSync('get-backend-startup-failure') as unknown;
-contextBridge.exposeInMainWorld('__backendPort', backendPort > 0 ? backendPort : 0);
+
+const portWaiters = new Set<(port: number) => void>();
+const updateBackendPort = (port: number): void => {
+  if (typeof port === 'number' && port > 0) {
+    currentBackendPort = port;
+    for (const resolve of portWaiters) {
+      resolve(port);
+    }
+    portWaiters.clear();
+  }
+};
+
+const getLiveBackendPort = (): number => {
+  if (currentBackendPort <= 0) {
+    const latest = ipcRenderer.sendSync('get-backend-port') as number;
+    updateBackendPort(latest);
+  }
+  return currentBackendPort > 0 ? currentBackendPort : 0;
+};
+
+ipcRenderer.on('backend-port-changed', (_event, port: unknown) => {
+  if (typeof port === 'number') {
+    updateBackendPort(port);
+  }
+});
+
+ipcRenderer.on('backend-startup-state', (_event, state: unknown) => {
+  if (state === null) {
+    getLiveBackendPort();
+  }
+});
+
+contextBridge.exposeInMainWorld('__backendPort', currentBackendPort > 0 ? currentBackendPort : 0);
 contextBridge.exposeInMainWorld('__initialLanguage', initialLanguage ?? null);
 contextBridge.exposeInMainWorld('__workMateE2ETest', process.env.CSBU_WORKMATE_E2E_TEST === '1');
 contextBridge.exposeInMainWorld('__backendStartupFailed', backendStartupFailed === true);
 contextBridge.exposeInMainWorld('__backendStartupFailure', backendStartupFailure ?? null);
 
 // Backend startup state bridge: `getState` re-reads the current failure info on
-// mount (resolves the "READY arrived before the renderer subscribed" race), and
+// mount (resolves the "READY arrived before the renderer subscribed" race),
 // `subscribe` receives subsequent ready/exit pushes on the backend-startup-state
-// channel. All communication stays behind the preload contextBridge.
+// channel, and `getBackendPort`/`whenPortReady` let the renderer pick up the
+// backend port dynamically when the main window opens while aioncore is booting.
 contextBridge.exposeInMainWorld('__backendStartupBridge', {
   getState: () => ipcRenderer.sendSync('get-backend-startup-failure'),
+  getBackendPort: () => getLiveBackendPort(),
+  whenPortReady: () => {
+    const existing = getLiveBackendPort();
+    if (existing > 0) return Promise.resolve(existing);
+    return new Promise<number>((resolve) => {
+      portWaiters.add(resolve);
+    });
+  },
   subscribe: (callback: (state: unknown) => void) => {
-    const handler = (_event: unknown, value: unknown) => callback(value);
+    const handler = (_event: unknown, value: unknown) => {
+      if (value === null) {
+        getLiveBackendPort();
+      }
+      callback(value);
+    };
     ipcRenderer.on('backend-startup-state', handler);
     return () => {
       ipcRenderer.off('backend-startup-state', handler);

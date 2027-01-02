@@ -63,7 +63,14 @@ async function createConversation(page: Page, conversationId: string): Promise<s
 
   return page.evaluate(
     async ({ conversation }) => {
-      const port = (window as unknown as { __backendPort?: number }).__backendPort;
+      const port = (() => {
+        const w = window as unknown as {
+          __backendPort?: number;
+          __backendStartupBridge?: { getBackendPort?: () => number };
+        };
+        const live = w.__backendStartupBridge?.getBackendPort?.();
+        return live && live > 0 ? live : w.__backendPort;
+      })();
       if (!port) {
         throw new Error('window.__backendPort is not available in renderer context');
       }
@@ -93,7 +100,14 @@ async function createConversation(page: Page, conversationId: string): Promise<s
 async function removeConversation(page: Page, conversationId: string): Promise<void> {
   await page.evaluate(
     async ({ id }) => {
-      const port = (window as unknown as { __backendPort?: number }).__backendPort;
+      const port = (() => {
+        const w = window as unknown as {
+          __backendPort?: number;
+          __backendStartupBridge?: { getBackendPort?: () => number };
+        };
+        const live = w.__backendStartupBridge?.getBackendPort?.();
+        return live && live > 0 ? live : w.__backendPort;
+      })();
       if (!port) return;
       await fetch(`http://127.0.0.1:${port}/api/conversations/${encodeURIComponent(id)}`, {
         method: 'DELETE',

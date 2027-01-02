@@ -172,7 +172,14 @@ export async function sendMessageFromGuid(page: Page, message: string): Promise<
         if (!id) return null;
 
         const exists = await page.evaluate(async (conversationId) => {
-          const port = (window as unknown as { __backendPort?: number }).__backendPort;
+          const port = (() => {
+            const w = window as unknown as {
+              __backendPort?: number;
+              __backendStartupBridge?: { getBackendPort?: () => number };
+            };
+            const live = w.__backendStartupBridge?.getBackendPort?.();
+            return live && live > 0 ? live : w.__backendPort;
+          })();
           if (!port) return false;
           const res = await fetch(`http://127.0.0.1:${port}/api/conversations/${encodeURIComponent(conversationId)}`);
           return res.ok;

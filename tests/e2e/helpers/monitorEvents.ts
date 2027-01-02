@@ -50,7 +50,14 @@ export async function installMonitorRecorder(page: Page): Promise<void> {
 
     win.__e2eMonitorEventsWs?.close();
 
-    const port = win.__backendPort;
+    const port = (() => {
+      const w = window as unknown as {
+        __backendPort?: number;
+        __backendStartupBridge?: { getBackendPort?: () => number };
+      };
+      const live = w.__backendStartupBridge?.getBackendPort?.();
+      return live && live > 0 ? live : w.__backendPort;
+    })();
     if (!port) {
       throw new Error('window.__backendPort is not available — is aioncore running?');
     }

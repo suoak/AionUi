@@ -62,16 +62,6 @@ import { ConfigProvider, Modal, Typography } from '@arco-design/web-react';
 import '@arco-design/web-react/es/_util/react-19-adapter';
 import '@arco-design/web-react/dist/css/arco.css';
 import enUS from '@arco-design/web-react/es/locale/en-US';
-import jaJP from '@arco-design/web-react/es/locale/ja-JP';
-import zhCN from '@arco-design/web-react/es/locale/zh-CN';
-import zhTW from '@arco-design/web-react/es/locale/zh-TW';
-import koKR from '@arco-design/web-react/es/locale/ko-KR';
-import trTR from '@arco-design/web-react/es/locale/tr-TR';
-import ruRU from '@arco-design/web-react/es/locale/ru-RU';
-import ptBR from '@arco-design/web-react/es/locale/pt-BR';
-import deDE from '@arco-design/web-react/es/locale/de-DE';
-import esES from '@arco-design/web-react/es/locale/es-ES';
-import frFR from '@arco-design/web-react/es/locale/fr-FR';
 import { useTranslation } from 'react-i18next';
 
 // Styles
@@ -89,7 +79,7 @@ configService.initialize().catch((err) => {
 });
 
 // i18n
-import './services/i18n';
+import { initialLanguage, initialLocaleReady } from './services/i18n';
 import { isRtlLanguage } from './services/i18n/direction';
 import { registerPwa } from './services/registerPwa';
 
@@ -155,21 +145,36 @@ const completeArcoLocale = (locale: ArcoLocaleInput): typeof enUS => ({
   ColorPicker: locale.ColorPicker ?? enUS.ColorPicker,
 });
 
-// Every language CSBU WorkMate ships that Arco publishes a locale for. Arco has no
-// uk-UA or fa-IR locale; those fall back to English component strings.
-const arcoLocales: Record<string, typeof enUS> = {
-  'zh-CN': zhCN,
-  'zh-TW': zhTW,
-  'ja-JP': jaJP,
-  'ko-KR': completeArcoLocale(koKR),
-  'en-US': enUS,
-  'tr-TR': completeArcoLocale(trTR),
-  'ru-RU': completeArcoLocale(ruRU),
-  'pt-BR': completeArcoLocale(ptBR),
-  'de-DE': completeArcoLocale(deDE),
-  'es-ES': completeArcoLocale(esES),
-  'fr-FR': completeArcoLocale(frFR),
+// Every language CSBU WorkMate ships that Arco publishes a locale for, loaded
+// on demand to keep unused Arco locales out of the cold-start entry bundle.
+// Arco has no uk-UA or fa-IR locale; those fall back to English component strings.
+const arcoLocaleCache = new Map<string, typeof enUS>([['en-US', enUS]]);
+const arcoLocaleLoaders: Record<string, () => Promise<typeof enUS>> = {
+  'zh-CN': () => import('@arco-design/web-react/es/locale/zh-CN').then((m) => m.default),
+  'zh-TW': () => import('@arco-design/web-react/es/locale/zh-TW').then((m) => m.default),
+  'ja-JP': () => import('@arco-design/web-react/es/locale/ja-JP').then((m) => m.default),
+  'ko-KR': () => import('@arco-design/web-react/es/locale/ko-KR').then((m) => completeArcoLocale(m.default)),
+  'tr-TR': () => import('@arco-design/web-react/es/locale/tr-TR').then((m) => completeArcoLocale(m.default)),
+  'ru-RU': () => import('@arco-design/web-react/es/locale/ru-RU').then((m) => completeArcoLocale(m.default)),
+  'pt-BR': () => import('@arco-design/web-react/es/locale/pt-BR').then((m) => completeArcoLocale(m.default)),
+  'de-DE': () => import('@arco-design/web-react/es/locale/de-DE').then((m) => completeArcoLocale(m.default)),
+  'es-ES': () => import('@arco-design/web-react/es/locale/es-ES').then((m) => completeArcoLocale(m.default)),
+  'fr-FR': () => import('@arco-design/web-react/es/locale/fr-FR').then((m) => completeArcoLocale(m.default)),
 };
+
+async function loadArcoLocale(language: string): Promise<typeof enUS> {
+  const cached = arcoLocaleCache.get(language);
+  if (cached) return cached;
+  const loader = arcoLocaleLoaders[language];
+  if (!loader) return enUS;
+  try {
+    const loaded = await loader();
+    arcoLocaleCache.set(language, loaded);
+    return loaded;
+  } catch {
+    return enUS;
+  }
+}
 
 const INSTALLATION_INTEGRITY_FAILURES = new Set<RuntimeFailureKind>([
   'bundled_resource_missing',
@@ -336,7 +341,24 @@ const Config: React.FC<PropsWithChildren> = ({ children }) => {
   const {
     i18n: { language },
   } = useTranslation();
-  const arcoLocale = arcoLocales[language] ?? enUS;
+  const [arcoLocale, setArcoLocale] = useState<typeof enUS>(() => arcoLocaleCache.get(language) ?? enUS);
+
+  useEffect(() => {
+    const cached = arcoLocaleCache.get(language);
+    if (cached) {
+      setArcoLocale(cached);
+      return;
+    }
+    let cancelled = false;
+    void loadArcoLocale(language).then((loaded) => {
+      if (!cancelled) {
+        setArcoLocale(loaded);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [language]);
 
   return React.createElement(
     ConfigProvider,
@@ -494,29 +516,34 @@ const BackendStartupFailureDialog: React.FC<{ failure: BackendStartupFailureInfo
 
 void registerPwa();
 
+const rendererStartupT0 = performance.now();
 const root = createRoot(document.getElementById('root')!);
-root.render(
-  <AppErrorBoundary>
-    <BackendStartupGate
-      renderStarting={() => (
-        <Config>
-          <BackendStartingView />
-        </Config>
-      )}
-      renderFailure={(failure) => (
-        <Config>
-          <CrashRecoveryModalHost />
-          <BackendStartupFailureDialog failure={failure} />
-        </Config>
-      )}
-      renderApp={() => (
-        <AppProviders>
+
+void Promise.all([initialLocaleReady, loadArcoLocale(initialLanguage)]).finally(() => {
+  console.log(`[CSBU WorkMate:startup] renderer mount +${Math.round(performance.now() - rendererStartupT0)}ms`);
+  root.render(
+    <AppErrorBoundary>
+      <BackendStartupGate
+        renderStarting={() => (
+          <Config>
+            <BackendStartingView />
+          </Config>
+        )}
+        renderFailure={(failure) => (
           <Config>
             <CrashRecoveryModalHost />
+            <BackendStartupFailureDialog failure={failure} />
           </Config>
-          <App />
-        </AppProviders>
-      )}
-    />
-  </AppErrorBoundary>
-);
+        )}
+        renderApp={() => (
+          <AppProviders>
+            <Config>
+              <CrashRecoveryModalHost />
+            </Config>
+            <App />
+          </AppProviders>
+        )}
+      />
+    </AppErrorBoundary>
+  );
+});
