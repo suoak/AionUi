@@ -16,6 +16,7 @@ import TaskDetailAdvanced from './TaskDetailAdvanced';
 import TaskSquadPicker from './TaskSquadPicker';
 import TaskBoardSquadStart from './TaskBoardSquadStart';
 import TaskBoardTimeline from './TaskBoardTimeline';
+import TaskReplyDraftsPanel from './TaskReplyDraftsPanel';
 import TaskBoardWorktreePanel from './TaskBoardWorktreePanel';
 import { SquadRunPanel } from './SquadRunStatus';
 import { userMoveTargets } from './boardModel';
@@ -292,6 +293,7 @@ const TaskBoardDetailDrawer: React.FC<TaskBoardDetailDrawerProps> = ({
           <div className='text-13px text-t-secondary'>{t('conversation.taskBoard.detail.none')}</div>
         )}
       </section>
+      <TaskReplyDraftsPanel taskId={task.id} refreshKey={refreshKey} />
       {task.assignee?.kind === 'squad' && task.assignee.id ? (
         <SquadRunPanel templateId={task.assignee.id} onOpenConversation={onOpenConversation} />
       ) : null}

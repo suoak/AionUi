@@ -143,6 +143,11 @@ import type {
   StartTaskResult,
 } from '../types/agent/taskSession';
 import type {
+  CopyOnlyReplyDraft,
+  CopyOnlyReplyDraftListResponse,
+  CreateCopyOnlyReplyDraftRequest,
+} from '../types/agent/taskSession';
+import type {
   CreateWorktreeInput,
   ListWorktreesInput,
   RemoveWorktreeInput,
@@ -1437,6 +1442,25 @@ export const taskSession = {
   },
   planningIsolation: httpGet<PlanningIsolation, { id: string }>(
     (params) => `/api/task-sessions/${encodeURIComponent(params.id)}/planning-isolation`
+  ),
+  /**
+   * Copy-only reply drafts (aioncore #345): `GET /api/task-sessions/{id}/reply-drafts`.
+   * Drafts are never sent. Older cores answer 404 (silenced; the UI hides the section).
+   */
+  listReplyDrafts: httpGet<CopyOnlyReplyDraftListResponse, { id: string }>(
+    (params) => `/api/task-sessions/${encodeURIComponent(params.id)}/reply-drafts`,
+    { silentStatuses: [404, 405] }
+  ),
+  /** Saves a copy-only draft (201). 400 empty body / `copy_only: false` / limits; 404 unknown task. */
+  createReplyDraft: httpPost<CopyOnlyReplyDraft, { id: string } & CreateCopyOnlyReplyDraftRequest>(
+    (params) => `/api/task-sessions/${encodeURIComponent(params.id)}/reply-drafts`,
+    // Only contract fields; Core rejects unknown keys.
+    ({ id: _id, ...body }) => body
+  ),
+  /** Discards one draft and returns it. 404 unknown task or draft. */
+  deleteReplyDraft: httpDelete<CopyOnlyReplyDraft, { id: string; draft_id: string }>(
+    (params) =>
+      `/api/task-sessions/${encodeURIComponent(params.id)}/reply-drafts/${encodeURIComponent(params.draft_id)}`
   ),
   automaticPlan: httpPost<SubmitTaskArtifactResponse, { id: string; input: StartAutomaticPlanningInput }>(
     (params) => `/api/task-sessions/${encodeURIComponent(params.id)}/automatic-plan`,

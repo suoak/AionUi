@@ -1212,6 +1212,41 @@
     "retry": "重試",
     "showCancelled": "顯示已取消",
     "noConversation": "此工作項沒有關聯對話",
+    "copyOnlyReplyDrafts": {
+      "title": "回覆草稿（僅複製）",
+      "copyOnlyBadge": "僅複製",
+      "notice": "草稿僅供複製。WorkMate 絕不會自動傳送。",
+      "empty": "還沒有回覆草稿。",
+      "recipient": "收件人",
+      "subject": "主旨",
+      "copy": "複製",
+      "copied": "已複製",
+      "delete": "刪除草稿",
+      "newDraft": "新增草稿",
+      "channelLabel": "管道",
+      "toneLabel": "語氣",
+      "recipientOptional": "收件人（選填）",
+      "subjectOptional": "主旨（選填）",
+      "bodyLabel": "回覆內容",
+      "bodyRequired": "請輸入回覆內容。",
+      "save": "儲存草稿",
+      "cancel": "取消",
+      "saveHint": "儲存為僅複製草稿，不會傳送任何內容。",
+      "failed": "回覆草稿操作失敗：{{reason}}",
+      "toneNotMatched": "未依語氣改寫",
+      "channel": {
+        "email": "電子郵件",
+        "slack": "Slack 訊息",
+        "github": "GitHub 留言",
+        "other": "其他"
+      },
+      "tone": {
+        "concise": "簡潔",
+        "formal": "正式",
+        "warm": "親切",
+        "direct": "直接"
+      }
+    },
     "columns": {
       "backlog": "待規劃",
       "todo": "待辦",

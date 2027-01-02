@@ -388,6 +388,65 @@ export type TaskRun = {
   timeout_ms?: number;
 };
 
+// ---- Copy-only reply drafts (aioncore #345, Batch 4 PR-10); older cores answer 404. ----
+
+/** External channel a copy-only reply draft is written for. */
+export type ReplyDraftChannel = 'email' | 'slack' | 'github' | 'other';
+
+/** Requested tone of a copy-only reply draft. */
+export type ReplyDraftTone = 'concise' | 'formal' | 'warm' | 'direct';
+
+/**
+ * A reply draft the user copies out by hand
+ * (`GET|POST /api/task-sessions/{id}/reply-drafts`, `DELETE .../reply-drafts/{draft_id}`).
+ * Drafts are never sent by WorkMate: `copy_only` is always `true`.
+ */
+export type CopyOnlyReplyDraft = {
+  id: string;
+  /** Always `true`. */
+  copy_only: boolean;
+  channel: ReplyDraftChannel;
+  tone: ReplyDraftTone;
+  recipient?: string;
+  subject?: string;
+  body: string;
+  context_summary?: string;
+  /** Where the tone came from, e.g. `user_history:comments=4,messages=2`. Absent with too few own samples. */
+  voice_source?: string;
+  /** `false` when there were too few samples or the text is the user's own edit. */
+  tone_matched: boolean;
+  /** `未按语气改写` when `tone_matched` is `false`. */
+  tone_note?: string;
+  /** The body is the user's own text and is never rewritten. */
+  edited: boolean;
+  copied_at?: number;
+  created_at: number;
+};
+
+/**
+ * `POST /api/task-sessions/{id}/reply-drafts`. Strict: unknown keys are rejected,
+ * and `copy_only: false` is a 400.
+ */
+export type CreateCopyOnlyReplyDraftRequest = {
+  /** Defaults to `other`. */
+  channel?: ReplyDraftChannel;
+  /** Defaults to `concise`. */
+  tone?: ReplyDraftTone;
+  recipient?: string;
+  subject?: string;
+  body: string;
+  context_summary?: string;
+  /** Must be `true` when given. */
+  copy_only?: boolean;
+  /** The body was written or edited by the user: keep it verbatim. */
+  edited?: boolean;
+};
+
+/** `GET /api/task-sessions/{id}/reply-drafts`. */
+export type CopyOnlyReplyDraftListResponse = {
+  drafts: CopyOnlyReplyDraft[];
+};
+
 export type TaskTraceEvent = {
   event_id: string;
   task_id: string;
