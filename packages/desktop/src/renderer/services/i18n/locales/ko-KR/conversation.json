@@ -1749,6 +1749,50 @@
       }
     }
   },
+  "orchestrationRun": {
+    "title": "오케스트레이션 실행",
+    "status": {
+      "awaiting_plan_approval": "계획 승인 대기 중",
+      "running": "실행 중",
+      "waiting_decision_gate": "결정 대기 중",
+      "completed": "완료됨",
+      "failed": "실패",
+      "canceled": "취소됨"
+    },
+    "stepStatus": {
+      "pending": "대기 중",
+      "waiting_decision_gate": "결정 대기 중",
+      "running": "실행 중",
+      "succeeded": "성공",
+      "failed": "실패",
+      "skipped": "건너뜀",
+      "canceled": "취소됨"
+    },
+    "progress": "{{total}}단계 중 {{done}}단계 완료",
+    "countRunning": "실행 중 {{count}}개",
+    "countWaiting": "결정 대기 {{count}}개",
+    "countFailed": "실패 {{count}}개",
+    "countSkipped": "건너뜀 {{count}}개",
+    "countCanceled": "취소됨 {{count}}개",
+    "replan": "재계획 {{count}} / {{max}}회",
+    "replanReason": "최근 재계획 사유: {{reason}}",
+    "cancelRun": "실행 취소",
+    "awaitingPlanHint": "계획이 승인되기 전에는 어떤 단계도 시작되지 않습니다.",
+    "gateTitle": "결정이 필요합니다",
+    "gateOptions": "선택지: {{options}}",
+    "noteLabel": "메모 또는 사유(선택)",
+    "notePlaceholder": "승인 시 메모를, 거부 시 사유를 입력할 수 있습니다",
+    "approveContinue": "승인하고 계속",
+    "rejectStep": "단계 거부",
+    "waveLabel": "{{index}}차 웨이브",
+    "parallelSteps": "병렬 실행, 동시에 최대 {{count}}개",
+    "attempt": "{{count}}번째 시도",
+    "decisionGate": "결정 게이트",
+    "outputSummary": "결과:",
+    "errorLabel": "오류:",
+    "decisionNote": "결정 메모:",
+    "noSteps": "이 실행에는 단계가 없습니다."
+  },
   "worktreeTerminal": {
     "title": "터미널",
     "start": "시작",

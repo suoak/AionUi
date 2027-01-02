@@ -1749,6 +1749,50 @@
       }
     }
   },
+  "orchestrationRun": {
+    "title": "Orkestrasyon çalıştırması",
+    "status": {
+      "awaiting_plan_approval": "Plan onayı bekleniyor",
+      "running": "Çalışıyor",
+      "waiting_decision_gate": "Kararınız bekleniyor",
+      "completed": "Tamamlandı",
+      "failed": "Başarısız",
+      "canceled": "İptal edildi"
+    },
+    "stepStatus": {
+      "pending": "Bekliyor",
+      "waiting_decision_gate": "Karar bekliyor",
+      "running": "Çalışıyor",
+      "succeeded": "Başarılı",
+      "failed": "Başarısız",
+      "skipped": "Atlandı",
+      "canceled": "İptal edildi"
+    },
+    "progress": "{{total}} adımdan {{done}} tanesi tamamlandı",
+    "countRunning": "{{count}} çalışıyor",
+    "countWaiting": "{{count}} karar bekliyor",
+    "countFailed": "{{count}} başarısız",
+    "countSkipped": "{{count}} atlandı",
+    "countCanceled": "{{count}} iptal edildi",
+    "replan": "Yeniden planlandı {{count}} / {{max}}",
+    "replanReason": "Son yeniden planlama nedeni: {{reason}}",
+    "cancelRun": "Çalıştırmayı iptal et",
+    "awaitingPlanHint": "Plan onaylanana kadar hiçbir adım başlamaz.",
+    "gateTitle": "Karar gerekiyor",
+    "gateOptions": "Seçenekler: {{options}}",
+    "noteLabel": "Not veya neden (isteğe bağlı)",
+    "notePlaceholder": "Onay için bir not veya ret için bir neden ekleyin",
+    "approveContinue": "Onayla ve devam et",
+    "rejectStep": "Adımı reddet",
+    "waveLabel": "{{index}}. dalga",
+    "parallelSteps": "Paralel çalışır, aynı anda en fazla {{count}}",
+    "attempt": "{{count}}. deneme",
+    "decisionGate": "Karar noktası",
+    "outputSummary": "Sonuç:",
+    "errorLabel": "Hata:",
+    "decisionNote": "Karar notu:",
+    "noSteps": "Bu çalıştırmada adım yok."
+  },
   "worktreeTerminal": {
     "title": "Terminal",
     "start": "Başlat",

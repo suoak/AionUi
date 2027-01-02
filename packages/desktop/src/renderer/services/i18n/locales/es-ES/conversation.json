@@ -1749,6 +1749,50 @@
       }
     }
   },
+  "orchestrationRun": {
+    "title": "Ejecución de la orquestación",
+    "status": {
+      "awaiting_plan_approval": "Esperando la aprobación del plan",
+      "running": "En curso",
+      "waiting_decision_gate": "Esperando tu decisión",
+      "completed": "Completada",
+      "failed": "Fallida",
+      "canceled": "Cancelada"
+    },
+    "stepStatus": {
+      "pending": "Pendiente",
+      "waiting_decision_gate": "Esperando decisión",
+      "running": "En curso",
+      "succeeded": "Correcto",
+      "failed": "Fallido",
+      "skipped": "Omitido",
+      "canceled": "Cancelado"
+    },
+    "progress": "{{done}} / {{total}} pasos completados",
+    "countRunning": "{{count}} en curso",
+    "countWaiting": "{{count}} esperando decisión",
+    "countFailed": "{{count}} fallidos",
+    "countSkipped": "{{count}} omitidos",
+    "countCanceled": "{{count}} cancelados",
+    "replan": "Replanificada {{count}} / {{max}}",
+    "replanReason": "Motivo de la última replanificación: {{reason}}",
+    "cancelRun": "Cancelar ejecución",
+    "awaitingPlanHint": "Ningún paso empieza hasta que se apruebe el plan.",
+    "gateTitle": "Se necesita una decisión",
+    "gateOptions": "Opciones: {{options}}",
+    "noteLabel": "Nota o motivo (opcional)",
+    "notePlaceholder": "Añade una nota al aprobar o un motivo al rechazar",
+    "approveContinue": "Aprobar y continuar",
+    "rejectStep": "Rechazar paso",
+    "waveLabel": "Oleada {{index}}",
+    "parallelSteps": "Se ejecuta en paralelo, hasta {{count}} a la vez",
+    "attempt": "Intento {{count}}",
+    "decisionGate": "Punto de decisión",
+    "outputSummary": "Resultado:",
+    "errorLabel": "Fallo:",
+    "decisionNote": "Nota de la decisión:",
+    "noSteps": "Esta ejecución no tiene pasos."
+  },
   "worktreeTerminal": {
     "title": "Terminal",
     "start": "Iniciar",

@@ -1749,6 +1749,50 @@
       }
     }
   },
+  "orchestrationRun": {
+    "title": "Orchestration run",
+    "status": {
+      "awaiting_plan_approval": "Awaiting plan approval",
+      "running": "Running",
+      "waiting_decision_gate": "Waiting for your decision",
+      "completed": "Completed",
+      "failed": "Failed",
+      "canceled": "Canceled"
+    },
+    "stepStatus": {
+      "pending": "Pending",
+      "waiting_decision_gate": "Waiting for decision",
+      "running": "Running",
+      "succeeded": "Succeeded",
+      "failed": "Failed",
+      "skipped": "Skipped",
+      "canceled": "Canceled"
+    },
+    "progress": "{{done}} / {{total}} steps completed",
+    "countRunning": "{{count}} running",
+    "countWaiting": "{{count}} waiting for decision",
+    "countFailed": "{{count}} failed",
+    "countSkipped": "{{count}} skipped",
+    "countCanceled": "{{count}} canceled",
+    "replan": "Replanned {{count}} / {{max}}",
+    "replanReason": "Last replan reason: {{reason}}",
+    "cancelRun": "Cancel run",
+    "awaitingPlanHint": "No step starts until the plan is approved.",
+    "gateTitle": "Decision needed",
+    "gateOptions": "Options: {{options}}",
+    "noteLabel": "Note or reason (optional)",
+    "notePlaceholder": "Add a note for approval, or a reason for rejection",
+    "approveContinue": "Approve & continue",
+    "rejectStep": "Reject step",
+    "waveLabel": "Wave {{index}}",
+    "parallelSteps": "Runs in parallel, up to {{count}} at a time",
+    "attempt": "Attempt {{count}}",
+    "decisionGate": "Decision gate",
+    "outputSummary": "Result:",
+    "errorLabel": "Error:",
+    "decisionNote": "Decision note:",
+    "noSteps": "This run has no steps."
+  },
   "worktreeTerminal": {
     "title": "Terminal",
     "start": "Start",
